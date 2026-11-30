@@ -1,18 +1,33 @@
 [
   {
+    "date": "20261129",
+    "event_type": "click",
+    "clicks": 55
+  },
+  {
+    "date": "20261129",
+    "event_type": "provider_click",
+    "clicks": 38
+  },
+  {
+    "date": "20261129",
+    "event_type": "sponsor_click",
+    "clicks": 4
+  },
+  {
     "date": "20261128",
     "event_type": "click",
-    "clicks": 48
+    "clicks": 103
   },
   {
     "date": "20261128",
     "event_type": "provider_click",
-    "clicks": 23
+    "clicks": 25
   },
   {
     "date": "20261128",
     "event_type": "sponsor_click",
-    "clicks": 3
+    "clicks": 6
   },
   {
     "date": "20261127",
@@ -433,20 +448,5 @@
     "date": "20261031",
     "event_type": "sponsor_click",
     "clicks": 6
-  },
-  {
-    "date": "20261030",
-    "event_type": "click",
-    "clicks": 209
-  },
-  {
-    "date": "20261030",
-    "event_type": "provider_click",
-    "clicks": 70
-  },
-  {
-    "date": "20261030",
-    "event_type": "sponsor_click",
-    "clicks": 11
   }
 ]
