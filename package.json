@@ -35,9 +35,16 @@
     "nuxt": "4.7.1",
     "nuxt-gtag": "4.1.0",
     "typescript": "^5.9.3",
-    "vue": "^3.5.45",
+    "unhead": "3.5.4",
+    "@unhead/vue": "3.5.4",
+    "vue": "^3.5.46",
     "vue-data-ui": "^3.17.11",
     "vue-router": "^5.0.2"
+  },
+  "overrides": {
+    "@unhead/vue": "3.5.4",
+    "unhead": "3.5.4",
+    "vue": "^3.5.46"
   },
   "devDependencies": {
     "@google-analytics/data": "^5.2.1",

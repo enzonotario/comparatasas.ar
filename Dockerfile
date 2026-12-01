@@ -42,9 +42,9 @@ ENV PORT=3000
 # (31 MB FCI catalog + nominal TNA history fetches) can take ~20-30 s.
 ENV NITRO_BUN_IDLE_TIMEOUT=60
 
-# curl: Coolify healthchecks require curl/wget in the image.
+# curl/wget: Coolify healthchecks need one of them in the image (it prefers wget).
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends curl \
+  && apt-get install -y --no-install-recommends curl wget \
   && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app/.output ./.output
