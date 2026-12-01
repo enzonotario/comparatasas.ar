@@ -19,7 +19,7 @@ export interface FciFundReturns {
   /** TNA simple estimada por la API: (retorno/días)×365. */
   tnaEstimada?: number | null
   tnaEstimadaDias?: number | null
-  tnaEstimadaPeriodo?: 'unMes' | 'ultimos7Dias' | 'variacionDiariaPct' | null
+  tnaEstimadaPeriodo?: 'noventaDias' | 'unMes' | 'ultimos7Dias' | 'variacionDiariaPct' | null
 }
 
 export interface FciFundCompositionItem {

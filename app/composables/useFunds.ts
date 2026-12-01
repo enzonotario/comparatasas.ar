@@ -70,6 +70,7 @@ interface FciComparatasasResponse {
       unMes: number | null
       diasUnMes?: number | null
       noventaDias: number | null
+      diasNoventaDias?: number | null
       cientoOchentaDias: number | null
       enElAnio: number | null
       doceMeses: number | null
@@ -133,7 +134,11 @@ async function transformComparatasasData(
         const staticEntry = lookupStaticNominalTna(staticTna, slug)
         const returnPercent =
           staticEntry?.estimate.value ??
-          getComparatasasReturnPercent(fondo.rendimientos, fondo.tipoRenta)
+          getComparatasasReturnPercent(
+            fondo.rendimientos,
+            fondo.tipoRenta,
+            fondo.moneda ?? fondo.monedaInversion,
+          )
         const { tna, tea } = staticEntry
           ? { tna: staticEntry.tna, tea: staticEntry.tea }
           : getComparatasasTnaAndTea(returnPercent, fondo.tipoRenta)

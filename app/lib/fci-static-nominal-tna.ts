@@ -8,7 +8,7 @@ export type StaticNominalTnaEntry = {
   retorno30d: number | null
   estimate: {
     value: number
-    period: '30D' | '7D' | '1D'
+    period: '90D' | '30D' | '7D' | '1D'
     days: number
     formula: string
   }

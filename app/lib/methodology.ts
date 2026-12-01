@@ -57,11 +57,11 @@ export const methodologySections: MethodologySection[] = [
     blocks: [
       {
         type: 'p',
-        text: 'Es el método por defecto del sitio para todos los FCI, alineado a la Comunicación A 8497 del BCRA (TNA de los últimos 7 días corridos). La planilla CNV publica retornos de período; estimamos la TNA nominal a 365 días a partir del retorno ~7D (no del ~30D ni de un solo día, que es más ruidoso).',
+        text: 'Para FCI en ARS usamos la Comunicación A 8497 del BCRA (TNA de los últimos 7 días corridos). En USD alargamos la ventana según riesgo: money market (bajo) ~30D; moderado y alto ~90D. La planilla CNV publica retornos de período; anualizamos a 365 días con los días efectivos del lookback VCP.',
       },
       {
         type: 'formula',
-        text: 'TNA = ultimos7Dias × 365 / días (días = diasUltimos7Dias de la API o del lookback VCP; si falta: 7). Fallback: variacionDiariaPct × 365. El retorno ~30D/`unMes` se muestra como período, no como TNA.',
+        text: 'ARS: TNA = ultimos7Dias × 365 / días (días = diasUltimos7Dias o 7). USD bajo: unMes (~30D). USD moderado/alto: noventaDias (~90D). Si falta la ventana preferida, cae a una más corta y luego a variacionDiariaPct × 365. Coincide con `tnaEstimada` de ArgentinaDatos.',
       },
       {
         type: 'formula',
@@ -82,7 +82,7 @@ export const methodologySections: MethodologySection[] = [
     blocks: [
       {
         type: 'p',
-        text: 'Usamos la misma estimación de TNA nominal que en money market: retorno ~7D (rolling desde VCP en el detalle; columna CNV `ultimos7Dias` en el catálogo si falta histórico), con fallback a 1D. Coincide con `tnaEstimada` de ArgentinaDatos.',
+        text: 'Misma regla de TNA nominal que el resto del sitio: ARS ~7D; si el fondo es USD, money market ~30D y el resto ~90D (rolling VCP en el detalle; campos CNV/`tnaEstimada` de ArgentinaDatos en el catálogo).',
       },
       {
         type: 'formula',
@@ -152,7 +152,7 @@ export const methodologySections: MethodologySection[] = [
       },
       {
         type: 'p',
-        text: 'La tabla de /fondos usa el catálogo CNV (retornos de período + TNA MM vía ultimos7Dias × 365/7, Com. A 8497); este método de series de VCP queda como alternativa para rankings y visualizaciones históricas.',
+        text: 'La tabla de /fondos usa el catálogo CNV (retornos de período + TNA estimada: ARS ~7D, USD bajo ~30D, USD moderado/alto ~90D); este método de series de VCP queda como alternativa para rankings y visualizaciones históricas.',
       },
     ],
   },
@@ -314,7 +314,7 @@ export const methodologySections: MethodologySection[] = [
         items: [
           'Cuentas remuneradas en USD: TNA publicada por la plataforma.',
           'Billeteras en USD: APY informado por cada entidad para depósitos en dólares.',
-          'FCI en USD (riesgo bajo / money market, moderado y alto): TNA nominal estimada = retorno ~7D × 365 / días (rolling VCP cuando hay histórico; si no, columna CNV `ultimos7Dias` con 7 días; fallback 1D). Mismo criterio que el resto de FCI del sitio (Com. A 8497).',
+          'FCI en USD: TNA nominal estimada según riesgo — bajo (money market) retorno ~30D × 365 / días; moderado y alto retorno ~90D × 365 / días (rolling VCP cuando hay histórico; si no, `unMes`/`noventaDias` o `tnaEstimada` de ArgentinaDatos; fallback a ventanas más cortas o 1D).',
           'Patrimonio FCI en USD: mostramos el monto en dólares y el equivalente en ARS con el dólar bolsa (MEP, venta) de dolarapi.com. En vistas de administradoras/depositarias sumamos todo en ARS para poder comparar gestoras.',
         ],
       },

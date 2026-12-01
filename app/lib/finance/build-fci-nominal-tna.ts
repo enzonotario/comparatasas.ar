@@ -13,13 +13,19 @@ export const NOMINAL_TNA_SOURCE = 'argentinadatos-history'
 
 /** Low on purpose: each history response is parsed in full (up to ~1 MB). */
 const DEFAULT_CONCURRENCY = 3
-/** Only ~2 weeks of VCP are needed for 7D TNA; margin for holidays/lookback tolerance. */
-export const HISTORY_LOOKBACK_DAYS = 21
+/**
+ * USD moderado/alto estima TNA con ~90D; ARS/USD bajo usan ventanas más cortas.
+ * Margen para feriados / tolerancia de lookback.
+ */
+export const HISTORY_LOOKBACK_DAYS = 120
 /** Above this share of failed history fetches the upstream is treated as down. */
 const MAX_HISTORY_FAILURE_RATIO = 0.5
 const DAY_MS = 24 * 60 * 60 * 1000
 
-type CatalogFund = Pick<FciFundDetail, 'nombre' | 'fecha' | 'rendimientos'>
+type CatalogFund = Pick<
+  FciFundDetail,
+  'nombre' | 'fecha' | 'rendimientos' | 'moneda' | 'monedaInversion' | 'tipoRenta'
+>
 type CatalogLike = { fondos?: CatalogFund[] | null }
 type RawHistoryItem = { fecha: string; valorCuotaparte: number | null }
 type SlimHistoryPoint = RawHistoryItem
@@ -89,6 +95,9 @@ export function selectNominalTnaTargets(fondos: CatalogFund[]): Target[] {
         nombre: fund.nombre,
         fecha: fund.fecha,
         rendimientos: fund.rendimientos,
+        moneda: fund.moneda,
+        monedaInversion: fund.monedaInversion,
+        tipoRenta: fund.tipoRenta,
       })
     }
   }
@@ -139,7 +148,13 @@ function toHistoryItems(target: Target, points: SlimHistoryPoint[]): FciFundHist
 
 function estimateEntry(target: Target, points: SlimHistoryPoint[]): StaticNominalTnaEntry | null {
   const estimate = resolveFundNominalTnaEstimate(
-    { fecha: target.fecha, rendimientos: target.rendimientos },
+    {
+      fecha: target.fecha,
+      rendimientos: target.rendimientos,
+      moneda: target.moneda,
+      monedaInversion: target.monedaInversion,
+      tipoRenta: target.tipoRenta,
+    },
     {
       fondoId: '',
       claseId: '',

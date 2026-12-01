@@ -140,6 +140,32 @@ describe('getComparatasasReturnPercent', () => {
       getComparatasasReturnPercent({ unMes: null, ultimos7Dias: 0.3818 }, 'Renta Fija'),
     ).toBeCloseTo((0.3818 * 365) / 7, 4)
   })
+
+  it('usa ~30D para USD money market (riesgo bajo)', () => {
+    expect(
+      getComparatasasReturnPercent(
+        { unMes: 1.2, diasUnMes: 30, ultimos7Dias: 0.3, noventaDias: 3.5 },
+        'Mercado de Dinero',
+        'USD',
+      ),
+    ).toBeCloseTo((1.2 * 365) / 30, 4)
+  })
+
+  it('usa ~90D para USD renta fija (riesgo moderado/alto)', () => {
+    expect(
+      getComparatasasReturnPercent(
+        {
+          unMes: 1.2,
+          diasUnMes: 30,
+          ultimos7Dias: 0.3,
+          noventaDias: 3.5,
+          diasNoventaDias: 90,
+        },
+        'Renta Fija',
+        'Dolar Estadounidense',
+      ),
+    ).toBeCloseTo((3.5 * 365) / 90, 4)
+  })
 })
 
 describe('getComparatasasTnaAndTea', () => {

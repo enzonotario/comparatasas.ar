@@ -400,6 +400,8 @@ export function mapPlazosFijosUvaPagoPeriodico(raw: unknown): EntityProductsResu
 interface FondoRow {
   nombre: string
   tipoRenta?: string
+  moneda?: string | null
+  monedaInversion?: string | null
   rendimientos: FciComparatasasRendimientos
 }
 
@@ -422,7 +424,13 @@ export function mapFondos(raw: unknown): EntityProductsResult {
 
     const tna =
       fondo.rendimientos && hasComparatasasRendimientos(fondo.rendimientos)
-        ? getComparatasasTnaAndTea(getComparatasasReturnPercent(fondo.rendimientos)).tna
+        ? getComparatasasTnaAndTea(
+            getComparatasasReturnPercent(
+              fondo.rendimientos,
+              fondo.tipoRenta,
+              fondo.moneda ?? fondo.monedaInversion,
+            ),
+          ).tna
         : undefined
     const result = collect(
       mapping.institutions,

@@ -63,7 +63,11 @@ export function mapCatalogToRows(
         tea = staticEntry.tea
       } else if (hasComparatasasReturn(fund) && fund.rendimientos) {
         const returnPercent = sanitizeAnnualizedReturnPercent(
-          getComparatasasReturnPercent(fund.rendimientos, fund.tipoRenta ?? ''),
+          getComparatasasReturnPercent(
+            fund.rendimientos,
+            fund.tipoRenta ?? '',
+            fund.moneda ?? fund.monedaInversion,
+          ),
         )
 
         if (returnPercent != null) {

@@ -96,4 +96,56 @@ describe('resolveFundNominalTnaEstimate', () => {
     expect(estimate?.days).toBe(1)
     expect(estimate?.value).toBeCloseTo(18.25, 2)
   })
+
+  it('usa 30D para fondos USD money market', () => {
+    const estimate = resolveFundNominalTnaEstimate({
+      fecha: '2026-08-14',
+      moneda: 'USD',
+      tipoRenta: 'Mercado de Dinero',
+      rendimientos: {
+        valorCuotaparte: 100,
+        unMes: 1.2,
+        diasUnMes: 30,
+        ultimos7Dias: 0.3,
+        noventaDias: 3.5,
+        diasNoventaDias: 90,
+        variacionDiariaPct: 0.04,
+        cientoOchentaDias: null,
+        enElAnio: null,
+        doceMeses: null,
+      },
+    })
+
+    expect(estimate).toMatchObject({
+      period: '30D',
+      days: 30,
+    })
+    expect(estimate?.value).toBeCloseTo((1.2 * 365) / 30, 4)
+  })
+
+  it('usa 90D para fondos USD de riesgo moderado/alto', () => {
+    const estimate = resolveFundNominalTnaEstimate({
+      fecha: '2026-08-14',
+      moneda: 'USD',
+      tipoRenta: 'Renta Fija',
+      rendimientos: {
+        valorCuotaparte: 100,
+        unMes: 1.2,
+        diasUnMes: 30,
+        ultimos7Dias: 0.3,
+        noventaDias: 3.5,
+        diasNoventaDias: 90,
+        variacionDiariaPct: 0.04,
+        cientoOchentaDias: null,
+        enElAnio: null,
+        doceMeses: null,
+      },
+    })
+
+    expect(estimate).toMatchObject({
+      period: '90D',
+      days: 90,
+    })
+    expect(estimate?.value).toBeCloseTo((3.5 * 365) / 90, 4)
+  })
 })
