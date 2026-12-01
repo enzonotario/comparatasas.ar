@@ -60,6 +60,41 @@ describe('filterBySearchTokens', () => {
     ]
     expect(filterBySearchTokens('letras', items).map((i) => i.id)).toEqual(['lecaps'])
   })
+
+  it('con "usd" encuentra inversiones y cauciones en dólares', () => {
+    const items = [
+      {
+        id: 'usd',
+        label: 'Inversiones en USD',
+        suffix: 'Comparador',
+        keywords: ['usd', 'dolar', 'dolares'],
+      },
+      {
+        id: 'cauciones-usd',
+        label: 'Cauciones en USD',
+        suffix: 'Comparador',
+        keywords: ['usd', 'dolar', 'dolares'],
+      },
+      {
+        id: 'cauciones',
+        label: 'Cauciones',
+        suffix: 'Comparador',
+        keywords: ['ars', 'pesos'],
+      },
+      {
+        id: 'remesas',
+        label: 'Remesas',
+        suffix: 'Comparador',
+        keywords: ['usd', 'dolar', 'dolares'],
+      },
+      { id: 'fondos', label: 'Fondos de Inversión', suffix: 'Comparador' },
+    ]
+    expect(filterBySearchTokens('usd', items).map((i) => i.id)).toEqual([
+      'usd',
+      'cauciones-usd',
+      'remesas',
+    ])
+  })
 })
 
 describe('sortByPriorityMap', () => {

@@ -74,6 +74,14 @@ const groups = [
         to: '/cuentas-billeteras',
       },
       {
+        id: 'usd',
+        label: 'Inversiones en USD',
+        suffix: 'Comparador',
+        icon: 'i-lucide-dollar-sign',
+        to: '/usd',
+        keywords: ['usd', 'dolar', 'dolares', 'dólares', 'dolar estadounidense'],
+      },
+      {
         id: 'fondos',
         label: 'Fondos de Inversión',
         suffix: 'Comparador',
@@ -93,6 +101,7 @@ const groups = [
         suffix: 'Comparador',
         icon: 'i-lucide-globe',
         to: '/remesas',
+        keywords: ['usd', 'dolar', 'dolares', 'dólares', 'envio', 'envío'],
       },
       {
         id: 'contado-cuotas',
@@ -158,6 +167,15 @@ const groups = [
         suffix: 'Comparador',
         icon: 'i-lucide-handshake',
         to: '/cauciones',
+        keywords: ['ars', 'pesos'],
+      },
+      {
+        id: 'cauciones-usd',
+        label: 'Cauciones en USD',
+        suffix: 'Comparador',
+        icon: 'i-lucide-handshake',
+        to: '/cauciones?moneda=usd',
+        keywords: ['usd', 'dolar', 'dolares', 'dólares'],
       },
       {
         id: 'entidades',
