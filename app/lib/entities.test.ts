@@ -36,6 +36,8 @@ describe('resolveEntitySlug', () => {
     expect(resolveEntitySlug('Galicia Securities')).toBe('galicia-securities')
     expect(resolveEntitySlug('Wise')).toBe('wise')
     expect(resolveEntitySlug('Wise Capital')).toBe('wise-capital')
+    expect(resolveEntitySlug('Ualá Fondos')).toBe('uala-fondos')
+    expect(resolveEntitySlug('Ualintec')).toBe('uala-fondos')
   })
 
   it('returns undefined for unknown or empty names', () => {

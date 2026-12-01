@@ -320,6 +320,12 @@ export const ENTITIES: Entity[] = [
   { slug: 'adcap', name: 'Adcap', type: 'broker', aliases: [] },
   { slug: 'max-capital', name: 'Max Capital', type: 'broker', aliases: [] },
   { slug: 'wise-capital', name: 'Wise Capital', type: 'broker', aliases: [] },
+  {
+    slug: 'uala-fondos',
+    name: 'Ualá Fondos',
+    type: 'broker',
+    aliases: ['Ualintec', 'Ualá Fondos S.A.U.'],
+  },
   { slug: 'grupo-st', name: 'Grupo ST', type: 'broker', aliases: ['GST'] },
   { slug: 'stonex', name: 'StoneX', type: 'broker', aliases: [] },
   { slug: 'toronto-trust', name: 'Toronto Trust', type: 'otro', aliases: ['Toronto'] },

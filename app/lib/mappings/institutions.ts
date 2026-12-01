@@ -104,6 +104,12 @@ export const institutions: Array<{
     url: 'https://www.uala.com.ar/?ref=comparatasas',
   },
   {
+    names: ['Ualá Fondos', 'UALA FONDOS', 'uala-fondos', 'Ualintec', 'UALINTEC'],
+    logo: 'https://api.argentinadatos.com/static/logos/uala.png',
+    shortName: 'Ualá Fondos',
+    url: 'https://ualafondos.com.ar/ualintec-fal?ref=comparatasas',
+  },
+  {
     names: ['UALA PLUS'],
     logo: 'https://api.argentinadatos.com/static/logos/uala.png',
     shortName: 'Ualá Plus',
