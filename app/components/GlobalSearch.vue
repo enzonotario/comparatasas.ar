@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { filterBySearchTokens, sortByPriorityMap } from '~/lib/global-search'
+import {
+  ENTITY_TYPE_LABELS,
+  ENTITIES,
+  getEntityLogo,
+} from '~/lib/entities'
+import {
+  buildEntitySearchItems,
+  filterBySearchTokens,
+  sortByPriorityMap,
+} from '~/lib/global-search'
 import { plazosFijosNavTabs } from '~/lib/plazos-fijos-nav'
 
 const open = ref(false)
@@ -27,6 +36,27 @@ function postFilterSearchItems<
 >(term: string, items: T[]) {
   return sortByPriorityMap(filterBySearchTokens(term, items), plazosFijosSearchPriority)
 }
+
+/** Solo al escribir: no inundar el menú vacío con todo el directorio. */
+function postFilterEntitySearchItems<
+  T extends { id?: string; label?: string; suffix?: string; keywords?: string[] },
+>(term: string, items: T[]) {
+  if (!term.trim()) return []
+  return filterBySearchTokens(term, items)
+}
+
+const entityItems = buildEntitySearchItems(ENTITIES, ENTITY_TYPE_LABELS).map((item, index) => {
+  const logo = getEntityLogo(ENTITIES[index]!)
+  if (!logo) return item
+  return {
+    id: item.id,
+    label: item.label,
+    suffix: item.suffix,
+    keywords: item.keywords,
+    to: item.to,
+    avatar: { src: logo, alt: item.label, loading: 'lazy' as const },
+  }
+})
 
 const groups = [
   {
@@ -155,6 +185,13 @@ const groups = [
     ],
   },
   {
+    id: 'entities',
+    label: 'Entidades',
+    ignoreFilter: true,
+    postFilter: postFilterEntitySearchItems,
+    items: entityItems,
+  },
+  {
     id: 'links',
     label: 'Enlaces',
     ignoreFilter: true,
@@ -217,7 +254,7 @@ function onSelect(val: any) {
       <UCommandPalette
         v-model:search-term="searchTerm"
         :groups="groups"
-        placeholder="Buscar página..."
+        placeholder="Buscar páginas o entidades..."
         :autofocus="true"
         close
         @update:open="open = $event"

@@ -5,6 +5,28 @@ export interface GlobalSearchItem {
   keywords?: string[]
 }
 
+export interface EntitySearchSource {
+  slug: string
+  name: string
+  type: string
+  aliases: string[]
+}
+
+/** Ítems de búsqueda para fichas de `/entidades/:slug`. */
+export function buildEntitySearchItems(
+  entities: EntitySearchSource[],
+  typeLabels: Record<string, string>,
+): Array<GlobalSearchItem & { to: string; icon?: string }> {
+  return entities.map((entity) => ({
+    id: `entidad-${entity.slug}`,
+    label: entity.name,
+    suffix: typeLabels[entity.type] ?? 'Entidad',
+    keywords: entity.aliases,
+    icon: 'i-lucide-building-2',
+    to: `/entidades/${entity.slug}`,
+  }))
+}
+
 /** Normaliza texto de búsqueda: minúsculas y sin acentos. */
 export function normalizeSearchText(value: string): string {
   return value

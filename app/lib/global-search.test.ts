@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  buildEntitySearchItems,
   filterBySearchTokens,
   normalizeSearchText,
   sortByPriorityMap,
@@ -70,5 +71,53 @@ describe('sortByPriorityMap', () => {
       'plazos-fijos-uva-precancelable',
       'plazos-fijos-uva-pago-periodico',
     ])
+  })
+})
+
+describe('buildEntitySearchItems', () => {
+  const entities = [
+    {
+      slug: 'uala',
+      name: 'Ualá',
+      type: 'billetera',
+      aliases: ['UALA PLUS', 'UALA PLUS 2'],
+    },
+    {
+      slug: 'brubank',
+      name: 'Brubank',
+      type: 'banco',
+      aliases: ['Bru'],
+    },
+  ]
+  const typeLabels = { billetera: 'Billetera', banco: 'Banco' }
+  const items = buildEntitySearchItems(entities, typeLabels)
+
+  it('arma un ítem por entidad con ruta a /entidades/:slug', () => {
+    expect(items).toEqual([
+      {
+        id: 'entidad-uala',
+        label: 'Ualá',
+        suffix: 'Billetera',
+        keywords: ['UALA PLUS', 'UALA PLUS 2'],
+        icon: 'i-lucide-building-2',
+        to: '/entidades/uala',
+      },
+      {
+        id: 'entidad-brubank',
+        label: 'Brubank',
+        suffix: 'Banco',
+        keywords: ['Bru'],
+        icon: 'i-lucide-building-2',
+        to: '/entidades/brubank',
+      },
+    ])
+  })
+
+  it('permite encontrar Ualá escribiendo "uala"', () => {
+    expect(filterBySearchTokens('uala', items).map((i) => i.id)).toEqual(['entidad-uala'])
+  })
+
+  it('permite encontrar Ualá por alias de producto', () => {
+    expect(filterBySearchTokens('uala plus 2', items).map((i) => i.id)).toEqual(['entidad-uala'])
   })
 })
