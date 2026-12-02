@@ -53,7 +53,7 @@ function getItemTnaHeadline(item: any): string {
   return `${formatTnaValue(item.tna)}%`
 }
 
-/** FCI: TNA anualizada desde ~7D (Com. A 8497); la fecha va a nivel lista, no como “vigente desde”. */
+/** FCI: TNA anualizada por ventana (ARS ~7D; USD bajo ~30D; USD mod/alto ~90D). */
 function isFciEstimatedTnaItem(item: any): boolean {
   if (item?.valorCuotaparte != null) return true
   const type = item?.type
@@ -69,12 +69,20 @@ function isFciEstimatedTnaItem(item: any): boolean {
   )
 }
 
+function defaultFciEstimatePeriod(item: any): '90D' | '30D' | '7D' {
+  const type = item?.type
+  if (type === 'rentaFijaUsd' || type === 'rentaFijaUsdHighRisk') return '90D'
+  if (type === 'mercadoDineroUsd') return '30D'
+  return '7D'
+}
+
 function getItemTnaSubline(item: any): string | null {
   if (item.plazoTiers?.length && !(props.showSimulation && item.simulation)) {
     return 'TNA según plazo'
   }
   if (isFciEstimatedTnaItem(item)) {
-    return 'TNA est. 7D'
+    const period = item.tnaEstimatePeriod ?? defaultFciEstimatePeriod(item)
+    return `TNA est. ${period}`
   }
   return null
 }

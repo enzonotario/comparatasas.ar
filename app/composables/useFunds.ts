@@ -8,8 +8,8 @@ import {
 import { getInstitutionLogo, getInstitutionUrl } from '../lib/mappings/institutions'
 import { getLogoForEntity } from '../lib/mappings/logos'
 import {
-  getComparatasasReturnPercent,
   getComparatasasTnaAndTea,
+  getNominalTnaEstimateFromRendimientos,
 } from '../lib/finance/fci-comparatasas-returns'
 import { hasDeclaredTope } from '../lib/finance/tope'
 import { normalizeFundSlug } from '../lib/funds-detail'
@@ -132,13 +132,14 @@ async function transformComparatasasData(
 
       return institutions.map((inst: FundInstitution) => {
         const staticEntry = lookupStaticNominalTna(staticTna, slug)
-        const returnPercent =
-          staticEntry?.estimate.value ??
-          getComparatasasReturnPercent(
-            fondo.rendimientos,
-            fondo.tipoRenta,
-            fondo.moneda ?? fondo.monedaInversion,
-          )
+        const liveEstimate = staticEntry
+          ? null
+          : getNominalTnaEstimateFromRendimientos(fondo.rendimientos, undefined, {
+              tipoRenta: fondo.tipoRenta,
+              moneda: fondo.moneda ?? fondo.monedaInversion,
+            })
+        const returnPercent = staticEntry?.estimate.value ?? liveEstimate?.value ?? 0
+        const tnaEstimatePeriod = staticEntry?.estimate.period ?? liveEstimate?.period ?? '7D'
         const { tna, tea } = staticEntry
           ? { tna: staticEntry.tna, tea: staticEntry.tea }
           : getComparatasasTnaAndTea(returnPercent, fondo.tipoRenta)
@@ -149,6 +150,7 @@ async function transformComparatasasData(
           displayName: inst.displayName,
           tna,
           tea,
+          tnaEstimatePeriod,
           fecha: fondo.fecha,
           patrimonio: fondo.patrimonio,
           valorCuotaparte: fondo.rendimientos.valorCuotaparte,

@@ -13,6 +13,8 @@ export interface ProcessedFund {
   typeLabel?: string
   url?: string
   valorCuotaparte?: number
+  /** Ventana usada para la TNA estimada (7D / 30D / 90D). */
+  tnaEstimatePeriod?: '90D' | '30D' | '7D' | '1D'
   /** Tope de monto remunerado/invertible (ARS). Ausente = no declarado. */
   tope?: number | null
   meta?: {
