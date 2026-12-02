@@ -15,6 +15,16 @@ import {
 import { getFundDetailPath, normalizeFundSlug } from './funds-detail'
 import { comparatasasFondos, getFundMapping, getFundMappingBySlug } from './mappings/funds'
 import { getInstitutionShortName } from './mappings/institutions'
+import {
+  comparePlazoKeys,
+  getMaxTnaForPlazoKey,
+  getPlazoColumnLabel,
+  getRootTnaDecimal,
+  groupRatesByPlazoKey,
+  mergeRootTnaFor30d,
+  type PlazoFijoRateCell,
+} from './plazo-fijo-rates'
+import type { TasaPlazoFijo } from '../types/investments'
 
 /**
  * Column groups of the entities table. Investments and financing show the best
@@ -336,26 +346,60 @@ export function mapCuentas(raw: unknown): EntityProductsResult {
 
 interface PlazoFijoRow {
   entidad: string
-  tnaClientes: number | null
-  tasas?: Array<{ tna: number | null }> | null
+  tnaClientes: number
+  tnaNoClientes?: number | null
+  tasas?: TasaPlazoFijo[] | null
 }
 
+/** Label shown on the entity detail page for one traditional PF term. */
+function plazoFijoProductName(plazoKey: string): string {
+  if (plazoKey === '365') return 'Plazo fijo · 1 año'
+  return `Plazo fijo · ${getPlazoColumnLabel(plazoKey)}`
+}
+
+/**
+ * One product per published term (30/60/90/365…), same rates the
+ * /plazos-fijos table shows. Root `tnaClientes` fills the 30-day column when
+ * the entity does not publish an explicit 30-day tier.
+ */
 export function mapPlazosFijos(raw: unknown): EntityProductsResult {
-  return collect(
-    rowsOf<PlazoFijoRow>(raw),
-    (row) => [row.entidad],
-    (row) => {
-      const best = Math.max(0, ...(row.tasas ?? []).map((tasa) => tasa.tna ?? 0))
-      return {
+  const products: EntityProduct[] = []
+  const unmatched: string[] = []
+
+  for (const row of rowsOf<PlazoFijoRow>(raw)) {
+    const slug = resolveEntitySlug(row.entidad)
+    if (!slug) {
+      if (row.entidad?.trim()) unmatched.push(row.entidad)
+      continue
+    }
+
+    const rootTnaDecimal = getRootTnaDecimal(row)
+    const hasTieredRates = (row.tasas?.length ?? 0) > 0
+    if (!hasTieredRates && rootTnaDecimal <= 0) continue
+
+    const ratesByPlazo = mergeRootTnaFor30d(
+      hasTieredRates ? groupRatesByPlazoKey(row.tasas!) : {},
+      rootTnaDecimal,
+    )
+
+    for (const plazoKey of Object.keys(ratesByPlazo).sort(comparePlazoKeys)) {
+      // Table cells store TNA as percent (23 = 23%); entity products use decimals.
+      const bestPercent = getMaxTnaForPlazoKey(ratesByPlazo, plazoKey)
+      if (!(bestPercent > 0)) continue
+      const cells = ratesByPlazo[plazoKey] as PlazoFijoRateCell[]
+      const varies = cells.some((cell) => Math.abs(cell.tna - bestPercent) > 0.001)
+      products.push({
+        entitySlug: slug,
         category: 'plazos-fijos',
-        product: 'Plazo fijo tradicional',
-        ...(isPositive(row.tnaClientes)
-          ? rated('TNA', row.tnaClientes)
-          : rated('TNA', isPositive(best) ? best : undefined, 'hasta ')),
+        categoryLabel: getEntityCategory('plazos-fijos')!.label,
+        product: plazoFijoProductName(plazoKey),
+        ...rated('TNA', bestPercent / 100, varies ? 'hasta ' : ''),
         to: '/plazos-fijos',
-      }
-    },
-  )
+      })
+    }
+  }
+
+  return { products, unmatched }
 }
 
 interface PlazoFijoPrecancelableRow {
@@ -378,23 +422,47 @@ export function mapPlazosFijosPrecancelables(raw: unknown): EntityProductsResult
 
 interface PlazoFijoUvaPagoPeriodicoRow {
   entidad: string
-  tasas?: Array<{ tna: number | null }> | null
+  tasas?: Array<{
+    tna: number | null
+    plazoMinDias: number
+    plazoMaxDias: number
+  }> | null
 }
 
+function formatPlazoRangeLabel(minDias: number, maxDias: number): string {
+  if (minDias === maxDias) return `${minDias} días`
+  return `${minDias}–${maxDias} días`
+}
+
+/** One product per UVA pago-periódico term, not only the best rate. */
 export function mapPlazosFijosUvaPagoPeriodico(raw: unknown): EntityProductsResult {
-  return collect(
-    rowsOf<PlazoFijoUvaPagoPeriodicoRow>(raw),
-    (row) => [row.entidad],
-    (row) => {
-      const best = Math.max(0, ...(row.tasas ?? []).map((tasa) => tasa.tna ?? 0))
-      return {
+  const products: EntityProduct[] = []
+  const unmatched: string[] = []
+
+  for (const row of rowsOf<PlazoFijoUvaPagoPeriodicoRow>(raw)) {
+    const slug = resolveEntitySlug(row.entidad)
+    if (!slug) {
+      if (row.entidad?.trim()) unmatched.push(row.entidad)
+      continue
+    }
+
+    const tasas = [...(row.tasas ?? [])]
+      .filter((tasa) => isPositive(tasa.tna))
+      .sort((a, b) => a.plazoMinDias - b.plazoMinDias || a.plazoMaxDias - b.plazoMaxDias)
+
+    for (const tasa of tasas) {
+      products.push({
+        entitySlug: slug,
         category: 'plazos-fijos',
-        product: 'Plazo fijo UVA con pago periódico',
-        ...rated('TNA', isPositive(best) ? best : undefined, 'hasta '),
+        categoryLabel: getEntityCategory('plazos-fijos')!.label,
+        product: `Plazo fijo UVA · ${formatPlazoRangeLabel(tasa.plazoMinDias, tasa.plazoMaxDias)}`,
+        ...rated('TNA', tasa.tna),
         to: '/plazos-fijos/uva-pago-periodico',
-      }
-    },
-  )
+      })
+    }
+  }
+
+  return { products, unmatched }
 }
 
 interface FondoRow {

@@ -7,6 +7,7 @@ import {
   mapCuentas,
   mapFondos,
   mapPlazosFijos,
+  mapPlazosFijosUvaPagoPeriodico,
   mapRemesas,
   parseRemesaCost,
   type EntityProduct,
@@ -72,17 +73,87 @@ describe('mapFondos', () => {
 })
 
 describe('mapPlazosFijos', () => {
-  it('maps BCRA legal names and falls back to the best term rate', () => {
+  it('emits one product per published term, using root TNA as 30 days', () => {
     const { products } = mapPlazosFijos([
       { entidad: 'BANCO DE LA NACION ARGENTINA', tnaClientes: 0.1925, tasas: [] },
-      { entidad: 'BANCO MACRO S.A.', tnaClientes: 0, tasas: [{ tna: 0.18 }, { tna: 0.21 }] },
+      {
+        entidad: 'REBA COMPAÑIA FINANCIERA S.A.',
+        tnaClientes: 0.23,
+        tasas: [
+          { montoMinimo: null, montoMaximo: null, plazoMinDias: 60, plazoMaxDias: 60, tna: 0.24 },
+          { montoMinimo: null, montoMaximo: null, plazoMinDias: 90, plazoMaxDias: 90, tna: 0.25 },
+          { montoMinimo: null, montoMaximo: null, plazoMinDias: 365, plazoMaxDias: 365, tna: 0.3 },
+        ],
+      },
     ])
 
     expect(
-      products.map(({ entitySlug, metric, value }) => ({ entitySlug, metric, value })),
+      products.map(({ entitySlug, product, metric, value }) => ({
+        entitySlug,
+        product,
+        metric,
+        value,
+      })),
     ).toEqual([
-      { entitySlug: 'banco-nacion', metric: 'TNA 19,25%', value: 0.1925 },
-      { entitySlug: 'banco-macro', metric: 'TNA hasta 21%', value: 0.21 },
+      {
+        entitySlug: 'banco-nacion',
+        product: 'Plazo fijo · 30 días',
+        metric: 'TNA 19,25%',
+        value: 0.1925,
+      },
+      {
+        entitySlug: 'reba',
+        product: 'Plazo fijo · 30 días',
+        metric: 'TNA 23%',
+        value: 0.23,
+      },
+      {
+        entitySlug: 'reba',
+        product: 'Plazo fijo · 60 días',
+        metric: 'TNA 24%',
+        value: 0.24,
+      },
+      {
+        entitySlug: 'reba',
+        product: 'Plazo fijo · 90 días',
+        metric: 'TNA 25%',
+        value: 0.25,
+      },
+      {
+        entitySlug: 'reba',
+        product: 'Plazo fijo · 1 año',
+        metric: 'TNA 30%',
+        value: 0.3,
+      },
+    ])
+  })
+})
+
+describe('mapPlazosFijosUvaPagoPeriodico', () => {
+  it('lists every UVA term instead of collapsing to the best rate', () => {
+    const { products } = mapPlazosFijosUvaPagoPeriodico([
+      {
+        entidad: 'Banco de la Nación Argentina',
+        tasas: [
+          { tna: 0.0225, plazoMinDias: 90, plazoMaxDias: 119 },
+          { tna: 0.04, plazoMinDias: 900, plazoMaxDias: 1095 },
+        ],
+      },
+    ])
+
+    expect(
+      products.map(({ entitySlug, product, value }) => ({ entitySlug, product, value })),
+    ).toEqual([
+      {
+        entitySlug: 'banco-nacion',
+        product: 'Plazo fijo UVA · 90–119 días',
+        value: 0.0225,
+      },
+      {
+        entitySlug: 'banco-nacion',
+        product: 'Plazo fijo UVA · 900–1095 días',
+        value: 0.04,
+      },
     ])
   })
 })
