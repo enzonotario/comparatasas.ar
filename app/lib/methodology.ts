@@ -340,7 +340,7 @@ export const methodologySections: MethodologySection[] = [
     blocks: [
       {
         type: 'p',
-        text: 'Belo publica la TNA de ARGt. Ripio (wARS) y Capyfi publican APY; ArgentinaDatos los convierte a TNA. Ripio usa capitalización diaria: TNA = 365 × ((1 + APY)^(1/365) − 1). El frontend muestra esa TNA tal como la publica ArgentinaDatos; no la vuelve a recalcular.',
+        text: 'Belo publica la TNA de ARGt. Los vaults Morpho (KPK wARS en Ethereum/Arc y ARGt Prime en Arbitrum) exponen netApy vía GraphQL de Morpho (fracción, rewards incluidos); ArgentinaDatos lo guarda como tasa publicada, sin convertir APY→TNA. Ripio (wARS) y Capyfi publican APY; ArgentinaDatos los convierte a TNA. Ripio usa capitalización diaria: TNA = 365 × ((1 + APY)^(1/365) − 1). El frontend muestra esa tasa tal como la publica ArgentinaDatos; no la vuelve a recalcular.',
       },
     ],
   },

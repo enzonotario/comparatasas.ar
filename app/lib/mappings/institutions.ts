@@ -694,6 +694,30 @@ export const institutions: Array<{
     url: 'https://capyfi.com/?ref=comparatasas',
   },
   {
+    names: ['KPK_ETHEREUM', 'KPK · Ethereum', 'KPK Ethereum'],
+    logo: 'https://api.argentinadatos.com/static/logos/morpho.png',
+    shortName: 'KPK · Ethereum',
+    url: 'https://app.morpho.org/ethereum/vault/0xb5ce3CA2C774b72955C25875022FdD91f7a7B938/kpk-wars-yield',
+  },
+  {
+    names: ['KPK_ARC', 'KPK · Arc', 'KPK Arc'],
+    logo: 'https://api.argentinadatos.com/static/logos/morpho.png',
+    shortName: 'KPK · Arc',
+    url: 'https://app.morpho.org/arc/vault/0xF0943081f646f21cF5BFBa8e0F670C4248ab0ba5/kpk-wars-yield',
+  },
+  {
+    names: ['ARGT_PRIME', 'ARGt Prime', 'ARGt Prime · Arbitrum'],
+    logo: 'https://api.argentinadatos.com/static/logos/morpho.png',
+    shortName: 'ARGt Prime · Arbitrum',
+    url: 'https://app.morpho.org/arbitrum/vault/0x9Dd3F844747AB78d616BF76DB92756E17A064aDD/argt-prime',
+  },
+  {
+    names: ['Morpho', 'MORPHO'],
+    logo: 'https://api.argentinadatos.com/static/logos/morpho.png',
+    shortName: 'Morpho',
+    url: 'https://app.morpho.org/',
+  },
+  {
     names: ['Lune.fi', 'LUNE.FI', 'lunefi'],
     logo: 'https://api.argentinadatos.com/static/logos/lune.png',
     shortName: 'Lune.fi',

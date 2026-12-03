@@ -256,6 +256,18 @@ export const ENTITIES: Entity[] = [
   { slug: 'astropay', name: 'AstroPay', type: 'billetera', aliases: [] },
   { slug: 'letsbit', name: 'Letsbit', type: 'billetera', aliases: ['LB Finanzas'] },
   { slug: 'capyfi', name: 'CapyFi', type: 'billetera', aliases: [] },
+  {
+    slug: 'kpk',
+    name: 'KPK',
+    type: 'billetera',
+    aliases: ['KPK_ETHEREUM', 'KPK_ARC', 'KPK · Ethereum', 'KPK · Arc'],
+  },
+  {
+    slug: 'argt-prime',
+    name: 'ARGt Prime',
+    type: 'billetera',
+    aliases: ['ARGT_PRIME', 'ARGt Prime · Arbitrum'],
+  },
   { slug: 'ripio', name: 'Ripio', type: 'billetera', aliases: [] },
   { slug: 'nexo', name: 'Nexo', type: 'billetera', aliases: [] },
   { slug: 'satoshitango', name: 'SatoshiTango', type: 'billetera', aliases: [] },
