@@ -207,6 +207,12 @@ export const institutions: Array<{
     url: 'https://www.sipago.coop/comisiones?ref=comparatasas',
   },
   {
+    names: ['Chytapay', 'ChytaPay', 'chytapay', 'CHYTAPAY', 'Chyta Pay'],
+    logo: 'https://api.argentinadatos.com/static/logos/chytapay.svg',
+    shortName: 'Chytapay',
+    url: 'https://chytapay.com.ar/?ref=comparatasas',
+  },
+  {
     names: ['Personal Pay'],
     logo: 'https://api.argentinadatos.com/static/logos/personal-pay.png',
     shortName: 'Personal Pay',

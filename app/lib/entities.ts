@@ -347,6 +347,12 @@ export const ENTITIES: Entity[] = [
   { slug: 'payway', name: 'Payway', type: 'otro', aliases: [] },
   { slug: 'sipago', name: 'Sipago', type: 'otro', aliases: [] },
   { slug: 'viumi', name: 'Viumi', type: 'otro', aliases: ['Argenpay'] },
+  {
+    slug: 'chytapay',
+    name: 'Chytapay',
+    type: 'otro',
+    aliases: ['ChytaPay', 'Chyta Pay'],
+  },
 
   // Remesadoras y cuentas en el exterior
   { slug: 'global66', name: 'Global66', type: 'remesadora', aliases: [] },
