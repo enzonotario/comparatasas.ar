@@ -83,7 +83,7 @@ export default defineNuxtPlugin(() => {
       {
         key: 'opina-widget',
         // Query busts Cloudflare edge cache of /widget.js.
-        src: `${base}/widget.js?v=prompt1`,
+        src: `${base}/widget.js?v=dark1`,
         defer: true,
         tagPosition: 'bodyClose',
         'data-key': key,
