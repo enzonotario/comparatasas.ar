@@ -34,6 +34,8 @@ export interface TasaPlazoFijo {
   plazoMinDias: number
   plazoMaxDias: number | null
   tna: number
+  /** Canal o variante del tramo (p. ej. Web, Electrónico). */
+  etiqueta?: string | null
 }
 
 /** Respuesta de `/v1/finanzas/tasas/plazoFijo` (ArgentinaDatos). */

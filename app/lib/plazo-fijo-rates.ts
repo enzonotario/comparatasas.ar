@@ -112,6 +112,9 @@ export function formatMontoRange(montoMinimo: number | null, montoMaximo: number
 
 export function buildTierLabel(tasa: TasaPlazoFijo): string | undefined {
   const monto = formatMontoRange(tasa.montoMinimo, tasa.montoMaximo)
+  const etiqueta = tasa.etiqueta?.trim() || undefined
+  if (etiqueta && monto) return `${etiqueta} · ${monto}`
+  if (etiqueta) return etiqueta
   return monto || undefined
 }
 
@@ -133,11 +136,8 @@ export function mergeRootTnaFor30d(
   const existing = ratesByPlazo['30'] ?? []
   const matchingTier = existing.find((cell) => Math.abs(cell.tna - rootTna) < 0.001)
   const rootCell: PlazoFijoRateCell = matchingTier ?? { tna: rootTna }
-  const tieredExtras = existing.filter(
-    (cell) =>
-      (cell.montoMinimo != null || cell.montoMaximo != null) &&
-      Math.abs(cell.tna - rootTna) > 0.001,
-  )
+  // Conserva otros canales/tramos (p. ej. Web vs Electrónico) aunque no tengan monto.
+  const tieredExtras = existing.filter((cell) => Math.abs(cell.tna - rootTna) > 0.001)
 
   return {
     ...ratesByPlazo,

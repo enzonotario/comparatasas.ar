@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildPlazoColumns,
+  buildTierLabel,
   comparePlazoKeys,
   findMatchingTasa,
   getDisplayPlazoKey,
@@ -104,6 +105,34 @@ describe('getMaxTnaForPlazoKey', () => {
   })
 })
 
+describe('buildTierLabel', () => {
+  it('combina etiqueta de canal con rango de monto', () => {
+    expect(
+      buildTierLabel({
+        montoMinimo: null,
+        montoMaximo: 10_000_000,
+        plazoMinDias: 30,
+        plazoMaxDias: 30,
+        tna: 0.21,
+        etiqueta: 'Electrónico',
+      }),
+    ).toMatch(/^Electrónico · Hasta/i)
+  })
+
+  it('usa solo etiqueta cuando no hay montos', () => {
+    expect(
+      buildTierLabel({
+        montoMinimo: null,
+        montoMaximo: null,
+        plazoMinDias: 30,
+        plazoMaxDias: 30,
+        tna: 0.19,
+        etiqueta: 'Web',
+      }),
+    ).toBe('Web')
+  })
+})
+
 describe('mergeRootTnaFor30d', () => {
   it('adds root TNA when tasas has no 30d entry (Reba)', () => {
     const merged = mergeRootTnaFor30d(
@@ -144,6 +173,35 @@ describe('mergeRootTnaFor30d', () => {
     expect(merged['30']![0]!.label).toMatch(/Hasta.*1.*M/i)
     expect(merged['30']![1]!.tna).toBe(23.5)
     expect(merged['30']![1]!.label).toMatch(/Desde.*1.*M/i)
+  })
+
+  it('conserva canal Web sin monto junto al Electrónico root (Masventas)', () => {
+    const merged = mergeRootTnaFor30d(
+      groupRatesByPlazoKey([
+        {
+          montoMinimo: null,
+          montoMaximo: 10_000_000,
+          plazoMinDias: 30,
+          plazoMaxDias: 30,
+          tna: 0.21,
+          etiqueta: 'Electrónico',
+        },
+        {
+          montoMinimo: null,
+          montoMaximo: null,
+          plazoMinDias: 30,
+          plazoMaxDias: 30,
+          tna: 0.19,
+          etiqueta: 'Web',
+        },
+      ]),
+      0.21,
+    )
+
+    expect(merged['30']).toHaveLength(2)
+    expect(merged['30']!.map((cell) => cell.tna).sort((a, b) => a - b)).toEqual([19, 21])
+    expect(merged['30']!.some((cell) => cell.label === 'Web')).toBe(true)
+    expect(merged['30']!.some((cell) => cell.label?.startsWith('Electrónico'))).toBe(true)
   })
 })
 
