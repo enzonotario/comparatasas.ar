@@ -125,7 +125,7 @@ export const plazoFijoInstitutions: Array<{
     names: ['BANCO DEL SOL S.A.', 'Banco del Sol', 'BANCO DEL SOL'],
     logo: 'https://api.argentinadatos.com/static/logos/banco-del-sol.svg',
     shortName: 'Banco del Sol',
-    url: 'https://bancodelsol.com/?ref=comparatasas',
+    url: 'https://www.bancodelsol.com/?ref=comparatasas',
   },
   {
     names: ['BANCO DINO S.A.', 'Banco Dino', 'BANCO DINO'],
