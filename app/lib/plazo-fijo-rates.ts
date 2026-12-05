@@ -15,6 +15,15 @@ export const STANDARD_PLAZO_COLUMNS: PlazoFijoPlazoColumn[] = [
   { key: '365', label: '1 año', plazoMinDias: 365, plazoMaxDias: 365 },
 ]
 
+/** Columnas de plazos fijos en dólares (incluye 180d). */
+export const USD_PLAZO_COLUMNS: PlazoFijoPlazoColumn[] = [
+  { key: '30', label: '30d', plazoMinDias: 30, plazoMaxDias: 30 },
+  { key: '60', label: '60d', plazoMinDias: 60, plazoMaxDias: 60 },
+  { key: '90', label: '90d', plazoMinDias: 90, plazoMaxDias: 90 },
+  { key: '180', label: '180d', plazoMinDias: 180, plazoMaxDias: 180 },
+  { key: '365', label: '1 año', plazoMinDias: 365, plazoMaxDias: 365 },
+]
+
 export interface PlazoFijoRateCell {
   tna: number
   label?: string
@@ -50,6 +59,7 @@ export function getDisplayPlazoKey(
   }
   if (plazoMinDias === 60 && (plazoMaxDias === 60 || plazoMaxDias === 89)) return '60'
   if (plazoMinDias === 90 && (plazoMaxDias === 90 || plazoMaxDias === 119)) return '90'
+  if (plazoMinDias === 180 && (plazoMaxDias === 180 || plazoMaxDias == null)) return '180'
   // 1 año: puntual 365, o Macro 271–365 (incluye 365 días)
   if (
     (plazoMinDias === 365 && plazoMaxDias === 365) ||

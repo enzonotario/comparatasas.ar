@@ -8,6 +8,7 @@ import {
 
 const plazosFijos = [
   { id: 'plazos-fijos-tradicional', label: 'Plazo Fijo / Tradicional (30+ días)', suffix: 'Plazos Fijos' },
+  { id: 'plazos-fijos-dolares', label: 'Plazo Fijo / En dólares', suffix: 'Plazos Fijos' },
   { id: 'plazos-fijos-uva-precancelable', label: 'Plazo Fijo / UVA precancelable', suffix: 'Plazos Fijos' },
   {
     id: 'plazos-fijos-uva-pago-periodico',
@@ -18,8 +19,9 @@ const plazosFijos = [
 
 const priority = {
   'plazos-fijos-tradicional': 0,
-  'plazos-fijos-uva-precancelable': 1,
-  'plazos-fijos-uva-pago-periodico': 2,
+  'plazos-fijos-dolares': 1,
+  'plazos-fijos-uva-precancelable': 2,
+  'plazos-fijos-uva-pago-periodico': 3,
 }
 
 describe('normalizeSearchText', () => {
@@ -29,13 +31,19 @@ describe('normalizeSearchText', () => {
 })
 
 describe('filterBySearchTokens', () => {
-  it('con "plazo fijo" devuelve los tres', () => {
+  it('con "plazo fijo" devuelve los cuatro', () => {
     const ids = filterBySearchTokens('plazo fijo', plazosFijos).map((i) => i.id)
     expect(ids).toEqual([
       'plazos-fijos-tradicional',
+      'plazos-fijos-dolares',
       'plazos-fijos-uva-precancelable',
       'plazos-fijos-uva-pago-periodico',
     ])
+  })
+
+  it('con "plazo fijo dolar" deja solo dólares', () => {
+    const ids = filterBySearchTokens('plazo fijo dolar', plazosFijos).map((i) => i.id)
+    expect(ids).toEqual(['plazos-fijos-dolares'])
   })
 
   it('con "plazo fijo t" deja solo tradicional', () => {
@@ -99,10 +107,11 @@ describe('filterBySearchTokens', () => {
 
 describe('sortByPriorityMap', () => {
   it('ordena plazos fijos por prioridad canónica', () => {
-    const shuffled = [plazosFijos[2], plazosFijos[0], plazosFijos[1]]
+    const shuffled = [plazosFijos[2], plazosFijos[0], plazosFijos[3], plazosFijos[1]]
     const ids = sortByPriorityMap(shuffled, priority).map((i) => i.id)
     expect(ids).toEqual([
       'plazos-fijos-tradicional',
+      'plazos-fijos-dolares',
       'plazos-fijos-uva-precancelable',
       'plazos-fijos-uva-pago-periodico',
     ])

@@ -90,6 +90,21 @@ export interface PlazoFijoTableRow {
   sortTna30d: number
 }
 
+/** Respuesta de `/v1/finanzas/tasas/plazoFijoUsd` (ArgentinaDatos). */
+export interface PlazoFijoUsd {
+  entidad: string
+  nombreComercial?: string | null
+  logo?: string | null
+  moneda: string
+  canal?: string | null
+  enlace: string | null
+  condiciones?: string | null
+  condicionesCorto?: string | null
+  tna: number | null
+  tea?: number | null
+  tasas?: TasaPlazoFijo[]
+}
+
 /** Respuesta de `/v1/finanzas/tasas/plazoFijoUvaPagoPeriodico` (ArgentinaDatos). */
 export interface TasaPlazoFijoUvaPagoPeriodico {
   nombre: string

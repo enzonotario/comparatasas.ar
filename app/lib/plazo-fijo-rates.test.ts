@@ -52,9 +52,14 @@ describe('getDisplayPlazoKey', () => {
     expect(getDisplayPlazoKey({ plazoMinDias: 45, plazoMaxDias: 59 })).toBeNull()
   })
 
-  it('drops tramos fuera de 30/60/90/365 días', () => {
+  it('maps 180 días to the 180d column', () => {
+    expect(getDisplayPlazoKey({ plazoMinDias: 180, plazoMaxDias: 180 })).toBe('180')
+    expect(getDisplayPlazoKey({ plazoMinDias: 180, plazoMaxDias: null })).toBe('180')
+  })
+
+  it('drops tramos fuera de 30/60/90/180/365 días', () => {
     expect(getDisplayPlazoKey({ plazoMinDias: 120, plazoMaxDias: 179 })).toBeNull()
-    expect(getDisplayPlazoKey({ plazoMinDias: 180, plazoMaxDias: null })).toBeNull()
+    expect(getDisplayPlazoKey({ plazoMinDias: 270, plazoMaxDias: 270 })).toBeNull()
   })
 })
 

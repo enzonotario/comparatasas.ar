@@ -1,0 +1,179 @@
+<script setup lang="ts">
+import PlazosFijosRatesTable from '~/components/PlazosFijosRatesTable.vue'
+import PlazosFijosTnaBarChart from '~/components/charts/PlazosFijosTnaBarChart.vue'
+import { ogUpdatedAtDate } from '~/utils/og-data'
+
+definePageMeta({
+  pageTitle: 'Plazos fijos en dólares',
+  pageDescription:
+    'Comparativa de plazos fijos tradicionales en dólares (USD) para personas: TNA por plazo informada por cada entidad.',
+})
+
+const { data: ogItems } = await useAsyncData('og-plazos-usd', async () => {
+  type Row = {
+    entidad: string
+    tna: number | null
+    tasas?: Array<{ plazoMinDias: number; tna: number }>
+  }
+  const rows = await $fetch<Row[]>('https://api.argentinadatos.com/v1/finanzas/tasas/plazoFijoUsd')
+  return rows
+    .map((row) => {
+      const tna30 =
+        row.tasas?.find((t) => t.plazoMinDias === 30)?.tna ?? row.tna ?? 0
+      return {
+        name: row.entidad,
+        rate: `${(tna30 * 100).toFixed(2)}% TNA 30d`,
+        sortRate: tna30,
+      }
+    })
+    .filter((row) => row.sortRate > 0)
+    .sort((a, b) => b.sortRate - a.sortRate)
+    .slice(0, 3)
+    .map(({ name, rate }) => ({ name, rate }))
+})
+
+defineOgImage('ComparaTasas.takumi', {
+  title: 'Plazos fijos en USD',
+  items: ogItems.value ?? [],
+  updatedAt: ogUpdatedAtDate(),
+})
+
+useSeoMeta({
+  title: 'Plazos fijos en dólares',
+  description:
+    'Compará tasas de plazos fijos en dólares (USD) para personas en Argentina. TNA por plazo actualizadas.',
+  ogTitle: 'Plazos fijos en dólares - Compara Tasas',
+  ogDescription:
+    'Tasas de plazos fijos tradicionales en dólares por entidad bancaria en Argentina.',
+})
+
+useHead({
+  link: [
+    { rel: 'canonical', href: 'https://comparatasas.ar/plazos-fijos/dolares' },
+    {
+      rel: 'alternate',
+      hreflang: 'es-AR',
+      href: 'https://comparatasas.ar/plazos-fijos/dolares',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'x-default',
+      href: 'https://comparatasas.ar/plazos-fijos/dolares',
+    },
+  ],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Plazos fijos en dólares - Compara Tasas',
+        description: 'Comparativa de plazos fijos tradicionales en dólares en Argentina.',
+        publisher: {
+          '@type': 'Organization',
+          name: 'Compara Tasas',
+          url: 'https://comparatasas.ar',
+        },
+      }),
+    },
+  ],
+})
+
+const {
+  plazosFijosUsdTableRows,
+  plazosFijosUsdPlazoColumns,
+  chartItemsForDays,
+  loading,
+  error,
+} = usePlazosFijosUsd()
+
+const { amount, days, isSimulating } = useInvestmentSimulator()
+
+const chartItems = computed(() => chartItemsForDays(days.value))
+</script>
+
+<template>
+  <UContainer class="w-full mx-auto space-y-6 max-w-6xl px-0">
+    <InvestmentSimulator
+      :default-days="30"
+      :preset-days="[
+        { value: 30, label: '30d' },
+        { value: 60, label: '60d' },
+        { value: 90, label: '90d' },
+        { value: 180, label: '180d' },
+        { value: 365, label: '365d' },
+      ]"
+      days-field-description="Elegí un plazo para resaltar la columna correspondiente y simular la ganancia con interés simple (en USD)."
+    />
+
+    <PlazosFijosNavTabs />
+
+    <div class="space-y-6">
+      <div
+        class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6 max-w-3xl mx-auto sm:px-6 lg:px-8"
+      >
+        <p class="text-sm text-neutral-600 dark:text-neutral-400">
+          Tasas nominales anuales (TNA) de plazos fijos tradicionales en dólares para personas.
+          Por ahora incluimos entidades que publican el tarifario; iremos sumando más providers.
+        </p>
+        <PlazosFijosSource medium="plazos-fijos-dolares" />
+      </div>
+
+      <UAlert v-if="error" color="error" variant="soft" title="Error cargando plazos fijos en USD" />
+
+      <FundsLoading v-if="loading && !plazosFijosUsdTableRows.length" />
+
+      <PlazosFijosRatesTable
+        v-else-if="plazosFijosUsdTableRows.length"
+        :rows="plazosFijosUsdTableRows"
+        :columns="plazosFijosUsdPlazoColumns"
+        :show-simulation="isSimulating"
+        :simulator-days="days"
+        :amount="amount"
+      />
+
+      <div v-if="!loading && !plazosFijosUsdTableRows.length" class="text-center py-8">
+        <UIcon name="i-heroicons-exclamation-triangle" class="w-12 h-12 text-muted mx-auto mb-4" />
+        <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">
+          No se encontraron plazos fijos en dólares
+        </h3>
+        <p class="text-muted">No hay tasas USD disponibles en este momento.</p>
+      </div>
+
+      <div
+        v-if="!loading && chartItems.length > 0"
+        class="border border-default rounded-lg p-4 bg-white dark:bg-neutral-900"
+      >
+        <h3 class="mb-4 text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          TNA por entidad ({{ days }} días)
+        </h3>
+        <PlazosFijosTnaBarChart
+          :items="chartItems"
+          :parent-group-name="`Plazo fijo USD · ${days} días`"
+        />
+      </div>
+    </div>
+
+    <section
+      class="mt-16 pt-12 border-t border-neutral-200 dark:border-neutral-800 space-y-6 text-neutral-700 dark:text-neutral-300"
+    >
+      <div class="flex flex-col gap-6 max-w-4xl mx-auto">
+        <div class="space-y-4 text-sm leading-relaxed">
+          <h3 class="text-2xl font-bold text-neutral-900 dark:text-white">
+            ¿Qué es un plazo fijo en dólares?
+          </h3>
+          <p>
+            Es un depósito a plazo en moneda extranjera (USD): depositás dólares por un tiempo
+            acordado y el banco paga una TNA fija en dólares. Las tasas suelen ser más bajas que en
+            pesos; el objetivo es preservar valor en moneda dura sin exposición cambiaria adicional.
+          </p>
+          <p>
+            Las tasas mostradas corresponden a
+            <strong>banca individuos / personas</strong>
+            (no empresas) según el tarifario publicado por cada entidad.
+          </p>
+        </div>
+      </div>
+    </section>
+  </UContainer>
+</template>

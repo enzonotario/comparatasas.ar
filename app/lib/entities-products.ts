@@ -206,6 +206,7 @@ const API_BASE = 'https://api.argentinadatos.com/v1/finanzas'
 export const ENTITY_SOURCES = {
   cuentas: `${API_BASE}/fci/otros/ultimo`,
   plazosFijos: `${API_BASE}/tasas/plazoFijo`,
+  plazosFijosUsd: `${API_BASE}/tasas/plazoFijoUsd`,
   plazosFijosPrecancelables: `${API_BASE}/tasas/plazoFijoPrecancelable`,
   plazosFijosUvaPagoPeriodico: `${API_BASE}/tasas/plazoFijoUvaPagoPeriodico`,
   fondos: `${API_BASE}/fci/comparatasas`,
@@ -405,6 +406,50 @@ export function mapPlazosFijos(raw: unknown): EntityProductsResult {
 interface PlazoFijoPrecancelableRow {
   entidad: string
   tna: number | null
+}
+
+interface PlazoFijoUsdRow {
+  entidad: string
+  tna?: number | null
+  tasas?: TasaPlazoFijo[] | null
+}
+
+/** One product per published USD term (30/60/90/180/365…). */
+export function mapPlazosFijosUsd(raw: unknown): EntityProductsResult {
+  const products: EntityProduct[] = []
+  const unmatched: string[] = []
+
+  for (const row of rowsOf<PlazoFijoUsdRow>(raw)) {
+    const slug = resolveEntitySlug(row.entidad)
+    if (!slug) {
+      if (row.entidad?.trim()) unmatched.push(row.entidad)
+      continue
+    }
+
+    const tasas = row.tasas ?? []
+    const ratesByPlazo = groupRatesByPlazoKey(tasas)
+    if (isPositive(row.tna) && !ratesByPlazo['30']?.length) {
+      ratesByPlazo['30'] = [{ tna: (row.tna as number) * 100 }]
+    }
+
+    for (const plazoKey of Object.keys(ratesByPlazo).sort(comparePlazoKeys)) {
+      const bestPercent = getMaxTnaForPlazoKey(ratesByPlazo, plazoKey)
+      if (!(bestPercent > 0)) continue
+      products.push({
+        entitySlug: slug,
+        category: 'plazos-fijos',
+        categoryLabel: getEntityCategory('plazos-fijos')!.label,
+        product:
+          plazoKey === '365'
+            ? 'Plazo fijo USD · 1 año'
+            : `Plazo fijo USD · ${getPlazoColumnLabel(plazoKey)}`,
+        ...rated('TNA', bestPercent / 100),
+        to: '/plazos-fijos/dolares',
+      })
+    }
+  }
+
+  return { products, unmatched }
 }
 
 export function mapPlazosFijosPrecancelables(raw: unknown): EntityProductsResult {
@@ -738,6 +783,7 @@ export function mapRemesas(raw: unknown): EntityProductsResult {
 const MAPPERS: Record<EntitySourceKey, (raw: unknown) => EntityProductsResult> = {
   cuentas: mapCuentas,
   plazosFijos: mapPlazosFijos,
+  plazosFijosUsd: mapPlazosFijosUsd,
   plazosFijosPrecancelables: mapPlazosFijosPrecancelables,
   plazosFijosUvaPagoPeriodico: mapPlazosFijosUvaPagoPeriodico,
   fondos: mapFondos,

@@ -178,6 +178,27 @@ export const methodologySections: MethodologySection[] = [
     ],
   },
   {
+    id: 'plazos-fijos-dolares',
+    title: 'Plazos fijos en dólares',
+    category: 'plazos-fijos',
+    categoryLabel: 'Plazos fijos',
+    source: 'Entidades financieras',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Mostramos TNAs de plazos fijos tradicionales en USD para banca individuos / personas, según el tarifario publicado por cada entidad. La tabla usa columnas 30, 60, 90, 180 y 365 días.',
+      },
+      {
+        type: 'p',
+        text: 'No incluimos tarifas de banca empresas. El simulador aplica interés simple sobre el capital en dólares.',
+      },
+      {
+        type: 'formula',
+        text: 'Ganancia estimada ≈ capital × TNA × (días ÷ 365)',
+      },
+    ],
+  },
+  {
     id: 'plazos-fijos-uva-periodico',
     title: 'Plazo fijo UVA con pago periódico',
     category: 'plazos-fijos',

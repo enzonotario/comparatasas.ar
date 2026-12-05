@@ -19,6 +19,7 @@ const CATALOG_ROUTES = [
   '/cuentas-billeteras',
   '/cuentas-billeteras/graficos',
   '/plazos-fijos',
+  '/plazos-fijos/dolares',
   '/plazos-fijos/uva-precancelable',
   '/plazos-fijos/uva-pago-periodico',
   '/fondos',

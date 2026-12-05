@@ -7,6 +7,7 @@ import {
   mapCuentas,
   mapFondos,
   mapPlazosFijos,
+  mapPlazosFijosUsd,
   mapPlazosFijosUvaPagoPeriodico,
   mapRemesas,
   parseRemesaCost,
@@ -124,6 +125,45 @@ describe('mapPlazosFijos', () => {
         product: 'Plazo fijo · 1 año',
         metric: 'TNA 30%',
         value: 0.3,
+      },
+    ])
+  })
+})
+
+describe('mapPlazosFijosUsd', () => {
+  it('emits one USD product per published term', () => {
+    const { products } = mapPlazosFijosUsd([
+      {
+        entidad: 'BANCO DEL SOL S.A.',
+        tna: 0.0125,
+        tasas: [
+          { montoMinimo: null, montoMaximo: null, plazoMinDias: 30, plazoMaxDias: 30, tna: 0.0125 },
+          { montoMinimo: null, montoMaximo: null, plazoMinDias: 180, plazoMaxDias: 180, tna: 0.025 },
+          { montoMinimo: null, montoMaximo: null, plazoMinDias: 365, plazoMaxDias: 365, tna: 0.03 },
+        ],
+      },
+    ])
+
+    expect(
+      products.map(({ entitySlug, product, value, to }) => ({ entitySlug, product, value, to })),
+    ).toEqual([
+      {
+        entitySlug: 'banco-del-sol',
+        product: 'Plazo fijo USD · 30 días',
+        value: 0.0125,
+        to: '/plazos-fijos/dolares',
+      },
+      {
+        entitySlug: 'banco-del-sol',
+        product: 'Plazo fijo USD · 180 días',
+        value: 0.025,
+        to: '/plazos-fijos/dolares',
+      },
+      {
+        entitySlug: 'banco-del-sol',
+        product: 'Plazo fijo USD · 1 año',
+        value: 0.03,
+        to: '/plazos-fijos/dolares',
       },
     ])
   })
