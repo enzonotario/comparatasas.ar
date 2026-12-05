@@ -5,11 +5,19 @@ import { Chart } from '@tanstack/charts/vue'
 import { scaleLinear } from '@tanstack/charts/scales/linear'
 import { tooltip } from '@tanstack/charts/tooltip'
 import { portal } from '@tanstack/charts/tooltip/portal'
-import type { PlazoFijoUvaPagoPeriodicoItem } from '~/composables/usePlazosFijosUvaPagoPeriodico'
 import { CHART_COLORS, useChartTheme } from '~/composables/useChartConfig'
 
+/** Filas con tramo de plazo + TNA (UVA pago periódico o precancelable). */
+export interface PlazoFijoUvaTnaByPlazoItem {
+  rowKey: string
+  institution: string
+  plazoMinDias: number
+  plazoMaxDias: number
+  tna: number
+}
+
 interface Props {
-  items: PlazoFijoUvaPagoPeriodicoItem[]
+  items: PlazoFijoUvaTnaByPlazoItem[]
   /** Días del simulador. `null` cuando el simulador está cerrado. */
   selectedDays: number | null
 }

@@ -3,10 +3,18 @@ import {
   getPlazoFijoLogo,
   getPlazoFijoUrl,
 } from '../lib/mappings/plazo-fijo'
+import { formatPlazoPrecancelable } from '../lib/finance/plazo-fijo-precancelable'
 import type { PlazoFijoPrecancelable } from '../types/investments'
 import { withOutboundUtm } from '~/lib/outbound-url'
 
+export {
+  formatPlazoPrecancelable,
+  formatPlazoPrecancelableShort,
+  matchesPlazoPrecancelableDays,
+} from '../lib/finance/plazo-fijo-precancelable'
+
 export interface PlazoFijoPrecancelableItem {
+  rowKey: string
   institution: string
   logo: string
   displayName: string
@@ -27,11 +35,6 @@ export interface PlazoFijoPrecancelableItem {
   modalidad: string | null
 }
 
-function formatPlazo(plazoMinDias: number, plazoMaxDias: number | null): string {
-  if (plazoMaxDias == null) return `Plazo mínimo: ${plazoMinDias} días`
-  return `Plazo: ${plazoMinDias} a ${plazoMaxDias} días`
-}
-
 export function usePlazosFijosPrecancelables() {
   const {
     data: plazosFijosPrecancelables,
@@ -46,36 +49,45 @@ export function usePlazosFijosPrecancelables() {
 
   const items = computed((): PlazoFijoPrecancelableItem[] => {
     return (plazosFijosPrecancelables.value ?? [])
-      .map((plazoFijo) => ({
-        institution: getPlazoFijoShortName(plazoFijo.entidad) || plazoFijo.entidad,
-        logo: getPlazoFijoLogo(plazoFijo.entidad) || plazoFijo.logo,
-        displayName: formatPlazo(plazoFijo.plazoMinDias, plazoFijo.plazoMaxDias),
-        tna: (plazoFijo.tna ?? 0) * 100,
-        tea: plazoFijo.tea == null ? null : plazoFijo.tea * 100,
-        tnaPrecancelacion:
-          plazoFijo.tnaPrecancelacion == null ? null : plazoFijo.tnaPrecancelacion * 100,
-        teaPrecancelacion:
-          plazoFijo.teaPrecancelacion == null ? null : plazoFijo.teaPrecancelacion * 100,
-        url: withOutboundUtm(
-          plazoFijo.enlace || getPlazoFijoUrl(plazoFijo.entidad) || '#',
-          'plazos-fijos-uva-precancelable',
-        ),
-        type: 'plazoFijoPrecancelable' as const,
-        typeLabel: 'PF UVA precancelable',
-        plazoMinDias: plazoFijo.plazoMinDias,
-        plazoMaxDias: plazoFijo.plazoMaxDias,
-        plazoPrecancelacionDias: plazoFijo.plazoPrecancelacionDias,
-        avisoPrecancelacionDias: plazoFijo.avisoPrecancelacionDias,
-        montoMinimo: plazoFijo.montoMinimo,
-        tope: plazoFijo.montoMaximo,
-        canal: plazoFijo.canal,
-        modalidad: plazoFijo.modalidad,
-      }))
+      .map((plazoFijo) => {
+        const institution = getPlazoFijoShortName(plazoFijo.entidad) || plazoFijo.entidad
+        const plazoMax = plazoFijo.plazoMaxDias
+        const rowKey =
+          plazoFijo.id ||
+          `${plazoFijo.entidad} [${plazoFijo.plazoMinDias}-${plazoMax ?? '+'}]`
+
+        return {
+          rowKey,
+          institution,
+          logo: getPlazoFijoLogo(plazoFijo.entidad) || plazoFijo.logo,
+          displayName: formatPlazoPrecancelable(plazoFijo.plazoMinDias, plazoMax),
+          tna: (plazoFijo.tna ?? 0) * 100,
+          tea: plazoFijo.tea == null ? null : plazoFijo.tea * 100,
+          tnaPrecancelacion:
+            plazoFijo.tnaPrecancelacion == null ? null : plazoFijo.tnaPrecancelacion * 100,
+          teaPrecancelacion:
+            plazoFijo.teaPrecancelacion == null ? null : plazoFijo.teaPrecancelacion * 100,
+          url: withOutboundUtm(
+            plazoFijo.enlace || getPlazoFijoUrl(plazoFijo.entidad) || '#',
+            'plazos-fijos-uva-precancelable',
+          ),
+          type: 'plazoFijoPrecancelable' as const,
+          typeLabel: 'PF UVA precancelable',
+          plazoMinDias: plazoFijo.plazoMinDias,
+          plazoMaxDias: plazoMax,
+          plazoPrecancelacionDias: plazoFijo.plazoPrecancelacionDias,
+          avisoPrecancelacionDias: plazoFijo.avisoPrecancelacionDias,
+          montoMinimo: plazoFijo.montoMinimo,
+          tope: plazoFijo.montoMaximo,
+          canal: plazoFijo.canal,
+          modalidad: plazoFijo.modalidad,
+        }
+      })
       .filter((item) => item.tna > 0 || (item.tnaPrecancelacion ?? 0) > 0)
       .sort((a, b) => {
-        const precancelDiff = (b.tnaPrecancelacion ?? -1) - (a.tnaPrecancelacion ?? -1)
-        if (precancelDiff !== 0) return precancelDiff
-        return b.tna - a.tna
+        const tnaDiff = b.tna - a.tna
+        if (tnaDiff !== 0) return tnaDiff
+        return a.plazoMinDias - b.plazoMinDias
       })
   })
 
