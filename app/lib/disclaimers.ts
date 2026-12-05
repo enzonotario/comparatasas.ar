@@ -53,7 +53,7 @@ export const disclaimerMappings: DisclaimerMapping = {
       text: 'Las tasas de plazos fijos corresponden a la TNA para plazos fijos a 30 días para clientes informados al BCRA. La información puede estar desactualizada y/o no reflejar la realidad. Verificá siempre las condiciones actuales directamente con cada institución antes de invertir.',
     },
   ],
-  'plazos-fijos-dolares': [
+  'usd-plazos-fijos': [
     {
       text: 'Las tasas de plazos fijos en dólares corresponden a banca individuos / personas según el tarifario publicado por cada entidad. No incluyen banca empresas. La información puede estar desactualizada; verificá siempre las condiciones vigentes antes de invertir.',
     },

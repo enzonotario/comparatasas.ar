@@ -44,8 +44,8 @@ function mapEntityToTableRow(item: PlazoFijoUsd): PlazoFijoTableRow | null {
     institution: getPlazoFijoShortName(item.entidad),
     logo: getPlazoFijoLogo(item.entidad) || item.logo || '',
     url: withOutboundUtm(
-      item.enlace || getPlazoFijoUrl(item.entidad, 'plazos-fijos-dolares') || '#',
-      'plazos-fijos-dolares',
+      item.enlace || getPlazoFijoUrl(item.entidad, 'usd-plazos-fijos') || '#',
+      'usd-plazos-fijos',
     ),
     condicionesCorto:
       item.condicionesCorto && item.condicionesCorto !== 'null'

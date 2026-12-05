@@ -64,6 +64,7 @@ const productScenarioRailPaths = new Set([
   '/cuentas-billeteras',
   '/fondos',
   '/usd',
+  '/usd/plazos-fijos',
   '/criptomonedas',
   '/remesas',
   '/creditos-hipotecarios-uva',

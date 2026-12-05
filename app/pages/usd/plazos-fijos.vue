@@ -9,7 +9,7 @@ definePageMeta({
     'Comparativa de plazos fijos tradicionales en dólares (USD) para personas: TNA por plazo informada por cada entidad.',
 })
 
-const { data: ogItems } = await useAsyncData('og-plazos-usd', async () => {
+const { data: ogItems } = await useAsyncData('og-usd-plazos-fijos', async () => {
   type Row = {
     entidad: string
     tna: number | null
@@ -18,8 +18,7 @@ const { data: ogItems } = await useAsyncData('og-plazos-usd', async () => {
   const rows = await $fetch<Row[]>('https://api.argentinadatos.com/v1/finanzas/tasas/plazoFijoUsd')
   return rows
     .map((row) => {
-      const tna30 =
-        row.tasas?.find((t) => t.plazoMinDias === 30)?.tna ?? row.tna ?? 0
+      const tna30 = row.tasas?.find((t) => t.plazoMinDias === 30)?.tna ?? row.tna ?? 0
       return {
         name: row.entidad,
         rate: `${(tna30 * 100).toFixed(2)}% TNA 30d`,
@@ -49,16 +48,16 @@ useSeoMeta({
 
 useHead({
   link: [
-    { rel: 'canonical', href: 'https://comparatasas.ar/plazos-fijos/dolares' },
+    { rel: 'canonical', href: 'https://comparatasas.ar/usd/plazos-fijos' },
     {
       rel: 'alternate',
       hreflang: 'es-AR',
-      href: 'https://comparatasas.ar/plazos-fijos/dolares',
+      href: 'https://comparatasas.ar/usd/plazos-fijos',
     },
     {
       rel: 'alternate',
       hreflang: 'x-default',
-      href: 'https://comparatasas.ar/plazos-fijos/dolares',
+      href: 'https://comparatasas.ar/usd/plazos-fijos',
     },
   ],
   script: [
@@ -103,20 +102,26 @@ const chartItems = computed(() => chartItemsForDays(days.value))
         { value: 180, label: '180d' },
         { value: 365, label: '365d' },
       ]"
+      :preset-amounts="[
+        { value: 1000, label: '$1k' },
+        { value: 5000, label: '$5k' },
+        { value: 10000, label: '$10k' },
+        { value: 50000, label: '$50k' },
+      ]"
       days-field-description="Elegí un plazo para resaltar la columna correspondiente y simular la ganancia con interés simple (en USD)."
     />
 
-    <PlazosFijosNavTabs />
+    <UsdNavTabs />
 
     <div class="space-y-6">
       <div
         class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6 max-w-3xl mx-auto sm:px-6 lg:px-8"
       >
         <p class="text-sm text-neutral-600 dark:text-neutral-400">
-          Tasas nominales anuales (TNA) de plazos fijos tradicionales en dólares para personas.
-          Por ahora incluimos entidades que publican el tarifario; iremos sumando más providers.
+          Tasas nominales anuales (TNA) de plazos fijos tradicionales en dólares para personas. Por
+          ahora incluimos entidades que publican el tarifario; iremos sumando más providers.
         </p>
-        <PlazosFijosSource medium="plazos-fijos-dolares" />
+        <PlazosFijosSource medium="usd-plazos-fijos" />
       </div>
 
       <UAlert v-if="error" color="error" variant="soft" title="Error cargando plazos fijos en USD" />

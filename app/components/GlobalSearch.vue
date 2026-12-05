@@ -10,6 +10,7 @@ import {
   sortByPriorityMap,
 } from '~/lib/global-search'
 import { plazosFijosNavTabs } from '~/lib/plazos-fijos-nav'
+import { usdNavTabs } from '~/lib/usd-nav'
 
 const open = ref(false)
 const searchTerm = ref('')
@@ -18,7 +19,11 @@ function plazosFijosSearchId(to: string) {
   return `plazos-fijos-${to.replace(/^\/plazos-fijos\/?/, '') || 'tradicional'}`
 }
 
-const subpages = plazosFijosNavTabs.map((tab) => ({
+function usdSearchId(to: string) {
+  return `usd-${to.replace(/^\/usd\/?/, '') || 'inversiones'}`
+}
+
+const plazosFijosSubpages = plazosFijosNavTabs.map((tab) => ({
   id: plazosFijosSearchId(tab.to),
   label: `Plazo Fijo / ${tab.label}`,
   suffix: 'Plazos Fijos',
@@ -26,15 +31,31 @@ const subpages = plazosFijosNavTabs.map((tab) => ({
   to: tab.to,
 }))
 
+const usdSubpages = usdNavTabs.map((tab) => ({
+  id: usdSearchId(tab.to),
+  label: tab.to === '/usd' ? 'Inversiones en USD' : `USD / ${tab.label}`,
+  suffix: 'USD',
+  icon: tab.icon,
+  to: tab.to,
+  keywords: ['usd', 'dolar', 'dolares', 'dólares'],
+}))
+
+const subpages = [...plazosFijosSubpages, ...usdSubpages]
+
 /** Prioridad de aparición al buscar (mismo orden que las tabs). */
-const plazosFijosSearchPriority = Object.fromEntries(
-  plazosFijosNavTabs.map((tab, index) => [plazosFijosSearchId(tab.to), index]),
-) as Record<string, number>
+const searchPriority = {
+  ...Object.fromEntries(
+    plazosFijosNavTabs.map((tab, index) => [plazosFijosSearchId(tab.to), index]),
+  ),
+  ...Object.fromEntries(
+    usdNavTabs.map((tab, index) => [usdSearchId(tab.to), 100 + index]),
+  ),
+} as Record<string, number>
 
 function postFilterSearchItems<
   T extends { id?: string; label?: string; suffix?: string; keywords?: string[] },
 >(term: string, items: T[]) {
-  return sortByPriorityMap(filterBySearchTokens(term, items), plazosFijosSearchPriority)
+  return sortByPriorityMap(filterBySearchTokens(term, items), searchPriority)
 }
 
 /** Solo al escribir: no inundar el menú vacío con todo el directorio. */
@@ -72,14 +93,6 @@ const groups = [
         suffix: 'Comparador',
         icon: 'i-lucide-wallet',
         to: '/cuentas-billeteras',
-      },
-      {
-        id: 'usd',
-        label: 'Inversiones en USD',
-        suffix: 'Comparador',
-        icon: 'i-lucide-dollar-sign',
-        to: '/usd',
-        keywords: ['usd', 'dolar', 'dolares', 'dólares', 'dolar estadounidense'],
       },
       {
         id: 'fondos',

@@ -437,14 +437,14 @@ export function mapPlazosFijosUsd(raw: unknown): EntityProductsResult {
       if (!(bestPercent > 0)) continue
       products.push({
         entitySlug: slug,
-        category: 'plazos-fijos',
-        categoryLabel: getEntityCategory('plazos-fijos')!.label,
+        category: 'usd',
+        categoryLabel: getEntityCategory('usd')!.label,
         product:
           plazoKey === '365'
             ? 'Plazo fijo USD · 1 año'
             : `Plazo fijo USD · ${getPlazoColumnLabel(plazoKey)}`,
         ...rated('TNA', bestPercent / 100),
-        to: '/plazos-fijos/dolares',
+        to: '/usd/plazos-fijos',
       })
     }
   }

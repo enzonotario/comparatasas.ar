@@ -80,6 +80,14 @@ export default defineNuxtRouteMiddleware((to) => {
     })
   }
 
+  // Plazo fijo USD vivió brevemente bajo /plazos-fijos/dolares
+  if (path === '/plazos-fijos/dolares') {
+    return navigateTo('/usd/plazos-fijos', {
+      redirectCode: 301,
+      replace: true,
+    })
+  }
+
   const tab = tabQueryFirst(to.query.tab)
   if (!tab) return
 

@@ -151,19 +151,19 @@ describe('mapPlazosFijosUsd', () => {
         entitySlug: 'banco-del-sol',
         product: 'Plazo fijo USD · 30 días',
         value: 0.0125,
-        to: '/plazos-fijos/dolares',
+        to: '/usd/plazos-fijos',
       },
       {
         entitySlug: 'banco-del-sol',
         product: 'Plazo fijo USD · 180 días',
         value: 0.025,
-        to: '/plazos-fijos/dolares',
+        to: '/usd/plazos-fijos',
       },
       {
         entitySlug: 'banco-del-sol',
         product: 'Plazo fijo USD · 1 año',
         value: 0.03,
-        to: '/plazos-fijos/dolares',
+        to: '/usd/plazos-fijos',
       },
     ])
   })

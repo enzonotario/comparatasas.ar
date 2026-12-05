@@ -178,27 +178,6 @@ export const methodologySections: MethodologySection[] = [
     ],
   },
   {
-    id: 'plazos-fijos-dolares',
-    title: 'Plazos fijos en dólares',
-    category: 'plazos-fijos',
-    categoryLabel: 'Plazos fijos',
-    source: 'Entidades financieras',
-    blocks: [
-      {
-        type: 'p',
-        text: 'Mostramos TNAs de plazos fijos tradicionales en USD para banca individuos / personas, según el tarifario publicado por cada entidad. La tabla usa columnas 30, 60, 90, 180 y 365 días.',
-      },
-      {
-        type: 'p',
-        text: 'No incluimos tarifas de banca empresas. El simulador aplica interés simple sobre el capital en dólares.',
-      },
-      {
-        type: 'formula',
-        text: 'Ganancia estimada ≈ capital × TNA × (días ÷ 365)',
-      },
-    ],
-  },
-  {
     id: 'plazos-fijos-uva-periodico',
     title: 'Plazo fijo UVA con pago periódico',
     category: 'plazos-fijos',
@@ -338,6 +317,27 @@ export const methodologySections: MethodologySection[] = [
           'FCI en USD: TNA nominal estimada según riesgo — bajo (money market) retorno ~30D × 365 / días; moderado y alto retorno ~90D × 365 / días (rolling VCP cuando hay histórico; si no, `unMes`/`noventaDias` o `tnaEstimada` de ArgentinaDatos; fallback a ventanas más cortas o 1D).',
           'Patrimonio FCI en USD: mostramos el monto en dólares y el equivalente en ARS con el dólar bolsa (MEP, venta) de dolarapi.com. En vistas de administradoras/depositarias sumamos todo en ARS para poder comparar gestoras.',
         ],
+      },
+    ],
+  },
+  {
+    id: 'usd-plazos-fijos',
+    title: 'Plazos fijos en dólares',
+    category: 'usd-crypto',
+    categoryLabel: 'USD y cripto',
+    source: 'Entidades financieras',
+    blocks: [
+      {
+        type: 'p',
+        text: 'En /usd/plazos-fijos mostramos TNAs de plazos fijos tradicionales en USD para banca individuos / personas, según el tarifario publicado por cada entidad. La tabla usa columnas 30, 60, 90, 180 y 365 días.',
+      },
+      {
+        type: 'p',
+        text: 'No incluimos tarifas de banca empresas. El simulador aplica interés simple sobre el capital en dólares.',
+      },
+      {
+        type: 'formula',
+        text: 'Ganancia estimada ≈ capital × TNA × (días ÷ 365)',
       },
     ],
   },

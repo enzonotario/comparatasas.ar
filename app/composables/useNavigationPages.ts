@@ -2,6 +2,7 @@ import { categoryIconUrl } from '~/lib/category-icon-url'
 import { hipotecariosUVANavTabs } from '~/lib/hipotecarios-uva-nav'
 import { plazosFijosNavTabs } from '~/lib/plazos-fijos-nav'
 import { prestamosPersonalesNavTabs } from '~/lib/prestamos-personales-nav'
+import { usdNavTabs } from '~/lib/usd-nav'
 
 export interface NavigationSubPage {
   to: string
@@ -91,6 +92,7 @@ function getPageQuery(to: string): URLSearchParams {
 function normalizeNavigationAlias(path: string): string {
   const trimmed = path.replace(/\/$/, '') || '/'
   if (trimmed.startsWith('/plazos-fijos/')) return '/plazos-fijos'
+  if (trimmed.startsWith('/usd/')) return '/usd'
   if (trimmed.startsWith('/creditos-hipotecarios-uva/')) return '/creditos-hipotecarios-uva'
   if (trimmed.startsWith('/prestamos-personales/')) return '/prestamos-personales'
   if (trimmed.startsWith('/comisiones-brokers/')) return '/comisiones-brokers'
@@ -252,6 +254,7 @@ export const useNavigationPages = () => {
           icon: 'i-lucide-dollar-sign',
           image: categoryIcon('dolar.png'),
           group: 'USD',
+          subPages: navigationSubPages('/usd', usdNavTabs),
         },
         {
           to: '/cauciones?moneda=usd',

@@ -251,6 +251,8 @@ const fundsByRiskWithSimulation = computed(() => {
       ]"
     />
 
+    <UsdNavTabs />
+
     <div class="space-y-6">
       <!-- Cuentas y Billeteras USD -->
       <div>
