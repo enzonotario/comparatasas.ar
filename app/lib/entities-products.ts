@@ -168,6 +168,36 @@ export const ENTITY_CATEGORIES = [
 
 export type EntityCategoryKey = (typeof ENTITY_CATEGORIES)[number]['key']
 
+/**
+ * Comparison pages/tabs that get their own card on the entity detail page.
+ * Longer paths win when resolving (e.g. `/plazos-fijos/uva-precancelable`
+ * over `/plazos-fijos`). Child routes of a section (fund detail, account
+ * history) collapse into that section.
+ */
+export const ENTITY_DETAIL_SECTIONS = [
+  { to: '/cuentas-billeteras', label: 'Cuentas remuneradas' },
+  { to: '/plazos-fijos', label: 'Plazos fijos' },
+  { to: '/plazos-fijos/uva-precancelable', label: 'Plazo fijo UVA precancelable' },
+  { to: '/plazos-fijos/uva-pago-periodico', label: 'Plazo fijo UVA pago periódico' },
+  { to: '/fondos', label: 'Fondos comunes de inversión' },
+  { to: '/usd', label: 'Cuentas y fondos en USD' },
+  { to: '/usd/plazos-fijos', label: 'Plazos fijos en USD' },
+  { to: '/criptopesos', label: 'Criptopesos' },
+  { to: '/criptomonedas', label: 'Criptomonedas' },
+  { to: '/comisiones-cobro', label: 'Comisiones de cobro' },
+  { to: '/comisiones-brokers', label: 'Comisiones de brokers' },
+  { to: '/fal', label: 'Fondo de Asistencia Laboral' },
+  { to: '/creditos-hipotecarios-uva', label: 'Créditos hipotecarios UVA' },
+  { to: '/prestamos-personales', label: 'Préstamos personales' },
+  { to: '/remesas', label: 'Remesas' },
+] as const
+
+export interface EntityDetailSection {
+  to: string
+  label: string
+  products: EntityProduct[]
+}
+
 export interface EntityProduct {
   entitySlug: string
   category: EntityCategoryKey
@@ -406,6 +436,8 @@ export function mapPlazosFijos(raw: unknown): EntityProductsResult {
 interface PlazoFijoPrecancelableRow {
   entidad: string
   tna: number | null
+  plazoMinDias?: number | null
+  plazoMaxDias?: number | null
 }
 
 interface PlazoFijoUsdRow {
@@ -456,12 +488,25 @@ export function mapPlazosFijosPrecancelables(raw: unknown): EntityProductsResult
   return collect(
     rowsOf<PlazoFijoPrecancelableRow>(raw),
     (row) => [row.entidad],
-    (row) => ({
-      category: 'plazos-fijos',
-      product: 'Plazo fijo UVA precancelable',
-      ...rated('TNA', isPositive(row.tna) ? row.tna : undefined),
-      to: '/plazos-fijos/uva-precancelable',
-    }),
+    (row) => {
+      const plazoLabel =
+        row.plazoMinDias != null && Number.isFinite(row.plazoMinDias)
+          ? formatPlazoRangeLabel(
+              row.plazoMinDias,
+              row.plazoMaxDias != null && Number.isFinite(row.plazoMaxDias)
+                ? row.plazoMaxDias
+                : row.plazoMinDias,
+            )
+          : undefined
+      return {
+        category: 'plazos-fijos',
+        product: plazoLabel
+          ? `Plazo fijo UVA precancelable · ${plazoLabel}`
+          : 'Plazo fijo UVA precancelable',
+        ...rated('TNA', isPositive(row.tna) ? row.tna : undefined),
+        to: '/plazos-fijos/uva-precancelable',
+      }
+    },
   )
 }
 
@@ -837,6 +882,51 @@ export function buildEntitiesFromSources(responses: Partial<Record<EntitySourceK
     .sort((a, b) => a.name.localeCompare(b.name, 'es'))
 
   return { entities, unmatched: [...unmatched].sort() }
+}
+
+/**
+ * Longest matching detail section for a product link. Child pages
+ * (`/fondos/foo`, `/cuentas-billeteras/uala`) collapse into their section.
+ */
+export function resolveEntityDetailSectionTo(productTo: string): string {
+  let best: string | undefined
+  for (const section of ENTITY_DETAIL_SECTIONS) {
+    if (productTo === section.to || productTo.startsWith(`${section.to}/`)) {
+      if (!best || section.to.length > best.length) best = section.to
+    }
+  }
+  return best ?? productTo
+}
+
+/**
+ * Groups an entity's products into one card per comparison page/tab, keeping
+ * section order from ENTITY_DETAIL_SECTIONS.
+ */
+export function buildEntityDetailSections(products: EntityProduct[]): EntityDetailSection[] {
+  const labelByTo = new Map<string, string>(
+    ENTITY_DETAIL_SECTIONS.map((section) => [section.to, section.label]),
+  )
+  const orderByTo = new Map<string, number>(
+    ENTITY_DETAIL_SECTIONS.map((section, index) => [section.to, index]),
+  )
+  const groups = new Map<string, EntityProduct[]>()
+
+  for (const product of products) {
+    const sectionTo = resolveEntityDetailSectionTo(product.to)
+    groups.set(sectionTo, [...(groups.get(sectionTo) ?? []), product])
+  }
+
+  return [...groups.entries()]
+    .map(([to, sectionProducts]) => ({
+      to,
+      label: labelByTo.get(to) ?? sectionProducts[0]?.categoryLabel ?? to,
+      products: sectionProducts,
+    }))
+    .sort(
+      (a, b) =>
+        (orderByTo.get(a.to) ?? Number.POSITIVE_INFINITY) -
+        (orderByTo.get(b.to) ?? Number.POSITIVE_INFINITY),
+    )
 }
 
 export interface CategoryBest {

@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildEntitiesFromSources,
+  buildEntityDetailSections,
   formatCategoryBest,
   getCategoryBest,
   mapComisionesBrokers,
   mapCuentas,
   mapFondos,
   mapPlazosFijos,
+  mapPlazosFijosPrecancelables,
   mapPlazosFijosUsd,
   mapPlazosFijosUvaPagoPeriodico,
   mapRemesas,
   parseRemesaCost,
+  resolveEntityDetailSectionTo,
   type EntityProduct,
 } from './entities-products'
 
@@ -138,7 +141,13 @@ describe('mapPlazosFijosUsd', () => {
         tna: 0.0125,
         tasas: [
           { montoMinimo: null, montoMaximo: null, plazoMinDias: 30, plazoMaxDias: 30, tna: 0.0125 },
-          { montoMinimo: null, montoMaximo: null, plazoMinDias: 180, plazoMaxDias: 180, tna: 0.025 },
+          {
+            montoMinimo: null,
+            montoMaximo: null,
+            plazoMinDias: 180,
+            plazoMaxDias: 180,
+            tna: 0.025,
+          },
           { montoMinimo: null, montoMaximo: null, plazoMinDias: 365, plazoMaxDias: 365, tna: 0.03 },
         ],
       },
@@ -165,6 +174,89 @@ describe('mapPlazosFijosUsd', () => {
         value: 0.03,
         to: '/usd/plazos-fijos',
       },
+    ])
+  })
+})
+
+describe('mapPlazosFijosPrecancelables', () => {
+  it('names each precancelable row by its term', () => {
+    const { products } = mapPlazosFijosPrecancelables([
+      { entidad: 'Banco del Sol', tna: 0.001, plazoMinDias: 90, plazoMaxDias: 90 },
+      { entidad: 'Banco del Sol', tna: 0.015, plazoMinDias: 270, plazoMaxDias: 270 },
+    ])
+
+    expect(products.map(({ product, value, to }) => ({ product, value, to }))).toEqual([
+      {
+        product: 'Plazo fijo UVA precancelable · 90 días',
+        value: 0.001,
+        to: '/plazos-fijos/uva-precancelable',
+      },
+      {
+        product: 'Plazo fijo UVA precancelable · 270 días',
+        value: 0.015,
+        to: '/plazos-fijos/uva-precancelable',
+      },
+    ])
+  })
+})
+
+describe('buildEntityDetailSections', () => {
+  it('splits plazos fijos tabs and usd pages into separate cards', () => {
+    const products: EntityProduct[] = [
+      {
+        entitySlug: 'banco-del-sol',
+        category: 'plazos-fijos',
+        categoryLabel: 'Plazos fijos',
+        product: 'Plazo fijo · 30 días',
+        value: 0.2,
+        to: '/plazos-fijos',
+      },
+      {
+        entitySlug: 'banco-del-sol',
+        category: 'plazos-fijos',
+        categoryLabel: 'Plazos fijos',
+        product: 'Plazo fijo UVA precancelable · 90 días',
+        value: 0.001,
+        to: '/plazos-fijos/uva-precancelable',
+      },
+      {
+        entitySlug: 'banco-del-sol',
+        category: 'usd',
+        categoryLabel: 'Inversiones en USD',
+        product: 'Plazo fijo USD · 30 días',
+        value: 0.0125,
+        to: '/usd/plazos-fijos',
+      },
+      {
+        entitySlug: 'banco-del-sol',
+        category: 'fondos',
+        categoryLabel: 'Fondos comunes de inversión',
+        product: 'Fondo X',
+        value: 0.1,
+        to: '/fondos/fondo-x',
+      },
+    ]
+
+    expect(resolveEntityDetailSectionTo('/fondos/fondo-x')).toBe('/fondos')
+    expect(resolveEntityDetailSectionTo('/plazos-fijos/uva-precancelable')).toBe(
+      '/plazos-fijos/uva-precancelable',
+    )
+
+    expect(
+      buildEntityDetailSections(products).map(({ to, label, products: items }) => ({
+        to,
+        label,
+        count: items.length,
+      })),
+    ).toEqual([
+      { to: '/plazos-fijos', label: 'Plazos fijos', count: 1 },
+      {
+        to: '/plazos-fijos/uva-precancelable',
+        label: 'Plazo fijo UVA precancelable',
+        count: 1,
+      },
+      { to: '/fondos', label: 'Fondos comunes de inversión', count: 1 },
+      { to: '/usd/plazos-fijos', label: 'Plazos fijos en USD', count: 1 },
     ])
   })
 })

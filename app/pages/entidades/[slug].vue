@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ENTITY_TYPE_LABELS, getEntityBySlug, getEntityLogo, getEntityUrl } from '~/lib/entities'
-import { ENTITY_CATEGORIES, type EntitiesResponse } from '~/lib/entities-products'
+import { buildEntityDetailSections, type EntitiesResponse } from '~/lib/entities-products'
 import { fitPageTitle } from '~/lib/seo-title'
 
 const route = useRoute()
@@ -21,12 +21,10 @@ const providerUrl = getEntityUrl(entity)
 const typeLabel = ENTITY_TYPE_LABELS[entity.type]
 const heading = `${entity.name}: tasas y productos`
 
-const categoryCards = computed(() => {
+// One card per comparison page/tab (e.g. PF tradicional vs UVA precancelable).
+const detailSections = computed(() => {
   const products = data.value?.entities.find((item) => item.slug === entity.slug)?.products ?? []
-  return ENTITY_CATEGORIES.map((category) => ({
-    ...category,
-    products: products.filter((product) => product.category === category.key),
-  })).filter((category) => category.products.length > 0)
+  return buildEntityDetailSections(products)
 })
 
 function handleProviderClick() {
@@ -106,17 +104,17 @@ useHead({
       Cargando productos…
     </div>
 
-    <p v-else-if="categoryCards.length === 0" class="py-12 text-center text-neutral-500">
+    <p v-else-if="detailSections.length === 0" class="py-12 text-center text-neutral-500">
       Por ahora no hay productos de {{ entity.name }} en nuestras comparativas.
     </p>
 
     <div v-else class="grid gap-4">
-      <UCard v-for="category in categoryCards" :key="category.key">
+      <UCard v-for="section in detailSections" :key="section.to">
         <template #header>
           <div class="flex items-center justify-between gap-3">
-            <h2 class="font-semibold text-highlighted">{{ category.label }}</h2>
+            <h2 class="font-semibold text-highlighted">{{ section.label }}</h2>
             <UButton
-              :to="category.to"
+              :to="section.to"
               size="sm"
               color="neutral"
               variant="ghost"
@@ -128,12 +126,12 @@ useHead({
 
         <ul class="divide-y divide-default">
           <li
-            v-for="product in category.products"
-            :key="`${product.product}-${product.to}`"
+            v-for="product in section.products"
+            :key="`${product.product}-${product.to}-${product.metric ?? ''}`"
             class="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0"
           >
             <NuxtLink
-              v-if="product.to !== category.to"
+              v-if="product.to !== section.to"
               :to="product.to"
               class="min-w-0 text-sm hover:text-primary hover:underline"
             >
