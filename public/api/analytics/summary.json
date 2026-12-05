@@ -1,28 +1,28 @@
 {
-  "total_records": 37712,
-  "total_clicks": 149979,
-  "unique_providers": 616,
+  "total_records": 37773,
+  "total_clicks": 150184,
+  "unique_providers": 619,
   "days_tracked": 310,
   "first_date": "20260129",
   "last_date": "20261204",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 101309
+      "total_clicks": 101444
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 44627
+      "total_clicks": 44693
     },
     {
       "event_type": "sponsor_click",
-      "total_clicks": 4043
+      "total_clicks": 4047
     }
   ],
   "top_providers": [
     {
       "provider": "AstroPay",
-      "total_clicks": 11045,
+      "total_clicks": 11069,
       "days_active": 186
     },
     {
@@ -32,7 +32,7 @@
     },
     {
       "provider": "Banco Nación",
-      "total_clicks": 10633,
+      "total_clicks": 10636,
       "days_active": 187
     },
     {
@@ -42,9 +42,9 @@
     },
     {
       "provider": "Arqfinance",
-      "total_clicks": 6778,
+      "total_clicks": 6786,
       "days_active": 175
     }
   ],
-  "generated_at": "2026-12-04T10:51:26.532Z"
+  "generated_at": "2026-12-05T03:10:58.198Z"
 }
