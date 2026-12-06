@@ -1,0 +1,46 @@
+{
+  "name": "comparatasas",
+  "version": "1.0.0",
+  "mcpName": "io.github.enzonotario/comparatasas",
+  "description": "CLI + MCP de Compara Tasas (cuentas remuneradas, plazos fijos, crypto; datos vía ArgentinaDatos)",
+  "type": "module",
+  "bin": {
+    "comparatasas": "bin/comparatasas.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/comparatasas.mjs",
+    "cli": "node ./bin/comparatasas.mjs",
+    "smoke": "node ./scripts/smoke.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "comparatasas",
+    "argentina",
+    "tasas",
+    "tna",
+    "plazo-fijo",
+    "cuentas-remuneradas",
+    "cli",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "author": "Enzo Notario <hi@enzonotario.me>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enzonotario/comparatasas.ar.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://comparatasas.ar",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^3.25.0"
+  }
+}

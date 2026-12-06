@@ -1,3 +1,6 @@
+packages:
+  - 'packages/cli'
+
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - '@tailwindcss/oxide'

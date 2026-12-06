@@ -1,0 +1,34 @@
+name: Publish comparatasas CLI
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'comparatasas-cli-v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/cli
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      # Trusted publishing needs npm >= 11.5.1
+      - run: npm install -g npm@latest
+
+      - name: Publish
+        # setup-node injects a placeholder NODE_AUTH_TOKEN; clear it so OIDC is used
+        env:
+          NODE_AUTH_TOKEN: ''
+        run: npm publish --access public

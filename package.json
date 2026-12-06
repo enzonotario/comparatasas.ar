@@ -20,8 +20,13 @@
     "verify:agent-readiness": "tsx scripts/verify-agent-readiness.ts",
     "test": "vitest run",
     "test:scripts": "vitest run scripts/",
+    "cli": "node packages/cli/bin/comparatasas.mjs",
+    "cli:smoke": "node packages/cli/scripts/smoke.mjs",
     "start": "bun run .output/server/index.mjs"
   },
+  "workspaces": [
+    "packages/cli"
+  ],
   "dependencies": {
     "@nuxt/eslint": "1.17.0",
     "@nuxt/ui": "4.12.0",
