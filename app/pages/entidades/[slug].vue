@@ -110,7 +110,7 @@ useHead({
     </p>
 
     <div v-else class="grid gap-4">
-      <UCard v-for="section in detailSections" :key="section.to">
+      <UCard v-for="section in detailSections" :key="section.to" :ui="{ body: 'p-0!' }">
         <template #header>
           <div class="flex items-center justify-between gap-3">
             <h2 class="font-semibold text-highlighted">{{ section.label }}</h2>
@@ -125,11 +125,11 @@ useHead({
           </div>
         </template>
 
-        <ul class="divide-y divide-default">
+        <ul class="divide-y divide-default py-2">
           <li
             v-for="product in section.products"
             :key="`${product.product}-${product.to}-${product.metric ?? ''}`"
-            class="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0"
+            class="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0 px-3"
           >
             <NuxtLink
               v-if="product.to !== section.to"
