@@ -55,6 +55,10 @@ const isProviderHistoryPage = computed(() => {
   return route.path.startsWith('/cuentas-billeteras/') && route.params.provider
 })
 
+const isEntityDetailPage = computed(() => {
+  return route.path.startsWith('/entidades/') && Boolean(route.params.slug)
+})
+
 const pageTitle = computed(() => route.meta.pageTitle as string | undefined)
 const pageDescription = computed(() => route.meta.pageDescription as string | undefined)
 
