@@ -145,17 +145,5 @@ useHead({
         </ul>
       </UCard>
     </div>
-
-    <p v-if="data?.updatedAt" class="text-center text-xs text-muted">
-      Fuente:
-      <a
-        href="https://argentinadatos.com/?utm_source=comparatasas&utm_medium=entidades&ref=comparatasas"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="font-medium text-primary-800 dark:text-primary-200"
-      >
-        ArgentinaDatos
-      </a>
-    </p>
   </div>
 </template>
