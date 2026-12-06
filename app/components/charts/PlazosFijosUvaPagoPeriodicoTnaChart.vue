@@ -6,11 +6,18 @@ import { scaleLinear } from '@tanstack/charts/scales/linear'
 import { tooltip } from '@tanstack/charts/tooltip'
 import { portal } from '@tanstack/charts/tooltip/portal'
 import { CHART_COLORS, useChartTheme } from '~/composables/useChartConfig'
+import {
+  PROVIDER_LOGO_PAIR_DX,
+  providerLogoMap,
+  useProviderLogos,
+} from '~/lib/charts/provider-logos'
+import { hideOverlappingYieldLabels } from '~/lib/charts/yield-label-collision'
 
 /** Filas con tramo de plazo + TNA (UVA pago periódico o precancelable). */
 export interface PlazoFijoUvaTnaByPlazoItem {
   rowKey: string
   institution: string
+  logo?: string
   plazoMinDias: number
   plazoMaxDias: number
   tna: number
@@ -25,6 +32,17 @@ interface Props {
 const props = defineProps<Props>()
 
 const { textColor, gridLineColor } = useChartTheme()
+
+const logos = computed(() =>
+  providerLogoMap(props.items.map((item) => ({ name: item.institution, logo: item.logo }))),
+)
+
+const { onRender: paintLogos } = useProviderLogos(logos, 'before')
+
+function onRender(context: { svg: SVGSVGElement }) {
+  paintLogos(context)
+  hideOverlappingYieldLabels(context.svg)
+}
 
 const bounds = computed(() => {
   const rows = props.items.filter((item) => item.tna > 0)
@@ -116,6 +134,9 @@ const definition = computed(() => {
   const selected = props.selectedDays
   const showSim = selected != null && selected >= current.minD && selected <= current.maxD
   const grid = { stroke: gridLineColor.value, strokeOpacity: 1 }
+  const labelDx = (row: LadderRow) =>
+    logos.value.has(row.institution) ? PROVIDER_LOGO_PAIR_DX : 0
+  const midX = (row: LadderRow) => (row.plazoMinDias + row.plazoMaxDias) / 2
 
   return defineChart(
     {
@@ -142,11 +163,12 @@ const definition = computed(() => {
         }),
         decorative(
           text(rows, {
-            x: (row) => (row.plazoMinDias + row.plazoMaxDias) / 2,
+            x: midX,
             y: 'y2',
-            text: (row) => fmtPct(row.tna),
+            text: (row) => row.institution,
             anchor: 'middle',
-            dy: -18,
+            dx: labelDx,
+            dy: -34,
             fontSize: 11,
             fontWeight: 600,
             fill: textColor.value,
@@ -154,10 +176,24 @@ const definition = computed(() => {
         ),
         decorative(
           text(rows, {
-            x: (row) => (row.plazoMinDias + row.plazoMaxDias) / 2,
+            x: midX,
+            y: 'y2',
+            text: (row) => fmtPct(row.tna),
+            anchor: 'middle',
+            dx: labelDx,
+            dy: -20,
+            fontSize: 11,
+            fontWeight: 500,
+            fill: textColor.value,
+          }),
+        ),
+        decorative(
+          text(rows, {
+            x: midX,
             y: 'y2',
             text: (row) => `${row.plazoMinDias}–${row.plazoMaxDias} d`,
             anchor: 'middle',
+            dx: labelDx,
             dy: -6,
             fontSize: 10,
             fill: textColor.value,
@@ -190,7 +226,7 @@ const definition = computed(() => {
           },
         },
       },
-      margin: { top: 36 },
+      margin: { top: 48 },
       color: {
         domain: rows.map((row) => row.rowKey),
         range: rows.map((row) => row.color),
@@ -234,6 +270,7 @@ const definition = computed(() => {
         aria-label="Gráfico escalera TNA por tramo de días"
         class="h-full w-full"
         :height="500"
+        @render="onRender"
       />
     </div>
     <p v-else class="py-12 text-center text-sm text-neutral-500 dark:text-neutral-400">

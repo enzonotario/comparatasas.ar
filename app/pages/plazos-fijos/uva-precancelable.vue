@@ -113,6 +113,7 @@ const tnaByPlazoChartItems = computed(() =>
     .map((item) => ({
       rowKey: item.rowKey,
       institution: item.institution,
+      logo: item.logo,
       plazoMinDias: item.plazoMinDias,
       plazoMaxDias: item.plazoMaxDias ?? item.plazoMinDias,
       tna: item.tna,
