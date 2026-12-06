@@ -1,4 +1,5 @@
 import { categoryIconUrl } from '~/lib/category-icon-url'
+import { cuentasBilleterasNavTabs } from '~/lib/cuentas-billeteras-nav'
 import { hipotecariosUVANavTabs } from '~/lib/hipotecarios-uva-nav'
 import { plazosFijosNavTabs } from '~/lib/plazos-fijos-nav'
 import { prestamosPersonalesNavTabs } from '~/lib/prestamos-personales-nav'
@@ -91,6 +92,7 @@ function getPageQuery(to: string): URLSearchParams {
 
 function normalizeNavigationAlias(path: string): string {
   const trimmed = path.replace(/\/$/, '') || '/'
+  if (trimmed === '/cuentas-billeteras/graficos') return '/cuentas-billeteras'
   if (trimmed.startsWith('/plazos-fijos/')) return '/plazos-fijos'
   if (trimmed.startsWith('/usd/')) return '/usd'
   if (trimmed.startsWith('/creditos-hipotecarios-uva/')) return '/creditos-hipotecarios-uva'
@@ -133,7 +135,7 @@ export const useNavigationPages = () => {
       id: 'ars',
       label: 'ARS',
       ariaLabel:
-        'ARS — comparadores en pesos: cuentas y billeteras, gráficos, plazos fijos, FCI, contado vs cuotas, LECAPs, cauciones, bonos CER, créditos hipotecarios UVA, préstamos personales y comisiones',
+        'ARS — comparadores en pesos: cuentas y billeteras, plazos fijos, FCI, contado vs cuotas, LECAPs, cauciones, bonos CER, créditos hipotecarios UVA, préstamos personales y comisiones',
       icon: 'flag-ars',
       pages: [
         {
@@ -142,6 +144,7 @@ export const useNavigationPages = () => {
           icon: 'i-lucide-wallet',
           image: categoryIcon('wallet.png'),
           group: 'Inversión',
+          subPages: navigationSubPages('/cuentas-billeteras', cuentasBilleterasNavTabs),
         },
         {
           to: '/plazos-fijos',
@@ -156,13 +159,6 @@ export const useNavigationPages = () => {
           label: 'Criptopesos',
           icon: 'i-lucide-coins',
           image: categoryIcon('criptopesos.png'),
-          group: 'Inversión',
-        },
-        {
-          to: '/cuentas-billeteras/graficos',
-          label: 'Gráficos',
-          icon: 'i-lucide-chart-column',
-          image: categoryIcon('graficos.png'),
           group: 'Inversión',
         },
         {

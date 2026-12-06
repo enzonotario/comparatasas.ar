@@ -116,8 +116,10 @@ const fundsByRiskWithSimulation = computed(() => {
 </script>
 
 <template>
-  <div>
+  <div class="space-y-6">
     <InvestmentSimulator />
+
+    <CuentasBilleterasNavTabs />
 
     <div class="space-y-6">
       <div class="space-y-6">

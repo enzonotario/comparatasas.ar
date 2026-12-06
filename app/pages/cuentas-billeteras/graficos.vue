@@ -97,6 +97,8 @@ onMounted(() => {
 
 <template>
   <div class="space-y-6">
+    <CuentasBilleterasNavTabs />
+
     <div class="space-y-6">
       <UAlert v-if="accountsError" color="red" variant="soft" title="Error cargando datos" />
 

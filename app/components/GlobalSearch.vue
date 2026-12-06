@@ -9,11 +9,16 @@ import {
   filterBySearchTokens,
   sortByPriorityMap,
 } from '~/lib/global-search'
+import { cuentasBilleterasNavTabs } from '~/lib/cuentas-billeteras-nav'
 import { plazosFijosNavTabs } from '~/lib/plazos-fijos-nav'
 import { usdNavTabs } from '~/lib/usd-nav'
 
 const open = ref(false)
 const searchTerm = ref('')
+
+function cuentasBilleterasSearchId(to: string) {
+  return `cuentas-billeteras-${to.replace(/^\/cuentas-billeteras\/?/, '') || 'ranking'}`
+}
 
 function plazosFijosSearchId(to: string) {
   return `plazos-fijos-${to.replace(/^\/plazos-fijos\/?/, '') || 'tradicional'}`
@@ -22,6 +27,17 @@ function plazosFijosSearchId(to: string) {
 function usdSearchId(to: string) {
   return `usd-${to.replace(/^\/usd\/?/, '') || 'inversiones'}`
 }
+
+const cuentasBilleterasSubpages = cuentasBilleterasNavTabs.map((tab) => ({
+  id: cuentasBilleterasSearchId(tab.to),
+  label:
+    tab.to === '/cuentas-billeteras'
+      ? 'Cuentas y Billeteras'
+      : `Cuentas y Billeteras / ${tab.label}`,
+  suffix: 'Cuentas y Billeteras',
+  icon: tab.icon,
+  to: tab.to === '/cuentas-billeteras' ? '/' : tab.to,
+}))
 
 const plazosFijosSubpages = plazosFijosNavTabs.map((tab) => ({
   id: plazosFijosSearchId(tab.to),
@@ -40,12 +56,15 @@ const usdSubpages = usdNavTabs.map((tab) => ({
   keywords: ['usd', 'dolar', 'dolares', 'dólares'],
 }))
 
-const subpages = [...plazosFijosSubpages, ...usdSubpages]
+const subpages = [...cuentasBilleterasSubpages, ...plazosFijosSubpages, ...usdSubpages]
 
 /** Prioridad de aparición al buscar (mismo orden que las tabs). */
 const searchPriority = {
   ...Object.fromEntries(
-    plazosFijosNavTabs.map((tab, index) => [plazosFijosSearchId(tab.to), index]),
+    cuentasBilleterasNavTabs.map((tab, index) => [cuentasBilleterasSearchId(tab.to), index]),
+  ),
+  ...Object.fromEntries(
+    plazosFijosNavTabs.map((tab, index) => [plazosFijosSearchId(tab.to), 50 + index]),
   ),
   ...Object.fromEntries(
     usdNavTabs.map((tab, index) => [usdSearchId(tab.to), 100 + index]),
@@ -87,13 +106,6 @@ const groups = [
     postFilter: postFilterSearchItems,
     items: [
       ...subpages,
-      {
-        id: 'cuentas-billeteras',
-        label: 'Cuentas y Billeteras',
-        suffix: 'Comparador',
-        icon: 'i-lucide-wallet',
-        to: '/cuentas-billeteras',
-      },
       {
         id: 'fondos',
         label: 'Fondos de Inversión',
@@ -197,21 +209,6 @@ const groups = [
         icon: 'i-lucide-building-2',
         to: '/entidades',
         keywords: ['bancos', 'billeteras', 'brokers', 'remesadoras', 'entidad'],
-      },
-    ],
-  },
-  {
-    id: 'charts',
-    label: 'Gráficos',
-    ignoreFilter: true,
-    postFilter: postFilterSearchItems,
-    items: [
-      {
-        id: 'cuentas-billeteras-graficos',
-        label: 'Evolución de Cuentas y Billeteras',
-        suffix: 'Gráfico',
-        icon: 'i-lucide-chart-line',
-        to: '/cuentas-billeteras/graficos',
       },
     ],
   },
