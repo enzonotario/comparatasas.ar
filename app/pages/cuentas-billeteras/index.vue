@@ -87,6 +87,7 @@ const resolvedFundsAccounts = computed(() => {
 
 const accountsWithSimulation = calculateResults(allAccounts, allFundsCache)
 const criptopesosWithSimulation = calculateResults(criptopesos)
+const criptopesosTop3 = computed(() => criptopesosWithSimulation.value.slice(0, 3))
 
 const fundsByRisk = computed(() => {
   const byLevel = groupFundsByVariableRisk(resolvedFundsAccounts.value)
@@ -189,13 +190,14 @@ const fundsByRiskWithSimulation = computed(() => {
 
           <div v-else class="space-y-3">
             <FundsList
-              :items="criptopesosWithSimulation"
+              :items="criptopesosTop3"
               key-prop="fondo"
               mode="detailed"
               :show-simulation="isSimulating"
             />
 
             <LinkCard
+              v-if="criptopesosWithSimulation.length > 3"
               title="Ver todas las tasas de criptopesos"
               description="Compará rendimientos de stablecoins 1:1 con el peso argentino (ARGt, wARS y más)"
               to="/criptopesos"
