@@ -6,6 +6,8 @@ FROM oven/bun:1.3-slim AS deps
 WORKDIR /app
 
 COPY package.json bun.lock bunfig.toml pnpm-workspace.yaml ./
+# Workspace package.json must exist before install (bun resolves workspaces eagerly).
+COPY packages/cli/package.json ./packages/cli/
 
 RUN bun install --frozen-lockfile
 
