@@ -19,7 +19,6 @@ const { data, status, error, refresh } = await useFetch<EntitiesResponse>('/api/
 const logo = getEntityLogo(entity)
 const providerUrl = getEntityUrl(entity)
 const typeLabel = ENTITY_TYPE_LABELS[entity.type]
-const heading = `${entity.name}: tasas y productos`
 
 // One card per comparison page/tab (e.g. PF tradicional vs UVA precancelable).
 const detailSections = computed(() => {
@@ -37,7 +36,7 @@ function handleProviderClick() {
   })
 }
 
-const seoTitle = fitPageTitle(heading)
+const seoTitle = fitPageTitle(`${entity.name}: tasas y productos`)
 const seoDescription = `Cuentas, plazos fijos, fondos, comisiones, préstamos y más de ${entity.name} (${typeLabel.toLowerCase()}) en Argentina, con links a cada comparativa.`
 
 useSeoMeta({
@@ -78,18 +77,20 @@ useHead({
       />
     </div>
 
-    <div class="flex flex-col items-center gap-3 text-center">
+    <div class="flex flex-wrap items-center gap-3 text-center">
       <UAvatar
         :src="logo"
         :alt="entity.name"
-        size="3xl"
         referrerpolicy="no-referrer"
-        :ui="{ image: 'object-contain' }"
+        :ui="{ image: 'object-contain', root: 'size-20' }"
       />
-      <h1 class="text-3xl font-bold text-neutral-900 sm:text-4xl dark:text-white">
-        {{ heading }}
-      </h1>
-      <UBadge color="neutral" variant="soft">{{ typeLabel }}</UBadge>
+      <div class="flex flex-col items-start gap-3 text-center">
+        <h1 class="text-3xl font-bold text-neutral-900 sm:text-4xl dark:text-white">
+          {{ entity.name }}
+        </h1>
+
+        <UBadge color="neutral" variant="soft">{{ typeLabel }}</UBadge>
+      </div>
     </div>
 
     <UAlert

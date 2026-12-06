@@ -199,7 +199,7 @@ const showProductScenariosRail = computed(() => {
 
           <FinancialAdviceCard v-if="isHomePage" />
 
-          <PageNavigation />
+          <PageNavigation v-if="!isEntityDetailPage" />
 
           <DisclaimerSection v-if="!isSumarsePage" :page="route.name" />
         </UContainer>
