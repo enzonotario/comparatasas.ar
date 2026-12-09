@@ -442,7 +442,7 @@ export const institutions: Array<{
     url: 'https://masventas.com.ar/?ref=comparatasas',
   },
   {
-    names: ['Iol', 'iol', 'InvertirOnline', 'invertironline'],
+    names: ['IOL', 'Iol', 'iol', 'InvertirOnline', 'invertironline'],
     logo: 'https://api.argentinadatos.com/static/logos/iol.jpg',
     shortName: 'IOL',
     url: 'https://www.invertironline.com/?ref=comparatasas',
