@@ -209,6 +209,12 @@ export const plazoFijoInstitutions: Array<{
     url: 'https://www.uala.com.ar/?ref=comparatasas',
   },
   {
+    names: ['Brubank', 'BRUBANK', 'BRUBANK S.A.U.'],
+    logo: 'https://api.argentinadatos.com/static/logos/brubank.png',
+    shortName: 'Brubank',
+    url: 'https://www.brubank.com/?ref=comparatasas',
+  },
+  {
     names: ['Cocos', 'cocos', 'COCOS'],
     logo: 'https://api.argentinadatos.com/static/logos/cocos.png',
     shortName: 'Cocos',
