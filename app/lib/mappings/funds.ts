@@ -646,7 +646,7 @@ const fundMappings: FundMapping[] = [
     ],
   },
   {
-    fundName: 'IAM Retorno Dólares - Clase A',
+    fundName: 'IAM Retorno Dólares - Clase I',
     institutions: [
       {
         institution: 'Mercado Pago',
@@ -987,7 +987,7 @@ export const comparatasasFondosUsd = [
   'fima-premium-dolares-clase-a',
   'fima-renta-fija-dolares-clase-a',
   'gainvest-renta-fija-dolares-clase-a',
-  'iam-retorno-dolares-clase-a',
+  'iam-retorno-dolares-clase-i',
   'ciclo-nova-corto-plazo-dolar-clase-a',
   'ciclo-nova-estrategico-clase-a',
   'ciclo-nova-estrategico-ii-clase-a',
