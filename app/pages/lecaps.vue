@@ -11,7 +11,7 @@ import { useCaucionesBrokerSelection } from '~/composables/useCaucionesBrokerSel
 import { resolvePlazoFijoRatesByStandardPlazo, usePlazosFijos } from '~/composables/usePlazosFijos'
 import { STANDARD_PLAZO_COLUMNS } from '~/lib/plazo-fijo-rates'
 import type { LetrasPayload } from '~/composables/useLecaps'
-import { getComisionesBrokersProductoPath } from '~/lib/comisiones-brokers-nav'
+import ComisionesBrokersCta from '~/components/ComisionesBrokersCta.vue'
 import { ogUpdatedAtDate } from '~/utils/og-data'
 import { useRouteQuery } from '@vueuse/router'
 
@@ -337,17 +337,6 @@ function formatFechaActualizacionUtc(iso: string): string {
         :plazo-fijo-row="selectedPlazoFijoRow"
       />
 
-      <div class="flex justify-end">
-        <UButton
-          :to="getComisionesBrokersProductoPath('letras')"
-          color="neutral"
-          variant="outline"
-          size="sm"
-          label="Ver comisiones de letras"
-          trailing-icon="i-lucide-arrow-right"
-        />
-      </div>
-
       <div class="border border-default rounded-lg p-4 bg-white dark:bg-neutral-900">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h3 class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
@@ -379,6 +368,8 @@ function formatFechaActualizacionUtc(iso: string): string {
           : 'No hay LECAPs o BONCAPs disponibles en este momento.'
       }}
     </div>
+
+    <ComisionesBrokersCta producto="letras" moneda="ARS" operacion="compra" />
 
     <section
       class="mt-16 pt-12 border-t border-neutral-200 dark:border-neutral-800 space-y-6 text-neutral-700 dark:text-neutral-300"

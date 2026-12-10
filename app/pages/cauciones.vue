@@ -4,7 +4,7 @@ import { h } from 'vue'
 import { UButton } from '#components'
 import CaucionYieldCurveChart from '~/components/charts/CaucionYieldCurveChart.vue'
 import CaucionesBrokerSelect from '~/components/CaucionesBrokerSelect.vue'
-import CaucionesComisionesBrokers from '~/components/CaucionesComisionesBrokers.vue'
+import ComisionesBrokersCta from '~/components/ComisionesBrokersCta.vue'
 import { useCaucionesBrokerSelection } from '~/composables/useCaucionesBrokerSelection'
 import { useComisionesCaucionesBrokers } from '~/composables/useComisionesCaucionesBrokers'
 import { type CaucionMoneda, type CaucionRow, useCauciones } from '~/composables/useCauciones'
@@ -308,8 +308,8 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     <p v-if="brokerOptions.length" class="text-xs text-muted -mt-2">
       Tasa neta colocadora: mercado ajustado por comisión (+ IVA si aplica) y derecho de mercado
       prorrateado al plazo (BYMA c/90d cuando aplica). Las tasas de mercado informadas son
-      colocadora. Si el broker cobra membresía de plan (monto fijo mensual), aparece en el selector
-      y en la tabla de comisiones; no se prorratea en la tasa neta.
+      colocadora. Si el broker cobra membresía de plan (monto fijo mensual), aparece en el selector;
+      no se prorratea en la tasa neta.
     </p>
 
     <div v-if="brokerOptions.length" class="max-w-xs">
@@ -391,13 +391,13 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
         </h3>
         <CaucionYieldCurveChart :items="items" :moneda="moneda" />
       </div>
-
-      <CaucionesComisionesBrokers :moneda="moneda" />
     </div>
 
     <div v-else-if="!loading" class="text-center py-12 text-muted">
       No hay datos de cauciones {{ moneda.toUpperCase() }} en este momento.
     </div>
+
+    <ComisionesBrokersCta producto="cauciones" :moneda="currencyCode" operacion="colocadora" />
 
     <section
       class="mt-16 pt-12 border-t border-neutral-200 dark:border-neutral-800 space-y-6 text-neutral-700 dark:text-neutral-300"
@@ -427,11 +427,21 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
         <div class="space-y-4">
           <h3 class="text-2xl font-bold text-neutral-900 dark:text-white">Comisiones de brokers</h3>
           <p>
-            Además de la tasa de mercado, cada ALyC cobra una comisión por operar cauciones. En la
-            tabla comparamos aranceles retail (canal web/app) según ArgentinaDatos. Mostramos la
-            tasa publicada y su equivalente anual para comparar entre bases mensuales, anuales o
-            TNA, en rol <strong>colocadora</strong> (las tasas de mercado que informamos son
-            colocadora). Los valores son orientativos y pueden variar por plan, mínimos o IVA.
+            Además de la tasa de mercado, cada ALyC cobra una comisión por operar cauciones. Los
+            aranceles retail (canal web/app) se comparan en
+            <NuxtLink
+              :to="
+                moneda === 'usd'
+                  ? '/comisiones-brokers?moneda=USD&operacion=colocadora'
+                  : '/comisiones-brokers?operacion=colocadora'
+              "
+              class="text-primary-800 dark:text-primary-200 font-medium underline underline-offset-2"
+            >
+              comisiones de brokers
+            </NuxtLink>
+            , con la tasa publicada y su equivalente anual para comparar entre bases mensuales,
+            anuales o TNA, en rol <strong>colocadora</strong> (las tasas de mercado que informamos
+            son colocadora). Los valores son orientativos y pueden variar por plan, mínimos o IVA.
           </p>
           <p>
             Podés elegir un <strong>broker</strong> arriba de la tabla y ver la

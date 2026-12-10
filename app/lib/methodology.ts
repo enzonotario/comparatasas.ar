@@ -253,7 +253,7 @@ export const methodologySections: MethodologySection[] = [
       },
       {
         type: 'p',
-        text: 'Comparamos también las comisiones de brokers para cauciones en ARS y USD, según el tarifario retail publicado en ArgentinaDatos (/v1/finanzas/brokers/comisiones). Mostramos tasa publicada y equivalente anual en rol colocadora (las tasas de mercado informadas son colocadora). Si el broker tiene membresía de plan, la mostramos junto a la comisión. La comparación completa de todos los productos está en /comisiones-brokers.',
+        text: 'Las comisiones de brokers para cauciones en ARS y USD se comparan en /comisiones-brokers, según el tarifario retail publicado en ArgentinaDatos (/v1/finanzas/brokers/comisiones). Ahí se muestra la tasa publicada y el equivalente anual en rol colocadora (las tasas de mercado informadas son colocadora). Si el broker tiene membresía de plan, aparece junto a la comisión.',
       },
       {
         type: 'p',

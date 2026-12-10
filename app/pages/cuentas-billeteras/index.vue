@@ -255,6 +255,8 @@ const fundsByRiskWithSimulation = computed(() => {
               link-text="Explorar todos los FCI"
             />
 
+            <ComisionesBrokersCta producto="fci" moneda="ARS" />
+
             <LinkCard
               title="Análisis visual de cuentas y billeteras"
               description="Visualizaciones interactivas para comparar tasas, topes y características de las cuentas remuneradas y billeteras digitales"

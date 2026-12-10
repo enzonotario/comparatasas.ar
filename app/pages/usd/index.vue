@@ -358,6 +358,8 @@ const fundsByRiskWithSimulation = computed(() => {
             icon="i-lucide-bar-chart-3"
             link-text="Explorar todos los FCI"
           />
+
+          <ComisionesBrokersCta producto="fci" moneda="USD" />
         </div>
 
         <div

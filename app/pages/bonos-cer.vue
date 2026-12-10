@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { UButton } from '#components'
 import CerYieldCurveChart, { type CerYieldMode } from '~/components/charts/CerYieldCurveChart.vue'
+import ComisionesBrokersCta from '~/components/ComisionesBrokersCta.vue'
 import {
   type BonosCerPayload,
   type CerBondRow,
@@ -310,6 +311,8 @@ const textoActualizacion = computed(() => {
     <div v-else-if="!loading" class="text-center py-12 text-muted">
       No hay datos de bonos CER en este momento.
     </div>
+
+    <ComisionesBrokersCta producto="bonos" moneda="ARS" />
 
     <section
       class="mt-16 pt-12 border-t border-neutral-200 dark:border-neutral-800 space-y-6 text-neutral-700 dark:text-neutral-300"

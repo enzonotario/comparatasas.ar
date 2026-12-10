@@ -4,6 +4,7 @@ import { getPaginationRowModel } from '@tanstack/vue-table'
 import { useRouteQuery } from '@vueuse/router'
 import type { TableColumn, TabsItem } from '@nuxt/ui'
 import { ogUpdatedAtDate, top3Funds } from '~/utils/og-data'
+import ComisionesBrokersCta from '~/components/ComisionesBrokersCta.vue'
 import { getFundDetailPath } from '~/lib/funds-detail'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { getVariableFundRiskLevel } from '~/lib/variable-fund-risk'
@@ -1386,6 +1387,12 @@ const selectionCompareHint = computed(() => {
           active-color="neutral"
         />
       </div>
+
+      <ComisionesBrokersCta
+        class="shrink-0 px-2 pb-2"
+        producto="fci"
+        :moneda="selectedMoneda === 'USD' || selectedMoneda === 'ARS' ? selectedMoneda : undefined"
+      />
     </template>
   </UDashboardPanel>
 

@@ -7,6 +7,26 @@ export function getComisionesBrokersProductoPath(producto: string): string {
   return `/comisiones-brokers/${producto}`
 }
 
+export interface ComisionesBrokersProductoLinkOptions {
+  moneda?: string | null
+  operacion?: string | null
+}
+
+/** Destino a la pestaña del producto, con query de moneda/operación cuando corresponde. */
+export function getComisionesBrokersProductoHref(
+  producto: string,
+  options: ComisionesBrokersProductoLinkOptions = {},
+): string {
+  const path = getComisionesBrokersProductoPath(producto)
+  const params = new URLSearchParams()
+  const moneda = options.moneda?.trim().toUpperCase()
+  if (moneda === 'USD') params.set('moneda', 'USD')
+  const operacion = options.operacion?.trim()
+  if (operacion && operacion !== 'all') params.set('operacion', operacion)
+  const query = params.toString()
+  return query ? `${path}?${query}` : path
+}
+
 export function isValidComisionesBrokersProducto(producto: string): boolean {
   return (PRODUCTO_BROKER_ORDER as readonly string[]).includes(producto)
 }
