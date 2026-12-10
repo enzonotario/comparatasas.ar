@@ -1,4 +1,4 @@
-import { computed, onMounted, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
 import type { CaucionMoneda } from '~/composables/useCauciones'
 import {
@@ -44,7 +44,19 @@ export function useCaucionesBrokerSelection(
 
   const currencyCode = computed(() => (monedaRef.value === 'usd' ? 'USD' : 'ARS'))
 
+  const route = useRoute()
+  const ownerPath = route.path
   const brokerQuery = useRouteQuery<string>('broker', '')
+  let disposed = false
+
+  onBeforeUnmount(() => {
+    disposed = true
+  })
+
+  function setBrokerQuery(value: string) {
+    if (disposed || route.path !== ownerPath) return
+    brokerQuery.value = value
+  }
 
   const brokerOptions = computed<BrokerOption[]>(() => {
     const rows = filterComisionesCauciones(comisionesRef.value, {
@@ -72,7 +84,7 @@ export function useCaucionesBrokerSelection(
       return brokerOptions.value[0]?.value ?? ''
     },
     set: (value: string) => {
-      brokerQuery.value = value
+      setBrokerQuery(value)
     },
   })
 
@@ -98,7 +110,7 @@ export function useCaucionesBrokerSelection(
     const options = brokerOptions.value
     if (!options.length) return
     const idx = Math.floor(Math.random() * options.length)
-    brokerQuery.value = options[idx]!.value
+    setBrokerQuery(options[idx]!.value)
   }
 
   onMounted(() => {
@@ -109,7 +121,7 @@ export function useCaucionesBrokerSelection(
 
   watch(brokerOptions, (options) => {
     if (!options.length) {
-      brokerQuery.value = ''
+      setBrokerQuery('')
       return
     }
     if (!options.some((option) => option.value === brokerQuery.value)) {

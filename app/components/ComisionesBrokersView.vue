@@ -66,8 +66,21 @@ interface ComisionRow extends ComisionBrokerApi {
 }
 
 const isDesktop = useClientMediaQuery('(min-width: 1024px)')
+const route = useRoute()
+const router = useRouter()
 const monedaFilter = useRouteQuery('moneda', 'ARS')
 const operacionFilter = useRouteQuery('operacion', 'all')
+
+watch(
+  () => route.query.broker,
+  (broker) => {
+    if (broker == null || broker === '') return
+    const query = { ...route.query }
+    delete query.broker
+    void router.replace({ query })
+  },
+  { immediate: true },
+)
 const sortQuery = useRouteQuery('sort', '[{"id":"tasaSort","desc":false}]')
 const DEFAULT_SORT = '[{"id":"tasaSort","desc":false}]'
 

@@ -5,6 +5,7 @@ import {
   costoCompraLetrasPct,
   filterComisionesBrokers,
   filterComisionesCauciones,
+  matchesOperacionBrokerFilter,
   formatMembresiaMensual,
   formatProductoLabel,
   formatTasaAnualComparable,
@@ -274,6 +275,17 @@ describe('costoCompraLetrasPct', () => {
   })
 })
 
+describe('matchesOperacionBrokerFilter', () => {
+  it('incluye ambas cuando el filtro es compra o venta', () => {
+    expect(matchesOperacionBrokerFilter('ambas', 'compra')).toBe(true)
+    expect(matchesOperacionBrokerFilter('ambas', 'venta')).toBe(true)
+    expect(matchesOperacionBrokerFilter('compra', 'compra')).toBe(true)
+    expect(matchesOperacionBrokerFilter('venta', 'compra')).toBe(false)
+    expect(matchesOperacionBrokerFilter('ambas', 'ambas')).toBe(true)
+    expect(matchesOperacionBrokerFilter('compra', 'ambas')).toBe(false)
+  })
+})
+
 describe('filterComisionesBrokers', () => {
   it('filtra producto y moneda sin dedupe', () => {
     const rows = filterComisionesBrokers(sample, {
@@ -282,6 +294,18 @@ describe('filterComisionesBrokers', () => {
     })
     expect(rows.every((row) => row.producto === 'cauciones')).toBe(true)
     expect(rows.filter((row) => row.entidad === 'iol')).toHaveLength(2)
+  })
+
+  it('al filtrar compra incluye tarifas publicadas como ambas', () => {
+    const rows = filterComisionesBrokers(
+      [
+        { ...sample[0]!, producto: 'letras', operacion: 'ambas', moneda: 'ARS', entidad: 'ppi' },
+        { ...sample[0]!, producto: 'letras', operacion: 'venta', moneda: 'ARS', entidad: 'balanz' },
+        { ...sample[0]!, producto: 'letras', operacion: 'compra', moneda: 'USD', entidad: 'iol' },
+      ],
+      { producto: 'letras', moneda: 'ARS', operacion: 'compra' },
+    )
+    expect(rows.map((row) => row.entidad)).toEqual(['ppi'])
   })
 
   it('prioriza tasaAnualEquivalente en el sort key', () => {

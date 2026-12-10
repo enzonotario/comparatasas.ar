@@ -175,7 +175,9 @@ export function matchesOperacionBrokerFilter(
   if (filter === 'all') return true
   if (filter === 'ambas') return operacion === 'ambas'
   if (operacion === 'ambas') {
-    return filter === 'colocadora' || filter === 'tomadora'
+    return (
+      filter === 'colocadora' || filter === 'tomadora' || filter === 'compra' || filter === 'venta'
+    )
   }
   return operacion === filter
 }
