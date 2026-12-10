@@ -33,6 +33,7 @@ const description = computed(() => {
 
 <template>
   <LinkCard
+    class="mx-auto w-full max-w-[calc(48rem-4rem)]"
     title="Comisiones de brokers"
     :description="description"
     :to="to"
