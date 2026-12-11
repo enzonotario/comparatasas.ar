@@ -3,6 +3,7 @@ import { ACCOUNT_HISTORY_PROVIDER_SLUGS } from '../composables/useAccountHistory
 import {
   getEntityDetailPath,
   getLegacyAccountHistoryRedirect,
+  getProviderLinkProps,
   isEntityDetailSectionKey,
   resolveEntitySlugFromNames,
 } from './entity-links'
@@ -55,5 +56,20 @@ describe('getLegacyAccountHistoryRedirect', () => {
 
   it('falls back to the cuentas listing for unknown providers', () => {
     expect(getLegacyAccountHistoryRedirect('desconocido')).toBe('/')
+  })
+})
+
+describe('getProviderLinkProps', () => {
+  it('prefers the entity page over the external site', () => {
+    expect(getProviderLinkProps('/entidades/uala', 'https://uala.com.ar')).toEqual({
+      to: '/entidades/uala',
+    })
+    expect(getProviderLinkProps(undefined, 'https://x.com')).toEqual({
+      to: 'https://x.com',
+      external: true,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    })
+    expect(getProviderLinkProps(undefined, '#')).toBeUndefined()
   })
 })

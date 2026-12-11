@@ -6,7 +6,7 @@ import {
 } from '~/lib/mappings/institutions'
 import { getCryptoLogo, getCryptoName, getCryptoMaxYieldProvider } from '~/lib/crypto-utils'
 import { useAnalytics } from '~/composables/useAnalytics'
-import { getEntityDetailPath } from '~/lib/entity-links'
+import { getEntityDetailPath, getProviderLinkProps } from '~/lib/entity-links'
 import { formatApy, ogUpdatedAtDate } from '~/utils/og-data'
 
 definePageMeta({
@@ -86,14 +86,7 @@ function getEntityPath(entidad: string): string | undefined {
 
 /** Link props for an exchange: its entity page, or its site when it has no entity. */
 function getExchangeLinkProps(entidad: string) {
-  const entityPath = getEntityPath(entidad)
-  if (entityPath) return { to: entityPath }
-  return {
-    to: getInstitutionUrl(entidad, 'criptomonedas'),
-    external: true,
-    target: '_blank',
-    rel: 'noopener noreferrer',
-  }
+  return getProviderLinkProps(getEntityPath(entidad), getInstitutionUrl(entidad, 'criptomonedas'))
 }
 
 function handleExchangeClick(entidad: string, crypto?: string) {

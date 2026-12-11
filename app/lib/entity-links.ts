@@ -60,3 +60,21 @@ export function getLegacyAccountHistoryRedirect(providerSlug: string): string {
   const account = ACCOUNT_HISTORY_SLUGS.has(slug) ? slug : undefined
   return getEntityDetailPath(slug, 'cuentas', { [ENTITY_ACCOUNT_QUERY]: account }) ?? '/'
 }
+
+export type ProviderLinkProps =
+  { to: string } | { to: string; external: true; target: '_blank'; rel: 'noopener noreferrer' }
+
+/**
+ * NuxtLink props for a provider in a listing: its entity page when known, else
+ * its external site (`#`/empty = no link).
+ */
+export function getProviderLinkProps(
+  entityPath: string | undefined,
+  externalUrl: string | null | undefined,
+): ProviderLinkProps | undefined {
+  if (entityPath) return { to: entityPath }
+  if (externalUrl && externalUrl !== '#') {
+    return { to: externalUrl, external: true, target: '_blank', rel: 'noopener noreferrer' }
+  }
+  return undefined
+}
