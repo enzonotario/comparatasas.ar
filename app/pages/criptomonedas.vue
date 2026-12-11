@@ -6,6 +6,7 @@ import {
 } from '~/lib/mappings/institutions'
 import { getCryptoLogo, getCryptoName, getCryptoMaxYieldProvider } from '~/lib/crypto-utils'
 import { useAnalytics } from '~/composables/useAnalytics'
+import { getEntityDetailPath } from '~/lib/entity-links'
 import { formatApy, ogUpdatedAtDate } from '~/utils/og-data'
 
 definePageMeta({
@@ -78,7 +79,25 @@ const orderedCryptoYields = computed(() => {
   })
 })
 
+/** Entity page with the criptomonedas section open; undefined if the exchange has no entity. */
+function getEntityPath(entidad: string): string | undefined {
+  return getEntityDetailPath([entidad, getInstitutionShortName(entidad)], 'criptomonedas')
+}
+
+/** Link props for an exchange: its entity page, or its site when it has no entity. */
+function getExchangeLinkProps(entidad: string) {
+  const entityPath = getEntityPath(entidad)
+  if (entityPath) return { to: entityPath }
+  return {
+    to: getInstitutionUrl(entidad, 'criptomonedas'),
+    external: true,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+  }
+}
+
 function handleExchangeClick(entidad: string, crypto?: string) {
+  if (getEntityPath(entidad)) return
   const url = getInstitutionUrl(entidad, 'criptomonedas')
   if (url) {
     trackProviderClick({
@@ -175,14 +194,18 @@ useHead({
                     :key="entity.entidad"
                     class="text-center px-2 py-2 text-sm font-semibold"
                   >
-                    <div class="flex flex-col items-center gap-2">
+                    <NuxtLink
+                      v-bind="getExchangeLinkProps(entity.entidad)"
+                      class="flex flex-col items-center gap-2 hover:underline"
+                      @click="handleExchangeClick(entity.entidad)"
+                    >
                       <UAvatar
                         :src="getInstitutionLogo(entity.entidad)"
                         :alt="entity.entidad"
                         size="sm"
                       />
                       <span class="text-sm">{{ getInstitutionShortName(entity.entidad) }}</span>
-                    </div>
+                    </NuxtLink>
                   </th>
                 </tr>
               </thead>
@@ -227,9 +250,7 @@ useHead({
                             ? 'soft'
                             : 'outline'
                         "
-                        :href="getInstitutionUrl(entity.entidad, 'criptomonedas')"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        v-bind="getExchangeLinkProps(entity.entidad)"
                         @click.stop="handleExchangeClick(entity.entidad, crypto)"
                       >
                         {{ entity.rendimientos.find((r) => r.moneda === crypto)?.apy.toFixed(2) }}%
@@ -257,9 +278,7 @@ useHead({
         >
           <template #header>
             <NuxtLink
-              :to="getInstitutionUrl(entity.entidad, 'criptomonedas')"
-              target="_blank"
-              rel="noopener noreferrer"
+              v-bind="getExchangeLinkProps(entity.entidad)"
               @click="handleExchangeClick(entity.entidad)"
             >
               <div class="flex items-center gap-3">
@@ -295,9 +314,7 @@ useHead({
                 <UButton
                   color="primary"
                   variant="soft"
-                  :href="getInstitutionUrl(entity.entidad, 'criptomonedas')"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  v-bind="getExchangeLinkProps(entity.entidad)"
                   @click="handleExchangeClick(entity.entidad, cryptoYield.moneda)"
                 >
                   {{ cryptoYield.apy.toFixed(2) }}% APY
