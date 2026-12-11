@@ -139,7 +139,119 @@ function formatPfPlazoHint(plazoKey: string | null): string | null {
   return column ? `PF ${column.label}` : `PF ${plazoKey}d`
 }
 
-function createSortableHeader(label: string, fullLabel?: string) {
+type ColumnHelpKey =
+  | 'symbol'
+  | 'maturity'
+  | 'days'
+  | 'precio1Vn'
+  | 'variacion'
+  | 'precioConComision'
+  | 'aRecibir1Vn'
+  | 'vnARecibir'
+  | 'totalARecibir'
+  | 'gananciaDirecta'
+  | 'tna'
+  | 'tnaNeta'
+  | 'tem'
+  | 'plazoFijo'
+  | 'vsPlazoFijo'
+
+type ColumnHelp = { label: string; fullLabel?: string; description: string }
+
+/** Explicación breve de cada columna: se usa en los tooltips y en "¿Cómo leer esta tabla?". */
+const COLUMN_HELP: Record<ColumnHelpKey, ColumnHelp> = {
+  symbol: {
+    label: 'Ticker',
+    description: 'Código de la letra. L = LECAP, B = BONCAP.',
+  },
+  maturity: {
+    label: 'Vto.',
+    fullLabel: 'Vencimiento',
+    description: 'Fecha en la que la letra paga el capital más los intereses.',
+  },
+  days: {
+    label: 'Días',
+    fullLabel: 'Días al vencimiento',
+    description: 'Días corridos que faltan hasta el vencimiento.',
+  },
+  precio1Vn: {
+    label: 'Precio',
+    fullLabel: 'Precio por 1 VN',
+    description: 'Cotización de mercado por cada 1 VN (cotización por 100 VN ÷ 100), sin comisión.',
+  },
+  variacion: {
+    label: 'Var.',
+    fullLabel: 'Variación diaria',
+    description: 'Cuánto subió o bajó el precio respecto del cierre anterior.',
+  },
+  precioConComision: {
+    label: 'P. c/com.',
+    fullLabel: 'Precio con comisión',
+    description:
+      'Lo que pagás por cada 1 VN sumando la comisión de compra del broker (+ IVA si corresponde).',
+  },
+  aRecibir1Vn: {
+    label: 'A recibir',
+    fullLabel: 'A recibir al vencimiento por 1 VN',
+    description: 'Pesos que paga cada 1 VN al vencimiento, implícitos en el precio y la TNA.',
+  },
+  vnARecibir: {
+    label: 'VN',
+    fullLabel: 'Valor nominal',
+    description: 'Cantidad de VN que comprás con el monto ingresado (monto ÷ precio con comisión).',
+  },
+  totalARecibir: {
+    label: 'Total',
+    fullLabel: 'Total a recibir al vencimiento',
+    description: 'Pesos que cobrás al vencimiento por todos tus VN (VN × a recibir por 1 VN).',
+  },
+  gananciaDirecta: {
+    label: 'Gan.',
+    fullLabel: 'Ganancia directa',
+    description:
+      'Rendimiento total hasta el vencimiento, ya descontada la comisión. No está anualizado.',
+  },
+  tna: {
+    label: 'TNA',
+    fullLabel: 'Tasa nominal anual de mercado',
+    description: 'Tasa anual que paga la letra al precio de mercado, sin comisión del broker.',
+  },
+  tnaNeta: {
+    label: 'TNA Neta',
+    fullLabel: 'TNA neta de comisión',
+    description:
+      'La ganancia directa llevada a un año (× 365 ÷ días): lo que rinde en términos anuales después de la comisión.',
+  },
+  tem: {
+    label: 'TEM',
+    fullLabel: 'Tasa efectiva mensual',
+    description:
+      'Rendimiento mensual equivalente (base 30 días, con capitalización), neto de comisión.',
+  },
+  plazoFijo: {
+    label: 'PF',
+    fullLabel: 'Plazo fijo equivalente',
+    description:
+      'Lo que tendrías al vencimiento si pusieras el mismo monto en un plazo fijo del banco elegido (tasa del tramo más largo que entra en esos días). Requiere 30 días o más.',
+  },
+  vsPlazoFijo: {
+    label: 'vs PF',
+    fullLabel: 'Diferencia contra plazo fijo',
+    description:
+      'Total de la letra menos el monto del plazo fijo, en pesos y en % del monto invertido. Positivo = rinde más la letra.',
+  },
+}
+
+const COLUMN_HELP_LIST = Object.values(COLUMN_HELP)
+
+const helpOpen = ref(false)
+
+function helpHeader(key: ColumnHelpKey) {
+  const help = COLUMN_HELP[key]
+  return createSortableHeader(help.label, help.fullLabel, help.description)
+}
+
+function createSortableHeader(label: string, fullLabel?: string, description?: string) {
   return ({ column }: { column: any }) => {
     const isSorted = column.getIsSorted()
     const button = h(UButton, {
@@ -155,7 +267,7 @@ function createSortableHeader(label: string, fullLabel?: string) {
       class: '-mx-1.5 px-1 font-semibold',
       onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
     })
-    return withHeaderTooltip(button, fullLabel)
+    return withHeaderTooltip(button, fullLabel, description)
   }
 }
 
@@ -164,7 +276,7 @@ const hasMonto = computed(() => props.montoInvertir > 0)
 const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   {
     accessorKey: 'symbol',
-    header: createSortableHeader('Ticker'),
+    header: helpHeader('symbol'),
     cell: ({ row }) =>
       h('div', { class: 'flex items-center gap-1' }, [
         h('span', { class: 'font-semibold text-neutral-900 dark:text-white' }, row.original.symbol),
@@ -182,19 +294,19 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   },
   {
     accessorKey: 'maturity',
-    header: createSortableHeader('Vto.', 'Vencimiento'),
+    header: helpHeader('maturity'),
     cell: ({ row }) =>
       h('div', { class: 'tabular-nums text-muted' }, formatDate(row.original.maturity)),
   },
   {
     accessorKey: 'days',
-    header: createSortableHeader('Días'),
+    header: helpHeader('days'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) => h('div', { class: 'tabular-nums' }, String(row.original.days)),
   },
   {
     accessorKey: 'precio1Vn',
-    header: createSortableHeader('Precio', 'Precio por 1 VN (cotización ÷ 100)'),
+    header: helpHeader('precio1Vn'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) =>
       h(
@@ -208,7 +320,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   {
     id: 'variacion',
     accessorFn: (row) => row.item.variacionPorcentaje ?? Number.NEGATIVE_INFINITY,
-    header: createSortableHeader('Var.', 'Variación'),
+    header: helpHeader('variacion'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) => {
       const v = row.original.item.variacionPorcentaje
@@ -220,7 +332,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   {
     id: 'precioConComision',
     accessorFn: (row) => row.calc.precioConComision,
-    header: createSortableHeader('P. c/com.', 'Precio con comisión'),
+    header: helpHeader('precioConComision'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) =>
       h('div', { class: 'tabular-nums' }, formatPrecio1Vn(row.original.calc.precioConComision)),
@@ -228,7 +340,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   {
     id: 'aRecibir1Vn',
     accessorFn: (row) => row.calc.aRecibir1Vn,
-    header: createSortableHeader('A recibir', 'A recibir al vencimiento'),
+    header: helpHeader('aRecibir1Vn'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) =>
       h('div', { class: 'tabular-nums' }, formatPrecio1Vn(row.original.calc.aRecibir1Vn)),
@@ -236,7 +348,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   {
     id: 'vnARecibir',
     accessorFn: (row) => row.calc.vnARecibir,
-    header: createSortableHeader('VN', 'Valor nominal'),
+    header: helpHeader('vnARecibir'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) =>
       h('div', { class: 'tabular-nums' }, formatCantidadVn(row.original.calc.vnARecibir)),
@@ -244,7 +356,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   {
     id: 'totalARecibir',
     accessorFn: (row) => row.calc.totalARecibir,
-    header: createSortableHeader('Total', 'Total a recibir al vencimiento'),
+    header: helpHeader('totalARecibir'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) =>
       h(
@@ -255,7 +367,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   },
   {
     accessorKey: 'gananciaDirecta',
-    header: createSortableHeader('Gan.', 'Ganancia directa'),
+    header: helpHeader('gananciaDirecta'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) => {
       const v = row.original.gananciaDirecta
@@ -265,7 +377,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   },
   {
     accessorKey: 'tna',
-    header: createSortableHeader('TNA', 'Tasa nominal anual de mercado'),
+    header: helpHeader('tna'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) =>
       h(
@@ -276,7 +388,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   },
   {
     accessorKey: 'tnaNeta',
-    header: createSortableHeader('TNA Neta', 'Tasa nominal anual neta de comisión'),
+    header: helpHeader('tnaNeta'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) =>
       h(
@@ -287,7 +399,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   },
   {
     accessorKey: 'tem',
-    header: createSortableHeader('TEM', 'Tasa efectiva mensual'),
+    header: helpHeader('tem'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) =>
       h(
@@ -299,7 +411,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   {
     id: 'plazoFijo',
     accessorFn: (row) => row.calc.plazoFijoMonto ?? Number.NEGATIVE_INFINITY,
-    header: createSortableHeader('PF', 'Plazo fijo'),
+    header: helpHeader('plazoFijo'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) => {
       const monto = row.original.calc.plazoFijoMonto
@@ -314,7 +426,7 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
   {
     id: 'vsPlazoFijo',
     accessorFn: (row) => row.calc.vsPlazoFijo ?? Number.NEGATIVE_INFINITY,
-    header: createSortableHeader('vs PF', 'Diferencial vs plazo fijo'),
+    header: helpHeader('vsPlazoFijo'),
     meta: { class: { th: 'text-right', td: 'text-right' } },
     cell: ({ row }) => {
       const v = row.original.calc.vsPlazoFijo
@@ -331,6 +443,34 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
 
 <template>
   <div class="space-y-3">
+    <UCollapsible v-model:open="helpOpen">
+      <UButton
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        icon="i-lucide-circle-help"
+        :trailing-icon="helpOpen ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
+        label="¿Cómo leer esta tabla?"
+        class="-mx-2"
+      />
+
+      <template #content>
+        <dl
+          class="mt-2 grid gap-x-6 gap-y-2 rounded-lg border border-default p-3 text-xs sm:grid-cols-2"
+        >
+          <div v-for="help in COLUMN_HELP_LIST" :key="help.label" class="leading-relaxed">
+            <dt class="inline font-semibold text-highlighted">
+              {{ help.label
+              }}<template v-if="help.fullLabel && help.fullLabel !== help.label">
+                ({{ help.fullLabel }})</template
+              >:
+            </dt>
+            <dd class="inline text-muted">{{ help.description }}</dd>
+          </div>
+        </dl>
+      </template>
+    </UCollapsible>
+
     <!-- Mobile: lista -->
     <div class="sm:hidden flex flex-col gap-3">
       <div
@@ -434,11 +574,9 @@ const columns = computed<TableColumn<LecapComparadorRow>[]>(() => [
     </div>
 
     <p class="text-xs text-muted leading-relaxed max-w-4xl">
-      Precio por 1 VN (cotización ÷ 100). L = LECAP, B = BONCAP. P. c/com. incluye comisión de
-      letras del broker (+ IVA si corresponde). VN = monto ÷ precio con comisión. Total = VN ×
-      residual al vencimiento. Gan. = (a recibir − precio c/com.) / precio c/com. TNA = mercado
-      (Docta). TNA Neta = ganancia anualizada con comisión del broker. PF = monto equivalente a
-      plazo fijo; vs PF = diferencial vs ese monto.
+      L = LECAP, B = BONCAP. Los valores netos incluyen la comisión de letras del broker elegido (+
+      IVA si corresponde). TNA de mercado: Docta. Pasá el mouse por cada columna o abrí «¿Cómo leer
+      esta tabla?» para ver qué significa cada dato.
     </p>
   </div>
 </template>
