@@ -8,6 +8,8 @@ import type { ProveedorPlazoFijoUvaPagoPeriodico } from '../types/investments'
 export interface PlazoFijoUvaPagoPeriodicoItem {
   rowKey: string
   institution: string
+  /** Upstream entity name, used to resolve the /entidades page. */
+  entidad: string
   logo: string
   displayName: string
   tna: number
@@ -38,6 +40,7 @@ export function usePlazosFijosUvaPagoPeriodico() {
         rows.push({
           rowKey: `${prov.entidad} [${t.plazoMinDias}-${t.plazoMaxDias}]`,
           institution: getPlazoFijoShortName(prov.entidad) || prov.entidad,
+          entidad: prov.entidad,
           logo: getPlazoFijoLogo(prov.entidad) || prov.logo,
           displayName: `Plazo mínimo: ${t.plazoMinDias} días · Plazo máximo: ${t.plazoMaxDias} días`,
           tna: t.tna * 100,

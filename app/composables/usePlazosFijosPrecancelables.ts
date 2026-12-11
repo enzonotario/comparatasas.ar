@@ -16,6 +16,8 @@ export {
 export interface PlazoFijoPrecancelableItem {
   rowKey: string
   institution: string
+  /** Upstream entity name, used to resolve the /entidades page. */
+  entidad: string
   logo: string
   displayName: string
   tna: number
@@ -59,6 +61,7 @@ export function usePlazosFijosPrecancelables() {
         return {
           rowKey,
           institution,
+          entidad: plazoFijo.entidad,
           logo: getPlazoFijoLogo(plazoFijo.entidad) || plazoFijo.logo,
           displayName: formatPlazoPrecancelable(plazoFijo.plazoMinDias, plazoMax),
           tna: (plazoFijo.tna ?? 0) * 100,

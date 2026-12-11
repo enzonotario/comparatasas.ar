@@ -250,6 +250,7 @@ function formatCurrency(value: number | null): string {
         key-prop="rowKey"
         :show-simulation="isSimulating"
         :simulator-days="days"
+        entity-section="plazos-fijos-uva-precancelable"
       >
         <template #badges-end="{ item }">
           <UBadge

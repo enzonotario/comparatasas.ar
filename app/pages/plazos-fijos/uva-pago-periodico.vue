@@ -144,6 +144,7 @@ onMounted(() => {
         :show-simulation="isSimulating"
         :simulator-days="days"
         key-prop="rowKey"
+        entity-section="plazos-fijos-uva-pago-periodico"
       />
 
       <div v-if="!loadingUva && !plazosFijosUvaPagoPeriodicoItems.length" class="text-center py-8">
