@@ -135,6 +135,7 @@ const chartItems = computed(() => chartItemsForDays(days.value))
         :show-simulation="isSimulating"
         :simulator-days="days"
         :amount="amount"
+        entity-section="usd-plazos-fijos"
       />
 
       <div v-if="!loading && !plazosFijosUsdTableRows.length" class="text-center py-8">
