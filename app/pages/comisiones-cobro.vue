@@ -5,6 +5,11 @@ import type { TableColumn } from '@nuxt/ui'
 import { useRouteQuery } from '@vueuse/router'
 import { formatCurrency } from '~/lib/fci-fund-formatters'
 import { getInstitutionLogo, getInstitutionUrl } from '~/lib/mappings/institutions'
+import {
+  getEntityDetailPath,
+  getProviderLinkProps,
+  type ProviderLinkProps,
+} from '~/lib/entity-links'
 import { withOutboundUtm } from '~/lib/outbound-url'
 import { ogUpdatedAtDate } from '~/utils/og-data'
 import type { ComisionCobroOption } from '~/composables/useComisionesCobro'
@@ -16,6 +21,7 @@ definePageMeta({
     'Compará aranceles (MDR) de adquirentes y billeteras por canal, medio de pago y acreditación.',
 })
 
+const NuxtLink = resolveComponent('NuxtLink')
 const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
 
@@ -62,6 +68,10 @@ interface ComisionRow extends ComisionCobroOption {
   initials: string
   logo?: string
   providerUrl?: string
+  /** Entity page (comisiones de cobro) or, without entity, the provider site. */
+  providerLink?: ProviderLinkProps
+  /** True when `providerLink` goes to the entity page. */
+  hasEntityPage: boolean
   arancelSort: number
   arancelLabel: string
   canalLabel: string
@@ -179,6 +189,7 @@ const rows = computed<ComisionRow[]>(() => {
       'comisiones-cobro',
     )
     const acreditacion = normalizeAcreditacion(item)
+    const entityPath = getEntityDetailPath([item.nombreComercial, item.entidad], 'comisiones-cobro')
 
     return {
       ...item,
@@ -186,6 +197,8 @@ const rows = computed<ComisionRow[]>(() => {
       initials: getInitials(displayName),
       logo,
       providerUrl: providerUrl !== '#' ? providerUrl : undefined,
+      providerLink: getProviderLinkProps(entityPath, providerUrl),
+      hasEntityPage: Boolean(entityPath),
       enlace: item.enlace ? withOutboundUtm(item.enlace, 'comisiones-cobro') : item.enlace,
       arancelSort:
         typeof item.arancelPorcentaje === 'number'
@@ -397,7 +410,7 @@ function renderProviderCell(row: ComisionRowSimulada) {
   const title = h(
     'p',
     {
-      class: row.providerUrl
+      class: row.providerLink
         ? 'font-medium text-primary-600 group-hover:underline dark:text-primary-400'
         : 'font-medium text-neutral-900 dark:text-white',
     },
@@ -409,22 +422,23 @@ function renderProviderCell(row: ComisionRowSimulada) {
     h('p', { class: 'text-xs text-neutral-500' }, row.producto),
   ])
 
-  const inner = row.providerUrl
+  const inner = row.providerLink
     ? h(
-        'a',
+        NuxtLink,
         {
-          href: row.providerUrl,
-          target: '_blank',
-          rel: 'noopener noreferrer',
+          ...row.providerLink,
           class: 'group flex items-center gap-3',
-          onClick: () =>
+          onClick: () => {
+            // Only outbound clicks are tracked; entity pages are internal navigation.
+            if (row.hasEntityPage || !row.providerUrl) return
             trackProviderClick({
               section: 'comisiones-cobro',
               provider: row.entidad,
-              url: row.providerUrl!,
-            }),
+              url: row.providerUrl,
+            })
+          },
         },
-        [avatar, content],
+        () => [avatar, content],
       )
     : h('div', { class: 'flex items-center gap-3' }, [avatar, content])
 
