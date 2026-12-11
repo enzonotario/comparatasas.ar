@@ -50,7 +50,6 @@ const PUBLIC_ROUTES = new Set<string>([
   ...CATALOG_ROUTES,
   ...metodologiaNavTabs.map((tab) => tab.to),
   ...sumarseNavTabs.map((tab) => tab.to),
-  ...ACCOUNT_HISTORY_PROVIDER_SLUGS.map((provider) => `/cuentas-billeteras/${provider}`),
   ...comparatasasFondos.flatMap((slug) => [`/fondos/${slug}`, `/fondos/${slug}/historico`]),
   ...ENTITIES.map((entity) => `/entidades/${entity.slug}`),
 ])
@@ -64,6 +63,11 @@ export function getStaticPrerenderRoutes(): string[] {
   return getPublicRoutes().filter((route) => !negotiated.has(route))
 }
 
+/** Rutas viejas que redirigen (301): válidas, pero fuera del sitemap y del prerender. */
+const LEGACY_REDIRECT_ROUTES = new Set<string>(
+  ACCOUNT_HISTORY_PROVIDER_SLUGS.map((provider) => `/cuentas-billeteras/${provider}`),
+)
+
 export function isPublicRoute(path: string): boolean {
-  return PUBLIC_ROUTES.has(path)
+  return PUBLIC_ROUTES.has(path) || LEGACY_REDIRECT_ROUTES.has(path)
 }

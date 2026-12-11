@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { getProviderSlug, getProviderApiName, hasHistory } from '~/composables/useAccountHistory'
+import {
+  ACCOUNT_HISTORY_PROVIDER_SLUGS,
+  getProviderApiName,
+  getProviderSlug,
+} from '~/composables/useAccountHistory'
 import { useAnalytics } from '~/composables/useAnalytics'
 import { getFundDetailPath, normalizeFundSlug } from '~/lib/funds-detail'
 import { comparatasasFondos } from '~/lib/mappings/funds'
 import { formatPlazoTierTnaRange } from '~/lib/account-plazo-tiers'
+import type { EntityDetailSectionKey } from '~/lib/entities-products'
+import { ENTITY_ACCOUNT_QUERY, getEntityDetailPath } from '~/lib/entity-links'
 
 const { trackProviderClick } = useAnalytics()
 
@@ -12,7 +18,11 @@ const props = defineProps<{
   keyProp?: string
   mode?: 'simple' | 'detailed'
   showSimulation?: boolean
-  showHistoryLink?: boolean
+  /**
+   * Entity detail section opened when clicking a row (`/entidades/:slug?seccion=`).
+   * Rows whose provider has no entity keep their external link.
+   */
+  entitySection?: EntityDetailSectionKey
   /** Días actuales del simulador (p. ej. PF UVA fuera de rango). */
   simulatorDays?: number
   showFundDetailLink?: boolean
@@ -108,19 +118,32 @@ function getFundDetailUrl(item: any): string | null {
   return comparatasasFondos.includes(slug) ? `/fondos/${slug}` : null
 }
 
-function getHistoryUrl(item: any): string | null {
-  if (!props.showHistoryLink) return null
+const historySlugs = new Set<string>(ACCOUNT_HISTORY_PROVIDER_SLUGS)
 
-  const displayName = item.fondo || item.institution
-  if (!displayName) return null
-
-  if (!hasHistory(displayName)) return null
-
-  const apiName = getProviderApiName(displayName)
-  if (!apiName) return null
-
+/** Account history slug (cuentas section charts), from the upstream or display name. */
+function getHistorySlug(item: any): string | undefined {
+  const apiName = item.entidad || getProviderApiName(item.fondo || item.institution || '')
+  if (!apiName) return undefined
   const slug = getProviderSlug(apiName)
-  return `/cuentas-billeteras/${slug}`
+  return historySlugs.has(slug) ? slug : undefined
+}
+
+function getEntityUrl(item: any): string | null {
+  if (!props.entitySection) return null
+  const extraQuery =
+    props.entitySection === 'cuentas' ? { [ENTITY_ACCOUNT_QUERY]: getHistorySlug(item) } : {}
+  return (
+    getEntityDetailPath(
+      [item.entidad, item.fondo, item.institution],
+      props.entitySection,
+      extraQuery,
+    ) ?? null
+  )
+}
+
+/** Internal page for the row: fund detail first, then the provider's entity page. */
+function getInternalUrl(item: any): string | null {
+  return getFundDetailUrl(item) || getEntityUrl(item)
 }
 
 function formatDate(dateString: string): string {
@@ -173,8 +196,8 @@ function handleProviderClick(item: any) {
       :key="keyProp ? `${item[keyProp]}-${index}` : `item-${index}`"
     >
       <NuxtLink
-        v-if="getFundDetailUrl(item) || getHistoryUrl(item)"
-        :to="getFundDetailUrl(item) || getHistoryUrl(item)!"
+        v-if="getInternalUrl(item)"
+        :to="getInternalUrl(item)!"
         class="relative block"
         :class="item.condicionesEspeciales ? 'mt-2' : undefined"
       >

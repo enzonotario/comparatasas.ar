@@ -14,6 +14,8 @@ export interface ApiCriptopeso {
 
 export interface CriptopesoItem {
   fondo: string
+  /** Upstream entity name, used to resolve the /entidades page. */
+  entidad?: string
   tna: number
   tea: number
   tope: number | null
@@ -37,6 +39,7 @@ export function useCriptopesos() {
   function mapApiCriptopesoToItem(a: ApiCriptopeso): CriptopesoItem {
     return {
       fondo: getInstitutionShortName(a.entidad) || a.entidad,
+      entidad: a.entidad,
       tna: a.tna,
       tea: 0,
       tope: null,

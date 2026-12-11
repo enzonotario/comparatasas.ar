@@ -51,10 +51,6 @@ const isWideLayout = computed(() => {
   ].includes(route.name as string)
 })
 
-const isProviderHistoryPage = computed(() => {
-  return route.path.startsWith('/cuentas-billeteras/') && route.params.provider
-})
-
 const isEntityDetailPage = computed(() => {
   return route.path.startsWith('/entidades/') && Boolean(route.params.slug)
 })
@@ -84,7 +80,7 @@ const productScenarioRailPaths = new Set([
 const showProductScenariosRail = computed(() => {
   if (!showProductScenarios.value) return false
 
-  if (isSumarsePage.value || isProviderHistoryPage.value || route.name === 'contado-cuotas') {
+  if (isSumarsePage.value || route.name === 'contado-cuotas') {
     return false
   }
 
@@ -161,7 +157,7 @@ const showProductScenariosRail = computed(() => {
       <SubcategorySelector v-if="!isSumarsePage" />
 
       <UMain class="flex flex-col space-y-6 pt-16">
-        <UContainer v-if="!isProviderHistoryPage" class="space-y-6">
+        <UContainer class="space-y-6">
           <div v-if="pageTitle" class="flex flex-col items-center text-center space-y-2">
             <h1 class="font-bold text-4xl sm:text-5xl text-neutral-900 dark:text-white">
               {{ pageTitle }}
@@ -192,7 +188,7 @@ const showProductScenariosRail = computed(() => {
           />
         </UContainer>
 
-        <UContainer v-if="!isProviderHistoryPage" class="w-full max-w-3xl mx-auto space-y-6">
+        <UContainer class="w-full max-w-3xl mx-auto space-y-6">
           <span class="flex-1" />
 
           <OpinaPageFeedback />

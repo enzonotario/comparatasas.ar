@@ -1,3 +1,4 @@
+import { ACCOUNT_HISTORY_PROVIDER_SLUGS } from '../composables/useAccountHistory'
 import { resolveEntitySlug } from './entities'
 import { ENTITY_DETAIL_SECTIONS, type EntityDetailSectionKey } from './entities-products'
 
@@ -45,4 +46,17 @@ export function getEntityDetailPath(
   }
   const query = params.toString()
   return query ? `/entidades/${slug}?${query}` : `/entidades/${slug}`
+}
+
+const ACCOUNT_HISTORY_SLUGS = new Set<string>(ACCOUNT_HISTORY_PROVIDER_SLUGS)
+
+/**
+ * Target of the old `/cuentas-billeteras/:provider` history pages: the entity
+ * with the cuentas section open and that account's charts. Unknown providers go
+ * to the cuentas listing (home).
+ */
+export function getLegacyAccountHistoryRedirect(providerSlug: string): string {
+  const slug = providerSlug.trim().toLowerCase()
+  const account = ACCOUNT_HISTORY_SLUGS.has(slug) ? slug : undefined
+  return getEntityDetailPath(slug, 'cuentas', { [ENTITY_ACCOUNT_QUERY]: account }) ?? '/'
 }

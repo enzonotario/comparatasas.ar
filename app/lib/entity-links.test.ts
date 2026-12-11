@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { ACCOUNT_HISTORY_PROVIDER_SLUGS } from '../composables/useAccountHistory'
 import {
   getEntityDetailPath,
+  getLegacyAccountHistoryRedirect,
   isEntityDetailSectionKey,
   resolveEntitySlugFromNames,
 } from './entity-links'
@@ -33,5 +35,25 @@ describe('isEntityDetailSectionKey', () => {
     expect(isEntityDetailSectionKey('usd-plazos-fijos')).toBe(true)
     expect(isEntityDetailSectionKey('nope')).toBe(false)
     expect(isEntityDetailSectionKey(['cuentas'])).toBe(false)
+  })
+})
+
+describe('getLegacyAccountHistoryRedirect', () => {
+  it('sends every account history page to its entity', () => {
+    for (const slug of ACCOUNT_HISTORY_PROVIDER_SLUGS) {
+      expect(getLegacyAccountHistoryRedirect(slug)).toMatch(
+        new RegExp(`^/entidades/[a-z0-9-]+\\?seccion=cuentas&cuenta=${slug}$`),
+      )
+    }
+    expect(getLegacyAccountHistoryRedirect('bna')).toBe(
+      '/entidades/banco-nacion?seccion=cuentas&cuenta=bna',
+    )
+    expect(getLegacyAccountHistoryRedirect('UALA-PLUS-2')).toBe(
+      '/entidades/uala?seccion=cuentas&cuenta=uala-plus-2',
+    )
+  })
+
+  it('falls back to the cuentas listing for unknown providers', () => {
+    expect(getLegacyAccountHistoryRedirect('desconocido')).toBe('/')
   })
 })

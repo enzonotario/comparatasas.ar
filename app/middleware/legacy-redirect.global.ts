@@ -1,3 +1,5 @@
+import { getLegacyAccountHistoryRedirect } from '~/lib/entity-links'
+
 function tabQueryFirst(tab: unknown): string | undefined {
   if (typeof tab === 'string') return tab
   if (Array.isArray(tab) && typeof tab[0] === 'string') return tab[0]
@@ -62,6 +64,15 @@ export default defineNuxtRouteMiddleware((to) => {
   // Legacy: PF UVA pago periódico vivía en ?tab=uvaPeriodico (producción)
   if (path === '/plazos-fijos' && tabQueryFirst(to.query.tab) === 'uvaPeriodico') {
     return redirectDroppingTab('/plazos-fijos/uva-pago-periodico', to.query)
+  }
+
+  // Historial por cuenta: ahora vive en la entidad, con la sección de cuentas abierta
+  const accountHistoryMatch = path.match(/^\/cuentas-billeteras\/([^/]+)$/)
+  if (accountHistoryMatch && accountHistoryMatch[1] !== 'graficos') {
+    return navigateTo(getLegacyAccountHistoryRedirect(accountHistoryMatch[1]!), {
+      redirectCode: 301,
+      replace: true,
+    })
   }
 
   // Redireccionar /cuentas-billeteras a / para evitar duplicados

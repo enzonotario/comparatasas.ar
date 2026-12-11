@@ -158,7 +158,7 @@ const fundsByRiskWithSimulation = computed(() => {
             mode="detailed"
             :show-simulation="isSimulating"
             :simulator-days="days"
-            :show-history-link="true"
+            entity-section="cuentas"
           />
         </div>
 
@@ -194,6 +194,7 @@ const fundsByRiskWithSimulation = computed(() => {
               key-prop="fondo"
               mode="detailed"
               :show-simulation="isSimulating"
+              entity-section="criptopesos"
             />
 
             <LinkCard
@@ -243,6 +244,7 @@ const fundsByRiskWithSimulation = computed(() => {
                   mode="detailed"
                   :show-simulation="isSimulating"
                   show-fund-detail-link
+                  entity-section="fondos"
                 />
               </div>
             </div>

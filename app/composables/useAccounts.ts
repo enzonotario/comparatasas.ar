@@ -28,6 +28,8 @@ export interface ApiAccount {
 
 export interface AccountItem {
   fondo: string
+  /** Upstream name (e.g. `UALA PLUS 1`), used to resolve the entity and history slug. */
+  entidad?: string
   tna: number
   tea: number
   tope: number | null
@@ -81,6 +83,7 @@ function buildFrascosAccountItem(frascosRaw: ApiAccount[]): AccountItem | null {
 
   return {
     fondo: 'Frascos Naranja X',
+    entidad: 'NARANJA X',
     tna: maxTna,
     tea: bestTier.tea,
     tope: normalizeTope(first.tope),
@@ -108,6 +111,7 @@ export function useAccounts() {
   function mapApiAccountToAccountItem(a: ApiAccount): AccountItem {
     return {
       fondo: getInstitutionShortName(a.fondo) || a.fondo,
+      entidad: a.fondo,
       tna: a.tna,
       tea: a.tea ?? 0,
       tope: normalizeTope(a.tope),
