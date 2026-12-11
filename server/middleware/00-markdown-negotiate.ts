@@ -15,7 +15,7 @@ function isStaticAsset(path: string) {
     path.startsWith('/_og') ||
     path === '/favicon.ico' ||
     path === '/sw.js' ||
-    path === '/manifest.json' ||
+    path === '/manifest.webmanifest' ||
     path === '/robots.txt' ||
     path === '/sitemap.xml' ||
     path === '/meta-imagen.png' ||

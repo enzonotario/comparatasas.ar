@@ -109,7 +109,6 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', href: '/icons/icon-192x192.png' },
-        { rel: 'manifest', href: '/manifest.json' },
         { rel: 'llms', href: '/llms.txt' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://api.argentinadatos.com' },
@@ -270,8 +269,65 @@ export default defineNuxtConfig({
     },
   },
 
+  // PWA instalable. Las tasas cambian durante el día: el SW nunca sirve HTML
+  // ni datos cacheados. Solo precachea assets estáticos con hash; navegaciones
+  // y API (api.argentinadatos.com, /api/*) van siempre a la red.
   pwa: {
-    selfDestroying: true,
+    registerType: 'autoUpdate',
+    // Cache-Control: max-age=0 para sw.js y el manifest (servidos por Nitro).
+    registerWebManifestInRouteRules: true,
+    manifest: {
+      name: 'Compara Tasas',
+      short_name: 'Compara Tasas',
+      description:
+        'Compara tasas de plazos fijos, fondos comunes de inversión, cuentas remuneradas y rendimientos crypto en Argentina.',
+      lang: 'es-AR',
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      background_color: '#ffffff',
+      theme_color: '#ffffff',
+      orientation: 'portrait',
+      // Los PNG actuales no respetan la safe zone de maskable: solo `any`.
+      icons: [72, 96, 128, 144, 152, 192, 384, 512].map((size) => ({
+        src: `/icons/icon-${size}x${size}.png`,
+        sizes: `${size}x${size}`,
+        type: 'image/png',
+        purpose: 'any',
+      })),
+    },
+    workbox: {
+      // Sin shell offline: el HTML es SSR con datos del momento.
+      navigateFallback: null,
+      globPatterns: ['_nuxt/**/*.{js,css,woff,woff2}', 'icons/*.png', 'favicon.ico'],
+      // El módulo agrega `**/_payload.json` y `_nuxt/builds/**/*.json` (datos
+      // prerenderizados / manifest de deploy): nunca deben quedar precacheados.
+      globIgnores: ['**/_payload.json', '_nuxt/builds/**', '**/*.html'],
+      // Reemplaza el transform del módulo, que re-agrega `_nuxt/builds/latest.json`.
+      manifestTransforms: [
+        async (entries) => ({
+          manifest: entries.filter((e) => !e.url.startsWith('_nuxt/builds/')),
+          warnings: [],
+        }),
+      ],
+      runtimeCaching: [
+        {
+          // Imágenes/logos del mismo origen. Las de terceros (API) no se tocan.
+          urlPattern: ({ request, sameOrigin }) => sameOrigin && request.destination === 'image',
+          handler: 'StaleWhileRevalidate',
+          options: {
+            cacheName: 'images',
+            expiration: { maxEntries: 200, maxAgeSeconds: 7 * 24 * 60 * 60 },
+          },
+        },
+      ],
+    },
+    client: {
+      installPrompt: false,
+    },
+    devOptions: {
+      enabled: false,
+    },
   },
 
   sitemap: {
