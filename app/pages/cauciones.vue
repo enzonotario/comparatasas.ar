@@ -9,6 +9,7 @@ import { useCaucionesBrokerSelection } from '~/composables/useCaucionesBrokerSel
 import { useComisionesCaucionesBrokers } from '~/composables/useComisionesCaucionesBrokers'
 import { type CaucionMoneda, type CaucionRow, useCauciones } from '~/composables/useCauciones'
 import { calcularTasaNetaCaucion } from '~/lib/finance/comision-caucion-broker'
+import { simularCaucion } from '~/lib/finance/caucion-simulacion'
 import {
   formatCompactNumber,
   formatCurrency,
@@ -105,6 +106,72 @@ const tableRows = computed<CaucionRowConNeta[]>(() =>
     ),
   })),
 )
+
+const MONTO_SIMULACION_DEFAULT: Record<CaucionMoneda, number> = { ars: 1_000_000, usd: 1_000 }
+const MONTO_SIMULACION_PRESETS: Record<CaucionMoneda, { label: string; value: number }[]> = {
+  ars: [
+    { label: '$100 mil', value: 100_000 },
+    { label: '$1 M', value: 1_000_000 },
+    { label: '$10 M', value: 10_000_000 },
+  ],
+  usd: [
+    { label: 'US$1 mil', value: 1_000 },
+    { label: 'US$10 mil', value: 10_000 },
+    { label: 'US$100 mil', value: 100_000 },
+  ],
+}
+
+const montoSimulacion = ref(MONTO_SIMULACION_DEFAULT[moneda.value])
+watch(moneda, (value) => {
+  montoSimulacion.value = MONTO_SIMULACION_DEFAULT[value]
+})
+
+interface CaucionSimulacionRow {
+  key: string
+  plazo: number
+  fechaVencimientoDate: string
+  tasaNeta: number
+  ganancia: number
+  montoFinal: number
+  gananciaPorDia: number
+}
+
+const simulacionRows = computed<CaucionSimulacionRow[]>(() => {
+  const monto = montoSimulacion.value ?? 0
+  return tableRows.value
+    .flatMap((row) => {
+      const sim = simularCaucion(monto, row.tasaNeta, row.plazo)
+      if (!sim || row.tasaNeta == null) return []
+      return [
+        {
+          key: `${row.plazo}-${row.fechaVencimientoDate}-${row.montoContado}`,
+          plazo: row.plazo,
+          fechaVencimientoDate: row.fechaVencimientoDate,
+          tasaNeta: row.tasaNeta,
+          ...sim,
+        },
+      ]
+    })
+    .sort((a, b) => a.plazo - b.plazo)
+})
+
+/** Plazo con mayor ganancia neta por día (para comparar plazos día a día). */
+const mejorSimulacionKey = computed(() => {
+  let best: CaucionSimulacionRow | null = null
+  for (const row of simulacionRows.value) {
+    if (!best || row.gananciaPorDia > best.gananciaPorDia) best = row
+  }
+  return best && best.gananciaPorDia > 0 ? best.key : null
+})
+
+function formatMontoConDecimales(value: number): string {
+  return new Intl.NumberFormat('es-AR', {
+    style: 'currency',
+    currency: currencyCode.value,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value)
+}
 
 function formatUpdatedAt(value: string | null): string {
   if (!value) return ogUpdatedAtDate()
@@ -383,6 +450,116 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
             <div class="py-12 text-center text-muted">No hay cauciones disponibles.</div>
           </template>
         </UTable>
+      </div>
+
+      <div
+        id="simulador"
+        class="border border-default rounded-lg p-4 bg-white dark:bg-neutral-900 space-y-4 scroll-mt-16"
+      >
+        <div class="space-y-1">
+          <h3 class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            ¿Cuánto ganás en cada plazo?
+          </h3>
+          <p class="text-xs text-muted">
+            Ingresá un monto y compará la ganancia neta y el monto final de cada plazo, con la tasa
+            neta<template v-if="brokerOptions.length"> del broker elegido</template>.
+          </p>
+        </div>
+
+        <UFormField :label="`Monto a colocar (${currencyCode})`" class="max-w-xs">
+          <div class="space-y-1.5">
+            <UInputNumber
+              v-model="montoSimulacion"
+              :min="1"
+              :step="1"
+              size="sm"
+              :format-options="{
+                style: 'currency',
+                currency: currencyCode,
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              }"
+              class="w-full"
+            />
+            <div class="flex flex-wrap gap-1">
+              <UButton
+                v-for="preset in MONTO_SIMULACION_PRESETS[moneda]"
+                :key="preset.value"
+                size="xs"
+                color="neutral"
+                :variant="montoSimulacion === preset.value ? 'solid' : 'outline'"
+                :label="preset.label"
+                @click="montoSimulacion = preset.value"
+              />
+            </div>
+          </div>
+        </UFormField>
+
+        <div v-if="simulacionRows.length" class="overflow-x-auto">
+          <table class="w-full text-sm tabular-nums">
+            <thead>
+              <tr class="border-b border-default text-xs text-muted">
+                <th class="py-2 pr-2 text-left font-medium">Plazo</th>
+                <th class="py-2 px-2 text-right font-medium">Ganancia neta</th>
+                <th class="py-2 pl-2 text-right font-medium">Monto final</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="row in simulacionRows"
+                :key="row.key"
+                class="border-b border-default last:border-b-0"
+                :class="
+                  row.key === mejorSimulacionKey ? 'bg-primary-50 dark:bg-primary-950/40' : ''
+                "
+              >
+                <td class="py-2 pr-2 align-top">
+                  <div class="flex flex-wrap items-center gap-1">
+                    <span class="font-bold text-neutral-900 dark:text-white whitespace-nowrap">
+                      {{ row.plazo }} {{ row.plazo === 1 ? 'día' : 'días' }}
+                    </span>
+                    <UBadge
+                      v-if="row.key === mejorSimulacionKey"
+                      size="xs"
+                      variant="soft"
+                      color="primary"
+                      label="Mejor por día"
+                    />
+                  </div>
+                  <div class="text-xs text-muted">
+                    TNA neta {{ formatPercentAuto(row.tasaNeta) }} · vence
+                    {{ formatDate(row.fechaVencimientoDate) }}
+                  </div>
+                </td>
+                <td class="py-2 px-2 text-right align-top">
+                  <div
+                    class="font-semibold"
+                    :class="
+                      row.ganancia >= 0
+                        ? 'text-green-800 dark:text-green-200'
+                        : 'text-red-800 dark:text-red-200'
+                    "
+                  >
+                    {{ formatMontoConDecimales(row.ganancia) }}
+                  </div>
+                  <div class="text-xs text-muted whitespace-nowrap">
+                    {{ formatMontoConDecimales(row.gananciaPorDia) }}/día
+                  </div>
+                </td>
+                <td class="py-2 pl-2 text-right align-top font-medium">
+                  {{ formatMontoConDecimales(row.montoFinal) }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p v-else class="text-xs text-muted">Ingresá un monto mayor a cero para simular.</p>
+
+        <p class="text-xs text-muted">
+          Interés simple sobre la TNA neta (base 365 días). «Por día» es la ganancia neta dividida
+          por los días del plazo, para comparar plazos distintos. No incluye membresías de plan ni
+          reinversiones; valores orientativos.
+        </p>
       </div>
 
       <div class="border border-default rounded-lg p-4 bg-white dark:bg-neutral-900">
