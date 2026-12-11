@@ -34,7 +34,8 @@ describe('mapCuentas', () => {
         product: 'Ualá Plus 1',
         metric: 'TNA 20%',
         value: 0.2,
-        to: '/cuentas-billeteras/uala-plus-1',
+        to: '/cuentas-billeteras',
+        historySlug: 'uala-plus-1',
       },
       {
         entitySlug: 'naranja-x',
@@ -43,7 +44,8 @@ describe('mapCuentas', () => {
         product: 'Naranja X',
         metric: 'TNA 32,5%',
         value: 0.325,
-        to: '/cuentas-billeteras/naranja-x',
+        to: '/cuentas-billeteras',
+        historySlug: 'naranja-x',
       },
     ])
     expect(unmatched).toEqual(['CUENTA DESCONOCIDA'])
@@ -243,20 +245,22 @@ describe('buildEntityDetailSections', () => {
     )
 
     expect(
-      buildEntityDetailSections(products).map(({ to, label, products: items }) => ({
+      buildEntityDetailSections(products).map(({ key, to, label, products: items }) => ({
+        key,
         to,
         label,
         count: items.length,
       })),
     ).toEqual([
-      { to: '/plazos-fijos', label: 'Plazos fijos', count: 1 },
+      { key: 'plazos-fijos', to: '/plazos-fijos', label: 'Plazos fijos', count: 1 },
       {
+        key: 'plazos-fijos-uva-precancelable',
         to: '/plazos-fijos/uva-precancelable',
         label: 'Plazo fijo UVA precancelable',
         count: 1,
       },
-      { to: '/fondos', label: 'Fondos comunes de inversión', count: 1 },
-      { to: '/usd/plazos-fijos', label: 'Plazos fijos en USD', count: 1 },
+      { key: 'fondos', to: '/fondos', label: 'Fondos comunes de inversión', count: 1 },
+      { key: 'usd-plazos-fijos', to: '/usd/plazos-fijos', label: 'Plazos fijos en USD', count: 1 },
     ])
   })
 })

@@ -175,24 +175,41 @@ export type EntityCategoryKey = (typeof ENTITY_CATEGORIES)[number]['key']
  * history) collapse into that section.
  */
 export const ENTITY_DETAIL_SECTIONS = [
-  { to: '/cuentas-billeteras', label: 'Cuentas remuneradas' },
-  { to: '/plazos-fijos', label: 'Plazos fijos' },
-  { to: '/plazos-fijos/uva-precancelable', label: 'Plazo fijo UVA precancelable' },
-  { to: '/plazos-fijos/uva-pago-periodico', label: 'Plazo fijo UVA pago periódico' },
-  { to: '/fondos', label: 'Fondos comunes de inversión' },
-  { to: '/usd', label: 'Cuentas y fondos en USD' },
-  { to: '/usd/plazos-fijos', label: 'Plazos fijos en USD' },
-  { to: '/criptopesos', label: 'Criptopesos' },
-  { to: '/criptomonedas', label: 'Criptomonedas' },
-  { to: '/comisiones-cobro', label: 'Comisiones de cobro' },
-  { to: '/comisiones-brokers', label: 'Comisiones de brokers' },
-  { to: '/fal', label: 'Fondo de Asistencia Laboral' },
-  { to: '/creditos-hipotecarios-uva', label: 'Créditos hipotecarios UVA' },
-  { to: '/prestamos-personales', label: 'Préstamos personales' },
-  { to: '/remesas', label: 'Remesas' },
+  { key: 'cuentas', to: '/cuentas-billeteras', label: 'Cuentas remuneradas' },
+  { key: 'plazos-fijos', to: '/plazos-fijos', label: 'Plazos fijos' },
+  {
+    key: 'plazos-fijos-uva-precancelable',
+    to: '/plazos-fijos/uva-precancelable',
+    label: 'Plazo fijo UVA precancelable',
+  },
+  {
+    key: 'plazos-fijos-uva-pago-periodico',
+    to: '/plazos-fijos/uva-pago-periodico',
+    label: 'Plazo fijo UVA pago periódico',
+  },
+  { key: 'fondos', to: '/fondos', label: 'Fondos comunes de inversión' },
+  { key: 'usd', to: '/usd', label: 'Cuentas y fondos en USD' },
+  { key: 'usd-plazos-fijos', to: '/usd/plazos-fijos', label: 'Plazos fijos en USD' },
+  { key: 'criptopesos', to: '/criptopesos', label: 'Criptopesos' },
+  { key: 'criptomonedas', to: '/criptomonedas', label: 'Criptomonedas' },
+  { key: 'comisiones-cobro', to: '/comisiones-cobro', label: 'Comisiones de cobro' },
+  { key: 'comisiones-brokers', to: '/comisiones-brokers', label: 'Comisiones de brokers' },
+  { key: 'fal', to: '/fal', label: 'Fondo de Asistencia Laboral' },
+  {
+    key: 'creditos-hipotecarios-uva',
+    to: '/creditos-hipotecarios-uva',
+    label: 'Créditos hipotecarios UVA',
+  },
+  { key: 'prestamos-personales', to: '/prestamos-personales', label: 'Préstamos personales' },
+  { key: 'remesas', to: '/remesas', label: 'Remesas' },
 ] as const
 
+/** Value of the `seccion` query param of the entity detail page. */
+export type EntityDetailSectionKey = (typeof ENTITY_DETAIL_SECTIONS)[number]['key']
+
 export interface EntityDetailSection {
+  /** Section key (`seccion` query param); the path for unknown sections. */
+  key: string
   to: string
   label: string
   products: EntityProduct[]
@@ -210,6 +227,8 @@ export interface EntityProduct {
   value?: number
   /** Internal page for this product (category page or a more specific one). */
   to: string
+  /** Account history slug (`/fci/otros/:slug`), when the account has TNA/tope history. */
+  historySlug?: string
 }
 
 export interface EntityProductsResult {
@@ -367,9 +386,8 @@ export function mapCuentas(raw: unknown): EntityProductsResult {
         category: 'cuentas-remuneradas',
         product: getInstitutionShortName(row.fondo),
         ...rated('TNA', row.tna),
-        to: historySlugs.has(providerSlug)
-          ? `/cuentas-billeteras/${providerSlug}`
-          : '/cuentas-billeteras',
+        to: '/cuentas-billeteras',
+        ...(historySlugs.has(providerSlug) ? { historySlug: providerSlug } : {}),
       }
     },
   )
@@ -886,7 +904,7 @@ export function buildEntitiesFromSources(responses: Partial<Record<EntitySourceK
 
 /**
  * Longest matching detail section for a product link. Child pages
- * (`/fondos/foo`, `/cuentas-billeteras/uala`) collapse into their section.
+ * (`/fondos/foo`, `/comisiones-brokers/cauciones`) collapse into their section.
  */
 export function resolveEntityDetailSectionTo(productTo: string): string {
   let best: string | undefined
@@ -903,8 +921,8 @@ export function resolveEntityDetailSectionTo(productTo: string): string {
  * section order from ENTITY_DETAIL_SECTIONS.
  */
 export function buildEntityDetailSections(products: EntityProduct[]): EntityDetailSection[] {
-  const labelByTo = new Map<string, string>(
-    ENTITY_DETAIL_SECTIONS.map((section) => [section.to, section.label]),
+  const sectionByTo = new Map<string, (typeof ENTITY_DETAIL_SECTIONS)[number]>(
+    ENTITY_DETAIL_SECTIONS.map((section) => [section.to, section]),
   )
   const orderByTo = new Map<string, number>(
     ENTITY_DETAIL_SECTIONS.map((section, index) => [section.to, index]),
@@ -918,8 +936,9 @@ export function buildEntityDetailSections(products: EntityProduct[]): EntityDeta
 
   return [...groups.entries()]
     .map(([to, sectionProducts]) => ({
+      key: sectionByTo.get(to)?.key ?? to,
       to,
-      label: labelByTo.get(to) ?? sectionProducts[0]?.categoryLabel ?? to,
+      label: sectionByTo.get(to)?.label ?? sectionProducts[0]?.categoryLabel ?? to,
       products: sectionProducts,
     }))
     .sort(

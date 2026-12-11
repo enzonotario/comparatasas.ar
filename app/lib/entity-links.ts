@@ -1,0 +1,48 @@
+import { resolveEntitySlug } from './entities'
+import { ENTITY_DETAIL_SECTIONS, type EntityDetailSectionKey } from './entities-products'
+
+/** Query param of `/entidades/:slug` with the section to expand (`?seccion=cuentas`). */
+export const ENTITY_SECTION_QUERY = 'seccion'
+
+/** Query param with the account history slug to chart in the cuentas section. */
+export const ENTITY_ACCOUNT_QUERY = 'cuenta'
+
+const SECTION_KEYS = new Set<string>(ENTITY_DETAIL_SECTIONS.map((section) => section.key))
+
+export function isEntityDetailSectionKey(value: unknown): value is EntityDetailSectionKey {
+  return typeof value === 'string' && SECTION_KEYS.has(value)
+}
+
+type NameCandidates = string | null | undefined | Array<string | null | undefined>
+
+/** First candidate name (commercial name, legal name, API code…) that resolves to an entity. */
+export function resolveEntitySlugFromNames(names: NameCandidates): string | undefined {
+  const candidates = Array.isArray(names) ? names : [names]
+  for (const name of candidates) {
+    const slug = resolveEntitySlug(name)
+    if (slug) return slug
+  }
+  return undefined
+}
+
+/**
+ * Entity detail page for a provider shown in a product listing, with the
+ * listing's section expanded. Undefined when no name resolves to an entity, so
+ * callers can keep their previous link.
+ */
+export function getEntityDetailPath(
+  names: NameCandidates,
+  section?: EntityDetailSectionKey,
+  extraQuery: Record<string, string | null | undefined> = {},
+): string | undefined {
+  const slug = resolveEntitySlugFromNames(names)
+  if (!slug) return undefined
+
+  const params = new URLSearchParams()
+  if (section) params.set(ENTITY_SECTION_QUERY, section)
+  for (const [key, value] of Object.entries(extraQuery)) {
+    if (value) params.set(key, value)
+  }
+  const query = params.toString()
+  return query ? `/entidades/${slug}?${query}` : `/entidades/${slug}`
+}
