@@ -129,15 +129,12 @@ function getHistorySlug(item: any): string | undefined {
 }
 
 function getEntityUrl(item: any): string | null {
-  if (!props.entitySection) return null
-  const extraQuery =
-    props.entitySection === 'cuentas' ? { [ENTITY_ACCOUNT_QUERY]: getHistorySlug(item) } : {}
+  // Rows can override the list section (e.g. USD wallet yields → criptomonedas).
+  const section: EntityDetailSectionKey | undefined = item.entitySection ?? props.entitySection
+  if (!section) return null
+  const extraQuery = section === 'cuentas' ? { [ENTITY_ACCOUNT_QUERY]: getHistorySlug(item) } : {}
   return (
-    getEntityDetailPath(
-      [item.entidad, item.fondo, item.institution],
-      props.entitySection,
-      extraQuery,
-    ) ?? null
+    getEntityDetailPath([item.entidad, item.fondo, item.institution], section, extraQuery) ?? null
   )
 }
 

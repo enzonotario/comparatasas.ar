@@ -47,7 +47,9 @@ function firstQueryValue(value: unknown): string | undefined {
 // Without it every section stays open.
 const activeSectionKey = computed(() => {
   const value = firstQueryValue(route.query[ENTITY_SECTION_QUERY])
-  return isEntityDetailSectionKey(value) ? value : undefined
+  if (!isEntityDetailSectionKey(value)) return undefined
+  // Unknown for this entity (e.g. its source failed): keep every section open.
+  return detailSections.value.some((section) => section.key === value) ? value : undefined
 })
 const activeAccountSlug = computed(() => firstQueryValue(route.query[ENTITY_ACCOUNT_QUERY]))
 
