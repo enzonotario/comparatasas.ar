@@ -27,6 +27,7 @@ describe('resolveEntitySlug', () => {
 
   it('maps BCRA legal names to the bank', () => {
     expect(resolveEntitySlug('BANCO DE LA NACION ARGENTINA')).toBe('banco-nacion')
+    expect(resolveEntitySlug('BRUBANK S.A.U.')).toBe('brubank')
     expect(resolveEntitySlug('BANCO DE GALICIA Y BUENOS AIRES S.A.')).toBe('banco-galicia')
     expect(resolveEntitySlug('BANCO DE LA PROVINCIA DE CORDOBA S.A.')).toBe('bancor')
   })

@@ -192,7 +192,7 @@ export const ENTITIES: Entity[] = [
     slug: 'brubank',
     name: 'Brubank',
     type: 'banco',
-    aliases: ['BRUBANK CUENTA MAX', 'BRUBANK CUENTA MAX SELECCIONADA'],
+    aliases: ['BRUBANK S.A.U.', 'BRUBANK CUENTA MAX', 'BRUBANK CUENTA MAX SELECCIONADA'],
   },
   {
     slug: 'supervielle',
