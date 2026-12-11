@@ -243,6 +243,12 @@ export const institutions: Array<{
     url: 'https://nexo.go.link/5luH7',
   },
   {
+    names: ['YouHodler', 'YOUHODLER', 'youhodler'],
+    logo: 'https://www.youhodler.com/apple-touch-icon.png',
+    shortName: 'YouHodler',
+    url: 'https://www.youhodler.com/?ref=comparatasas',
+  },
+  {
     names: ['Fiwind', 'FIWIND', 'fiwind'],
     logo: 'https://api.argentinadatos.com/static/logos/fiwind.png',
     shortName: 'Fiwind',

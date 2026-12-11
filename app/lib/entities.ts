@@ -270,6 +270,7 @@ export const ENTITIES: Entity[] = [
   },
   { slug: 'ripio', name: 'Ripio', type: 'billetera', aliases: [] },
   { slug: 'nexo', name: 'Nexo', type: 'billetera', aliases: [] },
+  { slug: 'youhodler', name: 'YouHodler', type: 'billetera', aliases: [] },
   { slug: 'satoshitango', name: 'SatoshiTango', type: 'billetera', aliases: [] },
   { slug: 'lucamoney', name: 'LucaMoney', type: 'billetera', aliases: ['Luca Money'] },
   { slug: 'decrypto', name: 'Decrypto', type: 'billetera', aliases: [] },

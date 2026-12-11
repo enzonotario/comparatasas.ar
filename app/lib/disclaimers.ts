@@ -62,6 +62,9 @@ export const disclaimerMappings: DisclaimerMapping = {
     {
       text: 'Los rendimientos crypto representan el APY (Annual Percentage Yield) ofrecido por cada plataforma. Estos rendimientos pueden variar y no garantizamos que estos sean los últimos rendimientos vigentes.',
     },
+    {
+      text: 'YouHodler: mostramos la tasa del nivel Basic (depósito mínimo equivalente a USD 100; los intereses se pagan cada 7 días). Los niveles superiores pagan más.',
+    },
   ],
   criptopesos: [
     {
