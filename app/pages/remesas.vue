@@ -6,6 +6,11 @@ import { useMediaQuery } from '@vueuse/core'
 import { useRouteQuery } from '@vueuse/router'
 import type { ComparaDolarAsset } from '~/composables/useComparaDolarQuotes'
 import { getInstitutionLogo, getInstitutionUrl } from '~/lib/mappings/institutions'
+import {
+  getEntityDetailPath,
+  getProviderLinkProps,
+  type ProviderLinkProps,
+} from '~/lib/entity-links'
 import { ogUpdatedAtDate } from '~/utils/og-data'
 import type {
   RemesaDetalles,
@@ -21,6 +26,7 @@ definePageMeta({
     'Compará plataformas para cobrar remesas y pagos del exterior: cuenta propia, moneda, inversiones, tarjeta y costos.',
 })
 
+const NuxtLink = resolveComponent('NuxtLink')
 const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
 const UIcon = resolveComponent('UIcon')
@@ -82,6 +88,10 @@ interface RemesaRow extends RemesaOption {
   initials: string
   logo?: string
   providerUrl?: string
+  /** Entity page (remesas section) or, without entity, the provider site. */
+  providerLink?: ProviderLinkProps
+  /** True when `providerLink` goes to the entity page. */
+  hasEntityPage: boolean
   averageRating: number
   averageRatingLabel: string
   costoRecibirPagosSort: number
@@ -207,7 +217,7 @@ function getRemesaComparaDolarMapping(compania: string): RemesaComparaDolarMappi
 }
 
 function handleProviderClick(row: RemesaRow) {
-  if (!row.providerUrl) return
+  if (row.hasEntityPage || !row.providerUrl) return
 
   trackProviderClick({
     providerName: row.displayName,
@@ -481,12 +491,17 @@ const rows = computed<RemesaRow[]>(() => {
         : undefined
       const fxSpread = quote ? ((quote.ask - quote.bid) / quote.bid) * 100 : null
 
+      const providerUrl = getInstitutionUrl(item.compania, 'remesas')
+      const entityPath = getEntityDetailPath([item.compania, displayName], 'remesas')
+
       return {
         ...item,
         displayName,
         initials: getInitials(displayName),
         logo: getInstitutionLogo(item.compania) || getInstitutionLogo(displayName),
-        providerUrl: getInstitutionUrl(item.compania, 'remesas'),
+        providerUrl,
+        providerLink: getProviderLinkProps(entityPath, providerUrl),
+        hasEntityPage: Boolean(entityPath),
         averageRating,
         averageRatingLabel: ratingCount > 0 ? `${formatRating(averageRating)}★` : '—',
         costoRecibirPagosSort: getSortableNumericValue(item.costoRecibirPagos),
@@ -780,7 +795,7 @@ function renderProviderCell(row: RemesaRow) {
     h(
       'p',
       {
-        class: row.providerUrl
+        class: row.providerLink
           ? 'font-medium text-primary-600 group-hover:underline dark:text-primary-400'
           : 'font-medium text-neutral-900 dark:text-white',
       },
@@ -791,18 +806,16 @@ function renderProviderCell(row: RemesaRow) {
     ]),
   ])
 
-  if (row.providerUrl) {
+  if (row.providerLink) {
     return h(
-      'a',
+      NuxtLink,
       {
-        href: row.providerUrl,
-        target: '_blank',
-        rel: 'noopener noreferrer',
+        ...row.providerLink,
         class:
           'group -m-1 flex items-center gap-3 rounded-lg p-1 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50',
         onClick: () => handleProviderClick(row),
       },
-      [avatar, content],
+      () => [avatar, content],
     )
   }
 
@@ -1116,11 +1129,9 @@ const columns: TableColumn<RemesaRow>[] = [
               class="rounded-lg border border-neutral-200 dark:border-neutral-800 px-3 py-3"
             >
               <div class="flex items-center gap-3 mb-3">
-                <a
-                  v-if="row.providerUrl"
-                  :href="row.providerUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <NuxtLink
+                  v-if="row.providerLink"
+                  v-bind="row.providerLink"
                   class="group flex min-w-0 flex-1 items-center gap-3 rounded-lg -m-1 p-1 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50"
                   @click="handleProviderClick(row)"
                 >
@@ -1147,7 +1158,7 @@ const columns: TableColumn<RemesaRow>[] = [
                       {{ row.monedaLabel }}
                     </p>
                   </div>
-                </a>
+                </NuxtLink>
                 <template v-else>
                   <img
                     v-if="row.logo"
