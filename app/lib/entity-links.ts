@@ -61,6 +61,22 @@ export function getLegacyAccountHistoryRedirect(providerSlug: string): string {
   return getEntityDetailPath(slug, 'cuentas', { [ENTITY_ACCOUNT_QUERY]: account }) ?? '/'
 }
 
+/**
+ * Nitro route rules with a real 301 for every old account history page, so the
+ * redirect happens at the edge/server instead of rendering the page.
+ */
+export function getLegacyAccountHistoryRouteRules(): Record<
+  string,
+  { redirect: { to: string; statusCode: 301 } }
+> {
+  return Object.fromEntries(
+    ACCOUNT_HISTORY_PROVIDER_SLUGS.map((slug) => [
+      `/cuentas-billeteras/${slug}`,
+      { redirect: { to: getLegacyAccountHistoryRedirect(slug), statusCode: 301 } },
+    ]),
+  )
+}
+
 export type ProviderLinkProps =
   { to: string } | { to: string; external: true; target: '_blank'; rel: 'noopener noreferrer' }
 

@@ -7,6 +7,7 @@ import {
 } from './app/lib/agent-routes'
 import { readCategoryIconVersions } from './app/lib/category-icons'
 import { CATEGORY_ICON_MAX_AGE } from './app/lib/category-icon-url'
+import { getLegacyAccountHistoryRouteRules } from './app/lib/entity-links'
 import { getPrerenderRoutes } from './app/lib/prerender-routes'
 import { jsonLdScript, siteOrganization } from './app/lib/json-ld'
 
@@ -148,6 +149,8 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    // Old per-account history pages now live in /entidades/:slug (real 301).
+    ...getLegacyAccountHistoryRouteRules(),
     ...Object.fromEntries(
       AGENT_NEGOTIATED_ROUTES.map((route) => [route, { prerender: false }]),
     ),
