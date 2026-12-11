@@ -4,6 +4,11 @@ import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
 import { useRouteQuery } from '@vueuse/router'
 import { getInstitutionLogo, getInstitutionUrl } from '~/lib/mappings/institutions'
+import {
+  getEntityDetailPath,
+  getProviderLinkProps,
+  type ProviderLinkProps,
+} from '~/lib/entity-links'
 import { withOutboundUtm } from '~/lib/outbound-url'
 import { ogUpdatedAtDate } from '~/utils/og-data'
 import {
@@ -26,6 +31,7 @@ definePageMeta({
     'Compará comisión, vehículo y horizonte de las alternativas FAL publicadas por cada entidad.',
 })
 
+const NuxtLink = resolveComponent('NuxtLink')
 const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
 
@@ -46,6 +52,10 @@ interface FalRow extends AlternativaFal {
   initials: string
   logo?: string
   providerUrl?: string
+  /** Entity page (FAL section) or, without entity, the provider site. */
+  providerLink?: ProviderLinkProps
+  /** True when `providerLink` goes to the entity page. */
+  hasEntityPage: boolean
   comisionLabel: string
   comisionSort: number
   horizonteLabel: string
@@ -105,6 +115,7 @@ function filaVisible(grupo: ReturnType<typeof agruparOfertasFal<AlternativaFal>>
     (grupo.enlace ? withOutboundUtm(grupo.enlace, 'fal') : undefined) ||
     getInstitutionUrl(displayName, 'fal') ||
     getInstitutionUrl(grupo.entidad, 'fal')
+  const entityPath = getEntityDetailPath([displayName, grupo.entidad], 'fal')
   const varios = grupo.ofertas.length > 1
   const aclaraciones = varios ? aclaracionesDeTramos(grupo.ofertas) : null
 
@@ -116,6 +127,8 @@ function filaVisible(grupo: ReturnType<typeof agruparOfertasFal<AlternativaFal>>
     initials: getInitials(displayName),
     logo: getInstitutionLogo(displayName) || getInstitutionLogo(grupo.entidad),
     providerUrl,
+    providerLink: getProviderLinkProps(entityPath, providerUrl),
+    hasEntityPage: Boolean(entityPath),
     comisionLabel: resumenTasasFal(grupo.ofertas),
     comisionSort: Math.min(...grupo.ofertas.map(claveComision)),
     horizonteLabel: labelConocido(horizonteLabels, grupo.horizonte),
@@ -255,7 +268,7 @@ function renderProviderCell(row: FalRow) {
       h(
         'p',
         {
-          class: row.providerUrl
+          class: row.providerLink
             ? 'break-words font-medium text-primary-600 group-hover:underline dark:text-primary-400'
             : 'break-words font-medium text-neutral-900 dark:text-white',
         },
@@ -267,25 +280,26 @@ function renderProviderCell(row: FalRow) {
     ].filter(Boolean),
   )
 
-  if (!row.providerUrl) {
+  if (!row.providerLink) {
     return h('div', { class: 'flex min-w-0 items-center gap-3' }, [avatar, content])
   }
 
   return h(
-    'a',
+    NuxtLink,
     {
-      href: row.providerUrl,
-      target: '_blank',
-      rel: 'noopener noreferrer',
+      ...row.providerLink,
       class: 'group flex min-w-0 items-center gap-3',
-      onClick: () =>
+      onClick: () => {
+        // Only outbound clicks are tracked; entity pages are internal navigation.
+        if (row.hasEntityPage || !row.providerUrl) return
         trackProviderClick({
           section: 'fal',
           provider: row.entidad,
-          url: row.providerUrl!,
-        }),
+          url: row.providerUrl,
+        })
+      },
     },
-    [avatar, content],
+    () => [avatar, content],
   )
 }
 
