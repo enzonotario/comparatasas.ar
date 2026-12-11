@@ -55,12 +55,12 @@ describe('calcFundTna', () => {
 
 describe('top3Accounts', () => {
   const data = [
-    { fondo: 'FIWIND', tna: 90 },
-    { fondo: 'NARANJA X', tna: 85 },
-    { fondo: 'UALA', tna: 80 },
-    { fondo: 'CARREFOUR BANCO', tna: 75 },
-    { fondo: 'BELO', tna: 95 },
-    { fondo: 'OTRO', tna: 99 },
+    { fondo: 'FIWIND', tna: 0.9 },
+    { fondo: 'NARANJA X', tna: 0.85 },
+    { fondo: 'UALA', tna: 0.8 },
+    { fondo: 'CARREFOUR BANCO', tna: 0.75 },
+    { fondo: 'BELO', tna: 0.95 },
+    { fondo: 'OTRO', tna: 0.99 },
   ]
 
   it('returns top 3 by TNA descending', () => {
@@ -87,7 +87,7 @@ describe('top3Accounts', () => {
   })
 
   it('returns fewer than 3 if not enough data', () => {
-    const result = top3Accounts([{ fondo: 'FIWIND', tna: 90 }])
+    const result = top3Accounts([{ fondo: 'FIWIND', tna: 0.9 }])
     expect(result).toHaveLength(1)
   })
 })

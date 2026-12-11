@@ -13,7 +13,7 @@ function isBlacklisted(name: string): boolean {
 }
 
 export function formatTna(pct: number): string {
-  return `${pct}% TNA`
+  return `${pct.toFixed(1)}% TNA`
 }
 
 export function formatApy(pct: number): string {
@@ -85,7 +85,7 @@ export function top3Funds(funds: ProcessedFundForOg[]): OgTopItem[] {
     .slice(0, 3)
     .map((f) => ({
       name: f.displayName ?? f.fondo,
-      rate: formatTna((f.tna * 100).toFixed(2)),
+      rate: formatTna(f.tna * 100),
     }))
 }
 
