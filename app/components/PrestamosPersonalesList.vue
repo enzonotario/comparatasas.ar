@@ -11,6 +11,7 @@ import {
   getInstitutionUrl,
 } from '~/lib/mappings/institutions'
 import { withOutboundUtm } from '~/lib/outbound-url'
+import { getEntityDetailPath, getProviderLinkProps } from '~/lib/entity-links'
 
 const props = withDefaults(
   defineProps<{
@@ -26,6 +27,8 @@ const props = withDefaults(
     selectedKey: null,
   },
 )
+
+const NuxtLink = resolveComponent('NuxtLink')
 
 const emit = defineEmits<{
   select: [item: PrestamoPersonal | PrestamoPersonalSimulado]
@@ -52,11 +55,19 @@ const items = computed(() => {
     const url = prestamo.enlace || mappedUrl || '#'
     const key = prestamoPersonalOfertaKey(prestamo)
 
+    const entityPath = getEntityDetailPath(
+      [prestamo.nombreComercial, prestamo.entidad],
+      'prestamos-personales',
+    )
+
+    const outboundUrl = withOutboundUtm(url, 'prestamos-personales')
+
     return {
       ...prestamo,
       logo,
       institution,
-      url: withOutboundUtm(url, 'prestamos-personales'),
+      url: outboundUrl,
+      linkProps: getProviderLinkProps(entityPath, outboundUrl),
       key,
     }
   })
@@ -70,13 +81,10 @@ function onSelect(item: (typeof items.value)[number]) {
 <template>
   <div class="flex flex-col gap-3">
     <component
-      :is="selectable ? 'button' : 'a'"
+      :is="selectable ? 'button' : item.linkProps ? NuxtLink : 'div'"
       v-for="(item, index) in items"
       :key="`${item.key}-${index}`"
-      :type="selectable ? 'button' : undefined"
-      :href="!selectable && item.url !== '#' ? item.url : undefined"
-      :target="!selectable && item.url !== '#' ? '_blank' : undefined"
-      :rel="!selectable && item.url !== '#' ? 'noopener noreferrer' : undefined"
+      v-bind="selectable ? { type: 'button' } : item.linkProps"
       class="block w-full text-left appearance-none border-0 bg-transparent p-0 rounded-xl"
       :class="
         showSimulation && hasSimulation(item) && item.simulation.exceedsIncomeCap
