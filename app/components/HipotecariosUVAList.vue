@@ -5,10 +5,13 @@ import {
   getInstitutionShortName,
   getInstitutionUrl,
 } from '../lib/mappings/institutions'
+import { getEntityDetailPath, getProviderLinkProps } from '../lib/entity-links'
 
 const props = defineProps<{
   hipotecarios: HipotecarioUVA[]
 }>()
+
+const NuxtLink = resolveComponent('NuxtLink')
 
 const items = computed(() => {
   return props.hipotecarios.map((hipotecario) => {
@@ -20,11 +23,17 @@ const items = computed(() => {
       getInstitutionUrl(hipotecario.nombreComercial, 'creditos-hipotecarios-uva') ||
       '#'
 
+    const entityPath = getEntityDetailPath(
+      [hipotecario.nombreComercial, hipotecario.entidad],
+      'creditos-hipotecarios-uva',
+    )
+
     return {
       ...hipotecario,
       logo,
       institution,
       url,
+      linkProps: getProviderLinkProps(entityPath, url),
       tna: hipotecario.tna,
     }
   })
@@ -41,12 +50,11 @@ const items = computed(() => {
       url="https://x.com/SalinasAndres"
       medium="creditos-hipotecarios-uva"
     />
-    <a
+    <component
+      :is="item.linkProps ? NuxtLink : 'div'"
       v-for="(item, index) in items"
       :key="`${item.nombreComercial}-${index}`"
-      :href="item.url !== '#' ? item.url : undefined"
-      :target="item.url !== '#' ? '_blank' : undefined"
-      :rel="item.url !== '#' ? 'noopener noreferrer' : undefined"
+      v-bind="item.linkProps"
     >
       <UCard :ui="{ body: '!py-3', root: 'hover:ring-indigo-500 dark:hover:ring-indigo-400' }">
         <div class="space-y-2">
@@ -106,6 +114,6 @@ const items = computed(() => {
           </div>
         </div>
       </UCard>
-    </a>
+    </component>
   </div>
 </template>
