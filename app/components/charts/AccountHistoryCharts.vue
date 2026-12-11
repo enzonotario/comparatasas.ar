@@ -151,7 +151,7 @@ const hasTope = computed(() =>
 
     <FundsLoading v-if="loading" />
 
-    <template v-else-if="history && history.length > 0">
+    <template v-else-if="history && history.length > 1">
       <UCard>
         <template #header>
           <div class="flex items-center gap-2">
@@ -190,7 +190,13 @@ const hasTope = computed(() =>
     </template>
 
     <div v-else-if="!loading" class="py-6 text-center">
-      <p class="text-neutral-500">No hay datos históricos disponibles para este proveedor.</p>
+      <p class="text-neutral-500">
+        {{
+          history?.length === 1
+            ? 'Todavía no hay suficiente historial para graficar la evolución.'
+            : 'No hay datos históricos disponibles para este proveedor.'
+        }}
+      </p>
     </div>
   </div>
 </template>
