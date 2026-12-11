@@ -82,6 +82,7 @@ defineOgImage('ComparaTasas.takumi', {
         key-prop="fondo"
         mode="detailed"
         :show-simulation="isSimulating"
+        entity-section="criptopesos"
       />
     </div>
 
