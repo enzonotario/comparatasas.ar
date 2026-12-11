@@ -244,7 +244,7 @@ export const institutions: Array<{
   },
   {
     names: ['YouHodler', 'YOUHODLER', 'youhodler'],
-    logo: 'https://www.youhodler.com/apple-touch-icon.png',
+    logo: 'https://api.argentinadatos.com/static/logos/youhodler.png',
     shortName: 'YouHodler',
     url: 'https://www.youhodler.com/?ref=comparatasas',
   },
