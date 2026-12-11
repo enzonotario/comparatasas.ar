@@ -220,7 +220,7 @@ useHead({
                 <span>{{ product.product }}</span>
                 <span class="flex shrink-0 items-center gap-0.5 text-xs text-muted">
                   <UIcon name="i-lucide-line-chart" class="size-3.5" />
-                  {{ isHistoryOpen(product) ? 'Ocultar historial' : 'Ver historial' }}
+                  {{ isHistoryOpen(product) ? 'Ocultar detalle' : 'Ver detalle' }}
                 </span>
               </button>
               <span v-else class="min-w-0 text-sm">{{ product.product }}</span>
