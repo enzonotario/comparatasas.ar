@@ -103,6 +103,7 @@ const plazosFijosChartItems = computed(() => chartItemsForDays(days.value))
         :show-simulation="isSimulating"
         :simulator-days="days"
         :amount="amount"
+        entity-section="plazos-fijos"
       />
 
       <div v-if="!loading && !plazosFijosTableRows.length" class="text-center py-8">

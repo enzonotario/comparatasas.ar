@@ -3,6 +3,8 @@ import { UAvatar, UBadge, UButton } from '#components'
 import type { TableColumn } from '@nuxt/ui'
 import { resolvePlazoFijoRateAtDays } from '~/composables/usePlazosFijos'
 import { useAnalytics } from '~/composables/useAnalytics'
+import type { EntityDetailSectionKey } from '~/lib/entities-products'
+import { getEntityDetailPath } from '~/lib/entity-links'
 import { getPlazoColumnSortId, type PlazoFijoPlazoColumn } from '~/lib/plazo-fijo-rates'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import type { PlazoFijoTableRow } from '~/types/investments'
@@ -25,6 +27,8 @@ const props = defineProps<{
   showSimulation?: boolean
   simulatorDays?: number
   amount?: number
+  /** Entity detail section opened from the institution link (`/entidades/:slug?seccion=`). */
+  entitySection?: EntityDetailSectionKey
 }>()
 
 const isDesktop = useClientMediaQuery('(min-width: 768px)')
@@ -296,8 +300,19 @@ const tableColumns = computed<TableColumn<any>[]>(() => {
   return [institutionColumn, ...plazoColumns, ...simulationColumns]
 })
 
+/** Entity page of the row; `rowKey` holds the upstream entity name. */
+function getEntityPath(row: PlazoFijoTableRow): string | undefined {
+  if (!props.entitySection) return undefined
+  return getEntityDetailPath([row.rowKey, row.institution], props.entitySection)
+}
+
+/** Internal entity page first; the provider site only when the entity is unknown. */
+function getProviderLink(row: PlazoFijoTableRow): string | undefined {
+  return getEntityPath(row) ?? (row.url && row.url !== '#' ? row.url : undefined)
+}
+
 function handleProviderClick(row: PlazoFijoTableRow) {
-  if (!row.url || row.url === '#') return
+  if (getEntityPath(row) || !row.url || row.url === '#') return
   trackProviderClick({
     providerName: row.institution,
     providerUrl: row.url,
@@ -321,10 +336,10 @@ function handleProviderClick(row: PlazoFijoTableRow) {
         >
           <template #institution-cell="{ row }">
             <NuxtLink
-              v-if="row.original.url && row.original.url !== '#'"
-              :to="row.original.url"
-              external
-              target="_blank"
+              v-if="getProviderLink(row.original)"
+              :to="getProviderLink(row.original)"
+              :external="!getEntityPath(row.original)"
+              :target="getEntityPath(row.original) ? undefined : '_blank'"
               class="flex items-center gap-3 min-w-[12rem] hover:underline text-neutral-900 dark:text-white"
               :class="row.original.simulationDisabled ? 'opacity-50' : ''"
               @click="handleProviderClick(row.original)"
@@ -395,10 +410,10 @@ function handleProviderClick(row: PlazoFijoTableRow) {
           <div class="min-w-0 flex-1 space-y-3">
             <div class="min-w-0">
               <NuxtLink
-                v-if="row.url && row.url !== '#'"
-                :to="row.url"
-                external
-                target="_blank"
+                v-if="getProviderLink(row)"
+                :to="getProviderLink(row)"
+                :external="!getEntityPath(row)"
+                :target="getEntityPath(row) ? undefined : '_blank'"
                 class="font-medium text-neutral-900 dark:text-white hover:underline"
                 @click="handleProviderClick(row)"
               >
