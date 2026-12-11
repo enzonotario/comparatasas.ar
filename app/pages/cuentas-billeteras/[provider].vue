@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import AccountHistoryTNAChart from '~/components/charts/AccountHistoryTNAChart.vue'
-import AccountHistoryTopeChart from '~/components/charts/AccountHistoryTopeChart.vue'
+import AccountHistoryCharts from '~/components/charts/AccountHistoryCharts.vue'
 import type { AccountItem } from '~/composables/useAccounts'
 import { useAccountHistory } from '~/composables/useAccountHistory'
-import { useAccountHistoryChartZoomSync } from '~/composables/useAccountHistoryChartZoomSync'
 import { useAccounts } from '~/composables/useAccounts'
 import { useAnalytics } from '~/composables/useAnalytics'
 import {
@@ -71,7 +69,7 @@ const entity = computed(() => {
   return slug ? getEntityBySlug(slug) : undefined
 })
 
-const { data: history, loading, error } = useAccountHistory(providerSlug)
+const { data: history } = useAccountHistory(providerSlug)
 const { accounts, specialAccounts } = useAccounts()
 
 const currentAccount = computed<AccountItem | null>(() => {
@@ -131,8 +129,6 @@ function formatCompactCurrency(value: number): string {
     notation: 'compact',
   }).format(value)
 }
-
-const { zoomWindow, setZoomWindow } = useAccountHistoryChartZoomSync(history)
 
 function handleProviderClick() {
   if (providerUrl.value) {
@@ -264,51 +260,9 @@ useSeoMeta({
       </UCard>
     </div>
 
-    <UAlert v-if="error" color="red" variant="soft" title="Error cargando historial" />
-
-    <FundsLoading v-if="loading" />
-
-    <div v-else-if="history && history.length > 0" class="space-y-6">
+    <div class="space-y-6">
       <h2 class="font-semibold text-2xl text-neutral-900 dark:text-white">Historial</h2>
-      <UCard>
-        <template #header>
-          <div class="flex items-center gap-2">
-            <UIcon
-              name="i-lucide-line-chart"
-              class="size-5 text-primary-600 dark:text-primary-400"
-            />
-            <h3 class="font-semibold text-lg">Evolución de TNA</h3>
-          </div>
-        </template>
-        <AccountHistoryTNAChart
-          :history="history"
-          :provider-name="displayName"
-          :zoom-window="zoomWindow"
-          @update:zoom-window="setZoomWindow"
-        />
-      </UCard>
-
-      <UCard v-if="history.some((item) => item.tope !== null && item.tope !== undefined)">
-        <template #header>
-          <div class="flex items-center gap-2">
-            <UIcon
-              name="i-lucide-trending-up"
-              class="size-5 text-primary-600 dark:text-primary-400"
-            />
-            <h3 class="font-semibold text-lg">Evolución de Tope</h3>
-          </div>
-        </template>
-        <AccountHistoryTopeChart
-          :history="history"
-          :provider-name="displayName"
-          :zoom-window="zoomWindow"
-          @update:zoom-window="setZoomWindow"
-        />
-      </UCard>
-    </div>
-
-    <div v-else-if="!loading" class="text-center py-12">
-      <p class="text-neutral-500">No hay datos históricos disponibles para este proveedor.</p>
+      <AccountHistoryCharts :provider-slug="providerSlug" :provider-name="displayName" />
     </div>
 
     <UCard v-if="entity">
