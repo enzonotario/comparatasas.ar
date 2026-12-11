@@ -26,6 +26,11 @@ import {
   getInstitutionShortName,
   getInstitutionUrl,
 } from '~/lib/mappings/institutions'
+import {
+  getEntityDetailPath,
+  getProviderLinkProps,
+  type ProviderLinkProps,
+} from '~/lib/entity-links'
 import { withOutboundUtm } from '~/lib/outbound-url'
 import { headerLabelWithTooltip, withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { ogUpdatedAtDate } from '~/utils/og-data'
@@ -34,6 +39,7 @@ const props = defineProps<{
   producto: string
 }>()
 
+const NuxtLink = resolveComponent('NuxtLink')
 const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
 
@@ -53,6 +59,10 @@ interface ComisionRow extends ComisionBrokerApi {
   initials: string
   logo?: string
   providerUrl?: string
+  /** Entity page (comisiones de brokers) or, without entity, the broker site. */
+  providerLink?: ProviderLinkProps
+  /** True when `providerLink` goes to the entity page. */
+  hasEntityPage: boolean
   tasaPublicada: string
   tasaAnualLabel: string
   tasaSort: number
@@ -227,12 +237,19 @@ const rows = computed<ComisionRow[]>(() => {
       'comisiones-brokers',
     )
 
+    const entityPath = getEntityDetailPath(
+      [item.nombreComercial, item.entidad],
+      'comisiones-brokers',
+    )
+
     return {
       ...item,
       displayName,
       initials: getInitials(displayName),
       logo,
       providerUrl: providerUrl !== '#' ? providerUrl : undefined,
+      providerLink: getProviderLinkProps(entityPath, providerUrl),
+      hasEntityPage: Boolean(entityPath),
       enlace: item.enlace ? withOutboundUtm(item.enlace, 'comisiones-brokers') : item.enlace,
       tasaPublicada: formatTasaPublicada(item),
       tasaAnualLabel: formatTasaAnualComparable(item),
@@ -355,6 +372,16 @@ function sortableHeader(label: string, fullLabel?: string) {
   }
 }
 
+/** Only outbound clicks are tracked; entity pages are internal navigation. */
+function handleProviderClick(row: ComisionRow) {
+  if (row.hasEntityPage || !row.providerUrl) return
+  trackProviderClick({
+    section: 'comisiones-brokers',
+    provider: row.entidad,
+    url: row.providerUrl,
+  })
+}
+
 function renderBrokerCell(row: ComisionRow) {
   const avatar = row.logo
     ? h('img', {
@@ -375,7 +402,7 @@ function renderBrokerCell(row: ComisionRow) {
   const title = h(
     'p',
     {
-      class: row.providerUrl
+      class: row.providerLink
         ? 'font-medium text-primary-600 group-hover:underline dark:text-primary-400'
         : 'font-medium text-neutral-900 dark:text-white',
     },
@@ -387,25 +414,18 @@ function renderBrokerCell(row: ComisionRow) {
     row.planLabel ? h('p', { class: 'text-xs text-neutral-500' }, row.planLabel) : null,
   ])
 
-  if (!row.providerUrl) {
+  if (!row.providerLink) {
     return h('div', { class: 'flex items-center gap-3' }, [avatar, content])
   }
 
   return h(
-    'a',
+    NuxtLink,
     {
-      href: row.providerUrl,
-      target: '_blank',
-      rel: 'noopener noreferrer',
+      ...row.providerLink,
       class: 'group flex items-center gap-3',
-      onClick: () =>
-        trackProviderClick({
-          section: 'comisiones-brokers',
-          provider: row.entidad,
-          url: row.providerUrl!,
-        }),
+      onClick: () => handleProviderClick(row),
     },
-    [avatar, content],
+    () => [avatar, content],
   )
 }
 
@@ -684,22 +704,14 @@ const hasActiveFilters = computed(
                   {{ row.initials }}
                 </div>
                 <div>
-                  <a
-                    v-if="row.providerUrl"
-                    :href="row.providerUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <NuxtLink
+                    v-if="row.providerLink"
+                    v-bind="row.providerLink"
                     class="font-medium text-primary-600 dark:text-primary-400"
-                    @click="
-                      trackProviderClick({
-                        section: 'comisiones-brokers',
-                        provider: row.entidad,
-                        url: row.providerUrl!,
-                      })
-                    "
+                    @click="handleProviderClick(row)"
                   >
                     {{ row.displayName }}
-                  </a>
+                  </NuxtLink>
                   <p v-else class="font-medium">
                     {{ row.displayName }}
                   </p>
