@@ -17,6 +17,10 @@ export interface ProcessedFund {
   tnaEstimatePeriod?: '90D' | '30D' | '7D' | '1D'
   /** Tope de monto remunerado/invertible (ARS). Ausente = no declarado. */
   tope?: number | null
+  /** Nota corta de requisitos o acceso (p. ej. solo clientes seleccionados). */
+  condicionesCorto?: string
+  /** Producto con requisitos particulares; muestra la insignia «Condiciones especiales». */
+  condicionesEspeciales?: boolean
   meta?: {
     showInFunds?: boolean
     showInAccounts?: boolean

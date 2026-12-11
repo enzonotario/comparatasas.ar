@@ -160,6 +160,8 @@ async function transformComparatasasData(
             'fondos',
           ),
           ...(hasDeclaredTope(inst.tope) ? { tope: inst.tope } : {}),
+          ...(inst.condicionesCorto ? { condicionesCorto: inst.condicionesCorto } : {}),
+          ...(inst.condicionesEspeciales ? { condicionesEspeciales: true } : {}),
           ...(getProcessedFundTypeInfo(fondo, inst) ?? {}),
           meta: {
             showInFunds: inst.showInFunds || false,

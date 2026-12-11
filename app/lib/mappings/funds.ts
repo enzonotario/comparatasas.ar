@@ -17,6 +17,10 @@ export interface FundInstitution {
   fundUrl?: string
   /** Tope de monto (ARS). Opcional; hoy hardcodeado en mappings puntuales. */
   tope?: number
+  /** Nota corta bajo el nombre del producto (requisitos, cómo acceder). */
+  condicionesCorto?: string
+  /** Producto solo para algunos clientes; muestra la insignia «Condiciones especiales». */
+  condicionesEspeciales?: boolean
 }
 
 export interface FundMapping {
@@ -156,6 +160,24 @@ const fundMappings: FundMapping[] = [
         showInUsdFunds: false,
         showInStockFunds: false,
         showInUsdMoneyMarket: false,
+      },
+    ],
+  },
+  {
+    fundName: 'Pellegrini Liquidez Pesos - Clase C',
+    institutions: [
+      {
+        institution: 'BNA',
+        displayName: 'Cuenta Pellegrini+',
+        showInAccounts: true,
+        showInFunds: false,
+        showInUsdFunds: false,
+        showInStockFunds: false,
+        showInUsdMoneyMarket: false,
+        fundUrl: 'https://www.bna.com.ar/Personas/BNAMas?ref=comparatasas',
+        condicionesEspeciales: true,
+        condicionesCorto:
+          'Solo para clientes seleccionados de Banco Nación, desde la app BNA+. Sin tope. La tasa es la del FCI Pellegrini Liquidez Pesos.',
       },
     ],
   },
@@ -962,6 +984,7 @@ export const comparatasasFondosArs = [
   'megaqm-pesos-clase-e',
   'mercado-fondo-clase-a',
   'mp-ahorro-clase-a',
+  'pellegrini-liquidez-pesos-clase-c',
   'pionero-acciones-clase-a',
   'pionero-pesos-clase-a',
   'premier-renta-cp-en-pesos-clase-a',
