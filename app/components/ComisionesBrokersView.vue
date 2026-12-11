@@ -377,8 +377,8 @@ function handleProviderClick(row: ComisionRow) {
   if (row.hasEntityPage || !row.providerUrl) return
   trackProviderClick({
     section: 'comisiones-brokers',
-    provider: row.entidad,
-    url: row.providerUrl,
+    providerName: row.entidad,
+    providerUrl: row.providerUrl,
   })
 }
 

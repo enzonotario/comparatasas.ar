@@ -294,8 +294,8 @@ function renderProviderCell(row: FalRow) {
         if (row.hasEntityPage || !row.providerUrl) return
         trackProviderClick({
           section: 'fal',
-          provider: row.entidad,
-          url: row.providerUrl,
+          providerName: row.entidad,
+          providerUrl: row.providerUrl,
         })
       },
     },

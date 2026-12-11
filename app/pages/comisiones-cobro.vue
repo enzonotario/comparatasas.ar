@@ -433,8 +433,8 @@ function renderProviderCell(row: ComisionRowSimulada) {
             if (row.hasEntityPage || !row.providerUrl) return
             trackProviderClick({
               section: 'comisiones-cobro',
-              provider: row.entidad,
-              url: row.providerUrl,
+              providerName: row.entidad,
+              providerUrl: row.providerUrl,
             })
           },
         },
