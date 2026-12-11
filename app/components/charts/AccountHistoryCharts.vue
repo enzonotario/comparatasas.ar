@@ -26,7 +26,24 @@ const props = defineProps<{
 }>()
 
 const { data: history, loading, error } = useAccountHistory(() => props.providerSlug)
-const { zoomWindow, setZoomWindow } = useAccountHistoryChartZoomSync(history)
+/**
+ * The API only stores changes, so an unchanged rate has a single point. Carry
+ * the last value to today so the chart draws its current level up to now.
+ */
+const chartHistory = computed(() => {
+  const items = history.value ?? []
+  const last = items.at(-1)
+  if (!last) return items
+  const now = new Date()
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0'),
+  ].join('-')
+  return last.fecha < today ? [...items, { ...last, fecha: today }] : items
+})
+
+const { zoomWindow, setZoomWindow } = useAccountHistoryChartZoomSync(chartHistory)
 
 const { allAccounts } = useAccounts()
 
@@ -151,7 +168,7 @@ const hasTope = computed(() =>
 
     <FundsLoading v-if="loading" />
 
-    <template v-else-if="history && history.length > 1">
+    <template v-else-if="chartHistory.length > 1">
       <UCard>
         <template #header>
           <div class="flex items-center gap-2">
@@ -163,7 +180,7 @@ const hasTope = computed(() =>
           </div>
         </template>
         <AccountHistoryTNAChart
-          :history="history"
+          :history="chartHistory"
           :provider-name="providerName"
           :zoom-window="zoomWindow"
           @update:zoom-window="setZoomWindow"
@@ -181,7 +198,7 @@ const hasTope = computed(() =>
           </div>
         </template>
         <AccountHistoryTopeChart
-          :history="history"
+          :history="chartHistory"
           :provider-name="providerName"
           :zoom-window="zoomWindow"
           @update:zoom-window="setZoomWindow"
@@ -190,13 +207,7 @@ const hasTope = computed(() =>
     </template>
 
     <div v-else-if="!loading" class="py-6 text-center">
-      <p class="text-neutral-500">
-        {{
-          history?.length === 1
-            ? 'Todavía no hay suficiente historial para graficar la evolución.'
-            : 'No hay datos históricos disponibles para este proveedor.'
-        }}
-      </p>
+      <p class="text-neutral-500">No hay datos históricos disponibles para este proveedor.</p>
     </div>
   </div>
 </template>
