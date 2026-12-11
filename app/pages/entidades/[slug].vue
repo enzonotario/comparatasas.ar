@@ -4,7 +4,6 @@ import AccountHistoryCharts from '~/components/charts/AccountHistoryCharts.vue'
 import {
   buildEntityDetailSections,
   type EntitiesResponse,
-  type EntityDetailSection,
   type EntityProduct,
 } from '~/lib/entities-products'
 import {
@@ -43,37 +42,31 @@ function firstQueryValue(value: unknown): string | undefined {
   return undefined
 }
 
-// `?seccion=` comes from a product listing: that section opens, the rest collapse.
-// Without it every section stays open.
+// `?seccion=` comes from a product listing. Every section stays visible;
+// only that section's details (e.g. account history) start expanded.
 const activeSectionKey = computed(() => {
   const value = firstQueryValue(route.query[ENTITY_SECTION_QUERY])
   if (!isEntityDetailSectionKey(value)) return undefined
-  // Unknown for this entity (e.g. its source failed): keep every section open.
   return detailSections.value.some((section) => section.key === value) ? value : undefined
 })
 const activeAccountSlug = computed(() => firstQueryValue(route.query[ENTITY_ACCOUNT_QUERY]))
 
-/** Sections the user opened or closed by hand; the rest follow `?seccion=`. */
-const sectionToggles = ref<Record<string, boolean>>({})
+/** History panels the user opened or closed by hand; the rest follow `?seccion=`. */
 const historyToggles = ref<Record<string, boolean>>({})
 
 watch(
   () => route.query,
   () => {
-    sectionToggles.value = {}
     historyToggles.value = {}
   },
 )
 
-function isSectionOpen(section: EntityDetailSection): boolean {
-  const toggled = sectionToggles.value[section.key]
-  if (toggled !== undefined) return toggled
-  return activeSectionKey.value ? section.key === activeSectionKey.value : true
-}
-
-function toggleSection(section: EntityDetailSection) {
-  sectionToggles.value[section.key] = !isSectionOpen(section)
-}
+onMounted(() => {
+  if (!activeSectionKey.value) return
+  document
+    .getElementById(`seccion-${activeSectionKey.value}`)
+    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+})
 
 /** Account charts open by default: the one from `?cuenta=`, else the first with history. */
 const defaultHistorySlug = computed(() => {
@@ -191,23 +184,7 @@ useHead({
       >
         <template #header>
           <div class="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              class="flex min-w-0 flex-1 items-center gap-2 text-left"
-              :aria-expanded="isSectionOpen(section)"
-              :aria-controls="`seccion-${section.key}-productos`"
-              @click="toggleSection(section)"
-            >
-              <UIcon
-                name="i-lucide-chevron-right"
-                class="size-4 shrink-0 text-muted transition-transform"
-                :class="isSectionOpen(section) ? 'rotate-90' : undefined"
-              />
-              <h2 class="font-semibold text-highlighted">{{ section.label }}</h2>
-              <UBadge color="neutral" variant="soft" size="sm">
-                {{ section.products.length }}
-              </UBadge>
-            </button>
+            <h2 class="font-semibold text-highlighted">{{ section.label }}</h2>
             <UButton
               :to="section.to"
               size="sm"
@@ -219,11 +196,7 @@ useHead({
           </div>
         </template>
 
-        <ul
-          v-show="isSectionOpen(section)"
-          :id="`seccion-${section.key}-productos`"
-          class="divide-y divide-default py-2"
-        >
+        <ul class="divide-y divide-default py-2">
           <li
             v-for="product in section.products"
             :key="`${product.product}-${product.to}-${product.metric ?? ''}`"
