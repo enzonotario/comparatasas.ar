@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import { BetaAnalyticsDataClient } from '@google-analytics/data'
 import { createClient } from '@libsql/client'
+import { initializeTrafficTables, syncTraffic } from './sync-traffic'
 
 function getEnv(key: string): string {
   const value = process.env[key]
@@ -15,6 +16,10 @@ interface AnalyticsEvent {
   section: string
   contentType: string
   eventCount: number
+}
+
+export function gaProperty(): string {
+  return `properties/${getEnv('GA_PROPERTY_ID')}`
 }
 
 export function createAnalyticsClient() {
@@ -162,6 +167,10 @@ export async function syncAnalytics(daysBack: number = 7) {
 
   await saveEvents(db, events)
   console.log('Events saved to database')
+
+  await initializeTrafficTables(db)
+  const traffic = await syncTraffic(analyticsClient, db, gaProperty(), startDate, endDate)
+  console.log(`Traffic saved: ${traffic.days} days, ${traffic.months} months`)
 
   db.close()
 }

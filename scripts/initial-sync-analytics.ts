@@ -4,8 +4,10 @@ import {
   createTursoClient,
   initializeDatabase,
   fetchAnalyticsData,
+  gaProperty,
   saveEvents,
 } from './sync-analytics'
+import { initializeTrafficTables, syncTraffic } from './sync-traffic'
 
 /**
  * Script para sincronización inicial de TODA la data histórica de analytics.
@@ -137,6 +139,19 @@ async function initialSyncAnalytics() {
     }
   }
 
+  // Traffic: one daily request for the whole range (well under the 10k-row
+  // limit) and one `yearMonth` request starting on the first day of the month.
+  let trafficSummary: string
+  try {
+    await initializeTrafficTables(db)
+    const traffic = await syncTraffic(analyticsClient, db, gaProperty(), startDate, endDate)
+    trafficSummary = `${traffic.days} días, ${traffic.months} meses`
+    console.log(`Tráfico guardado: ${trafficSummary}`)
+  } catch (error) {
+    trafficSummary = 'error'
+    console.error(`✗ Error de tráfico: ${error instanceof Error ? error.message : error}`)
+  }
+
   db.close()
 
   console.log('')
@@ -145,6 +160,7 @@ async function initialSyncAnalytics() {
   console.log('='.repeat(60))
   console.log(`Total de eventos sincronizados: ${totalEvents}`)
   console.log(`Períodos exitosos: ${successfulChunks}/${chunks.length}`)
+  console.log(`Tráfico: ${trafficSummary}`)
   if (failedChunks > 0) {
     console.log(`Períodos con error: ${failedChunks}`)
   }
