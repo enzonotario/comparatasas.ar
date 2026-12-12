@@ -2,6 +2,7 @@
 import PlazosFijosRatesTable from '~/components/PlazosFijosRatesTable.vue'
 import PlazosFijosTnaBarChart from '~/components/charts/PlazosFijosTnaBarChart.vue'
 import { ogUpdatedAtDate } from '~/utils/og-data'
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 
 definePageMeta({
   pageTitle: 'Plazos fijos en dólares',
@@ -136,6 +137,7 @@ const chartItems = computed(() => chartItemsForDays(days.value))
         :simulator-days="days"
         :amount="amount"
         entity-section="usd-plazos-fijos"
+        :category="ANALYTICS_CATEGORY.plazoFijoUsd"
       />
 
       <div v-if="!loading && !plazosFijosUsdTableRows.length" class="text-center py-8">

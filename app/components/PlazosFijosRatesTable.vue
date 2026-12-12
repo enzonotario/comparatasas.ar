@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { trackedClickListeners } from '~/lib/tracked-click'
-import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
+import { ANALYTICS_CATEGORY, type AnalyticsCategory } from '~/lib/analytics-categories'
 import { UAvatar, UBadge, UButton } from '#components'
 import type { TableColumn } from '@nuxt/ui'
 import { resolvePlazoFijoRateAtDays } from '~/composables/usePlazosFijos'
@@ -31,6 +31,8 @@ const props = defineProps<{
   amount?: number
   /** Entity detail section opened from the institution link (`/entidades/:slug?seccion=`). */
   entitySection?: EntityDetailSectionKey
+  /** Analytics category of outbound clicks (defaults to peso fixed terms). */
+  category?: AnalyticsCategory
 }>()
 
 const isDesktop = useClientMediaQuery('(min-width: 768px)')
@@ -319,7 +321,7 @@ function handleProviderClick(row: PlazoFijoTableRow) {
     providerName: row.institution,
     providerUrl: row.url,
     section: 'plazos-fijos-rates-table',
-    contentType: ANALYTICS_CATEGORY.plazoFijo,
+    contentType: props.category ?? ANALYTICS_CATEGORY.plazoFijo,
   })
 }
 </script>

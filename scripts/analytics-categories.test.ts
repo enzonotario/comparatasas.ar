@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ANALYTICS_CATEGORY } from '../app/lib/analytics-categories'
+import { ANALYTICS_CATEGORY, sectionForCategory } from '../app/lib/analytics-categories'
 import {
   CATEGORY,
   CRIPTOPESO_TOKENS,
@@ -153,7 +153,9 @@ describe('categories emitted by the app', () => {
       ANALYTICS_CATEGORY.comisionesCobro,
       ANALYTICS_CATEGORY.brokers,
       ANALYTICS_CATEGORY.plazoFijo,
+      ANALYTICS_CATEGORY.plazoFijoUsd,
       ANALYTICS_CATEGORY.criptopesos,
+      ANALYTICS_CATEGORY.criptomonedas,
       ANALYTICS_CATEGORY.contadoCuotas,
       ANALYTICS_CATEGORY.prestamosPersonales,
       ANALYTICS_CATEGORY.fondos,
@@ -164,5 +166,18 @@ describe('categories emitted by the app', () => {
         resolveCategory({ eventName: 'provider_click', contentType: category, providerName: 'X' }),
       ).toBe(category)
     }
+  })
+})
+
+describe('USD fixed-term clicks', () => {
+  it('resolve to the USD section', () => {
+    const category = resolveCategory({
+      eventName: 'provider_click',
+      contentType: ANALYTICS_CATEGORY.plazoFijoUsd,
+      section: 'plazos-fijos-rates-table',
+      providerName: 'Banco Galicia',
+    })
+    expect(category).toBe(ANALYTICS_CATEGORY.plazoFijoUsd)
+    expect(sectionForCategory(category)).toBe('usd')
   })
 })
