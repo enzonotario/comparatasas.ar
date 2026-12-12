@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { trackedClickListeners } from '~/lib/tracked-click'
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import {
   getInstitutionLogo,
   getInstitutionShortName,
@@ -98,7 +99,8 @@ function handleExchangeClick(entidad: string, crypto?: string) {
       providerName: getInstitutionShortName(entidad),
       providerUrl: url,
       section: 'criptomonedas',
-      contentType: crypto ? `crypto-${crypto}` : 'exchange-card',
+      contentType: ANALYTICS_CATEGORY.criptomonedas,
+      contentDetail: crypto ?? 'exchange-card',
     })
   }
 }

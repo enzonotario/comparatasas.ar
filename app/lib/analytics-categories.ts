@@ -159,3 +159,29 @@ export function analyticsSectionLabel(section: string): string {
 export function analyticsSectionIcon(section: string): string | undefined {
   return (ANALYTICS_SECTIONS as Record<string, { icon?: string }>)[section]?.icon
 }
+
+const CATEGORY_BY_KEY = new Map<string, AnalyticsCategory>(
+  Object.values(ANALYTICS_CATEGORY).map((category) => [sectionLookupKey(category), category]),
+)
+
+/**
+ * Canonical category for a product list item (`FundsList`), from its display `typeLabel`.
+ * Labels that are already categories (`Cuenta Remunerada`, `Money Market`…) are sent as is;
+ * `Plazo fijo · 30 días` / `Plazo fijo USD · 60 días` become the fixed-term categories; any other
+ * label (fund subtypes such as PyMEs) is a fund. The original label goes to `detail`
+ * (`content_detail`) whenever it is not the category itself.
+ */
+export function analyticsForTypeLabel(typeLabel?: string | null): {
+  category: AnalyticsCategory
+  detail?: string
+} {
+  const label = (typeLabel ?? '').trim()
+  if (!label) return { category: ANALYTICS_CATEGORY.fondos }
+  const key = sectionLookupKey(label)
+  const exact = CATEGORY_BY_KEY.get(key)
+  if (exact) return { category: exact }
+  if (key.startsWith('plazofijousd'))
+    return { category: ANALYTICS_CATEGORY.plazoFijoUsd, detail: label }
+  if (key.startsWith('plazofijo')) return { category: ANALYTICS_CATEGORY.plazoFijo, detail: label }
+  return { category: ANALYTICS_CATEGORY.fondos, detail: label }
+}

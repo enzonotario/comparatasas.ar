@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { trackedClickListeners } from '~/lib/tracked-click'
+import { analyticsForTypeLabel } from '~/lib/analytics-categories'
 import {
   ACCOUNT_HISTORY_PROVIDER_SLUGS,
   getProviderApiName,
@@ -174,14 +175,17 @@ function formatCurrency(value: number): string {
 function handleProviderClick(item: any) {
   if (item.url) {
     const providerName = item.fondo || item.institution || 'unknown'
+    // Explicit tracking category first; otherwise the canonical category of the
+    // display `typeLabel`, with the label itself as detail.
+    const analytics = item.analyticsCategory
+      ? { category: item.analyticsCategory, detail: item.analyticsDetail }
+      : analyticsForTypeLabel(item.typeLabel)
     trackProviderClick({
       providerName,
       providerUrl: item.url,
       section: 'funds-list',
-      // Explicit tracking category first: `typeLabel` is a display label
-      // (e.g. the criptopeso token) and is only a fallback.
-      contentType: item.analyticsCategory || item.typeLabel || 'fund',
-      contentDetail: item.analyticsDetail,
+      contentType: analytics.category,
+      contentDetail: analytics.detail,
     })
   }
 }

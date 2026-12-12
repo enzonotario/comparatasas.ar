@@ -4,6 +4,7 @@ import {
   ANALYTICS_SECTIONS,
   CATEGORY_SECTION,
   analyticsSectionIcon,
+  analyticsForTypeLabel,
   analyticsSectionLabel,
   sectionForCategory,
 } from './analytics-categories'
@@ -54,5 +55,34 @@ describe('CATEGORY_SECTION', () => {
     expect(sectionForCategory('PF UVA PAGO PERIODICO')).toBe('plazos-fijos')
     expect(sectionForCategory('Pymes')).toBe('fondos')
     expect(sectionForCategory('algo nuevo')).toBe('otros-enlaces')
+  })
+})
+
+describe('analyticsForTypeLabel', () => {
+  it('sends labels that are already categories unchanged, without detail', () => {
+    expect(analyticsForTypeLabel('Money Market')).toEqual({ category: 'Money Market' })
+    expect(analyticsForTypeLabel('Cuenta Remunerada')).toEqual({ category: 'Cuenta Remunerada' })
+    expect(analyticsForTypeLabel('PF UVA precancelable')).toEqual({
+      category: ANALYTICS_CATEGORY.pfUvaPrecancelable,
+    })
+  })
+
+  it('maps fixed-term labels and keeps the term as detail', () => {
+    expect(analyticsForTypeLabel('Plazo fijo · 30 días')).toEqual({
+      category: ANALYTICS_CATEGORY.plazoFijo,
+      detail: 'Plazo fijo · 30 días',
+    })
+    expect(analyticsForTypeLabel('Plazo fijo USD · 60 días')).toEqual({
+      category: ANALYTICS_CATEGORY.plazoFijoUsd,
+      detail: 'Plazo fijo USD · 60 días',
+    })
+  })
+
+  it('sends other fund types as the fund category with the type as detail', () => {
+    expect(analyticsForTypeLabel('PyMEs')).toEqual({
+      category: ANALYTICS_CATEGORY.fondos,
+      detail: 'PyMEs',
+    })
+    expect(analyticsForTypeLabel(undefined)).toEqual({ category: ANALYTICS_CATEGORY.fondos })
   })
 })
