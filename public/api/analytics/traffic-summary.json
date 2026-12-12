@@ -12,7 +12,21 @@
       "engaged_sessions": 4167,
       "avg_session_duration": 253.9,
       "engagement_rate": 0.524,
-      "pages_per_session": 2.5
+      "pages_per_session": 2.5,
+      "previous": {
+        "key": "7d",
+        "label": "Últimos 7 días",
+        "start_date": "20261128",
+        "end_date": "20261204",
+        "active_users": 5217,
+        "new_users": 3081,
+        "sessions": 10637,
+        "page_views": 25415,
+        "engaged_sessions": 5711,
+        "avg_session_duration": 199.6,
+        "engagement_rate": 0.537,
+        "pages_per_session": 2.39
+      }
     },
     {
       "key": "30d",
@@ -26,7 +40,21 @@
       "engaged_sessions": 21762,
       "avg_session_duration": 216.8,
       "engagement_rate": 0.545,
-      "pages_per_session": 2.46
+      "pages_per_session": 2.46,
+      "previous": {
+        "key": "30d",
+        "label": "Últimos 30 días",
+        "start_date": "20261013",
+        "end_date": "20261111",
+        "active_users": 17652,
+        "new_users": 12633,
+        "sessions": 42812,
+        "page_views": 102630,
+        "engaged_sessions": 22877,
+        "avg_session_duration": 223.7,
+        "engagement_rate": 0.534,
+        "pages_per_session": 2.4
+      }
     },
     {
       "key": "90d",
@@ -40,7 +68,21 @@
       "engaged_sessions": 69845,
       "avg_session_duration": 213.7,
       "engagement_rate": 0.535,
-      "pages_per_session": 2.43
+      "pages_per_session": 2.43,
+      "previous": {
+        "key": "90d",
+        "label": "Últimos 90 días",
+        "start_date": "20260615",
+        "end_date": "20260912",
+        "active_users": 61389,
+        "new_users": 53712,
+        "sessions": 173304,
+        "page_views": 394989,
+        "engaged_sessions": 87793,
+        "avg_session_duration": 193,
+        "engagement_rate": 0.507,
+        "pages_per_session": 2.28
+      }
     },
     {
       "key": "all",
@@ -54,8 +96,9 @@
       "engaged_sessions": 882977,
       "avg_session_duration": 189.2,
       "engagement_rate": 0.565,
-      "pages_per_session": 2.35
+      "pages_per_session": 2.35,
+      "previous": null
     }
   ],
-  "generated_at": "2026-12-12T13:59:27.943Z"
+  "generated_at": "2026-12-12T16:38:37.375Z"
 }

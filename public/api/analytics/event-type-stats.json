@@ -3,8 +3,8 @@
     {
       "event_name": "click",
       "has_category": "sin_categoria",
-      "total_clicks": 104311,
-      "unique_providers": 631,
+      "total_clicks": 104313,
+      "unique_providers": 632,
       "days_tracked": 324
     }
   ],
@@ -12,16 +12,16 @@
     {
       "event_name": "provider_click",
       "has_category": "con_categoria",
-      "total_clicks": 46382,
-      "unique_providers": 243,
-      "days_tracked": 323
+      "total_clicks": 46384,
+      "unique_providers": 244,
+      "days_tracked": 324
     },
     {
       "event_name": "sponsor_click",
       "has_category": "sin_categoria",
-      "total_clicks": 4170,
+      "total_clicks": 4171,
       "unique_providers": 5,
-      "days_tracked": 323
+      "days_tracked": 324
     },
     {
       "event_name": "provider_click",
@@ -32,11 +32,11 @@
     }
   ],
   "summary": {
-    "total_legacy": 104311,
-    "total_new": 50577,
-    "total_events": 154888,
-    "deduplicated_total": 105378,
-    "with_category": 46382,
-    "without_category": 108506
+    "total_legacy": 104313,
+    "total_new": 50580,
+    "total_events": 154893,
+    "deduplicated_total": 105381,
+    "with_category": 46384,
+    "without_category": 108509
   }
 }

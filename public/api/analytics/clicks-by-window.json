@@ -9,6 +9,12 @@
       "total_events": 1116,
       "unique_providers": 70,
       "days_tracked": 7,
+      "previous": {
+        "start_date": "20261128",
+        "end_date": "20261204",
+        "total_clicks": 1445,
+        "unique_providers": 77
+      },
       "by_event_type": [
         {
           "event_type": "click",
@@ -1351,6 +1357,12 @@
       "total_events": 7515,
       "unique_providers": 95,
       "days_tracked": 30,
+      "previous": {
+        "start_date": "20261013",
+        "end_date": "20261111",
+        "total_clicks": 6096,
+        "unique_providers": 94
+      },
       "by_event_type": [
         {
           "event_type": "click",
@@ -3021,6 +3033,12 @@
       "total_events": 25661,
       "unique_providers": 107,
       "days_tracked": 90,
+      "previous": {
+        "start_date": "20260615",
+        "end_date": "20260912",
+        "total_clicks": 26968,
+        "unique_providers": 106
+      },
       "by_event_type": [
         {
           "event_type": "click",
@@ -4782,6 +4800,7 @@
       "total_events": 154887,
       "unique_providers": 126,
       "days_tracked": 323,
+      "previous": null,
       "by_event_type": [
         {
           "event_type": "click",
@@ -6930,7 +6949,8 @@
         "Billetera USD": 10,
         "Criptomonedas": 6,
         "Frascos": 3
-      }
+      },
+      "providers": 34
     },
     {
       "date": "20260914",
@@ -6955,7 +6975,8 @@
         "Comisiones de cobro": 5,
         "Billetera USD": 16,
         "Frascos": 7
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20260915",
@@ -6980,7 +7001,8 @@
         "Criptomonedas": 17,
         "Brokers": 2,
         "Frascos": 15
-      }
+      },
+      "providers": 46
     },
     {
       "date": "20260916",
@@ -7004,7 +7026,8 @@
         "Billetera USD": 12,
         "Brokers": 2,
         "Frascos": 7
-      }
+      },
+      "providers": 38
     },
     {
       "date": "20260917",
@@ -7029,7 +7052,8 @@
         "Comisiones de cobro": 9,
         "Money Market": 1,
         "Frascos": 5
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20260918",
@@ -7051,7 +7075,8 @@
         "Billetera USD": 9,
         "Criptomonedas": 14,
         "Frascos": 7
-      }
+      },
+      "providers": 39
     },
     {
       "date": "20260919",
@@ -7074,7 +7099,8 @@
         "Billetera USD": 10,
         "Criptomonedas": 1,
         "Frascos": 3
-      }
+      },
+      "providers": 29
     },
     {
       "date": "20260920",
@@ -7097,7 +7123,8 @@
         "Billetera USD": 10,
         "Criptomonedas": 4,
         "Frascos": 3
-      }
+      },
+      "providers": 33
     },
     {
       "date": "20260921",
@@ -7121,7 +7148,8 @@
         "Billetera USD": 8,
         "Frascos": 9,
         "Cuenta Remunerada USD": 1
-      }
+      },
+      "providers": 37
     },
     {
       "date": "20260922",
@@ -7145,7 +7173,8 @@
         "Billetera USD": 16,
         "Frascos": 10,
         "Comisiones de cobro": 2
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20260923",
@@ -7170,7 +7199,8 @@
         "Billetera USD": 19,
         "Criptomonedas": 18,
         "Frascos": 3
-      }
+      },
+      "providers": 46
     },
     {
       "date": "20260924",
@@ -7196,7 +7226,8 @@
         "Remesas": 1,
         "Billetera USD": 11,
         "Frascos": 3
-      }
+      },
+      "providers": 39
     },
     {
       "date": "20260925",
@@ -7220,7 +7251,8 @@
         "Billetera USD": 11,
         "Frascos": 4,
         "Cuenta Remunerada USD": 1
-      }
+      },
+      "providers": 41
     },
     {
       "date": "20260926",
@@ -7243,7 +7275,8 @@
         "Criptomonedas": 14,
         "Billetera USD": 17,
         "Frascos": 4
-      }
+      },
+      "providers": 36
     },
     {
       "date": "20260927",
@@ -7268,7 +7301,8 @@
         "Billetera USD": 9,
         "PF UVA precancelable": 1,
         "Frascos": 6
-      }
+      },
+      "providers": 36
     },
     {
       "date": "20260928",
@@ -7292,7 +7326,8 @@
         "Criptomonedas": 9,
         "Frascos": 7,
         "Comisiones de cobro": 2
-      }
+      },
+      "providers": 46
     },
     {
       "date": "20260929",
@@ -7317,7 +7352,8 @@
         "Billetera USD": 19,
         "Comisiones de cobro": 9,
         "Frascos": 6
-      }
+      },
+      "providers": 50
     },
     {
       "date": "20260930",
@@ -7342,7 +7378,8 @@
         "Money Market": 9,
         "Frascos": 3,
         "Cuenta Remunerada USD": 2
-      }
+      },
+      "providers": 45
     },
     {
       "date": "20261001",
@@ -7366,7 +7403,8 @@
         "Criptomonedas": 12,
         "Money Market": 5,
         "Frascos": 16
-      }
+      },
+      "providers": 43
     },
     {
       "date": "20261002",
@@ -7390,7 +7428,8 @@
         "Billetera USD": 17,
         "Criptomonedas": 9,
         "Frascos": 12
-      }
+      },
+      "providers": 41
     },
     {
       "date": "20261003",
@@ -7413,7 +7452,8 @@
         "Billetera USD": 8,
         "Criptomonedas": 5,
         "Frascos": 8
-      }
+      },
+      "providers": 38
     },
     {
       "date": "20261004",
@@ -7438,7 +7478,8 @@
         "Comisiones de cobro": 1,
         "Billetera USD": 14,
         "Frascos": 3
-      }
+      },
+      "providers": 32
     },
     {
       "date": "20261005",
@@ -7462,7 +7503,8 @@
         "Billetera USD": 27,
         "Criptomonedas": 14,
         "Frascos": 10
-      }
+      },
+      "providers": 46
     },
     {
       "date": "20261006",
@@ -7487,7 +7529,8 @@
         "Sponsors y recursos externos": 12,
         "Billetera USD": 20,
         "Frascos": 7
-      }
+      },
+      "providers": 41
     },
     {
       "date": "20261007",
@@ -7512,7 +7555,8 @@
         "Billetera USD": 18,
         "Criptomonedas": 12,
         "Frascos": 11
-      }
+      },
+      "providers": 46
     },
     {
       "date": "20261008",
@@ -7538,7 +7582,8 @@
         "Criptomonedas": 20,
         "PF UVA precancelable": 1,
         "Frascos": 7
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20261009",
@@ -7563,7 +7608,8 @@
         "PF UVA precancelable": 1,
         "Comisiones de cobro": 2,
         "Frascos": 18
-      }
+      },
+      "providers": 44
     },
     {
       "date": "20261010",
@@ -7586,7 +7632,8 @@
         "Criptomonedas": 6,
         "Brokers": 2,
         "Frascos": 5
-      }
+      },
+      "providers": 35
     },
     {
       "date": "20261011",
@@ -7609,7 +7656,8 @@
         "Billetera USD": 9,
         "Criptomonedas": 16,
         "Frascos": 8
-      }
+      },
+      "providers": 37
     },
     {
       "date": "20261012",
@@ -7634,7 +7682,8 @@
         "Remesas": 2,
         "Billetera USD": 15,
         "Frascos": 9
-      }
+      },
+      "providers": 39
     },
     {
       "date": "20261013",
@@ -7660,7 +7709,8 @@
         "Criptomonedas": 23,
         "Remesas": 2,
         "Frascos": 9
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20261014",
@@ -7685,7 +7735,8 @@
         "Criptomonedas": 8,
         "Comisiones de cobro": 2,
         "Frascos": 8
-      }
+      },
+      "providers": 44
     },
     {
       "date": "20261015",
@@ -7711,7 +7762,8 @@
         "Remesas": 2,
         "Billetera USD": 15,
         "Frascos": 16
-      }
+      },
+      "providers": 45
     },
     {
       "date": "20261016",
@@ -7734,7 +7786,8 @@
         "Comisiones de cobro": 2,
         "Frascos": 8,
         "Brokers": 4
-      }
+      },
+      "providers": 44
     },
     {
       "date": "20261017",
@@ -7754,7 +7807,8 @@
         "Sponsors y recursos externos": 21,
         "Billetera USD": 10,
         "Frascos": 2
-      }
+      },
+      "providers": 23
     },
     {
       "date": "20261018",
@@ -7775,7 +7829,8 @@
         "Criptomonedas": 4,
         "Billetera USD": 2,
         "Frascos": 6
-      }
+      },
+      "providers": 32
     },
     {
       "date": "20261019",
@@ -7797,7 +7852,8 @@
         "Criptomonedas": 8,
         "Billetera": 1,
         "Frascos": 10
-      }
+      },
+      "providers": 37
     },
     {
       "date": "20261020",
@@ -7820,7 +7876,8 @@
         "Billetera USD": 12,
         "Criptomonedas": 14,
         "Frascos": 20
-      }
+      },
+      "providers": 36
     },
     {
       "date": "20261021",
@@ -7844,7 +7901,8 @@
         "Criptomonedas": 11,
         "Comisiones de cobro": 1,
         "Frascos": 6
-      }
+      },
+      "providers": 33
     },
     {
       "date": "20261022",
@@ -7870,7 +7928,8 @@
         "Criptomonedas": 11,
         "Remesas": 2,
         "Frascos": 9
-      }
+      },
+      "providers": 40
     },
     {
       "date": "20261023",
@@ -7894,7 +7953,8 @@
         "Brokers": 2,
         "Comisiones de cobro": 5,
         "Frascos": 1
-      }
+      },
+      "providers": 43
     },
     {
       "date": "20261024",
@@ -7920,7 +7980,8 @@
         "Remesas": 2,
         "Sin clasificar (histórico)": 2,
         "Frascos": 7
-      }
+      },
+      "providers": 33
     },
     {
       "date": "20261025",
@@ -7944,7 +8005,8 @@
         "Criptomonedas": 4,
         "Billetera USD": 4,
         "Frascos": 6
-      }
+      },
+      "providers": 29
     },
     {
       "date": "20261026",
@@ -7967,7 +8029,8 @@
         "Criptomonedas": 16,
         "Billetera USD": 16,
         "Frascos": 8
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20261027",
@@ -7989,7 +8052,8 @@
         "Criptomonedas": 16,
         "Comisiones de cobro": 1,
         "Frascos": 3
-      }
+      },
+      "providers": 41
     },
     {
       "date": "20261028",
@@ -8013,7 +8077,8 @@
         "Billetera USD": 13,
         "Criptomonedas": 14,
         "Frascos": 6
-      }
+      },
+      "providers": 44
     },
     {
       "date": "20261029",
@@ -8039,7 +8104,8 @@
         "Billetera USD": 16,
         "Brokers": 1,
         "Frascos": 5
-      }
+      },
+      "providers": 42
     },
     {
       "date": "20261030",
@@ -8063,7 +8129,8 @@
         "Criptomonedas": 8,
         "Comisiones de cobro": 2,
         "Frascos": 10
-      }
+      },
+      "providers": 40
     },
     {
       "date": "20261031",
@@ -8084,7 +8151,8 @@
         "Billetera USD": 6,
         "Criptomonedas": 10,
         "Frascos": 8
-      }
+      },
+      "providers": 24
     },
     {
       "date": "20261101",
@@ -8107,7 +8175,8 @@
         "Billetera USD": 11,
         "Criptomonedas": 5,
         "Frascos": 6
-      }
+      },
+      "providers": 35
     },
     {
       "date": "20261102",
@@ -8131,7 +8200,8 @@
         "Billetera USD": 15,
         "Brokers": 2,
         "Frascos": 9
-      }
+      },
+      "providers": 41
     },
     {
       "date": "20261103",
@@ -8155,7 +8225,8 @@
         "Cuenta Remunerada": 45,
         "Billetera USD": 17,
         "Frascos": 10
-      }
+      },
+      "providers": 45
     },
     {
       "date": "20261104",
@@ -8180,7 +8251,8 @@
         "Criptomonedas": 10,
         "Comisiones de cobro": 10,
         "Frascos": 9
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20261105",
@@ -8204,7 +8276,8 @@
         "Comisiones de cobro": 2,
         "Brokers": 3,
         "Frascos": 12
-      }
+      },
+      "providers": 46
     },
     {
       "date": "20261106",
@@ -8230,7 +8303,8 @@
         "Comisiones de cobro": 1,
         "Billetera USD": 5,
         "Frascos": 7
-      }
+      },
+      "providers": 42
     },
     {
       "date": "20261107",
@@ -8253,7 +8327,8 @@
         "Criptomonedas": 2,
         "Billetera USD": 7,
         "Frascos": 7
-      }
+      },
+      "providers": 29
     },
     {
       "date": "20261108",
@@ -8274,7 +8349,8 @@
         "Criptomonedas": 13,
         "Billetera USD": 8,
         "Frascos": 2
-      }
+      },
+      "providers": 28
     },
     {
       "date": "20261109",
@@ -8301,7 +8377,8 @@
         "Billetera USD": 1,
         "Frascos": 5,
         "Criptomonedas": 2
-      }
+      },
+      "providers": 30
     },
     {
       "date": "20261110",
@@ -8325,7 +8402,8 @@
         "Página Amiga": 35,
         "Billetera USD": 8,
         "Frascos": 8
-      }
+      },
+      "providers": 36
     },
     {
       "date": "20261111",
@@ -8350,7 +8428,8 @@
         "Comisiones de cobro": 4,
         "Billetera USD": 5,
         "Frascos": 10
-      }
+      },
+      "providers": 49
     },
     {
       "date": "20261112",
@@ -8375,7 +8454,8 @@
         "Criptomonedas": 3,
         "Billetera USD": 15,
         "Frascos": 8
-      }
+      },
+      "providers": 34
     },
     {
       "date": "20261113",
@@ -8401,7 +8481,8 @@
         "Criptomonedas": 13,
         "Billetera USD": 13,
         "Frascos": 10
-      }
+      },
+      "providers": 45
     },
     {
       "date": "20261114",
@@ -8422,7 +8503,8 @@
         "Billetera USD": 5,
         "Sponsors y recursos externos": 10,
         "Frascos": 5
-      }
+      },
+      "providers": 28
     },
     {
       "date": "20261115",
@@ -8445,7 +8527,8 @@
         "Sponsors y recursos externos": 7,
         "Billetera USD": 9,
         "Frascos": 5
-      }
+      },
+      "providers": 25
     },
     {
       "date": "20261116",
@@ -8469,7 +8552,8 @@
         "Criptomonedas": 8,
         "Billetera USD": 12,
         "Frascos": 7
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20261117",
@@ -8494,7 +8578,8 @@
         "Criptomonedas": 7,
         "Billetera USD": 6,
         "Frascos": 6
-      }
+      },
+      "providers": 36
     },
     {
       "date": "20261118",
@@ -8518,7 +8603,8 @@
         "Billetera USD": 15,
         "Comisiones de cobro": 2,
         "Frascos": 10
-      }
+      },
+      "providers": 41
     },
     {
       "date": "20261119",
@@ -8543,7 +8629,8 @@
         "Billetera USD": 13,
         "Frascos": 7,
         "Comisiones de cobro": 2
-      }
+      },
+      "providers": 33
     },
     {
       "date": "20261120",
@@ -8567,7 +8654,8 @@
         "PF UVA precancelable": 1,
         "Comisiones de cobro": 2,
         "Frascos": 4
-      }
+      },
+      "providers": 44
     },
     {
       "date": "20261121",
@@ -8591,7 +8679,8 @@
         "Página de entidad": 2,
         "Money Market": 2,
         "Cuenta Remunerada USD": 2
-      }
+      },
+      "providers": 30
     },
     {
       "date": "20261122",
@@ -8614,7 +8703,8 @@
         "Billetera USD": 5,
         "Brokers": 2,
         "Frascos": 3
-      }
+      },
+      "providers": 30
     },
     {
       "date": "20261123",
@@ -8636,7 +8726,8 @@
         "Billetera USD": 14,
         "Sponsors y recursos externos": 8,
         "Frascos": 3
-      }
+      },
+      "providers": 37
     },
     {
       "date": "20261124",
@@ -8662,7 +8753,8 @@
         "Billetera USD": 33,
         "Frascos": 5,
         "Remesas": 4
-      }
+      },
+      "providers": 45
     },
     {
       "date": "20261125",
@@ -8687,7 +8779,8 @@
         "Criptomonedas": 8,
         "Brokers": 2,
         "Frascos": 6
-      }
+      },
+      "providers": 42
     },
     {
       "date": "20261126",
@@ -8711,7 +8804,8 @@
         "Comisiones de cobro": 4,
         "Billetera USD": 9,
         "Frascos": 7
-      }
+      },
+      "providers": 47
     },
     {
       "date": "20261127",
@@ -8735,7 +8829,8 @@
         "Página de entidad": 1,
         "Criptomonedas": 4,
         "Frascos": 4
-      }
+      },
+      "providers": 41
     },
     {
       "date": "20261128",
@@ -8755,7 +8850,8 @@
         "Criptomonedas": 5,
         "Billetera USD": 6,
         "Frascos": 3
-      }
+      },
+      "providers": 30
     },
     {
       "date": "20261129",
@@ -8780,7 +8876,8 @@
         "Sponsors y recursos externos": 12,
         "Billetera USD": 9,
         "Frascos": 7
-      }
+      },
+      "providers": 25
     },
     {
       "date": "20261130",
@@ -8807,7 +8904,8 @@
         "Página de entidad": 3,
         "Frascos": 4,
         "Comisiones de cobro": 2
-      }
+      },
+      "providers": 47
     },
     {
       "date": "20261201",
@@ -8833,7 +8931,8 @@
         "Billetera USD": 18,
         "Página de entidad": 2,
         "Frascos": 4
-      }
+      },
+      "providers": 52
     },
     {
       "date": "20261202",
@@ -8857,7 +8956,8 @@
         "Billetera USD": 16,
         "Página de entidad": 2,
         "Frascos": 6
-      }
+      },
+      "providers": 43
     },
     {
       "date": "20261203",
@@ -8882,7 +8982,8 @@
         "Comisiones de cobro": 4,
         "Frascos": 5,
         "Página de entidad": 1
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20261204",
@@ -8907,7 +9008,8 @@
         "Billetera USD": 16,
         "Frascos": 6,
         "Criptomonedas": 4
-      }
+      },
+      "providers": 48
     },
     {
       "date": "20261205",
@@ -8932,7 +9034,8 @@
         "Billetera": 5,
         "Página de entidad": 3,
         "Frascos": 4
-      }
+      },
+      "providers": 29
     },
     {
       "date": "20261206",
@@ -8955,7 +9058,8 @@
         "Billetera USD": 5,
         "PF UVA precancelable": 1,
         "Billetera": 5
-      }
+      },
+      "providers": 39
     },
     {
       "date": "20261207",
@@ -8983,7 +9087,8 @@
         "Comisiones de cobro": 1,
         "Frascos": 5,
         "Cuenta Remunerada": 1
-      }
+      },
+      "providers": 33
     },
     {
       "date": "20261208",
@@ -9007,7 +9112,8 @@
         "Billetera": 2,
         "Money Market": 1,
         "Criptomonedas": 2
-      }
+      },
+      "providers": 33
     },
     {
       "date": "20261209",
@@ -9033,7 +9139,8 @@
         "Página de entidad": 1,
         "Frascos": 4,
         "Criptomonedas": 6
-      }
+      },
+      "providers": 49
     },
     {
       "date": "20261210",
@@ -9058,7 +9165,8 @@
         "Frascos": 11,
         "Billetera USD": 3,
         "Billetera": 1
-      }
+      },
+      "providers": 42
     },
     {
       "date": "20261211",
@@ -9082,7 +9190,8 @@
         "Billetera": 6,
         "Cuenta Remunerada": 3,
         "Frascos": 1
-      }
+      },
+      "providers": 30
     }
   ],
   "monthly": [
@@ -9107,7 +9216,8 @@
         "Criptopesos": 20,
         "Cuenta Remunerada USD": 28,
         "Renta Fija": 369
-      }
+      },
+      "providers": 70
     },
     {
       "month": "202602",
@@ -9131,7 +9241,8 @@
         "Cuenta Remunerada USD": 97,
         "Renta Mixta": 187,
         "Brokers": 3
-      }
+      },
+      "providers": 72
     },
     {
       "month": "202603",
@@ -9156,7 +9267,8 @@
         "Sponsors y recursos externos": 1030,
         "Brokers": 11,
         "Sin clasificar (histórico)": 1
-      }
+      },
+      "providers": 81
     },
     {
       "month": "202604",
@@ -9183,7 +9295,8 @@
         "PF UVA precancelable": 30,
         "Retorno Total": 184,
         "Remesas": 11
-      }
+      },
+      "providers": 78
     },
     {
       "month": "202605",
@@ -9211,7 +9324,8 @@
         "Billetera USD": 504,
         "Brokers": 15,
         "Criptopesos": 22
-      }
+      },
+      "providers": 86
     },
     {
       "month": "202606",
@@ -9238,7 +9352,8 @@
         "Money Market": 59,
         "Retorno Total": 1,
         "Brokers": 1
-      }
+      },
+      "providers": 86
     },
     {
       "month": "202607",
@@ -9264,7 +9379,8 @@
         "Frascos": 666,
         "Money Market": 80,
         "Cuenta Remunerada USD": 38
-      }
+      },
+      "providers": 84
     },
     {
       "month": "202608",
@@ -9292,7 +9408,8 @@
         "Comisiones de cobro": 84,
         "Sin clasificar (histórico)": 2,
         "Brokers": 2
-      }
+      },
+      "providers": 98
     },
     {
       "month": "202609",
@@ -9319,7 +9436,8 @@
         "Remesas": 7,
         "Comisiones de cobro": 69,
         "Frascos": 226
-      }
+      },
+      "providers": 91
     },
     {
       "month": "202610",
@@ -9347,7 +9465,8 @@
         "Comisiones de cobro": 18,
         "Remesas": 28,
         "Sin clasificar (histórico)": 4
-      }
+      },
+      "providers": 95
     },
     {
       "month": "202611",
@@ -9376,7 +9495,8 @@
         "PF UVA precancelable": 34,
         "Cuenta Remunerada USD": 20,
         "Página de entidad": 9
-      }
+      },
+      "providers": 93
     },
     {
       "month": "202612",
@@ -9404,8 +9524,9 @@
         "Frascos": 46,
         "Remesas": 2,
         "Cuenta Remunerada USD": 5
-      }
+      },
+      "providers": 79
     }
   ],
-  "generated_at": "2026-12-12T13:59:24.736Z"
+  "generated_at": "2026-12-12T16:38:35.051Z"
 }
