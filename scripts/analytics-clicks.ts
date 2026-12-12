@@ -376,3 +376,125 @@ export function buildTopProvidersBySection(clicks: readonly OutboundClick[]) {
     [...bySection.entries()].map(([section, list]) => [section, providerStats(list)]),
   )
 }
+
+// ---------------------------------------------------------------------------
+// Period windows (7d / 30d / 90d / all) for the dashboard's period selector.
+// Each window filters the already deduplicated clicks by date, so the dedupe per
+// (day, provider) is the same as in every other endpoint.
+// ---------------------------------------------------------------------------
+
+export interface ClickWindowRange {
+  key: string
+  label: string
+  /** YYYYMMDD, inclusive. */
+  startDate: string
+  /** YYYYMMDD, inclusive (last complete day). */
+  endDate: string
+}
+
+export interface ClickWindowOptions {
+  /** Providers kept in `provider_comparison` (by total clicks). */
+  comparisonProviders?: number
+  /** Providers kept per category in `top_providers_by_category`. */
+  providersPerCategory?: number
+}
+
+function inRange(date: string, range: ClickWindowRange) {
+  return date >= range.startDate && date <= range.endDate
+}
+
+interface Bucket {
+  total: number
+  sources: Record<string, number>
+  categories: Record<string, number>
+}
+
+/** Deduplicated clicks per bucket (day or month) split by source and by category. */
+function bucketClicks(clicks: readonly OutboundClick[], bucketOf: (date: string) => string) {
+  const buckets = new Map<string, Bucket>()
+  for (const click of clicks) {
+    const key = bucketOf(click.date)
+    const bucket = buckets.get(key) ?? { total: 0, sources: {}, categories: {} }
+    bucket.total += click.clicks
+    bucket.sources[click.source] = (bucket.sources[click.source] ?? 0) + click.clicks
+    if (click.provider) {
+      bucket.categories[click.category] = (bucket.categories[click.category] ?? 0) + click.clicks
+    }
+    buckets.set(key, bucket)
+  }
+  return [...buckets.entries()].sort(([a], [b]) => a.localeCompare(b))
+}
+
+export function buildClickWindow(
+  rows: readonly EventRow[],
+  clicks: readonly OutboundClick[],
+  range: ClickWindowRange,
+  { comparisonProviders = 50, providersPerCategory = 25 }: ClickWindowOptions = {},
+) {
+  const windowRows = rows.filter((row) => inRange(row.date, range))
+  const windowClicks = clicks.filter((click) => inRange(click.date, range))
+  const byEventType = buildEventTypeTotals(windowRows)
+  const topComparison = new Set(
+    buildTopProviders(windowClicks, comparisonProviders).map((row) => row.provider),
+  )
+  const byCategory = buildTopProvidersByCategory(windowClicks)
+
+  return {
+    key: range.key,
+    label: range.label,
+    start_date: range.startDate,
+    end_date: range.endDate,
+    total_clicks: totalClicks(windowClicks),
+    total_events: byEventType.reduce((sum, row) => sum + row.total_clicks, 0),
+    unique_providers: new Set(windowClicks.map((click) => click.provider).filter(Boolean)).size,
+    days_tracked: new Set(windowRows.map((row) => row.date)).size,
+    by_event_type: byEventType,
+    clicks_by_category: buildClicksByCategory(windowClicks),
+    top_providers: buildTopProviders(windowClicks, 10),
+    top_providers_by_category: Object.fromEntries(
+      Object.entries(byCategory).map(([category, list]) => [
+        category,
+        list.slice(0, providersPerCategory),
+      ]),
+    ),
+    provider_comparison: buildProviderComparison(windowClicks).filter((row) =>
+      topComparison.has(row.provider),
+    ),
+  }
+}
+
+/**
+ * Aggregates per window plus the series for the daily chart: `daily` covers the
+ * longest day-based window (90 days) and `monthly` the all-time window.
+ */
+export function buildClickWindows(
+  rows: readonly EventRow[],
+  clicks: readonly OutboundClick[],
+  ranges: readonly ClickWindowRange[],
+  options?: ClickWindowOptions,
+) {
+  const dayRanges = ranges.filter((range) => range.key !== 'all')
+  const longest = dayRanges.reduce<ClickWindowRange | undefined>(
+    (acc, range) => (!acc || range.startDate < acc.startDate ? range : acc),
+    undefined,
+  )
+  const all = ranges.find((range) => range.key === 'all')
+
+  return {
+    windows: Object.fromEntries(
+      ranges.map((range) => [range.key, buildClickWindow(rows, clicks, range, options)]),
+    ),
+    daily: longest
+      ? bucketClicks(
+          clicks.filter((click) => inRange(click.date, longest)),
+          (date) => date,
+        ).map(([date, bucket]) => ({ date, ...bucket }))
+      : [],
+    monthly: all
+      ? bucketClicks(
+          clicks.filter((click) => inRange(click.date, all)),
+          (date) => date.slice(0, 6),
+        ).map(([month, bucket]) => ({ month, ...bucket }))
+      : [],
+  }
+}

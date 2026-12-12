@@ -7,6 +7,7 @@ import {
   buildClicksByDate,
   buildClicksByProvider,
   buildClicksBySection,
+  buildClickWindows,
   buildDailyTrend,
   buildDailyTrendByCategory,
   buildDailyTrendBySection,
@@ -18,6 +19,7 @@ import {
   buildTopProvidersBySection,
   dedupeOutboundClicks,
   totalClicks,
+  type ClickWindowRange,
   type EventRow,
   type OutboundClick,
 } from './analytics-clicks'
@@ -33,6 +35,7 @@ import {
   toDailyJson,
   toMonthlyJson,
   trafficWindows,
+  windowedPayload,
 } from './traffic-report'
 
 function getEnv(key: string): string {
@@ -201,8 +204,6 @@ async function generateLiveTraffic(earliest: string | undefined) {
   const client = createAnalyticsClient()
   const property = gaProperty()
   const windows = trafficWindows(new Date(), earliest)
-  const last30 = windows.find((window) => window.key === '30d')!
-  const range = { start_date: compactDate(last30.startDate), end_date: compactDate(last30.endDate) }
 
   const summary = await fetchTrafficWindows(client, property, windows)
   await writeJson('traffic-summary.json', {
@@ -210,14 +211,44 @@ async function generateLiveTraffic(earliest: string | undefined) {
     generated_at: new Date().toISOString(),
   })
 
-  const pages = await fetchPages(client, property, last30)
-  await writeJson('traffic-sections.json', { ...range, sections: buildSections(pages) })
-  await writeJson('traffic-pages.json', { ...range, pages: buildTopPages(pages) })
+  // One request per breakdown and window (3 × 4).
+  const sections = []
+  const pages = []
+  const devices = []
+  const channels = []
+  for (const window of windows) {
+    const pageRows = await fetchPages(client, property, window)
+    sections.push({ window, payload: { sections: buildSections(pageRows) } })
+    pages.push({ window, payload: { pages: buildTopPages(pageRows) } })
+    devices.push({
+      window,
+      payload: { rows: await fetchBreakdown(client, property, 'deviceCategory', window) },
+    })
+    channels.push({
+      window,
+      payload: {
+        rows: await fetchBreakdown(client, property, 'sessionDefaultChannelGroup', window),
+      },
+    })
+  }
+  await writeJson('traffic-sections.json', windowedPayload(sections))
+  await writeJson('traffic-pages.json', windowedPayload(pages))
+  await writeJson('traffic-devices.json', windowedPayload(devices))
+  await writeJson('traffic-channels.json', windowedPayload(channels))
+}
 
-  const devices = await fetchBreakdown(client, property, 'deviceCategory', last30)
-  await writeJson('traffic-devices.json', { ...range, rows: devices })
-  const channels = await fetchBreakdown(client, property, 'sessionDefaultChannelGroup', last30)
-  await writeJson('traffic-channels.json', { ...range, rows: channels })
+/** Click windows end on the last complete day, like the traffic windows. */
+function clickWindowRanges(rows: EventRow[]): ClickWindowRange[] {
+  const first = rows.reduce((min, row) => (!min || row.date < min ? row.date : min), '')
+  const earliest = first
+    ? `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}`
+    : undefined
+  return trafficWindows(new Date(), earliest).map((window) => ({
+    key: window.key,
+    label: window.label,
+    startDate: compactDate(window.startDate),
+    endDate: compactDate(window.endDate),
+  }))
 }
 
 async function main() {
@@ -242,6 +273,13 @@ async function main() {
     { name: 'clicks-by-section.json', fn: () => buildClicksBySection(clicks) },
     { name: 'daily-trend-by-section.json', fn: () => buildDailyTrendBySection(clicks) },
     { name: 'top-providers-by-section.json', fn: () => buildTopProvidersBySection(clicks) },
+    {
+      name: 'clicks-by-window.json',
+      fn: () => ({
+        ...buildClickWindows(rows, clicks, clickWindowRanges(rows)),
+        generated_at: new Date().toISOString(),
+      }),
+    },
   ]
 
   for (const endpoint of endpoints) {

@@ -7,6 +7,7 @@ import {
   GA4_EARLIEST_DATE,
   toDailyJson,
   trafficWindows,
+  windowedPayload,
 } from './traffic-report'
 
 const PROPERTY = 'properties/123'
@@ -155,5 +156,34 @@ describe('toDailyJson', () => {
         engagement_rate: 0.512,
       },
     ])
+  })
+})
+
+describe('windowedPayload', () => {
+  const windows = trafficWindows(new Date('2026-12-12T12:00:00Z'), '2026-01-01')
+
+  it('keeps the 30-day payload at the top level and every window under `windows`', () => {
+    const result = windowedPayload(
+      windows.map((window) => ({ window, payload: { rows: [{ key: window.key }] } })),
+    )
+    expect(result).toMatchObject({
+      start_date: '20261112',
+      end_date: '20261211',
+      rows: [{ key: '30d' }],
+    })
+    expect(Object.keys(result.windows)).toEqual(['7d', '30d', '90d', 'all'])
+    expect(result.windows['7d']).toEqual({
+      key: '7d',
+      label: windows[0]!.label,
+      start_date: '20261205',
+      end_date: '20261211',
+      rows: [{ key: '7d' }],
+    })
+    expect(result.windows.all).toMatchObject({ start_date: '20260101', end_date: '20261211' })
+  })
+
+  it('falls back to the first window when 30d is missing', () => {
+    const result = windowedPayload([{ window: windows[0]!, payload: { pages: [] } }])
+    expect(result).toMatchObject({ start_date: '20261205', pages: [] })
   })
 })

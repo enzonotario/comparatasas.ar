@@ -3,6 +3,7 @@ import { CATEGORY, getCategoryForProvider } from './analytics-categories'
 import {
   buildClicksByCategory,
   buildClicksBySection,
+  buildClickWindows,
   buildDailyTrendBySection,
   buildTopProvidersBySection,
   buildDailyTrend,
@@ -234,6 +235,61 @@ describe('section builders', () => {
   it('adds daily section totals', () => {
     expect(buildDailyTrendBySection(clicks)).toEqual([
       { date: '20261201', sections: { 'cuentas-billeteras': 10, 'plazos-fijos': 5 }, total: 15 },
+    ])
+  })
+})
+
+describe('buildClickWindows', () => {
+  const ranges = [
+    { key: '7d', label: 'Últimos 7 días', startDate: '20261205', endDate: '20261211' },
+    { key: '30d', label: 'Últimos 30 días', startDate: '20261112', endDate: '20261211' },
+    { key: 'all', label: 'Desde el inicio', startDate: '20261001', endDate: '20261211' },
+  ]
+  const rows: EventRow[] = [
+    // Inside 7d: click 10 + provider_click 6 for the same provider → 10.
+    autoClick(10, { date: '20261210' }),
+    providerClick(6, { date: '20261210' }),
+    // Inside 30d only.
+    providerClick(4, { date: '20261120' }),
+    // Inside all only, another month.
+    autoClick(3, { date: '20261015' }),
+    // Today (incomplete) is outside every window.
+    autoClick(99, { date: '20261212' }),
+  ]
+  const result = buildClickWindows(rows, dedupeOutboundClicks(rows), ranges)
+
+  it('dedupes inside each window and ends on the last complete day', () => {
+    expect(result.windows['7d']).toMatchObject({
+      start_date: '20261205',
+      end_date: '20261211',
+      total_clicks: 10,
+      total_events: 16,
+      unique_providers: 1,
+      days_tracked: 1,
+    })
+    expect(result.windows['30d']?.total_clicks).toBe(14)
+    expect(result.windows.all?.total_clicks).toBe(17)
+  })
+
+  it('keeps each window self-consistent', () => {
+    for (const window of Object.values(result.windows)) {
+      const byCategory = window.clicks_by_category.reduce((sum, row) => sum + row.total_clicks, 0)
+      const comparison = window.provider_comparison.reduce((sum, row) => sum + row.total_clicks, 0)
+      expect(byCategory).toBe(window.total_clicks)
+      expect(comparison).toBe(window.total_clicks)
+    }
+  })
+
+  it('returns daily buckets for the longest day window and monthly buckets for all', () => {
+    expect(result.daily.map((day) => [day.date, day.total])).toEqual([
+      ['20261120', 4],
+      ['20261210', 10],
+    ])
+    expect(result.daily[1]?.sources).toEqual({ provider_click: 6, click: 4 })
+    expect(result.monthly.map((month) => [month.month, month.total])).toEqual([
+      ['202610', 3],
+      ['202611', 4],
+      ['202612', 10],
     ])
   })
 })

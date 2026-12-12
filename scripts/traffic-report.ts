@@ -233,3 +233,33 @@ export async function fetchBreakdown(
     page_views: Math.round(Number(row.metricValues?.[2]?.value) || 0),
   }))
 }
+
+/**
+ * Per-window payloads for a breakdown endpoint. The 30-day payload stays at the top level
+ * (backward compatible with the original 30d-only files); `windows` holds every period.
+ */
+export function windowedPayload<T extends object>(
+  entries: ReadonlyArray<{ window: DateWindow; payload: T }>,
+  defaultKey: TrafficWindowKey = '30d',
+) {
+  const windows = Object.fromEntries(
+    entries.map(({ window, payload }) => [
+      window.key,
+      {
+        key: window.key,
+        label: window.label,
+        start_date: compactDate(window.startDate),
+        end_date: compactDate(window.endDate),
+        ...payload,
+      },
+    ]),
+  )
+  const fallback = entries.find((entry) => entry.window.key === defaultKey) ?? entries[0]
+  if (!fallback) return { windows }
+  return {
+    start_date: compactDate(fallback.window.startDate),
+    end_date: compactDate(fallback.window.endDate),
+    ...fallback.payload,
+    windows,
+  }
+}
