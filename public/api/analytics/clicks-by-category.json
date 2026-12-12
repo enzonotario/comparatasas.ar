@@ -1,7 +1,7 @@
 [
   {
     "category": "Plazo Fijo",
-    "total_clicks": 25383,
+    "total_clicks": 25429,
     "provider_count": 48,
     "top_providers": [
       {
@@ -28,28 +28,28 @@
   },
   {
     "category": "Cuenta Remunerada",
-    "total_clicks": 12751,
+    "total_clicks": 17368,
     "provider_count": 9,
     "top_providers": [
       {
         "provider": "Banco Nación",
-        "clicks": 7019
-      },
-      {
-        "provider": "Ualá",
-        "clicks": 1302
+        "clicks": 7074
       },
       {
         "provider": "Carrefour Banco",
-        "clicks": 1230
+        "clicks": 3834
+      },
+      {
+        "provider": "Ualá",
+        "clicks": 2193
       },
       {
         "provider": "Naranja X",
-        "clicks": 1212
+        "clicks": 1339
       },
       {
-        "provider": "Reba",
-        "clicks": 860
+        "provider": "Banco BICA Cuenta Positiva 1",
+        "clicks": 1231
       }
     ]
   },
@@ -108,6 +108,33 @@
     ]
   },
   {
+    "category": "Billetera",
+    "total_clicks": 8523,
+    "provider_count": 14,
+    "top_providers": [
+      {
+        "provider": "AstroPay",
+        "clicks": 2716
+      },
+      {
+        "provider": "Fiwind",
+        "clicks": 2182
+      },
+      {
+        "provider": "Mercado Pago",
+        "clicks": 1149
+      },
+      {
+        "provider": "CapyFi",
+        "clicks": 674
+      },
+      {
+        "provider": "Ripio",
+        "clicks": 504
+      }
+    ]
+  },
+  {
     "category": "Sponsors y recursos externos",
     "total_clicks": 8140,
     "provider_count": 16,
@@ -135,33 +162,6 @@
     ]
   },
   {
-    "category": "Billetera",
-    "total_clicks": 7138,
-    "provider_count": 14,
-    "top_providers": [
-      {
-        "provider": "AstroPay",
-        "clicks": 2716
-      },
-      {
-        "provider": "Mercado Pago",
-        "clicks": 1149
-      },
-      {
-        "provider": "Fiwind",
-        "clicks": 878
-      },
-      {
-        "provider": "CapyFi",
-        "clicks": 674
-      },
-      {
-        "provider": "Ripio",
-        "clicks": 504
-      }
-    ]
-  },
-  {
     "category": "Criptomonedas",
     "total_clicks": 6491,
     "provider_count": 13,
@@ -185,33 +185,6 @@
       {
         "provider": "LB Finanzas",
         "clicks": 315
-      }
-    ]
-  },
-  {
-    "category": "Otros enlaces",
-    "total_clicks": 6048,
-    "provider_count": 11,
-    "top_providers": [
-      {
-        "provider": "Carrefour Banco",
-        "clicks": 2604
-      },
-      {
-        "provider": "Fiwind",
-        "clicks": 1304
-      },
-      {
-        "provider": "Ualá",
-        "clicks": 891
-      },
-      {
-        "provider": "Banco BICA Cuenta Positiva 1",
-        "clicks": 780
-      },
-      {
-        "provider": "Naranja X",
-        "clicks": 127
       }
     ]
   },
