@@ -1,55 +1,13 @@
 [
   {
-    "section": "cuentas-billeteras",
-    "label": "Cuentas y Billeteras",
-    "total_clicks": 25907,
-    "provider_count": 26,
-    "categories": [
-      {
-        "category": "Cuenta Remunerada",
-        "total_clicks": 16528
-      },
-      {
-        "category": "Billetera",
-        "total_clicks": 7613
-      },
-      {
-        "category": "Frascos",
-        "total_clicks": 1766
-      }
-    ],
-    "top_providers": [
-      {
-        "provider": "Banco Nación",
-        "clicks": 6834
-      },
-      {
-        "provider": "Carrefour Banco",
-        "clicks": 3817
-      },
-      {
-        "provider": "Naranja X",
-        "clicks": 2854
-      },
-      {
-        "provider": "AstroPay",
-        "clicks": 2276
-      },
-      {
-        "provider": "Fiwind",
-        "clicks": 2102
-      }
-    ]
-  },
-  {
     "section": "plazos-fijos",
     "label": "Plazos Fijos",
-    "total_clicks": 25841,
+    "total_clicks": 18123,
     "provider_count": 40,
     "categories": [
       {
         "category": "Plazo Fijo",
-        "total_clicks": 24037
+        "total_clicks": 16319
       },
       {
         "category": "PF UVA pago periódico",
@@ -63,35 +21,77 @@
     "top_providers": [
       {
         "provider": "Banco Voii",
-        "clicks": 3905
+        "clicks": 2465
       },
       {
         "provider": "Banco Nación",
         "clicks": 2036
       },
       {
-        "provider": "Banco Meridian",
-        "clicks": 1838
+        "provider": "Reba",
+        "clicks": 1351
       },
       {
-        "provider": "Crédito Regional",
-        "clicks": 1737
+        "provider": "Banco Meridian",
+        "clicks": 1227
       },
       {
         "provider": "BBVA",
-        "clicks": 1733
+        "clicks": 1166
+      }
+    ]
+  },
+  {
+    "section": "cuentas-billeteras",
+    "label": "Cuentas y Billeteras",
+    "total_clicks": 12996,
+    "provider_count": 25,
+    "categories": [
+      {
+        "category": "Cuenta Remunerada",
+        "total_clicks": 9069
+      },
+      {
+        "category": "Billetera",
+        "total_clicks": 2161
+      },
+      {
+        "category": "Frascos",
+        "total_clicks": 1766
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "Banco Nación",
+        "clicks": 3761
+      },
+      {
+        "provider": "Carrefour Banco",
+        "clicks": 2656
+      },
+      {
+        "provider": "Naranja X",
+        "clicks": 1956
+      },
+      {
+        "provider": "Fiwind",
+        "clicks": 1367
+      },
+      {
+        "provider": "Ualá",
+        "clicks": 994
       }
     ]
   },
   {
     "section": "fondos",
     "label": "Fondos (FCI)",
-    "total_clicks": 15748,
+    "total_clicks": 12743,
     "provider_count": 26,
     "categories": [
       {
         "category": "Money Market",
-        "total_clicks": 9379
+        "total_clicks": 6374
       },
       {
         "category": "Renta Fija",
@@ -113,19 +113,19 @@
     "top_providers": [
       {
         "provider": "IOL",
-        "clicks": 4790
-      },
-      {
-        "provider": "Cocos",
-        "clicks": 2358
+        "clicks": 3292
       },
       {
         "provider": "Mercado Pago",
         "clicks": 1747
       },
       {
+        "provider": "Cocos",
+        "clicks": 1662
+      },
+      {
         "provider": "Balanz",
-        "clicks": 1446
+        "clicks": 978
       },
       {
         "provider": "Banco Galicia",
@@ -136,102 +136,34 @@
   {
     "section": "paginas-amigas",
     "label": "Páginas amigas",
-    "total_clicks": 9426,
+    "total_clicks": 6513,
     "provider_count": 10,
     "categories": [
       {
         "category": "Página Amiga",
-        "total_clicks": 9426
+        "total_clicks": 6513
       }
     ],
     "top_providers": [
       {
         "provider": "comparadolar.ar",
-        "clicks": 3319
+        "clicks": 2268
       },
       {
         "provider": "dolarito.ar",
-        "clicks": 1847
+        "clicks": 1285
       },
       {
         "provider": "enqueinvierto.ar",
-        "clicks": 854
+        "clicks": 587
       },
       {
         "provider": "argentinadatos.com",
-        "clicks": 826
+        "clicks": 577
       },
       {
-        "provider": "dolarya.info",
-        "clicks": 580
-      }
-    ]
-  },
-  {
-    "section": "sponsors",
-    "label": "Sponsors y recursos externos",
-    "total_clicks": 7950,
-    "provider_count": 15,
-    "categories": [
-      {
-        "category": "Sponsors y recursos externos",
-        "total_clicks": 7950
-      }
-    ],
-    "top_providers": [
-      {
-        "provider": "Arqfinance",
-        "clicks": 3444
-      },
-      {
-        "provider": "CAFCI",
-        "clicks": 995
-      },
-      {
-        "provider": "X Salinas",
-        "clicks": 931
-      },
-      {
-        "provider": "DolarApp",
-        "clicks": 761
-      },
-      {
-        "provider": "GitHub",
-        "clicks": 541
-      }
-    ]
-  },
-  {
-    "section": "criptomonedas",
-    "label": "Criptomonedas",
-    "total_clicks": 6423,
-    "provider_count": 13,
-    "categories": [
-      {
-        "category": "Criptomonedas",
-        "total_clicks": 6423
-      }
-    ],
-    "top_providers": [
-      {
-        "provider": "Nexo",
-        "clicks": 2911
-      },
-      {
-        "provider": "Lune.fi",
-        "clicks": 1503
-      },
-      {
-        "provider": "Lemon",
-        "clicks": 613
-      },
-      {
-        "provider": "Belo",
-        "clicks": 329
-      },
-      {
-        "provider": "LB Finanzas",
-        "clicks": 281
+        "provider": "comparapix.ar",
+        "clicks": 403
       }
     ]
   },
@@ -274,6 +206,74 @@
     ]
   },
   {
+    "section": "sponsors",
+    "label": "Sponsors y recursos externos",
+    "total_clicks": 5393,
+    "provider_count": 15,
+    "categories": [
+      {
+        "category": "Sponsors y recursos externos",
+        "total_clicks": 5393
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "Arqfinance",
+        "clicks": 2304
+      },
+      {
+        "provider": "CAFCI",
+        "clicks": 690
+      },
+      {
+        "provider": "X Salinas",
+        "clicks": 632
+      },
+      {
+        "provider": "DolarApp",
+        "clicks": 568
+      },
+      {
+        "provider": "GitHub",
+        "clicks": 363
+      }
+    ]
+  },
+  {
+    "section": "criptomonedas",
+    "label": "Criptomonedas",
+    "total_clicks": 4707,
+    "provider_count": 13,
+    "categories": [
+      {
+        "category": "Criptomonedas",
+        "total_clicks": 4707
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "Nexo",
+        "clicks": 2010
+      },
+      {
+        "provider": "Lune.fi",
+        "clicks": 1035
+      },
+      {
+        "provider": "Lemon",
+        "clicks": 613
+      },
+      {
+        "provider": "Belo",
+        "clicks": 329
+      },
+      {
+        "provider": "Fiwind",
+        "clicks": 184
+      }
+    ]
+  },
+  {
     "section": "criptopesos",
     "label": "Criptopesos",
     "total_clicks": 1963,
@@ -310,22 +310,18 @@
   {
     "section": "comisiones-brokers",
     "label": "Comisiones de brokers",
-    "total_clicks": 775,
+    "total_clicks": 643,
     "provider_count": 17,
     "categories": [
       {
         "category": "Brokers",
-        "total_clicks": 775
+        "total_clicks": 643
       }
     ],
     "top_providers": [
       {
         "provider": "Bull Market",
-        "clicks": 201
-      },
-      {
-        "provider": "PPI",
-        "clicks": 91
+        "clicks": 153
       },
       {
         "provider": "IOL",
@@ -338,40 +334,10 @@
       {
         "provider": "Cocos",
         "clicks": 72
-      }
-    ]
-  },
-  {
-    "section": "remesas",
-    "label": "Remesas",
-    "total_clicks": 295,
-    "provider_count": 13,
-    "categories": [
-      {
-        "category": "Remesas",
-        "total_clicks": 295
-      }
-    ],
-    "top_providers": [
-      {
-        "provider": "Global66",
-        "clicks": 178
       },
       {
-        "provider": "Airtm",
-        "clicks": 19
-      },
-      {
-        "provider": "Wallbit",
-        "clicks": 19
-      },
-      {
-        "provider": "ARQ",
-        "clicks": 18
-      },
-      {
-        "provider": "Takenos",
-        "clicks": 16
+        "provider": "PPI",
+        "clicks": 66
       }
     ]
   },
@@ -412,34 +378,68 @@
   {
     "section": "comisiones-cobro",
     "label": "Comisiones de cobro",
-    "total_clicks": 212,
+    "total_clicks": 150,
     "provider_count": 10,
     "categories": [
       {
         "category": "Comisiones de cobro",
-        "total_clicks": 212
+        "total_clicks": 150
       }
     ],
     "top_providers": [
       {
         "provider": "Viumi",
-        "clicks": 76
+        "clicks": 56
       },
       {
         "provider": "Getnet",
-        "clicks": 41
-      },
-      {
-        "provider": "+Pagos Nación",
-        "clicks": 24
-      },
-      {
-        "provider": "Payway",
-        "clicks": 20
+        "clicks": 28
       },
       {
         "provider": "Mercado Pago",
         "clicks": 14
+      },
+      {
+        "provider": "+Pagos Nación",
+        "clicks": 14
+      },
+      {
+        "provider": "Payway",
+        "clicks": 13
+      }
+    ]
+  },
+  {
+    "section": "remesas",
+    "label": "Remesas",
+    "total_clicks": 128,
+    "provider_count": 13,
+    "categories": [
+      {
+        "category": "Remesas",
+        "total_clicks": 128
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "Global66",
+        "clicks": 36
+      },
+      {
+        "provider": "Cocos",
+        "clicks": 16
+      },
+      {
+        "provider": "Airtm",
+        "clicks": 13
+      },
+      {
+        "provider": "ARQ",
+        "clicks": 13
+      },
+      {
+        "provider": "Takenos",
+        "clicks": 12
       }
     ]
   },
@@ -498,15 +498,15 @@
         "clicks": 3
       },
       {
+        "provider": "Balanz",
+        "clicks": 2
+      },
+      {
         "provider": "Adcap",
         "clicks": 2
       },
       {
         "provider": "Cocos",
-        "clicks": 2
-      },
-      {
-        "provider": "Balanz",
         "clicks": 2
       }
     ]
@@ -514,21 +514,21 @@
   {
     "section": "sin-clasificar",
     "label": "Sin clasificar (histórico)",
-    "total_clicks": 8,
+    "total_clicks": 2,
     "provider_count": 2,
     "categories": [
       {
         "category": "Sin clasificar (histórico)",
-        "total_clicks": 8
+        "total_clicks": 2
       }
     ],
     "top_providers": [
       {
-        "provider": "Buhobank",
-        "clicks": 7
+        "provider": "Uilo",
+        "clicks": 1
       },
       {
-        "provider": "Uilo",
+        "provider": "Buhobank",
         "clicks": 1
       }
     ]

@@ -1,27 +1,15 @@
 [
   {
-    "provider": "Banco Nación",
-    "event_type": "click",
-    "total_clicks": 6842,
-    "avg_daily_clicks": 21.52
-  },
-  {
     "provider": "AstroPay",
     "event_type": "provider_click",
     "total_clicks": 4692,
     "avg_daily_clicks": 14.62
   },
   {
-    "provider": "comparadolar.ar",
+    "provider": "Banco Nación",
     "event_type": "click",
-    "total_clicks": 3319,
-    "avg_daily_clicks": 10.6
-  },
-  {
-    "provider": "Arqfinance",
-    "event_type": "sponsor_click",
-    "total_clicks": 3232,
-    "avg_daily_clicks": 11.3
+    "total_clicks": 3769,
+    "avg_daily_clicks": 11.85
   },
   {
     "provider": "IOL",
@@ -54,10 +42,16 @@
     "avg_daily_clicks": 7.71
   },
   {
-    "provider": "AstroPay",
+    "provider": "comparadolar.ar",
     "event_type": "click",
-    "total_clicks": 2287,
-    "avg_daily_clicks": 8.63
+    "total_clicks": 2268,
+    "avg_daily_clicks": 7.25
+  },
+  {
+    "provider": "Arqfinance",
+    "event_type": "sponsor_click",
+    "total_clicks": 2179,
+    "avg_daily_clicks": 7.62
   },
   {
     "provider": "Nexo",
@@ -72,18 +66,6 @@
     "avg_daily_clicks": 8.12
   },
   {
-    "provider": "IOL",
-    "event_type": "click",
-    "total_clicks": 1888,
-    "avg_daily_clicks": 9.35
-  },
-  {
-    "provider": "dolarito.ar",
-    "event_type": "click",
-    "total_clicks": 1847,
-    "avg_daily_clicks": 6.6
-  },
-  {
     "provider": "Mercado Pago",
     "event_type": "provider_click",
     "total_clicks": 1740,
@@ -96,34 +78,10 @@
     "avg_daily_clicks": 9.31
   },
   {
-    "provider": "BBVA",
-    "event_type": "click",
-    "total_clicks": 1603,
-    "avg_daily_clicks": 5.51
-  },
-  {
     "provider": "Fiwind",
     "event_type": "provider_click",
     "total_clicks": 1564,
     "avg_daily_clicks": 6.49
-  },
-  {
-    "provider": "Banco Voii",
-    "event_type": "click",
-    "total_clicks": 1524,
-    "avg_daily_clicks": 7.54
-  },
-  {
-    "provider": "Banco Galicia",
-    "event_type": "click",
-    "total_clicks": 1444,
-    "avg_daily_clicks": 5.1
-  },
-  {
-    "provider": "ICBC",
-    "event_type": "click",
-    "total_clicks": 1444,
-    "avg_daily_clicks": 5.45
   },
   {
     "provider": "Reba",
@@ -132,28 +90,16 @@
     "avg_daily_clicks": 4.95
   },
   {
-    "provider": "Carrefour Banco",
+    "provider": "dolarito.ar",
     "event_type": "click",
-    "total_clicks": 1209,
-    "avg_daily_clicks": 5.7
+    "total_clicks": 1285,
+    "avg_daily_clicks": 4.59
   },
   {
     "provider": "Banco Meridian",
     "event_type": "provider_click",
     "total_clicks": 1195,
     "avg_daily_clicks": 5.24
-  },
-  {
-    "provider": "Ualá",
-    "event_type": "click",
-    "total_clicks": 1159,
-    "avg_daily_clicks": 5.13
-  },
-  {
-    "provider": "Mercado Pago",
-    "event_type": "click",
-    "total_clicks": 1133,
-    "avg_daily_clicks": 5.81
   },
   {
     "provider": "Crédito Regional",
@@ -168,6 +114,12 @@
     "avg_daily_clicks": 4.93
   },
   {
+    "provider": "BBVA",
+    "event_type": "click",
+    "total_clicks": 1036,
+    "avg_daily_clicks": 3.62
+  },
+  {
     "provider": "Lune.fi",
     "event_type": "provider_click",
     "total_clicks": 1019,
@@ -180,40 +132,10 @@
     "avg_daily_clicks": 7.78
   },
   {
-    "provider": "CAFCI",
-    "event_type": "click",
-    "total_clicks": 995,
-    "avg_daily_clicks": 4.2
-  },
-  {
     "provider": "Banco CMF",
     "event_type": "provider_click",
     "total_clicks": 971,
     "avg_daily_clicks": 5.75
-  },
-  {
-    "provider": "Naranja X",
-    "event_type": "click",
-    "total_clicks": 961,
-    "avg_daily_clicks": 6.54
-  },
-  {
-    "provider": "Cocos",
-    "event_type": "click",
-    "total_clicks": 946,
-    "avg_daily_clicks": 4.44
-  },
-  {
-    "provider": "Nexo",
-    "event_type": "click",
-    "total_clicks": 943,
-    "avg_daily_clicks": 4.91
-  },
-  {
-    "provider": "X Salinas",
-    "event_type": "click",
-    "total_clicks": 931,
-    "avg_daily_clicks": 3.77
   },
   {
     "provider": "CapyFi",
@@ -222,10 +144,10 @@
     "avg_daily_clicks": 5.05
   },
   {
-    "provider": "enqueinvierto.ar",
+    "provider": "ICBC",
     "event_type": "click",
-    "total_clicks": 854,
-    "avg_daily_clicks": 3.32
+    "total_clicks": 898,
+    "avg_daily_clicks": 3.59
   },
   {
     "provider": "Ripio",
@@ -234,34 +156,10 @@
     "avg_daily_clicks": 3.56
   },
   {
-    "provider": "Banco Ciudad",
-    "event_type": "click",
-    "total_clicks": 831,
-    "avg_daily_clicks": 4.42
-  },
-  {
-    "provider": "Fiwind",
-    "event_type": "click",
-    "total_clicks": 827,
-    "avg_daily_clicks": 3.96
-  },
-  {
-    "provider": "argentinadatos.com",
-    "event_type": "click",
-    "total_clicks": 826,
-    "avg_daily_clicks": 3.24
-  },
-  {
     "provider": "Banco BICA Cuenta Positiva 1",
     "event_type": "provider_click",
     "total_clicks": 780,
     "avg_daily_clicks": 5.27
-  },
-  {
-    "provider": "Balanz",
-    "event_type": "click",
-    "total_clicks": 779,
-    "avg_daily_clicks": 4.23
   },
   {
     "provider": "Lemon",
@@ -270,40 +168,22 @@
     "avg_daily_clicks": 4.34
   },
   {
-    "provider": "Banco Macro",
-    "event_type": "click",
-    "total_clicks": 749,
-    "avg_daily_clicks": 3.24
-  },
-  {
     "provider": "Balanz",
     "event_type": "provider_click",
     "total_clicks": 734,
     "avg_daily_clicks": 6.12
   },
   {
-    "provider": "DolarApp",
-    "event_type": "sponsor_click",
-    "total_clicks": 728,
-    "avg_daily_clicks": 18.67
+    "provider": "Banco Galicia",
+    "event_type": "click",
+    "total_clicks": 713,
+    "avg_daily_clicks": 3.02
   },
   {
-    "provider": "Reba",
+    "provider": "CAFCI",
     "event_type": "click",
-    "total_clicks": 696,
-    "avg_daily_clicks": 3.82
-  },
-  {
-    "provider": "Banco Santander",
-    "event_type": "click",
-    "total_clicks": 671,
-    "avg_daily_clicks": 2.98
-  },
-  {
-    "provider": "Banco Meridian",
-    "event_type": "click",
-    "total_clicks": 643,
-    "avg_daily_clicks": 3.8
+    "total_clicks": 690,
+    "avg_daily_clicks": 2.91
   },
   {
     "provider": "Belo",
@@ -312,16 +192,22 @@
     "avg_daily_clicks": 2.94
   },
   {
-    "provider": "Crédito Regional",
+    "provider": "X Salinas",
     "event_type": "click",
-    "total_clicks": 608,
-    "avg_daily_clicks": 3.64
+    "total_clicks": 632,
+    "avg_daily_clicks": 2.56
   },
   {
-    "provider": "dolarya.info",
+    "provider": "enqueinvierto.ar",
     "event_type": "click",
-    "total_clicks": 580,
-    "avg_daily_clicks": 2.96
+    "total_clicks": 587,
+    "avg_daily_clicks": 2.28
+  },
+  {
+    "provider": "argentinadatos.com",
+    "event_type": "click",
+    "total_clicks": 577,
+    "avg_daily_clicks": 2.26
   },
   {
     "provider": "Prex",
@@ -330,28 +216,10 @@
     "avg_daily_clicks": 4.21
   },
   {
-    "provider": "IEB+",
-    "event_type": "click",
-    "total_clicks": 572,
-    "avg_daily_clicks": 4.33
-  },
-  {
-    "provider": "betece.app",
-    "event_type": "click",
-    "total_clicks": 570,
-    "avg_daily_clicks": 3.31
-  },
-  {
-    "provider": "comparapix.ar",
-    "event_type": "click",
-    "total_clicks": 559,
-    "avg_daily_clicks": 2.74
-  },
-  {
-    "provider": "GitHub",
-    "event_type": "click",
-    "total_clicks": 541,
-    "avg_daily_clicks": 2.82
+    "provider": "DolarApp",
+    "event_type": "sponsor_click",
+    "total_clicks": 544,
+    "avg_daily_clicks": 13.95
   },
   {
     "provider": "Banco Santander",
@@ -366,34 +234,16 @@
     "avg_daily_clicks": 2.41
   },
   {
-    "provider": "Banco CMF",
-    "event_type": "click",
-    "total_clicks": 521,
-    "avg_daily_clicks": 4.92
-  },
-  {
     "provider": "Banco del Sol",
     "event_type": "provider_click",
     "total_clicks": 518,
     "avg_daily_clicks": 3.01
   },
   {
-    "provider": "Lune.fi",
+    "provider": "Banco Ciudad",
     "event_type": "click",
-    "total_clicks": 489,
-    "avg_daily_clicks": 3.85
-  },
-  {
-    "provider": "CapyFi",
-    "event_type": "click",
-    "total_clicks": 482,
-    "avg_daily_clicks": 4.02
-  },
-  {
-    "provider": "Banco BICA",
-    "event_type": "click",
-    "total_clicks": 428,
-    "avg_daily_clicks": 2.95
+    "total_clicks": 481,
+    "avg_daily_clicks": 3.34
   },
   {
     "provider": "Banco Ciudad",
@@ -402,22 +252,16 @@
     "avg_daily_clicks": 4.19
   },
   {
-    "provider": "Ripio",
+    "provider": "comparapix.ar",
     "event_type": "click",
-    "total_clicks": 418,
-    "avg_daily_clicks": 2.82
+    "total_clicks": 403,
+    "avg_daily_clicks": 1.98
   },
   {
-    "provider": "Banco BICA Cuenta Positiva 1",
+    "provider": "dolarya.info",
     "event_type": "click",
-    "total_clicks": 416,
-    "avg_daily_clicks": 4
-  },
-  {
-    "provider": "impuestito.org",
-    "event_type": "click",
-    "total_clicks": 415,
-    "avg_daily_clicks": 2.21
+    "total_clicks": 399,
+    "avg_daily_clicks": 2.04
   },
   {
     "provider": "Banco Macro",
@@ -426,10 +270,28 @@
     "avg_daily_clicks": 2.34
   },
   {
-    "provider": "Banco del Sol",
+    "provider": "IOL",
     "event_type": "click",
-    "total_clicks": 372,
-    "avg_daily_clicks": 2.58
+    "total_clicks": 390,
+    "avg_daily_clicks": 2.91
+  },
+  {
+    "provider": "Banco Macro",
+    "event_type": "click",
+    "total_clicks": 378,
+    "avg_daily_clicks": 2.2
+  },
+  {
+    "provider": "betece.app",
+    "event_type": "click",
+    "total_clicks": 371,
+    "avg_daily_clicks": 2.16
+  },
+  {
+    "provider": "GitHub",
+    "event_type": "click",
+    "total_clicks": 363,
+    "avg_daily_clicks": 1.89
   },
   {
     "provider": "Supervielle",
@@ -438,16 +300,10 @@
     "avg_daily_clicks": 2.35
   },
   {
-    "provider": "Docs.google",
+    "provider": "IEB+",
     "event_type": "click",
-    "total_clicks": 335,
-    "avg_daily_clicks": 2.31
-  },
-  {
-    "provider": "Lemon",
-    "event_type": "click",
-    "total_clicks": 330,
-    "avg_daily_clicks": 2.58
+    "total_clicks": 349,
+    "avg_daily_clicks": 4.01
   },
   {
     "provider": "Adcap",
@@ -456,10 +312,16 @@
     "avg_daily_clicks": 3.26
   },
   {
-    "provider": "icons.com.ar",
+    "provider": "Balanz",
+    "event_type": "click",
+    "total_clicks": 311,
+    "avg_daily_clicks": 2.88
+  },
+  {
+    "provider": "Banco Santander",
     "event_type": "click",
     "total_clicks": 307,
-    "avg_daily_clicks": 2.21
+    "avg_daily_clicks": 1.78
   },
   {
     "provider": "Banco Provincia",
@@ -468,10 +330,22 @@
     "avg_daily_clicks": 1.82
   },
   {
+    "provider": "Mercado Pago",
+    "event_type": "click",
+    "total_clicks": 301,
+    "avg_daily_clicks": 3.07
+  },
+  {
     "provider": "Banco Masventas",
     "event_type": "provider_click",
     "total_clicks": 297,
     "avg_daily_clicks": 5.71
+  },
+  {
+    "provider": "impuestito.org",
+    "event_type": "click",
+    "total_clicks": 293,
+    "avg_daily_clicks": 1.56
   },
   {
     "provider": "Personal Pay",
@@ -480,34 +354,16 @@
     "avg_daily_clicks": 2.67
   },
   {
-    "provider": "LB Finanzas",
+    "provider": "Cocos",
     "event_type": "click",
-    "total_clicks": 267,
-    "avg_daily_clicks": 1.93
+    "total_clicks": 250,
+    "avg_daily_clicks": 2.07
   },
   {
-    "provider": "Supervielle",
+    "provider": "Docs.google",
     "event_type": "click",
-    "total_clicks": 267,
-    "avg_daily_clicks": 1.87
-  },
-  {
-    "provider": "Banco Hipotecario",
-    "event_type": "click",
-    "total_clicks": 259,
-    "avg_daily_clicks": 2.38
-  },
-  {
-    "provider": "Cafecito",
-    "event_type": "click",
-    "total_clicks": 252,
-    "avg_daily_clicks": 2.02
-  },
-  {
-    "provider": "Prex",
-    "event_type": "click",
-    "total_clicks": 224,
-    "avg_daily_clicks": 2.6
+    "total_clicks": 223,
+    "avg_daily_clicks": 1.54
   },
   {
     "provider": "Global66",
@@ -516,40 +372,16 @@
     "avg_daily_clicks": 2.32
   },
   {
-    "provider": "Arqfinance",
+    "provider": "icons.com.ar",
     "event_type": "click",
-    "total_clicks": 212,
-    "avg_daily_clicks": 1.94
-  },
-  {
-    "provider": "Banco Provincia",
-    "event_type": "click",
-    "total_clicks": 211,
-    "avg_daily_clicks": 1.74
-  },
-  {
-    "provider": "Docta Capital",
-    "event_type": "click",
-    "total_clicks": 211,
-    "avg_daily_clicks": 2.37
+    "total_clicks": 215,
+    "avg_daily_clicks": 1.55
   },
   {
     "provider": "ICBC",
     "event_type": "provider_click",
     "total_clicks": 207,
     "avg_daily_clicks": 2.2
-  },
-  {
-    "provider": "Bull Market",
-    "event_type": "click",
-    "total_clicks": 201,
-    "avg_daily_clicks": 3.05
-  },
-  {
-    "provider": "Belo",
-    "event_type": "click",
-    "total_clicks": 193,
-    "avg_daily_clicks": 1.74
   },
   {
     "provider": "IEB+",
@@ -564,34 +396,28 @@
     "avg_daily_clicks": 1.71
   },
   {
-    "provider": "Banco Masventas",
-    "event_type": "click",
-    "total_clicks": 176,
-    "avg_daily_clicks": 4.29
-  },
-  {
-    "provider": "Meli.la",
-    "event_type": "click",
-    "total_clicks": 175,
-    "avg_daily_clicks": 6.03
-  },
-  {
-    "provider": "Bancor",
-    "event_type": "click",
-    "total_clicks": 171,
-    "avg_daily_clicks": 1.73
-  },
-  {
     "provider": "Vesseo",
     "event_type": "provider_click",
     "total_clicks": 171,
     "avg_daily_clicks": 1.66
   },
   {
-    "provider": "Global66",
+    "provider": "Cafecito",
+    "event_type": "click",
+    "total_clicks": 163,
+    "avg_daily_clicks": 1.3
+  },
+  {
+    "provider": "Banco Hipotecario",
+    "event_type": "click",
+    "total_clicks": 156,
+    "avg_daily_clicks": 1.84
+  },
+  {
+    "provider": "Bull Market",
     "event_type": "click",
     "total_clicks": 153,
-    "avg_daily_clicks": 1.94
+    "avg_daily_clicks": 2.32
   },
   {
     "provider": "Banco de Comercio",
@@ -600,22 +426,16 @@
     "avg_daily_clicks": 2.11
   },
   {
-    "provider": "comparatiendas.com.ar",
-    "event_type": "click",
-    "total_clicks": 149,
-    "avg_daily_clicks": 2.01
-  },
-  {
     "provider": "BBVA",
     "event_type": "provider_click",
     "total_clicks": 143,
     "avg_daily_clicks": 1.38
   },
   {
-    "provider": "Adcap",
+    "provider": "Docta Capital",
     "event_type": "click",
-    "total_clicks": 139,
-    "avg_daily_clicks": 1.96
+    "total_clicks": 141,
+    "avg_daily_clicks": 1.58
   },
   {
     "provider": "#",
@@ -624,10 +444,10 @@
     "avg_daily_clicks": 1.71
   },
   {
-    "provider": "Personal Pay",
+    "provider": "Arqfinance",
     "event_type": "click",
-    "total_clicks": 131,
-    "avg_daily_clicks": 1.9
+    "total_clicks": 125,
+    "avg_daily_clicks": 1.58
   },
   {
     "provider": "Toronto",
@@ -636,10 +456,10 @@
     "avg_daily_clicks": 1.67
   },
   {
-    "provider": "Brubank",
+    "provider": "comparatiendas.com.ar",
     "event_type": "click",
-    "total_clicks": 116,
-    "avg_daily_clicks": 1.87
+    "total_clicks": 115,
+    "avg_daily_clicks": 1.55
   },
   {
     "provider": "Banco Hipotecario",
@@ -648,22 +468,34 @@
     "avg_daily_clicks": 1.95
   },
   {
-    "provider": "Cafecito Salinas",
+    "provider": "Ualá",
     "event_type": "click",
-    "total_clicks": 108,
-    "avg_daily_clicks": 2.04
+    "total_clicks": 107,
+    "avg_daily_clicks": 1.75
   },
   {
-    "provider": "Banco Patagonia",
+    "provider": "Meli.la",
     "event_type": "click",
-    "total_clicks": 96,
-    "avg_daily_clicks": 1.81
+    "total_clicks": 103,
+    "avg_daily_clicks": 3.55
   },
   {
-    "provider": "PPI",
+    "provider": "AstroPay",
+    "event_type": "click",
+    "total_clicks": 95,
+    "avg_daily_clicks": 1.76
+  },
+  {
+    "provider": "Fiwind",
+    "event_type": "click",
+    "total_clicks": 92,
+    "avg_daily_clicks": 1.7
+  },
+  {
+    "provider": "Banco del Sol",
     "event_type": "click",
     "total_clicks": 91,
-    "avg_daily_clicks": 3.03
+    "avg_daily_clicks": 1.34
   },
   {
     "provider": "Banco Mariva",
@@ -678,10 +510,10 @@
     "avg_daily_clicks": 1.61
   },
   {
-    "provider": "Data912.apidocs",
+    "provider": "Banco Voii",
     "event_type": "click",
-    "total_clicks": 86,
-    "avg_daily_clicks": 2.1
+    "total_clicks": 84,
+    "avg_daily_clicks": 2
   },
   {
     "provider": "Bibank",
@@ -690,40 +522,34 @@
     "avg_daily_clicks": 1.29
   },
   {
+    "provider": "Brubank",
+    "event_type": "click",
+    "total_clicks": 80,
+    "avg_daily_clicks": 1.31
+  },
+  {
     "provider": "Cresium",
     "event_type": "provider_click",
     "total_clicks": 77,
     "avg_daily_clicks": 1.24
   },
   {
-    "provider": "Viumi",
+    "provider": "Cafecito Salinas",
     "event_type": "click",
-    "total_clicks": 76,
-    "avg_daily_clicks": 2.24
+    "total_clicks": 72,
+    "avg_daily_clicks": 1.36
   },
   {
-    "provider": "Vesseo",
+    "provider": "Supervielle",
     "event_type": "click",
-    "total_clicks": 74,
-    "avg_daily_clicks": 1.32
+    "total_clicks": 71,
+    "avg_daily_clicks": 1.22
   },
   {
-    "provider": "Banco Comafi",
+    "provider": "PPI",
     "event_type": "click",
-    "total_clicks": 73,
-    "avg_daily_clicks": 1.78
-  },
-  {
-    "provider": "X (Twitter)",
-    "event_type": "click",
-    "total_clicks": 73,
-    "avg_daily_clicks": 2.03
-  },
-  {
-    "provider": "Banco de Comercio",
-    "event_type": "click",
-    "total_clicks": 67,
-    "avg_daily_clicks": 2.16
+    "total_clicks": 66,
+    "avg_daily_clicks": 2.2
   },
   {
     "provider": "ARGt Prime · Arbitrum",
@@ -732,10 +558,22 @@
     "avg_daily_clicks": 8.25
   },
   {
-    "provider": "Toronto",
+    "provider": "Naranja X",
     "event_type": "click",
-    "total_clicks": 65,
-    "avg_daily_clicks": 1.38
+    "total_clicks": 63,
+    "avg_daily_clicks": 1.85
+  },
+  {
+    "provider": "Banco Patagonia",
+    "event_type": "click",
+    "total_clicks": 63,
+    "avg_daily_clicks": 1.19
+  },
+  {
+    "provider": "Bancor",
+    "event_type": "click",
+    "total_clicks": 63,
+    "avg_daily_clicks": 1.31
   },
   {
     "provider": "Banco Credicoop",
@@ -744,10 +582,16 @@
     "avg_daily_clicks": 1.26
   },
   {
-    "provider": "Bibank",
+    "provider": "Data912.apidocs",
     "event_type": "click",
-    "total_clicks": 53,
-    "avg_daily_clicks": 1.29
+    "total_clicks": 59,
+    "avg_daily_clicks": 1.44
+  },
+  {
+    "provider": "Viumi",
+    "event_type": "click",
+    "total_clicks": 56,
+    "avg_daily_clicks": 1.65
   },
   {
     "provider": "Buenbit",
@@ -762,22 +606,22 @@
     "avg_daily_clicks": 2.27
   },
   {
-    "provider": "Claro Pay",
+    "provider": "X (Twitter)",
     "event_type": "click",
-    "total_clicks": 47,
-    "avg_daily_clicks": 1.34
+    "total_clicks": 49,
+    "avg_daily_clicks": 1.36
   },
   {
-    "provider": "Banco Mariva",
+    "provider": "Reba",
     "event_type": "click",
-    "total_clicks": 46,
-    "avg_daily_clicks": 1.28
+    "total_clicks": 48,
+    "avg_daily_clicks": 1.37
   },
   {
-    "provider": "Allaria",
+    "provider": "Carrefour Banco",
     "event_type": "click",
-    "total_clicks": 46,
-    "avg_daily_clicks": 1.44
+    "total_clicks": 48,
+    "avg_daily_clicks": 2.4
   },
   {
     "provider": "KPK · Arc",
@@ -786,40 +630,40 @@
     "avg_daily_clicks": 5.11
   },
   {
+    "provider": "Banco Provincia",
+    "event_type": "click",
+    "total_clicks": 44,
+    "avg_daily_clicks": 1.29
+  },
+  {
+    "provider": "Nexo",
+    "event_type": "click",
+    "total_clicks": 42,
+    "avg_daily_clicks": 2.63
+  },
+  {
     "provider": "BTF",
     "event_type": "provider_click",
     "total_clicks": 42,
     "avg_daily_clicks": 1.27
   },
   {
-    "provider": "Banco Credicoop",
+    "provider": "Banco Comafi",
     "event_type": "click",
-    "total_clicks": 41,
-    "avg_daily_clicks": 1.21
+    "total_clicks": 40,
+    "avg_daily_clicks": 1.18
   },
   {
-    "provider": "Getnet",
+    "provider": "CapyFi",
     "event_type": "click",
-    "total_clicks": 41,
-    "avg_daily_clicks": 2.28
-  },
-  {
-    "provider": "Eco Valores",
-    "event_type": "click",
-    "total_clicks": 41,
-    "avg_daily_clicks": 1.58
+    "total_clicks": 39,
+    "avg_daily_clicks": 1.63
   },
   {
     "provider": "Banco del Chubut",
     "event_type": "provider_click",
     "total_clicks": 39,
     "avg_daily_clicks": 1.11
-  },
-  {
-    "provider": "Cresium",
-    "event_type": "click",
-    "total_clicks": 39,
-    "avg_daily_clicks": 1.26
   },
   {
     "provider": "Tuplazofijo",
@@ -828,34 +672,34 @@
     "avg_daily_clicks": 2.71
   },
   {
+    "provider": "Lemon",
+    "event_type": "click",
+    "total_clicks": 38,
+    "avg_daily_clicks": 1.36
+  },
+  {
     "provider": "Banco Dino",
     "event_type": "provider_click",
     "total_clicks": 35,
     "avg_daily_clicks": 1.21
   },
   {
-    "provider": "Bcra.gob",
-    "event_type": "click",
-    "total_clicks": 35,
-    "avg_daily_clicks": 1.75
-  },
-  {
-    "provider": "Banco de Corrientes",
+    "provider": "Eco Valores",
     "event_type": "click",
     "total_clicks": 34,
-    "avg_daily_clicks": 1.36
+    "avg_daily_clicks": 1.31
   },
   {
-    "provider": "DolarApp",
+    "provider": "Prex",
     "event_type": "click",
-    "total_clicks": 33,
-    "avg_daily_clicks": 2.36
+    "total_clicks": 34,
+    "avg_daily_clicks": 2
   },
   {
-    "provider": "Decrypto",
-    "event_type": "provider_click",
-    "total_clicks": 31,
-    "avg_daily_clicks": 1.15
+    "provider": "Banco Meridian",
+    "event_type": "click",
+    "total_clicks": 32,
+    "avg_daily_clicks": 1.33
   },
   {
     "provider": "Berry",
@@ -864,10 +708,28 @@
     "avg_daily_clicks": 1.11
   },
   {
-    "provider": "Banco del Chubut",
+    "provider": "Crédito Regional",
     "event_type": "click",
-    "total_clicks": 30,
-    "avg_daily_clicks": 1.25
+    "total_clicks": 31,
+    "avg_daily_clicks": 1.55
+  },
+  {
+    "provider": "Decrypto",
+    "event_type": "provider_click",
+    "total_clicks": 31,
+    "avg_daily_clicks": 1.15
+  },
+  {
+    "provider": "Allaria",
+    "event_type": "click",
+    "total_clicks": 29,
+    "avg_daily_clicks": 1.38
+  },
+  {
+    "provider": "Banco BICA",
+    "event_type": "click",
+    "total_clicks": 29,
+    "avg_daily_clicks": 1.32
   },
   {
     "provider": "StoneX",
@@ -876,10 +738,16 @@
     "avg_daily_clicks": 1.21
   },
   {
-    "provider": "SatoshiTango",
-    "event_type": "provider_click",
-    "total_clicks": 25,
-    "avg_daily_clicks": 1.09
+    "provider": "Getnet",
+    "event_type": "click",
+    "total_clicks": 28,
+    "avg_daily_clicks": 1.56
+  },
+  {
+    "provider": "Banco CMF",
+    "event_type": "click",
+    "total_clicks": 26,
+    "avg_daily_clicks": 1.44
   },
   {
     "provider": "LucaMoney",
@@ -888,22 +756,28 @@
     "avg_daily_clicks": 1.19
   },
   {
+    "provider": "SatoshiTango",
+    "event_type": "provider_click",
+    "total_clicks": 25,
+    "avg_daily_clicks": 1.09
+  },
+  {
+    "provider": "Bcra.gob",
+    "event_type": "click",
+    "total_clicks": 24,
+    "avg_daily_clicks": 1.2
+  },
+  {
     "provider": "Bancoformosa",
     "event_type": "provider_click",
     "total_clicks": 24,
     "avg_daily_clicks": 1
   },
   {
-    "provider": "+Pagos Nación",
+    "provider": "DolarApp",
     "event_type": "click",
     "total_clicks": 24,
-    "avg_daily_clicks": 3.43
-  },
-  {
-    "provider": "BTF",
-    "event_type": "click",
-    "total_clicks": 22,
-    "avg_daily_clicks": 1.29
+    "avg_daily_clicks": 2.4
   },
   {
     "provider": "Banco Comafi",
@@ -912,16 +786,10 @@
     "avg_daily_clicks": 1.1
   },
   {
-    "provider": "SatoshiTango",
+    "provider": "Adcap",
     "event_type": "click",
-    "total_clicks": 22,
-    "avg_daily_clicks": 1.47
-  },
-  {
-    "provider": "Galicia Securities",
-    "event_type": "click",
-    "total_clicks": 22,
-    "avg_daily_clicks": 1.38
+    "total_clicks": 21,
+    "avg_daily_clicks": 1.31
   },
   {
     "provider": "SBS",
@@ -930,16 +798,46 @@
     "avg_daily_clicks": 1.05
   },
   {
-    "provider": "Payway",
+    "provider": "Lune.fi",
     "event_type": "click",
-    "total_clicks": 20,
-    "avg_daily_clicks": 1.67
+    "total_clicks": 21,
+    "avg_daily_clicks": 1.31
   },
   {
-    "provider": "StoneX",
+    "provider": "Banco BICA Cuenta Positiva 1",
+    "event_type": "click",
+    "total_clicks": 19,
+    "avg_daily_clicks": 2.11
+  },
+  {
+    "provider": "Galicia Securities",
     "event_type": "click",
     "total_clicks": 18,
-    "avg_daily_clicks": 1.2
+    "avg_daily_clicks": 1.13
+  },
+  {
+    "provider": "Ripio",
+    "event_type": "click",
+    "total_clicks": 17,
+    "avg_daily_clicks": 1.7
+  },
+  {
+    "provider": "LB Finanzas",
+    "event_type": "click",
+    "total_clicks": 17,
+    "avg_daily_clicks": 1.06
+  },
+  {
+    "provider": "Belo",
+    "event_type": "click",
+    "total_clicks": 17,
+    "avg_daily_clicks": 1.42
+  },
+  {
+    "provider": "Banco de Corrientes",
+    "event_type": "click",
+    "total_clicks": 17,
+    "avg_daily_clicks": 1.06
   },
   {
     "provider": "Allaria",
@@ -948,10 +846,10 @@
     "avg_daily_clicks": 1.06
   },
   {
-    "provider": "Banco Dino",
-    "event_type": "click",
+    "provider": "KPK · Ethereum",
+    "event_type": "provider_click",
     "total_clicks": 16,
-    "avg_daily_clicks": 1.07
+    "avg_daily_clicks": 2.67
   },
   {
     "provider": "Banco Julio",
@@ -960,28 +858,16 @@
     "avg_daily_clicks": 1.23
   },
   {
-    "provider": "KPK · Ethereum",
-    "event_type": "provider_click",
-    "total_clicks": 16,
-    "avg_daily_clicks": 2.67
-  },
-  {
     "provider": "Banco de Corrientes",
     "event_type": "provider_click",
     "total_clicks": 15,
     "avg_daily_clicks": 1.15
   },
   {
-    "provider": "Berry",
+    "provider": "+Pagos Nación",
     "event_type": "click",
     "total_clicks": 14,
-    "avg_daily_clicks": 1.27
-  },
-  {
-    "provider": "SBS",
-    "event_type": "click",
-    "total_clicks": 13,
-    "avg_daily_clicks": 1.18
+    "avg_daily_clicks": 2
   },
   {
     "provider": "ARQ",
@@ -990,10 +876,16 @@
     "avg_daily_clicks": 1.18
   },
   {
-    "provider": "Decrypto",
+    "provider": "Payway",
     "event_type": "click",
-    "total_clicks": 12,
-    "avg_daily_clicks": 1.5
+    "total_clicks": 13,
+    "avg_daily_clicks": 1.08
+  },
+  {
+    "provider": "Banco de Comercio",
+    "event_type": "click",
+    "total_clicks": 13,
+    "avg_daily_clicks": 2.6
   },
   {
     "provider": "Buhobank",
@@ -1002,7 +894,31 @@
     "avg_daily_clicks": 1.2
   },
   {
-    "provider": "Bancoformosa",
+    "provider": "Takenos",
+    "event_type": "provider_click",
+    "total_clicks": 11,
+    "avg_daily_clicks": 1.1
+  },
+  {
+    "provider": "Wallbit",
+    "event_type": "provider_click",
+    "total_clicks": 11,
+    "avg_daily_clicks": 1.1
+  },
+  {
+    "provider": "Airtm",
+    "event_type": "provider_click",
+    "total_clicks": 11,
+    "avg_daily_clicks": 1.1
+  },
+  {
+    "provider": "Global66",
+    "event_type": "click",
+    "total_clicks": 11,
+    "avg_daily_clicks": 1.1
+  },
+  {
+    "provider": "Toronto",
     "event_type": "click",
     "total_clicks": 11,
     "avg_daily_clicks": 1.1
@@ -1014,88 +930,46 @@
     "avg_daily_clicks": 2.75
   },
   {
-    "provider": "Airtm",
-    "event_type": "provider_click",
-    "total_clicks": 11,
-    "avg_daily_clicks": 1.1
-  },
-  {
-    "provider": "Takenos",
-    "event_type": "provider_click",
-    "total_clicks": 11,
-    "avg_daily_clicks": 1.1
-  },
-  {
-    "provider": "Wallbit",
-    "event_type": "provider_click",
-    "total_clicks": 11,
-    "avg_daily_clicks": 1.1
-  },
-  {
-    "provider": "Buenbit",
+    "provider": "Personal Pay",
     "event_type": "click",
     "total_clicks": 10,
-    "avg_daily_clicks": 1.67
+    "avg_daily_clicks": 1.11
   },
   {
-    "provider": "Banco Julio",
-    "event_type": "click",
-    "total_clicks": 10,
-    "avg_daily_clicks": 1.25
-  },
-  {
-    "provider": "Bezza Pay",
-    "event_type": "click",
-    "total_clicks": 10,
-    "avg_daily_clicks": 2
-  },
-  {
-    "provider": "LucaMoney",
+    "provider": "Banco Credicoop",
     "event_type": "click",
     "total_clicks": 9,
-    "avg_daily_clicks": 1.29
+    "avg_daily_clicks": 1
   },
   {
-    "provider": "Ualá Bis",
+    "provider": "SatoshiTango",
     "event_type": "click",
-    "total_clicks": 9,
-    "avg_daily_clicks": 2.25
+    "total_clicks": 6,
+    "avg_daily_clicks": 3
   },
   {
     "provider": "Fondociclonova",
     "event_type": "click",
-    "total_clicks": 8,
-    "avg_daily_clicks": 1.14
+    "total_clicks": 6,
+    "avg_daily_clicks": 1
   },
   {
-    "provider": "Airtm",
+    "provider": "Banco del Chubut",
     "event_type": "click",
-    "total_clicks": 8,
-    "avg_daily_clicks": 1.14
+    "total_clicks": 6,
+    "avg_daily_clicks": 1.5
   },
   {
-    "provider": "Wallbit",
-    "event_type": "click",
-    "total_clicks": 8,
-    "avg_daily_clicks": 1.14
-  },
-  {
-    "provider": "Buhobank",
-    "event_type": "click",
-    "total_clicks": 7,
-    "avg_daily_clicks": 1.4
-  },
-  {
-    "provider": "Tuplazofijo",
-    "event_type": "click",
-    "total_clicks": 7,
-    "avg_daily_clicks": 1.4
-  },
-  {
-    "provider": "ARQ",
+    "provider": "Banco Mariva",
     "event_type": "click",
     "total_clicks": 6,
     "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Bibank",
+    "event_type": "click",
+    "total_clicks": 6,
+    "avg_daily_clicks": 2
   },
   {
     "provider": "Plazofijodigitalafi",
@@ -1104,19 +978,25 @@
     "avg_daily_clicks": 1.2
   },
   {
-    "provider": "Sipago",
+    "provider": "Bezza Pay",
     "event_type": "click",
     "total_clicks": 6,
-    "avg_daily_clicks": 2
+    "avg_daily_clicks": 1.2
   },
   {
-    "provider": "Takenos",
+    "provider": "Cresium",
     "event_type": "click",
     "total_clicks": 5,
     "avg_daily_clicks": 1.25
   },
   {
-    "provider": "Rava",
+    "provider": "Vesseo",
+    "event_type": "click",
+    "total_clicks": 5,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Ualá Bis",
     "event_type": "click",
     "total_clicks": 5,
     "avg_daily_clicks": 1.25
@@ -1126,18 +1006,6 @@
     "event_type": "provider_click",
     "total_clicks": 4,
     "avg_daily_clicks": 1
-  },
-  {
-    "provider": "Nave",
-    "event_type": "click",
-    "total_clicks": 4,
-    "avg_daily_clicks": 4
-  },
-  {
-    "provider": "Puente",
-    "event_type": "click",
-    "total_clicks": 4,
-    "avg_daily_clicks": 2
   },
   {
     "provider": "Gruposbs",
@@ -1146,34 +1014,58 @@
     "avg_daily_clicks": 1
   },
   {
+    "provider": "Rava",
+    "event_type": "click",
+    "total_clicks": 4,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Sipago",
+    "event_type": "click",
+    "total_clicks": 4,
+    "avg_daily_clicks": 1.33
+  },
+  {
+    "provider": "Tuplazofijo",
+    "event_type": "click",
+    "total_clicks": 3,
+    "avg_daily_clicks": 1.5
+  },
+  {
+    "provider": "Puente",
+    "event_type": "click",
+    "total_clicks": 3,
+    "avg_daily_clicks": 1.5
+  },
+  {
+    "provider": "Claro Pay",
+    "event_type": "click",
+    "total_clicks": 3,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Decrypto",
+    "event_type": "click",
+    "total_clicks": 3,
+    "avg_daily_clicks": 1.5
+  },
+  {
     "provider": "Payoneer",
     "event_type": "provider_click",
     "total_clicks": 3,
     "avg_daily_clicks": 1
   },
   {
-    "provider": "Plazofijodigitalafi",
-    "event_type": "click",
-    "total_clicks": 3,
-    "avg_daily_clicks": 1
-  },
-  {
-    "provider": "Wise",
+    "provider": "Airtm",
     "event_type": "click",
     "total_clicks": 2,
     "avg_daily_clicks": 1
   },
   {
-    "provider": "Payoneer",
+    "provider": "Berry",
     "event_type": "click",
     "total_clicks": 2,
     "avg_daily_clicks": 1
-  },
-  {
-    "provider": "Cnv.gov",
-    "event_type": "click",
-    "total_clicks": 2,
-    "avg_daily_clicks": 2
   },
   {
     "provider": "Ualá Fondos",
@@ -1188,20 +1080,26 @@
     "avg_daily_clicks": 1
   },
   {
-    "provider": "Uilo",
+    "provider": "LucaMoney",
     "event_type": "click",
-    "total_clicks": 1,
+    "total_clicks": 2,
     "avg_daily_clicks": 1
   },
   {
-    "provider": "Google",
+    "provider": "BTF",
     "event_type": "click",
-    "total_clicks": 1,
+    "total_clicks": 2,
     "avg_daily_clicks": 1
   },
   {
-    "provider": "GrabrFi",
-    "event_type": "provider_click",
+    "provider": "Nave",
+    "event_type": "click",
+    "total_clicks": 2,
+    "avg_daily_clicks": 2
+  },
+  {
+    "provider": "ARQ",
+    "event_type": "click",
     "total_clicks": 1,
     "avg_daily_clicks": 1
   },
@@ -1225,6 +1123,78 @@
   },
   {
     "provider": "KPK · Arc",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "StoneX",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Uilo",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Google",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Bancoformosa",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Banco Masventas",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Wallbit",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Wise",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "GrabrFi",
+    "event_type": "provider_click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Takenos",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Cnv.gov",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Buhobank",
+    "event_type": "click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "SBS",
     "event_type": "click",
     "total_clicks": 1,
     "avg_daily_clicks": 1
