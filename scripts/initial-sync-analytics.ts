@@ -5,7 +5,7 @@ import {
   initializeDatabase,
   fetchAnalyticsData,
   gaProperty,
-  saveEvents,
+  saveAllEvents,
 } from './sync-analytics'
 import { initializeTrafficTables, syncTraffic } from './sync-traffic'
 
@@ -14,6 +14,8 @@ import { initializeTrafficTables, syncTraffic } from './sync-traffic'
  *
  * Google Analytics 4 permite consultar datos desde la creación de la propiedad.
  * Este script sincroniza en bloques de 30 días para evitar timeouts y límites de la API.
+ * Escribe `analytics_events` y `analytics_events_v2` (con página y detalle): correrlo
+ * re-puebla el historial de v2, que el generador prefiere día por día sobre v1.
  *
  * Uso:
  *   pnpm tsx scripts/initial-sync-analytics.ts
@@ -117,7 +119,7 @@ async function initialSyncAnalytics() {
       const events = await fetchAnalyticsData(analyticsClient, chunk.start, chunk.end)
 
       if (events.length > 0) {
-        await saveEvents(db, events)
+        await saveAllEvents(db, events)
         console.log(`${progress} ✓ ${events.length} eventos guardados`)
         totalEvents += events.length
       } else {
