@@ -1,10 +1,16 @@
 <script setup lang="ts">
 import type { TabsItem } from '@nuxt/ui'
 import OpenDataDailyBarChart from '~/components/charts/OpenDataDailyBarChart.vue'
-import FciMarketBarChart from '~/components/funds/market/FciMarketBarChart.vue'
 import FciMarketDonutChart from '~/components/funds/market/FciMarketDonutChart.vue'
 import { useOpenDataAnalytics, useOpenDataProviderTrend } from '~/composables/useOpenDataAnalytics'
+import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
 import { jsonLdScript, sitePublisher } from '~/lib/json-ld'
+import {
+  OPEN_DATA_ALL_CATEGORIES_ICON_FILE,
+  openDataCategoryIconUrl,
+  openDataProviderAvatar,
+} from '~/lib/open-data-icons'
+import { categoryIconUrl } from '~/lib/category-icon-url'
 import {
   aggregateProviderComparison,
   buildDailyCategorySeries,
@@ -161,18 +167,22 @@ const trendChart = computed(() => {
   }
 })
 
-// Categories
-const categoryChart = computed(() => {
-  const rows = data.value?.clicksByCategory ?? []
-  return {
-    labels: rows.map((row) => row.category),
-    values: rows.map((row) => row.total_clicks),
-    colors: rows.map(() => BAR_COLOR),
-  }
-})
+// Categories: section PNGs, hash-versioned like the navigation icons.
+const iconVersions =
+  (useRuntimeConfig().public.categoryIconVersions as Record<string, string> | undefined) ?? {}
 
-const categoryChartHeight = computed(
-  () => `w-full ${categoryChart.value.labels.length > 12 ? 'h-[36rem]' : 'h-96'}`,
+function categoryIcon(category: string) {
+  return openDataCategoryIconUrl(category, iconVersions)
+}
+
+const categoryItems = computed<OpenDataRankedItem[]>(() =>
+  (data.value?.clicksByCategory ?? []).map((row) => ({
+    key: row.category,
+    label: row.category,
+    value: row.total_clicks,
+    image: categoryIcon(row.category),
+    hint: `${formatNumber(row.provider_count)} prov.`,
+  })),
 )
 
 // Event types
@@ -207,11 +217,29 @@ const eventTypeDetails = computed(() => {
 const ALL_CATEGORIES = '__all__'
 const selectedCategory = ref<string>(ALL_CATEGORIES)
 
+const allCategoriesIcon = categoryIconUrl(
+  OPEN_DATA_ALL_CATEGORIES_ICON_FILE,
+  iconVersions[OPEN_DATA_ALL_CATEGORIES_ICON_FILE],
+)
+
+const selectedCategoryAvatar = computed(() => ({
+  src:
+    selectedCategory.value === ALL_CATEGORIES
+      ? allCategoriesIcon
+      : categoryIcon(selectedCategory.value),
+  alt: '',
+}))
+
 const categoryOptions = computed(() => [
-  { label: 'Todas las categorías', value: ALL_CATEGORIES },
+  {
+    label: 'Todas las categorías',
+    value: ALL_CATEGORIES,
+    avatar: { src: allCategoriesIcon, alt: '' },
+  },
   ...(data.value?.clicksByCategory ?? []).map((row) => ({
     label: row.category,
     value: row.category,
+    avatar: { src: categoryIcon(row.category), alt: '' },
   })),
 ])
 
@@ -221,11 +249,15 @@ const topProviderRows = computed(() => {
   return (data.value.topProvidersByCategory[selectedCategory.value] ?? []).slice(0, 10)
 })
 
-const topProviderChart = computed(() => ({
-  labels: topProviderRows.value.map((row) => row.provider),
-  values: topProviderRows.value.map((row) => row.total_clicks),
-  colors: topProviderRows.value.map(() => BAR_COLOR),
-}))
+const topProviderItems = computed<OpenDataRankedItem[]>(() =>
+  topProviderRows.value.map((row) => ({
+    key: row.provider,
+    label: row.provider,
+    value: row.total_clicks,
+    avatar: openDataProviderAvatar(row.provider),
+    hint: `${formatNumber(row.days_active)} días`,
+  })),
+)
 
 // Provider comparison
 const comparisonRows = computed(() =>
@@ -236,14 +268,24 @@ const comparisonRows = computed(() =>
 const TREND_DAYS = 90
 const selectedProvider = ref<string>()
 
-const providerOptions = computed(() =>
-  (data.value?.clicksByProvider ?? []).map((row) => row.provider),
+// Built only once the series is requested: ~640 providers each resolve a logo.
+const providerOptions = computed(() => {
+  if (!providerTrend.rows.value) return []
+  return (data.value?.clicksByProvider ?? []).map((row) => ({
+    label: row.provider,
+    value: row.provider,
+    avatar: openDataProviderAvatar(row.provider),
+  }))
+})
+
+const selectedProviderAvatar = computed(() =>
+  selectedProvider.value ? openDataProviderAvatar(selectedProvider.value) : undefined,
 )
 
 watch(
-  providerOptions,
-  (options) => {
-    if (!selectedProvider.value && options[0]) selectedProvider.value = options[0]
+  () => data.value?.clicksByProvider,
+  (rows) => {
+    if (!selectedProvider.value && rows?.[0]) selectedProvider.value = rows[0].provider
   },
   { immediate: true },
 )
@@ -344,7 +386,7 @@ const providerTrendTotal = computed(() =>
           :points="trendChart.points"
           :series="trendChart.series"
           :colors="trendChart.colors"
-          :aria-label="
+          :label="
             trendMode === 'categoria'
               ? 'Clics por día y categoría'
               : 'Clics por día y tipo de evento'
@@ -360,12 +402,7 @@ const providerTrendTotal = computed(() =>
               <p class="text-sm text-muted">Total histórico por tipo de producto.</p>
             </div>
           </template>
-          <FciMarketBarChart
-            :labels="categoryChart.labels"
-            :values="categoryChart.values"
-            :colors="categoryChart.colors"
-            :height-class="categoryChartHeight"
-          />
+          <OpenDataRankedList :items="categoryItems" label="Clics por categoría" />
         </UCard>
 
         <UCard>
@@ -419,18 +456,17 @@ const providerTrendTotal = computed(() =>
             <USelect
               v-model="selectedCategory"
               :items="categoryOptions"
+              :avatar="selectedCategoryAvatar"
               size="sm"
               class="w-full sm:w-60"
               aria-label="Filtrar por categoría"
             />
           </div>
         </template>
-        <FciMarketBarChart
-          v-if="topProviderChart.labels.length"
-          :labels="topProviderChart.labels"
-          :values="topProviderChart.values"
-          :colors="topProviderChart.colors"
-          height-class="h-96 w-full"
+        <OpenDataRankedList
+          v-if="topProviderItems.length"
+          :items="topProviderItems"
+          label="Proveedores con más clics"
         />
         <p v-else class="py-12 text-center text-sm text-muted">Sin datos para esta categoría.</p>
       </UCard>
@@ -463,7 +499,17 @@ const providerTrendTotal = computed(() =>
             <tbody class="divide-y divide-default">
               <tr v-for="row in comparisonRows" :key="row.provider">
                 <th scope="row" class="px-4 py-2 text-left font-medium sm:pl-0">
-                  {{ row.provider }}
+                  <span class="flex items-center gap-2 min-w-0">
+                    <UAvatar
+                      v-bind="openDataProviderAvatar(row.provider)"
+                      size="xs"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                      :ui="{ image: 'object-contain bg-white' }"
+                      class="size-6 shrink-0"
+                    />
+                    <span class="truncate">{{ row.provider }}</span>
+                  </span>
                 </th>
                 <td
                   v-for="type in EVENT_TYPE_ORDER"
@@ -490,10 +536,14 @@ const providerTrendTotal = computed(() =>
                 Clics diarios de un proveedor en los últimos {{ TREND_DAYS }} días con datos.
               </p>
             </div>
-            <USelect
+            <USelectMenu
               v-if="providerTrend.rows.value"
               v-model="selectedProvider"
               :items="providerOptions"
+              value-key="value"
+              :avatar="selectedProviderAvatar"
+              :search-input="{ placeholder: 'Buscar proveedor…' }"
+              virtualize
               size="sm"
               class="w-full sm:w-60"
               aria-label="Elegir proveedor"
@@ -520,14 +570,25 @@ const providerTrendTotal = computed(() =>
         </div>
 
         <div v-else class="space-y-2">
-          <p class="text-sm text-muted">
-            {{ formatNumber(providerTrendTotal) }} clics en el período.
+          <p class="flex items-center gap-2 text-sm text-muted">
+            <UAvatar
+              v-if="selectedProviderAvatar"
+              v-bind="selectedProviderAvatar"
+              size="xs"
+              referrerpolicy="no-referrer"
+              :ui="{ image: 'object-contain bg-white' }"
+              class="size-6 shrink-0"
+            />
+            <span class="min-w-0">
+              <span class="font-medium text-highlighted">{{ selectedProvider }}</span>
+              · {{ formatNumber(providerTrendTotal) }} clics en el período
+            </span>
           </p>
           <OpenDataDailyBarChart
             :points="providerTrendPoints"
             :series="selectedProvider ? [selectedProvider] : []"
             :colors="[BAR_COLOR]"
-            :aria-label="`Clics diarios de ${selectedProvider ?? 'proveedor'}`"
+            :label="`Clics diarios de ${selectedProvider ?? 'proveedor'}`"
           />
         </div>
       </UCard>

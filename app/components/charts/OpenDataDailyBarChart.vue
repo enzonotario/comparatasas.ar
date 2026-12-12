@@ -12,7 +12,7 @@ const props = defineProps<{
   /** Stack order; also the color domain so each series keeps its color. */
   series: string[]
   colors: string[]
-  ariaLabel: string
+  label: string
   heightClass?: string
 }>()
 
@@ -118,7 +118,7 @@ const definition = computed(() => {
       <Chart
         v-if="points.length"
         :definition="definition"
-        :aria-label="ariaLabel"
+        :aria-label="label"
         class="h-full w-full"
         :style="{ height: '100%' }"
       />
