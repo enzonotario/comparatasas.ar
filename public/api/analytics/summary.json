@@ -1,7 +1,8 @@
 {
   "total_records": 38905,
-  "total_clicks": 154888,
-  "unique_providers": 642,
+  "total_clicks": 105378,
+  "total_events": 154888,
+  "unique_providers": 145,
   "days_tracked": 324,
   "first_date": "20260123",
   "last_date": "20261212",
@@ -21,30 +22,30 @@
   ],
   "top_providers": [
     {
-      "provider": "AstroPay",
-      "total_clicks": 12091,
-      "days_active": 186
+      "provider": "Banco Nación",
+      "total_clicks": 9134,
+      "days_active": 323
     },
     {
-      "provider": "Banco Nación",
-      "total_clicks": 11250,
-      "days_active": 187
+      "provider": "AstroPay",
+      "total_clicks": 7405,
+      "days_active": 322
     },
     {
       "provider": "IOL",
-      "total_clicks": 7940,
-      "days_active": 89
+      "total_clicks": 4953,
+      "days_active": 213
     },
     {
       "provider": "Banco Voii",
-      "total_clicks": 7065,
-      "days_active": 160
+      "total_clicks": 4343,
+      "days_active": 259
     },
     {
-      "provider": "Arqfinance",
-      "total_clicks": 6883,
-      "days_active": 175
+      "provider": "Carrefour Banco",
+      "total_clicks": 3837,
+      "days_active": 262
     }
   ],
-  "generated_at": "2026-12-12T13:20:22.973Z"
+  "generated_at": "2026-12-12T13:32:39.142Z"
 }

@@ -1,136 +1,55 @@
 [
   {
     "category": "Plazo Fijo",
-    "total_clicks": 37521,
+    "total_clicks": 25383,
     "provider_count": 48,
     "top_providers": [
       {
         "provider": "Banco Voii",
-        "clicks": 6722
-      },
-      {
-        "provider": "Crédito Regional",
-        "clicks": 2876
-      },
-      {
-        "provider": "Banco BICA",
-        "clicks": 2675
-      },
-      {
-        "provider": "Banco Galicia",
-        "clicks": 2581
+        "clicks": 4000
       },
       {
         "provider": "BBVA",
-        "clicks": 1934
+        "clicks": 1791
+      },
+      {
+        "provider": "Crédito Regional",
+        "clicks": 1753
+      },
+      {
+        "provider": "Banco BICA",
+        "clicks": 1595
+      },
+      {
+        "provider": "Banco Galicia",
+        "clicks": 1585
       }
     ]
   },
   {
     "category": "Cuenta Remunerada",
-    "total_clicks": 24238,
+    "total_clicks": 12751,
     "provider_count": 9,
     "top_providers": [
       {
         "provider": "Banco Nación",
-        "clicks": 9135
-      },
-      {
-        "provider": "Carrefour Banco",
-        "clicks": 3834
+        "clicks": 7019
       },
       {
         "provider": "Ualá",
-        "clicks": 3613
+        "clicks": 1302
+      },
+      {
+        "provider": "Carrefour Banco",
+        "clicks": 1230
       },
       {
         "provider": "Naranja X",
-        "clicks": 3103
+        "clicks": 1212
       },
       {
         "provider": "Reba",
-        "clicks": 2214
-      }
-    ]
-  },
-  {
-    "category": "Billetera",
-    "total_clicks": 19186,
-    "provider_count": 14,
-    "top_providers": [
-      {
-        "provider": "AstroPay",
-        "clicks": 7402
-      },
-      {
-        "provider": "Mercado Pago",
-        "clicks": 2888
-      },
-      {
-        "provider": "Fiwind",
-        "clicks": 2433
-      },
-      {
-        "provider": "CapyFi",
-        "clicks": 1598
-      },
-      {
-        "provider": "Ripio",
-        "clicks": 1344
-      }
-    ]
-  },
-  {
-    "category": "Money Market",
-    "total_clicks": 15940,
-    "provider_count": 26,
-    "top_providers": [
-      {
-        "provider": "IOL",
-        "clicks": 4947
-      },
-      {
-        "provider": "Cocos",
-        "clicks": 3169
-      },
-      {
-        "provider": "Balanz",
-        "clicks": 1780
-      },
-      {
-        "provider": "Mercado Pago",
-        "clicks": 1740
-      },
-      {
-        "provider": "IEB+",
-        "clicks": 936
-      }
-    ]
-  },
-  {
-    "category": "Sponsors y recursos externos",
-    "total_clicks": 12058,
-    "provider_count": 17,
-    "top_providers": [
-      {
-        "provider": "Arqfinance",
-        "clicks": 6883
-      },
-      {
-        "provider": "DolarApp",
-        "clicks": 1459
-      },
-      {
-        "provider": "X Salinas",
-        "clicks": 961
-      },
-      {
-        "provider": "Estadisticas.cafci.org",
-        "clicks": 770
-      },
-      {
-        "provider": "GitHub",
-        "clicks": 551
+        "clicks": 860
       }
     ]
   },
@@ -162,29 +81,110 @@
     ]
   },
   {
+    "category": "Money Market",
+    "total_clicks": 10053,
+    "provider_count": 26,
+    "top_providers": [
+      {
+        "provider": "IOL",
+        "clicks": 1960
+      },
+      {
+        "provider": "Mercado Pago",
+        "clicks": 1740
+      },
+      {
+        "provider": "Cocos",
+        "clicks": 1514
+      },
+      {
+        "provider": "Balanz",
+        "clicks": 1050
+      },
+      {
+        "provider": "IEB+",
+        "clicks": 745
+      }
+    ]
+  },
+  {
+    "category": "Sponsors y recursos externos",
+    "total_clicks": 8140,
+    "provider_count": 16,
+    "top_providers": [
+      {
+        "provider": "Arqfinance",
+        "clicks": 3667
+      },
+      {
+        "provider": "X Salinas",
+        "clicks": 961
+      },
+      {
+        "provider": "Estadisticas.cafci.org",
+        "clicks": 770
+      },
+      {
+        "provider": "DolarApp",
+        "clicks": 761
+      },
+      {
+        "provider": "GitHub",
+        "clicks": 551
+      }
+    ]
+  },
+  {
+    "category": "Billetera",
+    "total_clicks": 7138,
+    "provider_count": 14,
+    "top_providers": [
+      {
+        "provider": "AstroPay",
+        "clicks": 2716
+      },
+      {
+        "provider": "Mercado Pago",
+        "clicks": 1149
+      },
+      {
+        "provider": "Fiwind",
+        "clicks": 878
+      },
+      {
+        "provider": "CapyFi",
+        "clicks": 674
+      },
+      {
+        "provider": "Ripio",
+        "clicks": 504
+      }
+    ]
+  },
+  {
     "category": "Criptomonedas",
-    "total_clicks": 10027,
+    "total_clicks": 6491,
     "provider_count": 13,
     "top_providers": [
       {
         "provider": "Nexo",
-        "clicks": 4779
+        "clicks": 2924
       },
       {
         "provider": "Lune.fi",
-        "clicks": 2489
-      },
-      {
-        "provider": "LB Finanzas",
-        "clicks": 835
+        "clicks": 1541
       },
       {
         "provider": "Lemon",
         "clicks": 613
       },
       {
-        "provider": "Vesseo",
-        "clicks": 407
+        "provider": "Belo",
+        "clicks": 328
+      },
+      {
+        "provider": "LB Finanzas",
+        "clicks": 315
       }
     ]
   },
@@ -263,7 +263,7 @@
   },
   {
     "category": "Criptopesos",
-    "total_clicks": 2117,
+    "total_clicks": 1995,
     "provider_count": 6,
     "top_providers": [
       {
@@ -279,12 +279,12 @@
         "clicks": 226
       },
       {
-        "provider": "ARGt Prime · Arbitrum",
-        "clicks": 124
+        "provider": "KPK · Arc",
+        "clicks": 68
       },
       {
-        "provider": "KPK · Arc",
-        "clicks": 114
+        "provider": "ARGt Prime · Arbitrum",
+        "clicks": 62
       }
     ]
   },
@@ -312,7 +312,7 @@
   },
   {
     "category": "Brokers",
-    "total_clicks": 847,
+    "total_clicks": 783,
     "provider_count": 13,
     "top_providers": [
       {
@@ -328,12 +328,12 @@
         "clicks": 106
       },
       {
-        "provider": "Allaria",
-        "clicks": 72
-      },
-      {
         "provider": "Eco Valores",
         "clicks": 57
+      },
+      {
+        "provider": "Allaria",
+        "clicks": 55
       }
     ]
   },
@@ -377,28 +377,28 @@
   },
   {
     "category": "Remesas",
-    "total_clicks": 590,
+    "total_clicks": 316,
     "provider_count": 14,
     "top_providers": [
       {
         "provider": "Share.global66",
-        "clicks": 304
+        "clicks": 136
       },
       {
         "provider": "Global66",
-        "clicks": 98
+        "clicks": 44
       },
       {
         "provider": "ARQ",
-        "clicks": 37
-      },
-      {
-        "provider": "Wallbit",
-        "clicks": 32
+        "clicks": 24
       },
       {
         "provider": "Airtm",
-        "clicks": 30
+        "clicks": 21
+      },
+      {
+        "provider": "Wallbit",
+        "clicks": 21
       }
     ]
   },
@@ -468,33 +468,6 @@
     ]
   },
   {
-    "category": "Sin clasificar (histórico)",
-    "total_clicks": 66,
-    "provider_count": 6,
-    "top_providers": [
-      {
-        "provider": "Berry",
-        "clicks": 37
-      },
-      {
-        "provider": "Buhobank",
-        "clicks": 22
-      },
-      {
-        "provider": "Help.brubank",
-        "clicks": 2
-      },
-      {
-        "provider": "Fivesa",
-        "clicks": 2
-      },
-      {
-        "provider": "Grupost",
-        "clicks": 2
-      }
-    ]
-  },
-  {
     "category": "Página de entidad",
     "total_clicks": 41,
     "provider_count": 16,
@@ -516,8 +489,35 @@
         "clicks": 3
       },
       {
-        "provider": "KPK · Ethereum",
+        "provider": "Brubank",
         "clicks": 2
+      }
+    ]
+  },
+  {
+    "category": "Sin clasificar (histórico)",
+    "total_clicks": 30,
+    "provider_count": 5,
+    "top_providers": [
+      {
+        "provider": "Berry",
+        "clicks": 15
+      },
+      {
+        "provider": "Buhobank",
+        "clicks": 10
+      },
+      {
+        "provider": "Grupost",
+        "clicks": 2
+      },
+      {
+        "provider": "Fivesa",
+        "clicks": 2
+      },
+      {
+        "provider": "Uilo",
+        "clicks": 1
       }
     ]
   }
