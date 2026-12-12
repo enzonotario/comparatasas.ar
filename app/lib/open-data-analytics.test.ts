@@ -54,16 +54,20 @@ describe('buildDailyEventSeries', () => {
       { date: '20261211', event_type: 'click', clicks: 5 },
       { date: '20261210', event_type: 'provider_click', clicks: 3 },
     ])
-    expect(series).toEqual(['Clic saliente (histórico)', 'Clic a proveedor', 'Clic a sponsor'])
+    expect(series).toEqual(['Solo automático de GA', 'Clic a proveedor', 'Clic a sponsor'])
     expect(points.map((p) => [p.date, p.series, p.value])).toEqual([
       ['2026-12-10', 'Clic a proveedor', 3],
-      ['2026-12-11', 'Clic saliente (histórico)', 5],
+      ['2026-12-11', 'Solo automático de GA', 5],
       ['2026-12-11', 'Clic a sponsor', 2],
     ])
   })
 
   it('falls back to the raw name for unknown event types', () => {
     expect(eventTypeLabel('custom_event')).toBe('custom_event')
+  })
+
+  it('labels the raw click event as GA automatic, not legacy', () => {
+    expect(eventTypeLabel('click')).toBe('Clic saliente (automático de GA)')
   })
 })
 

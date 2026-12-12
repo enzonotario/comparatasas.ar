@@ -21,6 +21,7 @@ import {
   buildProviderTrendComparison,
   defaultComparisonProviders,
   PROVIDER_COMPARISON_MAX,
+  clickSourceLabel,
   EVENT_TYPE_ORDER,
   eventTypeLabel,
   formatYmd,
@@ -117,7 +118,7 @@ const kpis = computed(() => {
     {
       label: 'Clics salientes',
       value: formatNumber(summary.total_clicks),
-      hint: 'Total del período',
+      hint: 'Sin duplicar eventos',
       icon: 'i-lucide-mouse-pointer-click',
     },
     {
@@ -129,7 +130,7 @@ const kpis = computed(() => {
     {
       label: 'Proveedores',
       value: formatNumber(summary.unique_providers),
-      hint: 'URLs de destino distintas',
+      hint: 'Con al menos un clic',
       icon: 'i-lucide-building-2',
     },
     {
@@ -434,7 +435,7 @@ function removeProvider(provider: string) {
           <template #header>
             <div>
               <h2 class="text-base font-semibold">Clics por categoría</h2>
-              <p class="text-sm text-muted">Total histórico por tipo de producto.</p>
+              <p class="text-sm text-muted">Total por tipo de producto, sin duplicar eventos.</p>
             </div>
           </template>
           <OpenDataRankedList :items="categoryItems" label="Clics por categoría" />
@@ -445,7 +446,9 @@ function removeProvider(provider: string) {
             <div>
               <h2 class="text-base font-semibold">Tipos de evento</h2>
               <p class="text-sm text-muted">
-                Los clics históricos no tienen categoría; los eventos nuevos sí la informan.
+                El clic saliente automático de Google Analytics se registra junto con los clics a
+                proveedor y a sponsor, así que los eventos se superponen. Acá se muestran sin
+                deduplicar; el total del centro está deduplicado por día y proveedor.
               </p>
             </div>
           </template>
@@ -455,7 +458,7 @@ function removeProvider(provider: string) {
               :values="eventTypeRows.map((row) => row.clicks)"
               :colors="eventTypeRows.map((row) => row.color)"
               :center-label="formatNumber(data.summary.total_clicks)"
-              center-hint="clics"
+              center-hint="clics sin duplicar"
               height-class="h-56 w-full"
               class="max-md:mx-auto"
             />
@@ -511,7 +514,9 @@ function removeProvider(provider: string) {
           <div>
             <h2 class="text-base font-semibold">Comparación por tipo de evento</h2>
             <p class="text-sm text-muted">
-              Los 15 proveedores con más clics, separados según cómo se registró el clic.
+              Los 15 proveedores con más clics, sin duplicar. «Solo automático de GA» son los clics
+              que Google Analytics registró sin un evento propio del sitio (por ejemplo, desde
+              versiones anteriores de la app).
             </p>
           </div>
         </template>
@@ -526,7 +531,7 @@ function removeProvider(provider: string) {
                   scope="col"
                   class="px-2 py-2 text-right font-medium"
                 >
-                  {{ eventTypeLabel(type) }}
+                  {{ clickSourceLabel(type) }}
                 </th>
                 <th scope="col" class="px-4 py-2 text-right font-medium sm:pr-0">Total</th>
               </tr>
@@ -699,13 +704,23 @@ function removeProvider(provider: string) {
             sitio de un proveedor. No mide aperturas de cuenta ni inversiones.
           </li>
           <li>
-            <strong>Clics históricos:</strong> los eventos más antiguos no informaban la categoría
-            del producto; para ellos la categoría se infiere a partir del proveedor.
+            <strong>Eventos y duplicados:</strong> Google Analytics registra automáticamente cada
+            clic saliente (<code>click</code>) y el sitio además envía su propio evento (<code
+              >provider_click</code
+            >
+            o <code>sponsor_click</code>), por lo que un mismo clic puede contarse dos veces. Los
+            totales toman, para cada día y proveedor, el mayor entre los clics automáticos y la suma
+            de los eventos propios.
           </li>
           <li>
-            <strong>Proveedores:</strong> cada URL de destino se asocia a un nombre. Algunas URLs
-            (por ejemplo, enlaces acortados) no se pueden atribuir a una entidad y aparecen con el
-            nombre del dominio.
+            <strong>Categorías:</strong> los eventos propios informan la categoría del producto.
+            Para los clics que solo registró Google Analytics (por ejemplo, antes de que existieran
+            esos eventos) la categoría se infiere a partir del proveedor.
+          </li>
+          <li>
+            <strong>Proveedores:</strong> cada URL de destino se asocia a un nombre, incluidos los
+            enlaces acortados que el sitio usaba antes. Las URLs que no corresponden a una entidad
+            conocida aparecen con el nombre del dominio.
           </li>
           <li>
             <strong>Actualización:</strong> los datos se sincronizan una vez por día desde Google

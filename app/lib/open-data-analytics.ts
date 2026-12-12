@@ -27,7 +27,10 @@ export interface TopProvider extends ProviderTotal {
 
 export interface AnalyticsSummary {
   total_records: number
+  /** Outbound clicks deduplicated per day and provider. */
   total_clicks: number
+  /** Raw sum of all events (`click` overlaps `provider_click` / `sponsor_click`). */
+  total_events?: number
   unique_providers: number
   days_tracked: number
   first_date: string
@@ -75,6 +78,8 @@ export interface EventTypeStats {
   summary: {
     total_legacy: number
     total_new: number
+    total_events?: number
+    deduplicated_total?: number
     with_category: number
     without_category: number
   }
@@ -108,59 +113,64 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     file: 'summary.json',
     title: 'Resumen',
     description:
-      'Totales generales: clics, proveedores únicos, días registrados, rango de fechas, clics por tipo de evento y top 5 de proveedores.',
+      'Totales generales: clics salientes sin duplicar (total_clicks), suma bruta de eventos (total_events), proveedores únicos, días registrados, rango de fechas, eventos por tipo y top 5 de proveedores.',
   },
   {
     file: 'daily-trend.json',
     title: 'Tendencia diaria por tipo de evento',
-    description: 'Clics por día y tipo de evento (últimas 90 filas).',
+    description:
+      'Clics sin duplicar por día (últimos 30 días), separados según su origen: clic a proveedor, clic a sponsor o solo el clic automático de GA. Las partes suman el total diario.',
   },
   {
     file: 'daily-trend-by-category.json',
     title: 'Tendencia diaria por categoría',
-    description: 'Clics por día desglosados por categoría de producto.',
+    description:
+      'Clics sin duplicar por día (últimos 30 días) desglosados por categoría de producto.',
   },
   {
     file: 'clicks-by-date.json',
     title: 'Clics por fecha',
-    description: 'Total de clics por día (últimos 30 días).',
+    description: 'Total de clics sin duplicar por día (últimos 30 días).',
   },
   {
     file: 'clicks-by-category.json',
     title: 'Clics por categoría',
     description:
-      'Total de clics por categoría, cantidad de proveedores y los 5 proveedores con más clics de cada una.',
+      'Total de clics sin duplicar por categoría, cantidad de proveedores y los 5 proveedores con más clics de cada una.',
   },
   {
     file: 'clicks-by-event-type.json',
-    title: 'Clics por tipo de evento',
-    description: 'Total histórico de clics por tipo de evento registrado.',
+    title: 'Eventos por tipo',
+    description:
+      'Cantidad bruta de cada evento de GA. El clic automático (click) se superpone con provider_click y sponsor_click, así que no se deben sumar.',
   },
   {
     file: 'clicks-by-provider.json',
     title: 'Clics por proveedor',
-    description: 'Total histórico de clics para cada proveedor.',
+    description: 'Total de clics sin duplicar para cada proveedor desde el inicio del registro.',
   },
   {
     file: 'event-type-stats.json',
     title: 'Estadísticas por tipo de evento',
     description:
-      'Eventos históricos frente a eventos nuevos, con y sin categoría, proveedores únicos y días registrados.',
+      'Eventos brutos por tipo, con y sin categoría: legacy es el clic automático de GA (click) y new_events, los eventos propios del sitio. Incluye el total sin duplicar (summary.deduplicated_total).',
   },
   {
     file: 'provider-comparison.json',
     title: 'Comparación de proveedores',
-    description: 'Clics totales y promedio por registro de cada proveedor según tipo de evento.',
+    description:
+      'Clics sin duplicar de cada proveedor según su origen (provider_click, sponsor_click o solo el clic automático de GA) y promedio por día con clics.',
   },
   {
     file: 'provider-trend.json',
     title: 'Tendencia por proveedor',
-    description: 'Clics por día y proveedor para todo el período registrado.',
+    description: 'Clics sin duplicar por día y proveedor para todo el período registrado.',
   },
   {
     file: 'top-providers.json',
     title: 'Top proveedores',
-    description: 'Los 10 proveedores con más clics y la cantidad de días con actividad.',
+    description:
+      'Los 10 proveedores con más clics sin duplicar y la cantidad de días con actividad.',
   },
   {
     file: 'top-providers-by-category.json',
@@ -222,16 +232,31 @@ export function openDataEndpointUrl(file: string): string {
 }
 
 const EVENT_TYPE_LABELS: Record<string, string> = {
-  click: 'Clic saliente (histórico)',
+  click: 'Clic saliente (automático de GA)',
   provider_click: 'Clic a proveedor',
   sponsor_click: 'Clic a sponsor',
+}
+
+/**
+ * Labels for deduplicated click sources (daily trend, provider comparison): there `click`
+ * only holds the automatic clicks in excess of the site's own events.
+ */
+const CLICK_SOURCE_LABELS: Record<string, string> = {
+  ...EVENT_TYPE_LABELS,
+  click: 'Solo automático de GA',
 }
 
 /** Fixed order so each event type keeps its color across charts. */
 export const EVENT_TYPE_ORDER = ['click', 'provider_click', 'sponsor_click'] as const
 
+/** Label for raw event counts. */
 export function eventTypeLabel(eventType: string): string {
   return EVENT_TYPE_LABELS[eventType] ?? eventType
+}
+
+/** Label for a deduplicated click source. */
+export function clickSourceLabel(source: string): string {
+  return CLICK_SOURCE_LABELS[source] ?? source
 }
 
 /** `20261212` → `2026-12-12`. Returns the input unchanged when it is not `YYYYMMDD`. */
@@ -287,17 +312,17 @@ export function buildDailyEventSeries(rows: DailyTrendRow[]): {
 
   const points: SeriesPoint[] = [...totals.entries()].map(([key, value]) => {
     const [date, eventType] = key.split('|') as [string, string]
-    return { date: ymdToIso(date), series: eventTypeLabel(eventType), value }
+    return { date: ymdToIso(date), series: clickSourceLabel(eventType), value }
   })
 
   return {
     points: points.sort(
       (a, b) =>
         a.date.localeCompare(b.date) ||
-        ordered.findIndex((t) => eventTypeLabel(t) === a.series) -
-          ordered.findIndex((t) => eventTypeLabel(t) === b.series),
+        ordered.findIndex((t) => clickSourceLabel(t) === a.series) -
+          ordered.findIndex((t) => clickSourceLabel(t) === b.series),
     ),
-    series: ordered.map(eventTypeLabel),
+    series: ordered.map(clickSourceLabel),
   }
 }
 
