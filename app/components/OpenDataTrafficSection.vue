@@ -346,10 +346,7 @@ const breakdownRange = computed(() => {
         <template #header>
           <div>
             <h3 class="text-base font-semibold">Páginas más vistas</h3>
-            <p class="text-sm text-muted">
-              Top 10 de los últimos 30 días. El listado completo de 50 está en
-              <code>traffic-pages.json</code>.
-            </p>
+            <p class="text-sm text-muted">Top 10 de los últimos 30 días.</p>
           </div>
         </template>
         <div class="-mx-4 overflow-x-auto sm:mx-0">

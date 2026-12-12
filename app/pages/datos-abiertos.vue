@@ -36,16 +36,16 @@ import {
 
 const PAGE_URL = 'https://comparatasas.ar/datos-abiertos'
 const PAGE_DESCRIPTION =
-  'Datos abiertos de Compara Tasas: clics salientes a bancos, billeteras y brokers, por día, categoría y proveedor. Archivos JSON públicos actualizados a diario.'
+  'Estadísticas públicas de Compara Tasas: visitas al sitio y clics hacia bancos, billeteras, brokers y otros proveedores, por día, sección y proveedor. Se actualizan todos los días.'
 
 definePageMeta({
   pageTitle: 'Datos Abiertos',
   pageDescription:
-    'Cuántas personas hacen clic hacia cada banco, billetera o broker desde Compara Tasas. Los datos se publican como JSON abierto y se actualizan todos los días.',
+    'Las estadísticas públicas de Compara Tasas: cuántas personas visitan el sitio y cuántas hacen clic hacia cada banco, billetera o broker. Se actualizan todos los días.',
 })
 
 useSeoMeta({
-  title: 'Datos Abiertos: clics a bancos, billeteras y brokers',
+  title: 'Datos Abiertos: visitas y clics a bancos, billeteras y brokers',
   description: PAGE_DESCRIPTION,
   ogTitle: 'Datos Abiertos - Compara Tasas',
   ogDescription: PAGE_DESCRIPTION,
@@ -63,7 +63,7 @@ useHead({
     jsonLdScript({
       '@context': 'https://schema.org',
       '@type': 'Dataset',
-      name: 'Clics salientes de Compara Tasas',
+      name: 'Estadísticas públicas de Compara Tasas: visitas y clics salientes',
       description: PAGE_DESCRIPTION,
       url: PAGE_URL,
       isAccessibleForFree: true,
@@ -82,7 +82,7 @@ useHead({
 defineOgImage('ComparaTasas.takumi', {
   title: 'Datos Abiertos',
   items: [],
-  subtitle: 'Clics a bancos, billeteras y brokers. JSON público, actualizado a diario.',
+  subtitle: 'Visitas al sitio y clics a bancos, billeteras y brokers, actualizados a diario.',
 })
 
 const { data, loading, error, refresh } = useOpenDataAnalytics()
@@ -385,11 +385,9 @@ function removeProvider(provider: string) {
   <div class="mx-auto w-full max-w-6xl space-y-6">
     <section class="space-y-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
       <p>
-        Cada vez que alguien hace clic en un enlace hacia un banco, una billetera, un broker u otro
-        sitio desde Compara Tasas, registramos el evento de forma agregada con Google Analytics. Un
-        proceso automático consolida esos eventos y publica los totales como
-        <strong>archivos JSON abiertos</strong>, sin datos personales: solo fechas, proveedores,
-        categorías y cantidades.
+        Estas son las estadísticas públicas de Compara Tasas: cuántas personas visitan el sitio y
+        cuántas hacen clic hacia un banco, una billetera, un broker u otro proveedor. Los datos
+        vienen de Google Analytics y se muestran solo de forma agregada, sin datos personales.
       </p>
       <div class="flex flex-wrap items-center gap-2">
         <UBadge color="success" variant="subtle" icon="i-lucide-refresh-cw">
@@ -398,16 +396,6 @@ function removeProvider(provider: string) {
         <UBadge v-if="generatedAt" color="neutral" variant="subtle" icon="i-lucide-clock">
           Última generación: {{ generatedAt }}
         </UBadge>
-        <UButton
-          to="#endpoints"
-          size="xs"
-          color="neutral"
-          variant="link"
-          icon="i-lucide-braces"
-          class="px-0"
-        >
-          Ver archivos JSON
-        </UButton>
       </div>
     </section>
 
@@ -423,7 +411,7 @@ function removeProvider(provider: string) {
       variant="soft"
       icon="i-lucide-triangle-alert"
       title="No se pudieron cargar los datos"
-      description="Probá de nuevo en unos instantes. Los archivos JSON siguen disponibles más abajo."
+      description="Probá de nuevo en unos instantes."
       :actions="[
         { label: 'Reintentar', color: 'neutral', variant: 'outline', onClick: () => refresh() },
       ]"

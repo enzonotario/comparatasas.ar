@@ -238,7 +238,7 @@ const groups = [
         suffix: 'Estadísticas',
         icon: 'i-lucide-chart-column',
         to: '/datos-abiertos',
-        keywords: ['analytics', 'estadisticas', 'clics', 'json', 'api', 'open data'],
+        keywords: ['analytics', 'estadisticas', 'visitas', 'clics', 'api', 'open data'],
       },
       {
         id: 'github',
