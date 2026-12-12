@@ -3,6 +3,7 @@ import { createClient } from '@libsql/client'
 import { mkdir, writeFile } from 'fs/promises'
 import { join } from 'path'
 import { institutions } from '../app/lib/mappings/institutions'
+import { resolveCategory } from './analytics-categories'
 
 function getEnv(key: string): string {
   const value = process.env[key]
@@ -86,168 +87,10 @@ const EXTRA_URL_TO_PROVIDER: Record<string, string> = {
   'https://x.com/SalinasAndres': 'X Salinas',
 }
 
-// Lista de páginas amigas (para categorización)
-const FRIENDLY_PAGES = new Set([
-  'comparadolar.ar',
-  'comparapix.ar',
-  'comparatiendas.com.ar',
-  'icons.com.ar',
-  'dolarya.info',
-  'argentinadatos.com',
-  'dolarito.ar',
-  'impuestito.org',
-  'enqueinvierto.ar',
-  'betece.app',
-])
-
 // Combinar ambos mapas
 const URL_TO_PROVIDER: Record<string, string> = {
   ...URL_TO_PROVIDER_FROM_INSTITUTIONS,
   ...EXTRA_URL_TO_PROVIDER,
-}
-
-// Mapeo de provider a categoría para datos legacy (eventos 'click' sin content_type)
-// Las categorías son los badges/typeLabels que se muestran en la app
-// Basado en useAccounts.ts y usePlazosFijos.ts
-const PROVIDER_TO_CATEGORY: Record<string, string> = {
-  // Cuentas Remuneradas (según useAccounts.ts)
-  Ualá: 'Cuenta Remunerada',
-  'Carrefour Banco': 'Cuenta Remunerada',
-  'Naranja X': 'Cuenta Remunerada',
-  Supervielle: 'Cuenta Remunerada',
-  Cresium: 'Cuenta Remunerada',
-  Openbank: 'Cuenta Remunerada',
-  Reba: 'Cuenta Remunerada',
-  'Banco Nación': 'Cuenta Remunerada', // BNA tiene cuenta remunerada
-  // Billeteras (según useAccounts.ts: FIWIND y BELO son billeteras)
-  Fiwind: 'Billetera',
-  Belo: 'Billetera',
-  'Mercado Pago': 'Billetera',
-  'Personal Pay': 'Billetera',
-  'Cuenta DNI': 'Billetera',
-  Modo: 'Billetera',
-  'Claro Pay': 'Billetera',
-  CencoPay: 'Billetera',
-  Prex: 'Billetera',
-  Lemon: 'Billetera',
-  Buenbit: 'Billetera',
-  Ripio: 'Billetera',
-  Capyfi: 'Billetera',
-  SatoshiTango: 'Billetera',
-  AstroPay: 'Billetera',
-  'Plus Pagos': 'Billetera',
-  // Plazos Fijos (bancos que solo ofrecen plazo fijo, no cuenta remunerada)
-  'Banco Galicia': 'Plazo Fijo',
-  'Banco Santander': 'Plazo Fijo',
-  BBVA: 'Plazo Fijo',
-  'Banco Macro': 'Plazo Fijo',
-  ICBC: 'Plazo Fijo',
-  'Banco Provincia': 'Plazo Fijo',
-  'Banco Ciudad': 'Plazo Fijo',
-  'Banco Hipotecario': 'Plazo Fijo',
-  Bancor: 'Plazo Fijo',
-  'Banco Credicoop': 'Plazo Fijo',
-  'Banco Comafi': 'Plazo Fijo',
-  'Banco del Sol': 'Plazo Fijo',
-  'Banco Voii': 'Plazo Fijo',
-  'Banco Meridian': 'Plazo Fijo',
-  'Banco CMF': 'Plazo Fijo',
-  'Banco Mariva': 'Plazo Fijo',
-  Bibank: 'Plazo Fijo',
-  'Banco Dino': 'Plazo Fijo',
-  'Banco Masventas': 'Plazo Fijo',
-  Brubank: 'Plazo Fijo',
-  'Banco de Comercio': 'Plazo Fijo',
-  'Crédito Regional': 'Plazo Fijo',
-  'Banco BICA': 'Plazo Fijo',
-  BTF: 'Plazo Fijo',
-  Toronto: 'Plazo Fijo',
-  // FCI Money Market (brokers con FCI)
-  Cocos: 'Money Market',
-  Balanz: 'Money Market',
-  IOL: 'Money Market',
-  'IEB+': 'Money Market',
-  Adcap: 'Money Market',
-  // Criptomonedas (exchanges)
-  Decrypto: 'Criptomonedas',
-  LucaMoney: 'Criptomonedas',
-  Vesseo: 'Criptomonedas',
-  // Páginas Amigas (friendlyPages)
-  'comparadolar.ar': 'Página Amiga',
-  'comparapix.ar': 'Página Amiga',
-  'comparatiendas.com.ar': 'Página Amiga',
-  'icons.com.ar': 'Página Amiga',
-  'dolarya.info': 'Página Amiga',
-  'argentinadatos.com': 'Página Amiga',
-  'dolarito.ar': 'Página Amiga',
-  'impuestito.org': 'Página Amiga',
-  'enqueinvierto.ar': 'Página Amiga',
-  'betece.app': 'Página Amiga',
-  // Otro (sponsors, recursos externos, redirects, etc.)
-  CAFCI: 'Otro',
-  GitHub: 'Otro',
-  Cafecito: 'Otro',
-  'Cafecito Salinas': 'Otro',
-  'X Salinas': 'Otro',
-  'X (Twitter)': 'Otro',
-  DolarApp: 'Otro',
-  'Bit.ly (redirect)': 'Otro',
-}
-
-// Normalizar content_type para agrupar categorías similares
-// Las categorías son los badges/typeLabels que se muestran en la app
-function normalizeCategory(contentType: string): string {
-  if (!contentType || contentType === '(not set)') return 'Sin categoría'
-
-  // Normalizar variantes
-  const normalized = contentType.toLowerCase().trim()
-
-  // Cuenta Remunerada
-  if (normalized === 'cuenta remunerada' || normalized === 'cuentaremunerada')
-    return 'Cuenta Remunerada'
-  if (normalized === 'cuenta remunerada usd') return 'Cuenta Remunerada USD'
-
-  // Billetera
-  if (normalized === 'billetera') return 'Billetera'
-  if (normalized === 'billetera usd') return 'Billetera USD'
-
-  // FCI por tipo (badges)
-  if (normalized === 'money market' || normalized === 'moneymarket') return 'Money Market'
-  if (normalized === 'renta fija' || normalized === 'rentafija') return 'Renta Fija'
-  if (normalized === 'renta mixta' || normalized === 'rentamixta') return 'Renta Mixta'
-  if (normalized === 'renta variable' || normalized === 'rentavariable') return 'Renta Variable'
-  if (normalized === 'fund' || normalized === 'fci') return 'Money Market' // default a Money Market
-
-  // Plazo Fijo
-  if (
-    normalized === 'plazo fijo 30 días' ||
-    normalized === 'plazofijo30d' ||
-    normalized === 'plazo fijo'
-  )
-    return 'Plazo Fijo'
-
-  // Criptomonedas (exchanges y compra/venta)
-  if (normalized.startsWith('crypto-')) return 'Criptomonedas'
-  if (normalized === 'exchange-card') return 'Criptomonedas'
-
-  // Criptopesos (stablecoins en pesos)
-  if (normalized === 'criptopeso' || normalized.includes('criptopeso')) return 'Criptopesos'
-  // Si tiene un token específico (ej: "DAI", "USDT"), es criptopeso
-  if (['dai', 'usdt', 'usdc', 'usd+'].includes(normalized)) return 'Criptopesos'
-
-  // General (botones, links genéricos)
-  if (normalized === 'button' || normalized === 'link') return 'General'
-
-  return contentType
-}
-
-// Obtener categoría para un provider (usado para datos legacy)
-function getCategoryForProvider(providerName: string): string {
-  // Primero verificar si es una página amiga
-  if (FRIENDLY_PAGES.has(providerName)) {
-    return 'Página Amiga'
-  }
-  return PROVIDER_TO_CATEGORY[providerName] || 'Otro'
 }
 
 // Mapeo de hostnames a nombres de providers (para URLs no mapeadas directamente)
@@ -517,12 +360,13 @@ async function generateClicksByCategory() {
   const result = await query(`
     SELECT
       content_type,
+      CASE WHEN LOWER(content_type) IN ('button', 'link') THEN section ELSE '' END as section_hint,
       event_name,
       provider_name as provider_url,
       SUM(event_count) as total_clicks
     FROM analytics_events
     WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY content_type, event_name, provider_name
+    GROUP BY content_type, section_hint, event_name, provider_name
     ORDER BY total_clicks DESC
   `)
 
@@ -537,12 +381,12 @@ async function generateClicksByCategory() {
 
     // Para eventos nuevos (provider_click), usar el content_type directamente
     // Para eventos legacy (click), inferir la categoría del provider
-    let category: string
-    if (eventName === 'provider_click' && contentType && contentType !== '(not set)') {
-      category = normalizeCategory(contentType)
-    } else {
-      category = getCategoryForProvider(providerName)
-    }
+    const category = resolveCategory({
+      eventName,
+      contentType,
+      section: row.section_hint as string,
+      providerName,
+    })
 
     if (!categories[category]) {
       categories[category] = { total_clicks: 0, providers: {} }
@@ -571,13 +415,14 @@ async function generateTopProvidersByCategory() {
   const result = await query(`
     SELECT
       content_type,
+      CASE WHEN LOWER(content_type) IN ('button', 'link') THEN section ELSE '' END as section_hint,
       event_name,
       provider_name as provider_url,
       SUM(event_count) as total_clicks,
       COUNT(DISTINCT date) as days_active
     FROM analytics_events
     WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY content_type, event_name, provider_name
+    GROUP BY content_type, section_hint, event_name, provider_name
     ORDER BY total_clicks DESC
   `)
 
@@ -594,12 +439,12 @@ async function generateTopProvidersByCategory() {
     const daysActive = row.days_active as number
     const providerName = getProviderName(providerUrl)
 
-    let category: string
-    if (eventName === 'provider_click' && contentType && contentType !== '(not set)') {
-      category = normalizeCategory(contentType)
-    } else {
-      category = getCategoryForProvider(providerName)
-    }
+    const category = resolveCategory({
+      eventName,
+      contentType,
+      section: row.section_hint as string,
+      providerName,
+    })
 
     if (!categories[category]) {
       categories[category] = []
@@ -673,12 +518,13 @@ async function generateDailyTrendByCategory() {
     SELECT
       date,
       content_type,
+      CASE WHEN LOWER(content_type) IN ('button', 'link') THEN section ELSE '' END as section_hint,
       event_name,
       provider_name as provider_url,
       SUM(event_count) as clicks
     FROM analytics_events
     WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY date, content_type, event_name, provider_name
+    GROUP BY date, content_type, section_hint, event_name, provider_name
     ORDER BY date DESC
     LIMIT 500
   `)
@@ -693,12 +539,12 @@ async function generateDailyTrendByCategory() {
     const clicks = row.clicks as number
     const providerName = getProviderName(providerUrl)
 
-    let category: string
-    if (eventName === 'provider_click' && contentType && contentType !== '(not set)') {
-      category = normalizeCategory(contentType)
-    } else {
-      category = getCategoryForProvider(providerName)
-    }
+    const category = resolveCategory({
+      eventName,
+      contentType,
+      section: row.section_hint as string,
+      providerName,
+    })
 
     if (!dailyData[date]) {
       dailyData[date] = {}

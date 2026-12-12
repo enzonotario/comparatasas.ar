@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'vitest'
+import {
+  CATEGORY,
+  CRIPTOPESO_TOKENS,
+  getCategoryForProvider,
+  normalizeCategory,
+  resolveCategory,
+} from './analytics-categories'
+
+describe('normalizeCategory', () => {
+  it('returns undefined when there is no category', () => {
+    expect(normalizeCategory('')).toBeUndefined()
+    expect(normalizeCategory('(not set)')).toBeUndefined()
+  })
+
+  it('merges case and spacing variants into the canonical label', () => {
+    expect(normalizeCategory('Retorno total')).toBe('Retorno Total')
+    expect(normalizeCategory('Retorno Total')).toBe('Retorno Total')
+    expect(normalizeCategory('renta variable')).toBe('Renta Variable')
+    expect(normalizeCategory('rentavariable')).toBe('Renta Variable')
+    expect(normalizeCategory('cuentaremunerada')).toBe('Cuenta Remunerada')
+    expect(normalizeCategory('CUENTA REMUNERADA USD')).toBe('Cuenta Remunerada USD')
+    expect(normalizeCategory('billetera usd')).toBe('Billetera USD')
+    expect(normalizeCategory('fund')).toBe('Money Market')
+  })
+
+  it('merges every fixed-term variant', () => {
+    expect(normalizeCategory('plazo fijo tradicional')).toBe(CATEGORY.plazoFijo)
+    expect(normalizeCategory('Plazo fijo tradicional')).toBe(CATEGORY.plazoFijo)
+    expect(normalizeCategory('Plazo fijo · 30 días')).toBe(CATEGORY.plazoFijo)
+    expect(normalizeCategory('plazofijo30d')).toBe(CATEGORY.plazoFijo)
+    expect(normalizeCategory('Plazo fijo USD · 60 días')).toBe(CATEGORY.plazoFijoUsd)
+    expect(normalizeCategory('PF UVA precancelable')).toBe(CATEGORY.pfUvaPrecancelable)
+    expect(normalizeCategory('pf uva pago periodico')).toBe(CATEGORY.pfUvaPagoPeriodico)
+    expect(normalizeCategory('PF UVA pago periódico')).toBe(CATEGORY.pfUvaPagoPeriodico)
+  })
+
+  it('maps criptopeso tokens and crypto content types', () => {
+    for (const token of CRIPTOPESO_TOKENS) {
+      expect(normalizeCategory(token)).toBe(CATEGORY.criptopesos)
+    }
+    expect(normalizeCategory('ARGT')).toBe(CATEGORY.criptopesos)
+    expect(normalizeCategory('criptopeso')).toBe(CATEGORY.criptopesos)
+    expect(normalizeCategory('crypto-btc')).toBe(CATEGORY.criptomonedas)
+    expect(normalizeCategory('exchange-card')).toBe(CATEGORY.criptomonedas)
+    expect(normalizeCategory('USDT')).toBe(CATEGORY.criptomonedas)
+  })
+
+  it('resolves generic button/link clicks by section', () => {
+    expect(normalizeCategory('button', 'entidades-detalle')).toBe('Página de entidad')
+    expect(normalizeCategory('link', 'fal')).toBe('FAL')
+    expect(normalizeCategory('link', 'comisiones-cobro')).toBe('Comisiones de cobro')
+    expect(normalizeCategory('link', 'comisiones-brokers')).toBe('Brokers')
+    expect(normalizeCategory('link', 'remesas')).toBe('Remesas')
+    expect(normalizeCategory('link', 'desconocida')).toBe('Otros enlaces')
+    expect(normalizeCategory('link')).toBe('Otros enlaces')
+  })
+
+  it('keeps unknown labels unchanged', () => {
+    expect(normalizeCategory('PyMEs')).toBe('PyMEs')
+    expect(normalizeCategory('Algo nuevo')).toBe('Algo nuevo')
+  })
+})
+
+describe('getCategoryForProvider', () => {
+  it('ignores case and punctuation in provider names', () => {
+    expect(getCategoryForProvider('CapyFi')).toBe(CATEGORY.billetera)
+    expect(getCategoryForProvider('capyfi')).toBe(CATEGORY.billetera)
+    expect(getCategoryForProvider('Banco Nación')).toBe(CATEGORY.cuentaRemunerada)
+    expect(getCategoryForProvider('banco nacion')).toBe(CATEGORY.cuentaRemunerada)
+  })
+
+  it('classifies the main legacy providers', () => {
+    expect(getCategoryForProvider('Bancomeridian')).toBe(CATEGORY.plazoFijo)
+    expect(getCategoryForProvider('Nexo')).toBe(CATEGORY.criptomonedas)
+    expect(getCategoryForProvider('Global66')).toBe(CATEGORY.remesas)
+    expect(getCategoryForProvider('Viumi')).toBe(CATEGORY.comisionesCobro)
+    expect(getCategoryForProvider('PPI')).toBe(CATEGORY.brokers)
+    expect(getCategoryForProvider('comparadolar.ar')).toBe(CATEGORY.paginaAmiga)
+    expect(getCategoryForProvider('Cafecito')).toBe(CATEGORY.sponsors)
+  })
+
+  it('falls back to the unclassified historical bucket', () => {
+    expect(getCategoryForProvider('Dub.link')).toBe('Sin clasificar (histórico)')
+  })
+})
+
+describe('resolveCategory', () => {
+  it('prefers the content type of provider_click events', () => {
+    expect(
+      resolveCategory({
+        eventName: 'provider_click',
+        contentType: 'plazo fijo tradicional',
+        section: 'plazos-fijos-rates-table',
+        providerName: 'Banco Nación',
+      }),
+    ).toBe(CATEGORY.plazoFijo)
+  })
+
+  it('infers legacy clicks from the provider', () => {
+    expect(
+      resolveCategory({ eventName: 'click', contentType: '(not set)', providerName: 'Ualá' }),
+    ).toBe(CATEGORY.cuentaRemunerada)
+  })
+
+  it('groups sponsor clicks together', () => {
+    expect(resolveCategory({ eventName: 'sponsor_click', providerName: 'Arqfinance' })).toBe(
+      CATEGORY.sponsors,
+    )
+  })
+
+  it('falls back to the provider when provider_click has no content type', () => {
+    expect(
+      resolveCategory({ eventName: 'provider_click', contentType: '', providerName: 'Belo' }),
+    ).toBe(CATEGORY.billetera)
+  })
+})
