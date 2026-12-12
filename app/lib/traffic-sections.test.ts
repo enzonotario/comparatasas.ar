@@ -10,8 +10,9 @@ import {
 
 describe('sectionForPath', () => {
   it('groups paths by their first segment', () => {
-    expect(sectionForPath('/')).toBe('inicio')
-    expect(sectionForPath('')).toBe('inicio')
+    expect(sectionForPath('/')).toBe('cuentas-billeteras')
+    expect(sectionForPath('')).toBe('cuentas-billeteras')
+    expect(sectionForPath('/cuentas-billeteras/graficos')).toBe('cuentas-billeteras')
     expect(sectionForPath('/plazos-fijos/uva-precancelable/')).toBe('plazos-fijos')
     expect(sectionForPath('/fondos/x/historico')).toBe('fondos')
     expect(sectionForPath('/Entidades/banco-nacion')).toBe('entidades')

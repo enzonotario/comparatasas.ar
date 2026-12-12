@@ -105,6 +105,7 @@ describe('fetchTrafficWindows', () => {
 describe('sections and pages', () => {
   const pages = [
     { path: '/', pageViews: 500, activeUsers: 300 },
+    { path: '/cuentas-billeteras', pageViews: 40, activeUsers: 30 },
     { path: '/plazos-fijos', pageViews: 200, activeUsers: 150 },
     { path: '/plazos-fijos/uva-precancelable', pageViews: 100, activeUsers: 80 },
     { path: '/fondos/algun-fondo/historico', pageViews: 50, activeUsers: 40 },
@@ -115,7 +116,7 @@ describe('sections and pages', () => {
   it('aggregates page views by section without summing users', () => {
     const sections = buildSections(pages)
     expect(sections.map((s) => [s.section, s.page_views, s.pages])).toEqual([
-      ['inicio', 500, 1],
+      ['cuentas-billeteras', 540, 2],
       ['plazos-fijos', 300, 2],
       ['fondos', 50, 1],
       ['otras', 10, 1],

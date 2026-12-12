@@ -11,7 +11,7 @@ export interface TrafficSection {
 }
 
 export const TRAFFIC_SECTIONS = {
-  inicio: { label: 'Inicio (cuentas y billeteras)', icon: 'wallet.png' },
+  // The home page shows the same accounts/wallets table as /cuentas-billeteras.
   'cuentas-billeteras': { label: 'Cuentas y Billeteras', icon: 'wallet.png' },
   'plazos-fijos': { label: 'Plazos Fijos', icon: 'safe.png' },
   criptopesos: { label: 'Criptopesos', icon: 'criptopesos.png' },
@@ -43,11 +43,14 @@ export type TrafficSectionKey = keyof typeof TRAFFIC_SECTIONS
 
 const INSTITUTIONAL = new Set(['about', 'contact', 'privacy'])
 
-/** `/plazos-fijos/uva-precancelable/` → `plazos-fijos`; unknown paths → `otras`. */
+/**
+ * `/plazos-fijos/uva-precancelable/` → `plazos-fijos`; `/` → `cuentas-billeteras`
+ * (same table as the home page); unknown paths → `otras`.
+ */
 export function sectionForPath(path: string): TrafficSectionKey {
   const clean = (path || '/').split(/[?#]/)[0]!.trim().toLowerCase()
   const first = clean.split('/').filter(Boolean)[0]
-  if (!first) return 'inicio'
+  if (!first) return 'cuentas-billeteras'
   if (INSTITUTIONAL.has(first)) return 'institucional'
   if (first in TRAFFIC_SECTIONS) return first as TrafficSectionKey
   return 'otras'
