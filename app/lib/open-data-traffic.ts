@@ -35,6 +35,8 @@ export interface TrafficWindow extends TrafficMetricsRow {
   start_date: string
   end_date: string
   pages_per_session: number
+  /** GA totals of the previous period of the same length; null without enough history. */
+  previous?: Omit<TrafficWindow, 'previous'> | null
 }
 
 export interface TrafficSummary {

@@ -73,6 +73,13 @@ export interface ClickWindow {
   total_events: number
   unique_providers: number
   days_tracked: number
+  /** Totals of the previous period of the same length; null without enough history. */
+  previous?: {
+    start_date: string
+    end_date: string
+    total_clicks: number
+    unique_providers: number
+  } | null
   by_event_type: EventTypeTotal[]
   clicks_by_category: CategoryTotal[]
   top_providers: TopProvider[]
@@ -82,6 +89,8 @@ export interface ClickWindow {
 
 export interface ClickBucket {
   total: number
+  /** Distinct providers clicked in the bucket (files generated since the KPI sparklines). */
+  providers?: number
   sources: Record<string, number>
   categories: Record<string, number>
 }

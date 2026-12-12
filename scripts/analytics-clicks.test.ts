@@ -280,6 +280,27 @@ describe('buildClickWindows', () => {
     }
   })
 
+  it('adds the previous period totals only when a range asks for them', () => {
+    const withPrevious = buildClickWindows(rows, dedupeOutboundClicks(rows), [
+      {
+        ...ranges[0]!,
+        previous: { startDate: '20261113', endDate: '20261120' },
+      },
+      ranges[1]!,
+    ])
+    expect(withPrevious.windows['7d']?.previous).toEqual({
+      start_date: '20261113',
+      end_date: '20261120',
+      total_clicks: 4,
+      unique_providers: 1,
+    })
+    expect(withPrevious.windows['30d']?.previous).toBeNull()
+  })
+
+  it('counts the distinct providers of each bucket', () => {
+    expect(result.daily.map((day) => day.providers)).toEqual([1, 1])
+  })
+
   it('returns daily buckets for the longest day window and monthly buckets for all', () => {
     expect(result.daily.map((day) => [day.date, day.total])).toEqual([
       ['20261120', 4],

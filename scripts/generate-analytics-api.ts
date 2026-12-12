@@ -32,6 +32,7 @@ import {
   fetchBreakdown,
   fetchPages,
   fetchTrafficWindows,
+  previousTrafficWindows,
   toDailyJson,
   toMonthlyJson,
   trafficWindows,
@@ -206,8 +207,16 @@ async function generateLiveTraffic(earliest: string | undefined) {
   const windows = trafficWindows(new Date(), earliest)
 
   const summary = await fetchTrafficWindows(client, property, windows)
+  // One more request: the previous period of each day window, for the "vs" deltas.
+  const previousWindows = previousTrafficWindows(windows, earliest)
+  const previous = previousWindows.length
+    ? await fetchTrafficWindows(client, property, previousWindows)
+    : []
   await writeJson('traffic-summary.json', {
-    windows: summary,
+    windows: summary.map((window) => ({
+      ...window,
+      previous: previous.find((item) => item.key === window.key) ?? null,
+    })),
     generated_at: new Date().toISOString(),
   })
 
@@ -243,12 +252,20 @@ function clickWindowRanges(rows: EventRow[]): ClickWindowRange[] {
   const earliest = first
     ? `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}`
     : undefined
-  return trafficWindows(new Date(), earliest).map((window) => ({
-    key: window.key,
-    label: window.label,
-    startDate: compactDate(window.startDate),
-    endDate: compactDate(window.endDate),
-  }))
+  const windows = trafficWindows(new Date(), earliest)
+  const previous = previousTrafficWindows(windows, earliest)
+  return windows.map((window) => {
+    const before = previous.find((item) => item.key === window.key)
+    return {
+      key: window.key,
+      label: window.label,
+      startDate: compactDate(window.startDate),
+      endDate: compactDate(window.endDate),
+      previous: before
+        ? { startDate: compactDate(before.startDate), endDate: compactDate(before.endDate) }
+        : undefined,
+    }
+  })
 }
 
 async function main() {

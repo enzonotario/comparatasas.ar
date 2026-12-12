@@ -6,6 +6,7 @@ import {
   fetchTrafficWindows,
   GA4_EARLIEST_DATE,
   toDailyJson,
+  previousTrafficWindows,
   trafficWindows,
   windowedPayload,
 } from './traffic-report'
@@ -31,6 +32,28 @@ describe('trafficWindows', () => {
     expect(trafficWindows(new Date('2026-12-12T00:00:00Z')).at(-1)!.startDate).toBe(
       GA4_EARLIEST_DATE,
     )
+  })
+})
+
+describe('previousTrafficWindows', () => {
+  const windows = trafficWindows(new Date('2026-12-12T15:00:00Z'), '2026-08-01')
+
+  it('returns the period right before each day window, with the same length', () => {
+    expect(
+      previousTrafficWindows(windows, '2026-08-01').map((w) => [w.key, w.startDate, w.endDate]),
+    ).toEqual([
+      ['7d', '2026-11-28', '2026-12-04'],
+      ['30d', '2026-10-13', '2026-11-11'],
+    ])
+  })
+
+  it('skips periods without full history and the all-time window', () => {
+    expect(previousTrafficWindows(windows, '2026-06-15').map((w) => w.key)).toEqual([
+      '7d',
+      '30d',
+      '90d',
+    ])
+    expect(previousTrafficWindows(windows).map((w) => w.key)).toEqual([])
   })
 })
 

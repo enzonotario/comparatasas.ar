@@ -390,6 +390,8 @@ export interface ClickWindowRange {
   startDate: string
   /** YYYYMMDD, inclusive (last complete day). */
   endDate: string
+  /** The previous period of the same length, set only when the data covers it entirely. */
+  previous?: { startDate: string; endDate: string }
 }
 
 export interface ClickWindowOptions {
@@ -407,22 +409,53 @@ interface Bucket {
   total: number
   sources: Record<string, number>
   categories: Record<string, number>
+  providers: Set<string>
 }
 
-/** Deduplicated clicks per bucket (day or month) split by source and by category. */
+/**
+ * Deduplicated clicks per bucket (day or month) split by source and by category, plus the
+ * number of distinct providers clicked in the bucket.
+ */
 function bucketClicks(clicks: readonly OutboundClick[], bucketOf: (date: string) => string) {
   const buckets = new Map<string, Bucket>()
   for (const click of clicks) {
     const key = bucketOf(click.date)
-    const bucket = buckets.get(key) ?? { total: 0, sources: {}, categories: {} }
+    const bucket = buckets.get(key) ?? {
+      total: 0,
+      sources: {},
+      categories: {},
+      providers: new Set<string>(),
+    }
     bucket.total += click.clicks
     bucket.sources[click.source] = (bucket.sources[click.source] ?? 0) + click.clicks
     if (click.provider) {
       bucket.categories[click.category] = (bucket.categories[click.category] ?? 0) + click.clicks
+      bucket.providers.add(click.provider)
     }
     buckets.set(key, bucket)
   }
-  return [...buckets.entries()].sort(([a], [b]) => a.localeCompare(b))
+  return [...buckets.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(
+      ([key, { providers, ...bucket }]) => [key, { ...bucket, providers: providers.size }] as const,
+    )
+}
+
+function uniqueProviders(clicks: readonly OutboundClick[]) {
+  return new Set(clicks.map((click) => click.provider).filter(Boolean)).size
+}
+
+function previousTotals(
+  clicks: readonly OutboundClick[],
+  { startDate, endDate }: { startDate: string; endDate: string },
+) {
+  const previousClicks = clicks.filter((click) => click.date >= startDate && click.date <= endDate)
+  return {
+    start_date: startDate,
+    end_date: endDate,
+    total_clicks: totalClicks(previousClicks),
+    unique_providers: uniqueProviders(previousClicks),
+  }
 }
 
 export function buildClickWindow(
@@ -446,8 +479,10 @@ export function buildClickWindow(
     end_date: range.endDate,
     total_clicks: totalClicks(windowClicks),
     total_events: byEventType.reduce((sum, row) => sum + row.total_clicks, 0),
-    unique_providers: new Set(windowClicks.map((click) => click.provider).filter(Boolean)).size,
+    unique_providers: uniqueProviders(windowClicks),
     days_tracked: new Set(windowRows.map((row) => row.date)).size,
+    /** Totals of the previous period of the same length, for the "vs" deltas. */
+    previous: range.previous ? previousTotals(clicks, range.previous) : null,
     by_event_type: byEventType,
     clicks_by_category: buildClicksByCategory(windowClicks),
     top_providers: buildTopProviders(windowClicks, 10),

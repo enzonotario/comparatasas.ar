@@ -103,6 +103,22 @@ export function trafficWindows(today: Date, earliest?: string): DateWindow[] {
   }))
 }
 
+/**
+ * The period right before each day-based window, with the same length, for the "vs previous
+ * period" deltas. Windows whose previous period starts before `earliest` (ISO, first day with
+ * data) are left out, so a delta is never computed against missing history.
+ */
+export function previousTrafficWindows(windows: DateWindow[], earliest?: string): DateWindow[] {
+  return windows.flatMap((window) => {
+    const days = TRAFFIC_WINDOWS.find((item) => item.key === window.key)?.days
+    if (!days) return []
+    const end = addDays(new Date(`${window.startDate}T00:00:00Z`), -1)
+    const startDate = isoDate(addDays(end, -(days - 1)))
+    if (!earliest || startDate < earliest) return []
+    return [{ ...window, startDate, endDate: isoDate(end) }]
+  })
+}
+
 const metricsRequest = TRAFFIC_METRICS.map((name) => ({ name }))
 
 /** One request with a named date range per window (GA4 allows up to 4). */
