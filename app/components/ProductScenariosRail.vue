@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { ProductScenario } from '~/types/product-scenarios'
 import { withOutboundUtm } from '~/lib/outbound-url'
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
+import { trackedClickListeners } from '~/lib/tracked-click'
 
 const props = withDefaults(
   defineProps<{
@@ -29,6 +31,21 @@ const emit = defineEmits<{
 const { productScenarios, showProductScenarios, isSamePriceInstallmentLabel } =
   useProductScenarios()
 const route = useRoute()
+const { trackProviderClick } = useAnalytics()
+
+function productUrl(product: ProductScenario): string {
+  return withOutboundUtm(product.affiliateUrl, 'contado-cuotas')
+}
+
+function trackProductClick(product: ProductScenario) {
+  trackProviderClick({
+    providerName: product.merchant || product.name,
+    providerUrl: productUrl(product),
+    section: 'product-scenarios-rail',
+    contentType: ANALYTICS_CATEGORY.contadoCuotas,
+    contentDetail: product.name,
+  })
+}
 
 const panelMode = ref<'expanded' | 'minimized'>('expanded')
 const panelSurfaceRef = ref<HTMLElement | null>(null)
@@ -246,7 +263,7 @@ watch(
                 </UButton>
 
                 <UButton
-                  :to="withOutboundUtm(product.affiliateUrl, 'contado-cuotas')"
+                  :to="productUrl(product)"
                   external
                   target="_blank"
                   rel="noopener noreferrer"
@@ -256,6 +273,7 @@ watch(
                   block
                   class="justify-center"
                   icon="i-lucide-arrow-up-right"
+                  v-on="trackedClickListeners(() => trackProductClick(product))"
                 >
                   Ver producto
                 </UButton>

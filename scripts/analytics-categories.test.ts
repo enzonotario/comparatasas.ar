@@ -53,6 +53,8 @@ describe('normalizeCategory', () => {
     expect(normalizeCategory('link', 'comisiones-cobro')).toBe('Comisiones de cobro')
     expect(normalizeCategory('link', 'comisiones-brokers')).toBe('Brokers')
     expect(normalizeCategory('link', 'remesas')).toBe('Remesas')
+    expect(normalizeCategory('link', 'contado-cuotas')).toBe('Contado vs Cuotas')
+    expect(normalizeCategory('link', 'prestamos-personales')).toBe('Préstamos Personales')
     expect(normalizeCategory('link', 'desconocida')).toBeUndefined()
     expect(normalizeCategory('link')).toBeUndefined()
   })
@@ -152,6 +154,10 @@ describe('categories emitted by the app', () => {
       ANALYTICS_CATEGORY.brokers,
       ANALYTICS_CATEGORY.plazoFijo,
       ANALYTICS_CATEGORY.criptopesos,
+      ANALYTICS_CATEGORY.contadoCuotas,
+      ANALYTICS_CATEGORY.prestamosPersonales,
+      ANALYTICS_CATEGORY.fondos,
+      ANALYTICS_CATEGORY.sponsors,
     ]
     for (const category of emitted) {
       expect(

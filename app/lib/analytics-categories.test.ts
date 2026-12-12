@@ -33,6 +33,12 @@ describe('CATEGORY_SECTION', () => {
     expect(sectionForCategory(ANALYTICS_CATEGORY.pfUvaPagoPeriodico)).toBe('plazos-fijos')
   })
 
+  it('maps the simulator and fund-detail categories to their pages', () => {
+    expect(sectionForCategory(ANALYTICS_CATEGORY.contadoCuotas)).toBe('contado-cuotas')
+    expect(sectionForCategory(ANALYTICS_CATEGORY.prestamosPersonales)).toBe('prestamos-personales')
+    expect(sectionForCategory(ANALYTICS_CATEGORY.fondos)).toBe('fondos')
+  })
+
   it('uses the navigation labels and icons for site sections', () => {
     for (const [key, section] of Object.entries(ANALYTICS_SECTIONS)) {
       const nav = (TRAFFIC_SECTIONS as Record<string, { label: string; icon?: string }>)[key]

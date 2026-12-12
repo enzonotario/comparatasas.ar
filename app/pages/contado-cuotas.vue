@@ -13,6 +13,8 @@ import type { AccountItem } from '~/composables/useAccounts'
 import type { ProcessedFund } from '~/types/investments'
 import { ogUpdatedAtDate } from '~/utils/og-data'
 import { withOutboundUtm } from '~/lib/outbound-url'
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
+import { trackedClickListeners } from '~/lib/tracked-click'
 import {
   simulateInvestmentCarry,
   type InvestmentCarryOption,
@@ -238,6 +240,20 @@ const selectedProductScenarioId = computed<string | undefined>({
 const selectedProductScenario = computed(() => {
   return productScenarios.find((product) => product.id === selectedProductScenarioId.value) ?? null
 })
+
+const { trackProviderClick } = useAnalytics()
+
+function trackSelectedProductClick() {
+  const product = selectedProductScenario.value
+  if (!product) return
+  trackProviderClick({
+    providerName: product.merchant || product.name,
+    providerUrl: withOutboundUtm(product.affiliateUrl, 'contado-cuotas'),
+    section: 'contado-cuotas',
+    contentType: ANALYTICS_CATEGORY.contadoCuotas,
+    contentDetail: product.name,
+  })
+}
 
 const planInputTabs: TabsItem[] = [
   {
@@ -1241,6 +1257,7 @@ const carrySectionLoading = computed(() => {
                           size="xs"
                           color="neutral"
                           icon="i-lucide-arrow-up-right"
+                          v-on="trackedClickListeners(trackSelectedProductClick)"
                         >
                           Ver producto
                         </UButton>

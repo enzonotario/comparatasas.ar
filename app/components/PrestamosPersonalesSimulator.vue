@@ -17,6 +17,8 @@ import {
 } from '~/lib/finance/prestamo-personal'
 import { getInstitutionShortName, getInstitutionUrl } from '~/lib/mappings/institutions'
 import { withOutboundUtm } from '~/lib/outbound-url'
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
+import { trackedClickListeners } from '~/lib/tracked-click'
 
 const monto = defineModel<number>('monto', { required: true })
 const plazo = defineModel<number>('plazo', { required: true })
@@ -185,6 +187,31 @@ const ofertaUrl = computed(() => {
   const url = withOutboundUtm(oferta.enlace || mapped || '#', 'prestamos-personales')
   return url && url !== '#' ? url : null
 })
+
+const { trackProviderClick } = useAnalytics()
+
+function trackOfertaClick() {
+  const oferta = props.ofertaSeleccionada
+  if (!oferta || !ofertaUrl.value) return
+  trackProviderClick({
+    providerName: getInstitutionShortName(oferta.entidad) || oferta.nombreComercial,
+    providerUrl: ofertaUrl.value,
+    section: 'prestamos-personales-simulador',
+    contentType: ANALYTICS_CATEGORY.prestamosPersonales,
+    contentDetail: oferta.producto,
+  })
+}
+
+function trackRemInformeClick() {
+  if (!props.remPublicacionUrl) return
+  trackProviderClick({
+    providerName: 'BCRA (REM)',
+    providerUrl: withOutboundUtm(props.remPublicacionUrl, 'prestamos-personales'),
+    section: 'prestamos-personales-simulador',
+    contentType: ANALYTICS_CATEGORY.sponsors,
+    contentDetail: 'rem-informe',
+  })
+}
 
 const riskMeta: Record<
   CuotaIngresoRisk,
@@ -594,6 +621,7 @@ onMounted(() => {
           icon="i-lucide-external-link"
           label="Ir al préstamo"
           trailing
+          v-on="trackedClickListeners(trackOfertaClick)"
         />
 
         <div
@@ -647,6 +675,7 @@ onMounted(() => {
                 target="_blank"
                 rel="noopener noreferrer"
                 class="underline underline-offset-2"
+                v-on="trackedClickListeners(trackRemInformeClick)"
               >
                 informe
               </a>

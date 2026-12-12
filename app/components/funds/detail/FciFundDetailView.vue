@@ -21,6 +21,8 @@ import {
 } from '~/lib/funds-detail'
 import { getInstitutionUrl } from '~/lib/mappings/institutions'
 import { withOutboundUtm } from '~/lib/outbound-url'
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
+import { trackedClickListeners } from '~/lib/tracked-click'
 import { getFundMappingBySlug, getFundTypeInfo } from '~/lib/mappings/funds'
 import { fitPageTitle } from '~/lib/seo-title'
 
@@ -87,6 +89,35 @@ const { fundDetail, fundHistory, status, error, historyStatus, historyError, ens
   useFciFundDetailPage(slug)
 
 const { classRows } = useFciFundClasses(slug)
+const { trackProviderClick } = useAnalytics()
+
+/** The fund manager's site: a fund link without a specific type in this view. */
+function trackMappedFundClick() {
+  const url = mappedFundUrl.value
+  if (!url) return
+  trackProviderClick({
+    providerName:
+      mappedFundInstitution.value?.displayName ||
+      mappedFundInstitution.value?.institution ||
+      'unknown',
+    providerUrl: url,
+    section: 'fondo-detalle',
+    contentType: ANALYTICS_CATEGORY.fondos,
+    contentDetail: fundDetail.value?.nombre,
+  })
+}
+
+/** CAFCI is a data source: grouped with the other external resources. */
+function trackCafciClick() {
+  if (!cafciUrl.value) return
+  trackProviderClick({
+    providerName: 'CAFCI',
+    providerUrl: cafciUrl.value,
+    section: 'fondo-detalle',
+    contentType: ANALYTICS_CATEGORY.sponsors,
+    contentDetail: fundDetail.value?.nombre,
+  })
+}
 const { usdArsRate } = useDolarBolsa()
 
 const fundCurrency = computed(
@@ -327,6 +358,7 @@ useSeoMeta({
             icon="i-lucide-external-link"
             :label="mappedFundLabel"
             class="max-md:hidden"
+            v-on="trackedClickListeners(trackMappedFundClick)"
           />
 
           <UButton
@@ -341,6 +373,7 @@ useSeoMeta({
             square
             aria-label="CAFCI"
             class="sm:hidden"
+            v-on="trackedClickListeners(trackCafciClick)"
           />
           <UButton
             v-if="cafciUrl"
@@ -353,6 +386,7 @@ useSeoMeta({
             icon="i-lucide-external-link"
             label="CAFCI"
             class="max-sm:hidden"
+            v-on="trackedClickListeners(trackCafciClick)"
           />
         </template>
       </UDashboardNavbar>

@@ -53,6 +53,7 @@ const CONTENT_TYPE_ALIASES = keyed({
   [CATEGORY.rentaMixta]: [],
   [CATEGORY.rentaVariable]: [],
   [CATEGORY.retornoTotal]: [],
+  [CATEGORY.fondos]: [],
   // FCI subtypes from app/lib/mappings/funds.ts
   PyMEs: [],
   Infraestructura: [],
@@ -61,6 +62,9 @@ const CONTENT_TYPE_ALIASES = keyed({
   RG900: [],
   [CATEGORY.criptomonedas]: ['exchange-card', 'crypto'],
   [CATEGORY.criptopesos]: ['criptopeso'],
+  [CATEGORY.contadoCuotas]: [],
+  [CATEGORY.prestamosPersonales]: [],
+  [CATEGORY.sponsors]: [],
 })
 
 /**
@@ -82,6 +86,8 @@ const SECTION_CATEGORIES: Record<string, string> = {
   'comisiones-brokers': CATEGORY.brokers,
   remesas: CATEGORY.remesas,
   criptomonedas: CATEGORY.criptomonedas,
+  'contado-cuotas': CATEGORY.contadoCuotas,
+  'prestamos-personales': CATEGORY.prestamosPersonales,
 }
 
 /**
