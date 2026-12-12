@@ -18,7 +18,14 @@ import type {
   TrafficPages,
   TrafficSections,
   TrafficSummary,
+  Windowed,
 } from '~/lib/open-data-traffic'
+import {
+  DEFAULT_OPEN_DATA_PERIOD,
+  parseOpenDataPeriod,
+  type ClicksByWindow,
+  type OpenDataPeriod,
+} from '~/lib/open-data-periods'
 
 export interface OpenDataAnalytics {
   summary: AnalyticsSummary
@@ -30,6 +37,8 @@ export interface OpenDataAnalytics {
   providerComparison: ProviderComparisonRow[]
   topProviders: TopProvider[]
   topProvidersByCategory: TopProvidersByCategory
+  /** Per-period aggregates; null until the generator publishes `clicks-by-window.json`. */
+  byWindow: ClicksByWindow | null
 }
 
 function fetchAnalyticsFile<T>(file: string) {
@@ -55,6 +64,7 @@ export function useOpenDataAnalytics() {
         providerComparison,
         topProviders,
         topProvidersByCategory,
+        byWindow,
       ] = await Promise.all([
         fetchAnalyticsFile<AnalyticsSummary>('summary.json'),
         fetchAnalyticsFile<DailyTrendRow[]>('daily-trend.json'),
@@ -65,6 +75,7 @@ export function useOpenDataAnalytics() {
         fetchAnalyticsFile<ProviderComparisonRow[]>('provider-comparison.json'),
         fetchAnalyticsFile<TopProvider[]>('top-providers.json'),
         fetchAnalyticsFile<TopProvidersByCategory>('top-providers-by-category.json'),
+        fetchOptionalFile<ClicksByWindow>('clicks-by-window.json', isObject),
       ])
       return {
         summary,
@@ -76,6 +87,7 @@ export function useOpenDataAnalytics() {
         providerComparison,
         topProviders,
         topProvidersByCategory,
+        byWindow,
       }
     },
     { server: false, lazy: true },
@@ -112,10 +124,10 @@ export interface OpenDataTraffic {
   summary: TrafficSummary | null
   daily: TrafficDailyRow[] | null
   monthly: TrafficMonthlyRow[] | null
-  sections: TrafficSections | null
-  pages: TrafficPages | null
-  devices: TrafficBreakdown | null
-  channels: TrafficBreakdown | null
+  sections: Windowed<TrafficSections> | null
+  pages: Windowed<TrafficPages> | null
+  devices: Windowed<TrafficBreakdown> | null
+  channels: Windowed<TrafficBreakdown> | null
 }
 
 /** Missing traffic files (before the first production sync) resolve to `null`. */
@@ -159,4 +171,21 @@ export function useOpenDataTraffic() {
   )
 
   return { data, loading, hasData }
+}
+
+/**
+ * Selected period of a dashboard section, kept in the URL query (`?visitas=90d`) so links
+ * are shareable. The default period is left out of the URL.
+ */
+export function useOpenDataPeriodQuery(key: string) {
+  const route = useRoute()
+  const router = useRouter()
+  return computed<OpenDataPeriod>({
+    get: () => parseOpenDataPeriod(route.query[key]),
+    set: (value) => {
+      void router.replace({
+        query: { ...route.query, [key]: value === DEFAULT_OPEN_DATA_PERIOD ? undefined : value },
+      })
+    },
+  })
 }

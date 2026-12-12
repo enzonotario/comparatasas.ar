@@ -65,6 +65,9 @@ export interface TrafficBreakdown extends TrafficRange {
   rows: Array<{ key: string; active_users: number; sessions: number; page_views: number }>
 }
 
+/** Breakdown file: the 30-day payload at the top level plus every period under `windows`. */
+export type Windowed<T> = T & { windows?: Partial<Record<TrafficWindowKey, T>> }
+
 export type TrafficSeriesMetric = 'active_users' | 'sessions' | 'page_views'
 
 export const TRAFFIC_SERIES: ReadonlyArray<{

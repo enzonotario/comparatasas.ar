@@ -165,6 +165,13 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     pendingSync: true,
   },
   {
+    file: 'clicks-by-window.json',
+    title: 'Clics por período',
+    description:
+      'Totales sin duplicar de los últimos 7, 30 y 90 días y desde el inicio (hasta el último día completo): eventos por tipo, categorías, top proveedores (también por categoría) y comparación por origen. Incluye clics diarios de los últimos 90 días y mensuales desde el inicio.',
+    pendingSync: true,
+  },
+  {
     file: 'clicks-by-event-type.json',
     title: 'Eventos por tipo',
     description:
@@ -226,25 +233,29 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
   {
     file: 'traffic-sections.json',
     title: 'Páginas vistas por sección',
-    description: 'Páginas vistas de los últimos 30 días agrupadas por sección del sitio.',
+    description:
+      'Páginas vistas agrupadas por sección del sitio. En la raíz, los últimos 30 días; en windows, los últimos 7, 30 y 90 días y desde el inicio.',
     traffic: true,
   },
   {
     file: 'traffic-pages.json',
     title: 'Páginas más vistas',
-    description: 'Las 50 páginas con más vistas en los últimos 30 días, con sus usuarios.',
+    description:
+      'Las 50 páginas con más vistas y sus usuarios. En la raíz, los últimos 30 días; en windows, cada período (7, 30, 90 días y desde el inicio).',
     traffic: true,
   },
   {
     file: 'traffic-devices.json',
     title: 'Visitas por dispositivo',
-    description: 'Usuarios, sesiones y páginas vistas por tipo de dispositivo (últimos 30 días).',
+    description:
+      'Usuarios, sesiones y páginas vistas por tipo de dispositivo. En la raíz, los últimos 30 días; en windows, cada período.',
     traffic: true,
   },
   {
     file: 'traffic-channels.json',
     title: 'Visitas por canal',
-    description: 'Usuarios, sesiones y páginas vistas por canal de adquisición (últimos 30 días).',
+    description:
+      'Usuarios, sesiones y páginas vistas por canal de adquisición. En la raíz, los últimos 30 días; en windows, cada período.',
     traffic: true,
   },
 ]

@@ -3,8 +3,14 @@ import type { TabsItem } from '@nuxt/ui'
 import OpenDataDailyBarChart from '~/components/charts/OpenDataDailyBarChart.vue'
 import OpenDataMultiLineChart from '~/components/charts/OpenDataMultiLineChart.vue'
 import OpenDataTrafficSection from '~/components/OpenDataTrafficSection.vue'
+import OpenDataPeriodSelector from '~/components/OpenDataPeriodSelector.vue'
 import FciMarketDonutChart from '~/components/funds/market/FciMarketDonutChart.vue'
-import { useOpenDataAnalytics, useOpenDataProviderTrend } from '~/composables/useOpenDataAnalytics'
+import {
+  useOpenDataAnalytics,
+  useOpenDataPeriodQuery,
+  useOpenDataProviderTrend,
+} from '~/composables/useOpenDataAnalytics'
+import { clickWindowView, openDataPeriodDays, ymdRangeDays } from '~/lib/open-data-periods'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
 import { jsonLdScript, sitePublisher } from '~/lib/json-ld'
 import {
@@ -115,8 +121,45 @@ const generatedAt = computed(() => {
   return Number.isNaN(date.getTime()) ? null : dateTimeFormat.format(date)
 })
 
+// Period of the clicks section, kept in the URL (`?clics=all`). Until the generator
+// publishes `clicks-by-window.json` the section shows the all-time files without selector.
+const clicksPeriod = useOpenDataPeriodQuery('clics')
+const clicksView = computed(() => clickWindowView(data.value?.byWindow, clicksPeriod.value))
+
+const clicksRange = computed(() => {
+  const window = clicksView.value?.window
+  return window ? `${formatYmd(window.start_date)} al ${formatYmd(window.end_date)}` : null
+})
+
+/** Totals of the selected period (or all time without per-period data). */
+const clicksSummary = computed(() => {
+  const window = clicksView.value?.window
+  if (window) {
+    return {
+      total_clicks: window.total_clicks,
+      unique_providers: window.unique_providers,
+      days_tracked: window.days_tracked,
+      first_date: window.start_date,
+      last_date: window.end_date,
+      by_event_type: window.by_event_type,
+    }
+  }
+  return data.value?.summary ?? null
+})
+
+const dailyTrendRows = computed(() => clicksView.value?.dailyTrend ?? data.value?.dailyTrend ?? [])
+const dailyCategoryRows = computed(
+  () => clicksView.value?.dailyTrendByCategory ?? data.value?.dailyTrendByCategory ?? [],
+)
+const clicksByCategoryRows = computed(
+  () => clicksView.value?.window.clicks_by_category ?? data.value?.clicksByCategory ?? [],
+)
+const providersByCategory = computed(
+  () => clicksView.value?.window.top_providers_by_category ?? data.value?.topProvidersByCategory,
+)
+
 const kpis = computed(() => {
-  const summary = data.value?.summary
+  const summary = clicksSummary.value
   if (!summary) return []
   const perDay = summary.days_tracked > 0 ? summary.total_clicks / summary.days_tracked : 0
   return [
@@ -139,7 +182,7 @@ const kpis = computed(() => {
       icon: 'i-lucide-building-2',
     },
     {
-      label: 'Días registrados',
+      label: 'Días con datos',
       value: formatNumber(summary.days_tracked),
       hint: `${formatYmd(summary.first_date)} → ${formatYmd(summary.last_date)}`,
       icon: 'i-lucide-calendar-days',
@@ -156,16 +199,13 @@ const trendTabs: TabsItem[] = [
   { label: 'Por categoría', value: 'categoria' },
 ]
 
-const eventSeries = computed(() => buildDailyEventSeries(data.value?.dailyTrend ?? []))
+const eventSeries = computed(() => buildDailyEventSeries(dailyTrendRows.value))
 const categorySeries = computed(() =>
-  buildDailyCategorySeries(data.value?.dailyTrendByCategory ?? [], CATEGORY_COLORS.length),
+  buildDailyCategorySeries(dailyCategoryRows.value, CATEGORY_COLORS.length),
 )
 
 const sectionSeries = computed(() =>
-  buildDailyCategorySeries(
-    toDailySectionRows(data.value?.dailyTrendByCategory ?? []),
-    CATEGORY_COLORS.length,
-  ),
+  buildDailyCategorySeries(toDailySectionRows(dailyCategoryRows.value), CATEGORY_COLORS.length),
 )
 
 const trendChart = computed(() => {
@@ -200,7 +240,7 @@ function sectionIcon(section: string) {
 }
 
 const sectionTotals = computed(() =>
-  buildSectionTotals(data.value?.clicksByCategory ?? [], data.value?.topProvidersByCategory),
+  buildSectionTotals(clicksByCategoryRows.value, providersByCategory.value),
 )
 
 const sectionItems = computed<OpenDataRankedItem[]>(() =>
@@ -220,7 +260,7 @@ const sectionItems = computed<OpenDataRankedItem[]>(() =>
 
 // Event types
 const eventTypeRows = computed(() => {
-  const summary = data.value?.summary
+  const summary = clicksSummary.value
   if (!summary) return []
   const total = summary.by_event_type.reduce((sum, row) => sum + row.total_clicks, 0)
   const order = EVENT_TYPE_ORDER as readonly string[]
@@ -235,9 +275,11 @@ const eventTypeRows = computed(() => {
     }))
 })
 
+// Providers and active days per event type exist only for all time.
 const eventTypeDetails = computed(() => {
   const stats = data.value?.eventTypeStats
-  if (!stats) return new Map<string, { providers: number; days: number }>()
+  if (!stats || (clicksView.value && clicksPeriod.value !== 'all'))
+    return new Map<string, { providers: number; days: number }>()
   return new Map(
     [...stats.legacy, ...stats.new_events].map((row) => [
       String(row.event_name),
@@ -292,14 +334,14 @@ const topProviderRows = computed(() => {
   const value = selectedCategory.value
   if (value.startsWith('section:')) {
     return mergeSectionProviders(
-      data.value.topProvidersByCategory,
+      providersByCategory.value ?? {},
       value.slice('section:'.length),
     ).slice(0, 10)
   }
   if (value.startsWith('category:')) {
-    return (data.value.topProvidersByCategory[value.slice('category:'.length)] ?? []).slice(0, 10)
+    return (providersByCategory.value?.[value.slice('category:'.length)] ?? []).slice(0, 10)
   }
-  return data.value.topProviders.slice(0, 10)
+  return (clicksView.value?.window.top_providers ?? data.value.topProviders).slice(0, 10)
 })
 
 const topProviderItems = computed<OpenDataRankedItem[]>(() =>
@@ -314,11 +356,19 @@ const topProviderItems = computed<OpenDataRankedItem[]>(() =>
 
 // Provider comparison
 const comparisonRows = computed(() =>
-  aggregateProviderComparison(data.value?.providerComparison ?? [], 15),
+  aggregateProviderComparison(
+    clicksView.value?.window.provider_comparison ?? data.value?.providerComparison ?? [],
+    15,
+  ),
 )
 
 // Provider trend comparison (lazy)
-const TREND_DAYS = 90
+/** Days shown by the provider chart: the selected period (90 days without per-period data). */
+const trendDays = computed(() => {
+  const window = clicksView.value?.window
+  if (!window) return 90
+  return openDataPeriodDays(clicksPeriod.value) ?? ymdRangeDays(window.start_date, window.end_date)
+})
 const selectedProviders = ref<string[]>([])
 const providerColors = ref<Record<string, string>>({})
 
@@ -326,7 +376,7 @@ watch(
   () => providerTrend.rows.value,
   (rows) => {
     if (rows && !selectedProviders.value.length) {
-      selectedProviders.value = defaultComparisonProviders(rows, undefined, TREND_DAYS)
+      selectedProviders.value = defaultComparisonProviders(rows, undefined, trendDays.value)
     }
   },
   { immediate: true },
@@ -361,7 +411,7 @@ const providerOptions = computed(() => {
 const providerTrendSeries = computed(() => {
   const rows = providerTrend.rows.value
   if (!rows || !selectedProviders.value.length) return []
-  return buildProviderTrendComparison(rows, selectedProviders.value, TREND_DAYS)
+  return buildProviderTrendComparison(rows, selectedProviders.value, trendDays.value)
 })
 
 // Fetch the full series once, shortly before the card scrolls into view.
@@ -401,7 +451,17 @@ function removeProvider(provider: string) {
 
     <OpenDataTrafficSection />
 
-    <h2 class="text-xl font-semibold text-highlighted">Clics salientes</h2>
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <h2 id="clics" class="text-xl font-semibold text-highlighted scroll-mt-20">
+        Clics salientes
+      </h2>
+      <OpenDataPeriodSelector
+        v-if="data?.byWindow"
+        v-model="clicksPeriod"
+        :range="clicksRange"
+        label="Período de los clics"
+      />
+    </div>
 
     <FundsLoading v-if="loading && !data" />
 
@@ -441,7 +501,7 @@ function removeProvider(provider: string) {
             <div>
               <h2 class="text-base font-semibold">Clics por día</h2>
               <p class="text-sm text-muted">
-                Últimos días disponibles. El día más reciente puede estar incompleto.
+                Clics de cada día del período, o de cada mes con «Todo».
               </p>
             </div>
             <UTabs
@@ -458,6 +518,7 @@ function removeProvider(provider: string) {
           :points="trendChart.points"
           :series="trendChart.series"
           :colors="trendChart.colors"
+          :granularity="clicksView?.granularity ?? 'day'"
           :label="
             trendMode === 'seccion'
               ? 'Clics por día y sección'
@@ -498,7 +559,7 @@ function removeProvider(provider: string) {
               :labels="eventTypeRows.map((row) => row.label)"
               :values="eventTypeRows.map((row) => row.clicks)"
               :colors="eventTypeRows.map((row) => row.color)"
-              :center-label="formatNumber(data.summary.total_clicks)"
+              :center-label="formatNumber(clicksSummary?.total_clicks)"
               center-hint="clics sin duplicar"
               height-class="h-56 w-full"
               class="max-md:mx-auto"
@@ -619,7 +680,7 @@ function removeProvider(provider: string) {
                 <h2 class="text-base font-semibold">Evolución por proveedor</h2>
                 <p class="text-sm text-muted">
                   Compará los clics diarios de hasta {{ PROVIDER_COMPARISON_MAX }} proveedores en
-                  los últimos {{ TREND_DAYS }} días con datos.
+                  los últimos {{ trendDays }} días con datos.
                 </p>
               </div>
               <USelectMenu

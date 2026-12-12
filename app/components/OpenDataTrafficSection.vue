@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import type { TabsItem } from '@nuxt/ui'
 import OpenDataDailyBarChart from '~/components/charts/OpenDataDailyBarChart.vue'
 import OpenDataMultiLineChart from '~/components/charts/OpenDataMultiLineChart.vue'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
 import FciMarketDonutChart from '~/components/funds/market/FciMarketDonutChart.vue'
-import { useOpenDataTraffic } from '~/composables/useOpenDataAnalytics'
+import OpenDataPeriodSelector from '~/components/OpenDataPeriodSelector.vue'
+import { useOpenDataPeriodQuery, useOpenDataTraffic } from '~/composables/useOpenDataAnalytics'
+import { openDataPeriodDays, pickWindow } from '~/lib/open-data-periods'
 import { categoryIconUrl } from '~/lib/category-icon-url'
 import { formatYmd } from '~/lib/open-data-analytics'
 import { OPEN_DATA_FALLBACK_CATEGORY_ICON } from '~/lib/open-data-icons'
@@ -45,10 +46,20 @@ function sectionImage(section: string) {
   return file ? categoryIconUrl(file, iconVersions[file]) : OPEN_DATA_FALLBACK_CATEGORY_ICON
 }
 
-const last30 = computed(() => findWindow(data.value?.summary, '30d'))
+// Period shared by every card of the section, kept in the URL (`?visitas=90d`).
+const period = useOpenDataPeriodQuery('visitas')
+
+// Unique users always come from GA's own query for the window (never summed days).
+const current = computed(() => findWindow(data.value?.summary, period.value))
+
+const periodRange = computed(() =>
+  current.value
+    ? `${formatYmd(current.value.start_date)} al ${formatYmd(current.value.end_date)}`
+    : null,
+)
 
 const kpis = computed(() => {
-  const window = last30.value
+  const window = current.value
   if (!window) return []
   return [
     {
@@ -78,23 +89,8 @@ const kpis = computed(() => {
   ]
 })
 
-const otherWindows = computed(() =>
-  (['7d', '90d', 'all'] as const)
-    .map((key) => findWindow(data.value?.summary, key))
-    .filter((window) => window !== undefined),
-)
-
-// Daily chart
-type RangeKey = '30' | '90' | 'all'
-const range = ref<RangeKey>('30')
-const rangeTabs: TabsItem[] = [
-  { label: '30 días', value: '30' },
-  { label: '90 días', value: '90' },
-  { label: 'Todo', value: 'all' },
-]
-
 const dailySeries = computed(() =>
-  buildTrafficSeries(data.value?.daily ?? [], range.value === 'all' ? null : Number(range.value)),
+  buildTrafficSeries(data.value?.daily ?? [], openDataPeriodDays(period.value)),
 )
 
 const seriesColors = Object.fromEntries(TRAFFIC_SERIES.map((item) => [item.label, item.color]))
@@ -117,7 +113,7 @@ const dailyLegend = computed(() =>
 const monthlyPoints = computed(() => buildMonthlyUsers(data.value?.monthly ?? []))
 
 const sectionItems = computed<OpenDataRankedItem[]>(() =>
-  (data.value?.sections?.sections ?? []).slice(0, 12).map((row) => ({
+  (pickWindow(data.value?.sections, period.value)?.sections ?? []).slice(0, 12).map((row) => ({
     key: row.section,
     label: trafficSectionLabel(row.section),
     value: row.page_views,
@@ -126,12 +122,14 @@ const sectionItems = computed<OpenDataRankedItem[]>(() =>
   })),
 )
 
-const topPages = computed(() => (data.value?.pages?.pages ?? []).slice(0, 10))
+const topPages = computed(() =>
+  (pickWindow(data.value?.pages, period.value)?.pages ?? []).slice(0, 10),
+)
 
 const DEVICE_COLORS = ['#3b82f6', '#d97706', '#10b981', '#8b5cf6']
 
 const deviceRows = computed(() => {
-  const rows = data.value?.devices?.rows ?? []
+  const rows = pickWindow(data.value?.devices, period.value)?.rows ?? []
   const total = rows.reduce((sum, row) => sum + row.sessions, 0)
   return rows.map((row, index) => ({
     key: row.key,
@@ -143,7 +141,7 @@ const deviceRows = computed(() => {
 })
 
 const channelItems = computed<OpenDataRankedItem[]>(() => {
-  const rows = data.value?.channels?.rows ?? []
+  const rows = pickWindow(data.value?.channels, period.value)?.rows ?? []
   const total = rows.reduce((sum, row) => sum + row.sessions, 0)
   return rows.map((row) => ({
     key: row.key,
@@ -153,16 +151,20 @@ const channelItems = computed<OpenDataRankedItem[]>(() => {
   }))
 })
 
-const breakdownRange = computed(() => {
-  const range = data.value?.sections ?? data.value?.devices ?? data.value?.channels
-  return range ? `${formatYmd(range.start_date)} al ${formatYmd(range.end_date)}` : null
-})
+/** Breakdowns published before the per-period files only cover the last 30 days. */
+const breakdownMissing = computed(
+  () =>
+    !!(data.value?.sections || data.value?.devices || data.value?.channels) &&
+    !pickWindow(data.value?.sections, period.value) &&
+    !pickWindow(data.value?.devices, period.value) &&
+    !pickWindow(data.value?.channels, period.value),
+)
 </script>
 
 <template>
   <section class="space-y-4" aria-labelledby="visitas">
-    <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-      <div>
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div class="min-w-0">
         <h2 id="visitas" class="text-xl font-semibold text-highlighted scroll-mt-20">
           Visitas al sitio
         </h2>
@@ -170,9 +172,12 @@ const breakdownRange = computed(() => {
           Usuarios, sesiones y páginas vistas de Compara Tasas, agregados por Google Analytics.
         </p>
       </div>
-      <p v-if="last30" class="text-xs text-muted">
-        Últimos 30 días: {{ formatYmd(last30.start_date) }} al {{ formatYmd(last30.end_date) }}
-      </p>
+      <OpenDataPeriodSelector
+        v-if="hasData"
+        v-model="period"
+        :range="periodRange"
+        label="Período de las visitas"
+      />
     </div>
 
     <FundsLoading v-if="loading && !data" />
@@ -210,35 +215,15 @@ const breakdownRange = computed(() => {
             <p class="text-xs text-muted truncate">{{ kpi.hint }}</p>
           </div>
         </div>
-        <p v-if="otherWindows.length" class="text-xs text-muted">
-          Usuarios únicos:
-          <template v-for="(window, index) in otherWindows" :key="window.key">
-            <span v-if="index" aria-hidden="true"> · </span>
-            {{ window.label.toLowerCase() }}
-            <span class="font-medium text-highlighted tabular-nums">{{
-              formatNumber(window.active_users)
-            }}</span>
-          </template>
-        </p>
       </div>
 
       <UCard v-if="dailySeries.length">
         <template #header>
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h3 class="text-base font-semibold">Visitas por día</h3>
-              <p class="text-sm text-muted">
-                Los usuarios son únicos dentro de cada día; no se suman entre días.
-              </p>
-            </div>
-            <UTabs
-              v-model="range"
-              :items="rangeTabs"
-              :content="false"
-              color="neutral"
-              size="xs"
-              class="w-full sm:w-auto"
-            />
+          <div>
+            <h3 class="text-base font-semibold">Visitas por día</h3>
+            <p class="text-sm text-muted">
+              Los usuarios son únicos dentro de cada día; no se suman entre días.
+            </p>
           </div>
         </template>
         <div class="space-y-3">
@@ -261,13 +246,19 @@ const breakdownRange = computed(() => {
         </div>
       </UCard>
 
+      <p v-if="breakdownMissing" class="text-sm text-muted">
+        Las secciones, páginas, dispositivos y canales de este período se publican desde la próxima
+        actualización diaria. Por ahora están disponibles los últimos 30 días.
+      </p>
+
       <div class="grid gap-4 xl:grid-cols-2">
         <UCard v-if="monthlyPoints.length">
           <template #header>
             <div>
               <h3 class="text-base font-semibold">Usuarios únicos por mes</h3>
               <p class="text-sm text-muted">
-                Calculados por Google Analytics para cada mes completo. El mes actual va hasta ayer.
+                Calculados por Google Analytics para cada mes; muestra todos los meses, sin importar
+                el período elegido. El mes actual va hasta ayer.
               </p>
             </div>
           </template>
@@ -284,10 +275,7 @@ const breakdownRange = computed(() => {
           <template #header>
             <div>
               <h3 class="text-base font-semibold">Secciones más visitadas</h3>
-              <p class="text-sm text-muted">
-                Páginas vistas por sección
-                <template v-if="breakdownRange">({{ breakdownRange }})</template>.
-              </p>
+              <p class="text-sm text-muted">Páginas vistas por sección en el período.</p>
             </div>
           </template>
           <OpenDataRankedList :items="sectionItems" label="Secciones más visitadas" />
@@ -299,7 +287,7 @@ const breakdownRange = computed(() => {
           <template #header>
             <div>
               <h3 class="text-base font-semibold">Dispositivos</h3>
-              <p class="text-sm text-muted">Sesiones por tipo de dispositivo, últimos 30 días.</p>
+              <p class="text-sm text-muted">Sesiones por tipo de dispositivo en el período.</p>
             </div>
           </template>
           <div class="grid items-center gap-4 sm:grid-cols-[minmax(0,12rem)_1fr]">
@@ -335,7 +323,7 @@ const breakdownRange = computed(() => {
           <template #header>
             <div>
               <h3 class="text-base font-semibold">Cómo llegan las visitas</h3>
-              <p class="text-sm text-muted">Sesiones por canal de adquisición, últimos 30 días.</p>
+              <p class="text-sm text-muted">Sesiones por canal de adquisición en el período.</p>
             </div>
           </template>
           <OpenDataRankedList :items="channelItems" label="Sesiones por canal" plain />
@@ -346,7 +334,7 @@ const breakdownRange = computed(() => {
         <template #header>
           <div>
             <h3 class="text-base font-semibold">Páginas más vistas</h3>
-            <p class="text-sm text-muted">Top 10 de los últimos 30 días.</p>
+            <p class="text-sm text-muted">Top 10 del período.</p>
           </div>
         </template>
         <div class="-mx-4 overflow-x-auto sm:mx-0">
