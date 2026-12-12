@@ -1,7 +1,8 @@
 /**
  * Site traffic (visits, users, page views) from the GA4 Data API.
  *
- * Only aggregates are requested: no user-level dimensions, no geography.
+ * Only aggregates are requested: no user-level dimensions. Every request is
+ * limited to the production hostnames (`withHostFilter`).
  *
  * Unique users are not additive across days, so:
  * - `analytics_traffic_daily` stores per-day metrics (each day's `active_users`
@@ -80,11 +81,39 @@ export function parseTrafficMetrics(
   }
 }
 
+/**
+ * Production hostnames. Every GA query is restricted to them so hits from
+ * `nuxt dev`, preview deploys or copies of the site are left out.
+ */
+export const SITE_HOSTNAMES = ['comparatasas.ar', 'www.comparatasas.ar'] as const
+
+type DimensionFilter = NonNullable<NonNullable<ReportRequest>['dimensionFilter']>
+
+export const HOSTNAME_FILTER: DimensionFilter = {
+  filter: {
+    fieldName: 'hostName',
+    inListFilter: { values: [...SITE_HOSTNAMES] },
+  },
+}
+
+/** Adds the hostname filter, AND-ed with the request's own `dimensionFilter` if any. */
+export function withHostFilter(request: ReportRequest): ReportRequest {
+  const existing = request?.dimensionFilter
+  return {
+    ...request,
+    dimensionFilter: existing
+      ? { andGroup: { expressions: [HOSTNAME_FILTER, existing] } }
+      : HOSTNAME_FILTER,
+  }
+}
+
 export async function runReportRows(
   client: ReportClient,
   request: ReportRequest,
 ): Promise<ReportRow[]> {
-  const response = (await client.runReport(request)) as [{ rows?: ReportRow[] | null }]
+  const response = (await client.runReport(withHostFilter(request))) as [
+    { rows?: ReportRow[] | null },
+  ]
   return response?.[0]?.rows ?? []
 }
 

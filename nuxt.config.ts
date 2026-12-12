@@ -257,7 +257,11 @@ export default defineNuxtConfig({
     },
   },
 
+  // Only production builds load GA, so `nuxt dev` never sends hits. Preview
+  // deploys are production builds too: the GA queries in `scripts/` filter by
+  // `hostName` to leave them out.
   gtag: {
+    enabled: process.env.NODE_ENV === 'production',
     id: 'G-MVDC98G0E2',
   },
 

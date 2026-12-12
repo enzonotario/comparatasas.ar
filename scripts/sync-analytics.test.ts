@@ -132,6 +132,9 @@ describe('fetchAnalyticsData', () => {
         dateRanges: [{ startDate: '2024-01-01', endDate: '2024-01-07' }],
       }),
     )
+    const filter = mockClient.runReport.mock.calls[0]![0].dimensionFilter
+    expect(filter.andGroup.expressions[0].filter.fieldName).toBe('hostName')
+    expect(filter.andGroup.expressions[1].orGroup.expressions).toHaveLength(3)
   })
 })
 

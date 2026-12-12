@@ -1,7 +1,7 @@
 import 'dotenv/config'
 import { BetaAnalyticsDataClient } from '@google-analytics/data'
 import { createClient } from '@libsql/client'
-import { initializeTrafficTables, syncTraffic } from './sync-traffic'
+import { initializeTrafficTables, syncTraffic, withHostFilter } from './sync-traffic'
 
 function getEnv(key: string): string {
   const value = process.env[key]
@@ -63,42 +63,44 @@ export async function fetchAnalyticsData(
   startDate: string,
   endDate: string,
 ): Promise<AnalyticsEvent[]> {
-  const [response] = await analyticsClient.runReport({
-    property: `properties/${getEnv('GA_PROPERTY_ID')}`,
-    dateRanges: [{ startDate, endDate }],
-    dimensions: [
-      { name: 'date' },
-      { name: 'eventName' },
-      { name: 'linkUrl' },
-      { name: 'customEvent:section' },
-      { name: 'customEvent:content_type' },
-    ],
-    metrics: [{ name: 'eventCount' }],
-    dimensionFilter: {
-      orGroup: {
-        expressions: [
-          {
-            filter: {
-              fieldName: 'eventName',
-              stringFilter: { value: 'provider_click' },
+  const [response] = await analyticsClient.runReport(
+    withHostFilter({
+      property: `properties/${getEnv('GA_PROPERTY_ID')}`,
+      dateRanges: [{ startDate, endDate }],
+      dimensions: [
+        { name: 'date' },
+        { name: 'eventName' },
+        { name: 'linkUrl' },
+        { name: 'customEvent:section' },
+        { name: 'customEvent:content_type' },
+      ],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: {
+        orGroup: {
+          expressions: [
+            {
+              filter: {
+                fieldName: 'eventName',
+                stringFilter: { value: 'provider_click' },
+              },
             },
-          },
-          {
-            filter: {
-              fieldName: 'eventName',
-              stringFilter: { value: 'sponsor_click' },
+            {
+              filter: {
+                fieldName: 'eventName',
+                stringFilter: { value: 'sponsor_click' },
+              },
             },
-          },
-          {
-            filter: {
-              fieldName: 'eventName',
-              stringFilter: { value: 'click' },
+            {
+              filter: {
+                fieldName: 'eventName',
+                stringFilter: { value: 'click' },
+              },
             },
-          },
-        ],
+          ],
+        },
       },
-    },
-  })
+    }),
+  )
 
   const events: AnalyticsEvent[] = []
 

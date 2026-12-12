@@ -2,12 +2,14 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   fetchDailyTraffic,
   fetchMonthlyTraffic,
+  HOSTNAME_FILTER,
   initializeTrafficTables,
   monthStart,
   parseTrafficMetrics,
   saveDailyTraffic,
   saveMonthlyTraffic,
   syncTraffic,
+  withHostFilter,
 } from './sync-traffic'
 
 const PROPERTY = 'properties/123'
@@ -131,5 +133,31 @@ describe('persistence', () => {
     const result = await syncTraffic(client, db as never, PROPERTY, '2026-12-05', '2026-12-12')
     expect(client.runReport).toHaveBeenCalledTimes(2)
     expect(result).toEqual({ days: 0, months: 0 })
+  })
+})
+
+describe('withHostFilter', () => {
+  it('restricts a request without filter to the production hostnames', () => {
+    const request = withHostFilter({ property: PROPERTY })
+    expect(request?.dimensionFilter).toEqual({
+      filter: {
+        fieldName: 'hostName',
+        inListFilter: { values: ['comparatasas.ar', 'www.comparatasas.ar'] },
+      },
+    })
+  })
+
+  it('ANDs the hostname filter with an existing filter', () => {
+    const existing = { filter: { fieldName: 'eventName', stringFilter: { value: 'click' } } }
+    const request = withHostFilter({ property: PROPERTY, dimensionFilter: existing })
+    expect(request?.dimensionFilter).toEqual({
+      andGroup: { expressions: [HOSTNAME_FILTER, existing] },
+    })
+  })
+
+  it('is applied to every traffic query', async () => {
+    const client = mockClient([])
+    await fetchDailyTraffic(client, PROPERTY, '2026-12-01', '2026-12-07')
+    expect(client.runReport.mock.calls[0]![0].dimensionFilter).toEqual(HOSTNAME_FILTER)
   })
 })
