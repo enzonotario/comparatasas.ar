@@ -12,8 +12,6 @@ import {
 import type { PlazoFijoTableRow, PlazoFijoUsd } from '../types/investments'
 import { withOutboundUtm } from '~/lib/outbound-url'
 
-export { resolvePlazoFijoRateAtDays }
-
 function mapEntityToTableRow(item: PlazoFijoUsd): PlazoFijoTableRow | null {
   if (typeof item?.entidad !== 'string' || item.entidad.trim() === '') return null
 
@@ -28,10 +26,7 @@ function mapEntityToTableRow(item: PlazoFijoUsd): PlazoFijoTableRow | null {
   if (Object.keys(ratesByPlazo).length === 0) return null
 
   const sortTnaByPlazo = Object.fromEntries(
-    USD_PLAZO_COLUMNS.map((column) => [
-      column.key,
-      getMaxTnaForPlazoKey(ratesByPlazo, column.key),
-    ]),
+    USD_PLAZO_COLUMNS.map((column) => [column.key, getMaxTnaForPlazoKey(ratesByPlazo, column.key)]),
   )
 
   const sortTna = Math.max(
@@ -48,9 +43,7 @@ function mapEntityToTableRow(item: PlazoFijoUsd): PlazoFijoTableRow | null {
       'usd-plazos-fijos',
     ),
     condicionesCorto:
-      item.condicionesCorto && item.condicionesCorto !== 'null'
-        ? item.condicionesCorto
-        : undefined,
+      item.condicionesCorto && item.condicionesCorto !== 'null' ? item.condicionesCorto : undefined,
     tasas,
     rootTna: item.tna && item.tna > 0 ? item.tna * 100 : undefined,
     ratesByPlazo,
