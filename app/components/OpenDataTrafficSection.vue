@@ -8,6 +8,7 @@ import { openDataPeriodDays, pickWindow, type OpenDataPeriod } from '~/lib/open-
 import { categoryIconUrl } from '~/lib/category-icon-url'
 import { OPEN_DATA_FALLBACK_CATEGORY_ICON } from '~/lib/open-data-icons'
 import OpenDataKpiCard, { type OpenDataKpi } from '~/components/open-data/OpenDataKpiCard.vue'
+import OpenDataTrafficBreakdowns from '~/components/open-data/OpenDataTrafficBreakdowns.vue'
 import {
   deltaLabel,
   KPI_COLORS,
@@ -351,6 +352,8 @@ const breakdownMissing = computed(
           <OpenDataRankedList :items="channelItems" label="Sesiones por canal" plain />
         </UCard>
       </div>
+
+      <OpenDataTrafficBreakdowns :data="data" :period="period" :anchor-class="ANCHOR" />
 
       <UCard v-if="topPages.length" id="visitas-paginas" :class="ANCHOR">
         <template #header>

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
+  breakdownLabel,
+  countryLabel,
+  newVsReturningLabel,
+  peakHour,
+  sessionShares,
   buildMonthlyUsers,
   buildTrafficSeries,
   channelLabel,
@@ -89,5 +94,41 @@ describe('labels', () => {
     expect(findWindow(summary, '30d')?.active_users).toBe(3)
     expect(findWindow(summary, '7d')).toBeUndefined()
     expect(findWindow(null, '30d')).toBeUndefined()
+  })
+})
+
+describe('breakdown labels', () => {
+  it('names countries in Spanish from their ISO code', () => {
+    expect(countryLabel('AR')).toBe('Argentina')
+    expect(countryLabel('es')).toBe('España')
+    expect(countryLabel('(not set)')).toBe('Sin dato')
+  })
+
+  it('labels new vs returning and missing values', () => {
+    expect(newVsReturningLabel('new')).toBe('Nuevos')
+    expect(newVsReturningLabel('returning')).toBe('Recurrentes')
+    expect(newVsReturningLabel('(not set)')).toBe('Sin dato')
+    expect(breakdownLabel('Android')).toBe('Android')
+    expect(breakdownLabel('(not set)')).toBe('Sin dato')
+  })
+})
+
+describe('sessionShares / peakHour', () => {
+  it('computes session shares', () => {
+    expect(sessionShares([{ sessions: 3 }, { sessions: 1 }]).map((row) => row.share)).toEqual([
+      0.75, 0.25,
+    ])
+    expect(sessionShares([{ sessions: 0 }])[0]!.share).toBe(0)
+  })
+
+  it('finds the busiest hour', () => {
+    const rows = [0, 5, 2].map((sessions, hour) => ({
+      hour,
+      sessions,
+      active_users: 0,
+      page_views: 0,
+    }))
+    expect(peakHour(rows)?.hour).toBe(1)
+    expect(peakHour([])).toBeUndefined()
   })
 })

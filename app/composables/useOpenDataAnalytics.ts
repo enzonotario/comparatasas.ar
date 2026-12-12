@@ -14,6 +14,9 @@ import {
 import type {
   TrafficBreakdown,
   TrafficDailyRow,
+  TrafficGeo,
+  TrafficHours,
+  TrafficLandingPages,
   TrafficMonthlyRow,
   TrafficPages,
   TrafficSections,
@@ -128,6 +131,11 @@ export interface OpenDataTraffic {
   pages: Windowed<TrafficPages> | null
   devices: Windowed<TrafficBreakdown> | null
   channels: Windowed<TrafficBreakdown> | null
+  geo: Windowed<TrafficGeo> | null
+  newReturning: Windowed<TrafficBreakdown> | null
+  landingPages: Windowed<TrafficLandingPages> | null
+  hours: Windowed<TrafficHours> | null
+  os: Windowed<TrafficBreakdown> | null
 }
 
 /** Missing traffic files (before the first production sync) resolve to `null`. */
@@ -151,7 +159,20 @@ export function useOpenDataTraffic() {
   const { data, status } = useAsyncData(
     'open-data-traffic',
     async (): Promise<OpenDataTraffic> => {
-      const [summary, daily, monthly, sections, pages, devices, channels] = await Promise.all([
+      const [
+        summary,
+        daily,
+        monthly,
+        sections,
+        pages,
+        devices,
+        channels,
+        geo,
+        newReturning,
+        landingPages,
+        hours,
+        os,
+      ] = await Promise.all([
         fetchOptionalFile<TrafficSummary>('traffic-summary.json', isObject),
         fetchOptionalFile<TrafficDailyRow[]>('traffic-daily.json', Array.isArray),
         fetchOptionalFile<TrafficMonthlyRow[]>('traffic-monthly.json', Array.isArray),
@@ -159,8 +180,27 @@ export function useOpenDataTraffic() {
         fetchOptionalFile<TrafficPages>('traffic-pages.json', isObject),
         fetchOptionalFile<TrafficBreakdown>('traffic-devices.json', isObject),
         fetchOptionalFile<TrafficBreakdown>('traffic-channels.json', isObject),
+        // Published from the next production sync on; null (card hidden) until then.
+        fetchOptionalFile<TrafficGeo>('traffic-geo.json', isObject),
+        fetchOptionalFile<TrafficBreakdown>('traffic-new-returning.json', isObject),
+        fetchOptionalFile<TrafficLandingPages>('traffic-landing-pages.json', isObject),
+        fetchOptionalFile<TrafficHours>('traffic-hours.json', isObject),
+        fetchOptionalFile<TrafficBreakdown>('traffic-os.json', isObject),
       ])
-      return { summary, daily, monthly, sections, pages, devices, channels }
+      return {
+        summary,
+        daily,
+        monthly,
+        sections,
+        pages,
+        devices,
+        channels,
+        geo,
+        newReturning,
+        landingPages,
+        hours,
+        os,
+      }
     },
     { server: false, lazy: true },
   )

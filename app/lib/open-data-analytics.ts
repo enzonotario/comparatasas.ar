@@ -258,6 +258,46 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
       'Usuarios, sesiones y páginas vistas por canal de adquisición. En la raíz, los últimos 30 días; en windows, cada período.',
     traffic: true,
   },
+  {
+    file: 'traffic-geo.json',
+    title: 'Visitas por país y provincia',
+    description:
+      'Usuarios, sesiones y páginas vistas por país (código ISO en countries) y por provincia de Argentina (regions, como las informa Google Analytics). En la raíz, los últimos 30 días; en windows, cada período.',
+    traffic: true,
+    pendingSync: true,
+  },
+  {
+    file: 'traffic-new-returning.json',
+    title: 'Usuarios nuevos y recurrentes',
+    description:
+      'Usuarios, sesiones y páginas vistas de visitantes nuevos y recurrentes. En la raíz, los últimos 30 días; en windows, cada período.',
+    traffic: true,
+    pendingSync: true,
+  },
+  {
+    file: 'traffic-landing-pages.json',
+    title: 'Páginas de entrada',
+    description:
+      'Las 20 páginas por las que más sesiones empiezan, con rutas normalizadas (sin parámetros ni barra final). En la raíz, los últimos 30 días; en windows, cada período.',
+    traffic: true,
+    pendingSync: true,
+  },
+  {
+    file: 'traffic-hours.json',
+    title: 'Actividad por hora',
+    description:
+      'Usuarios, sesiones y páginas vistas por hora del día (0 a 23, hora de Argentina). En la raíz, los últimos 30 días; en windows, cada período.',
+    traffic: true,
+    pendingSync: true,
+  },
+  {
+    file: 'traffic-os.json',
+    title: 'Visitas por sistema operativo',
+    description:
+      'Usuarios, sesiones y páginas vistas por sistema operativo. En la raíz, los últimos 30 días; en windows, cada período.',
+    traffic: true,
+    pendingSync: true,
+  },
 ]
 
 export function openDataEndpointPath(file: string): string {

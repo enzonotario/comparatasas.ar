@@ -63,8 +63,44 @@ export interface TrafficPages extends TrafficRange {
   pages: Array<{ path: string; section: string; page_views: number; active_users: number }>
 }
 
+export interface TrafficBreakdownRow {
+  key: string
+  active_users: number
+  sessions: number
+  page_views: number
+}
+
 export interface TrafficBreakdown extends TrafficRange {
-  rows: Array<{ key: string; active_users: number; sessions: number; page_views: number }>
+  rows: TrafficBreakdownRow[]
+}
+
+export interface TrafficGeo extends TrafficRange {
+  /** `key` is the ISO 3166-1 alpha-2 country code. */
+  countries: TrafficBreakdownRow[]
+  /** Argentine provinces, as named by Google Analytics. */
+  regions: TrafficBreakdownRow[]
+}
+
+export interface TrafficLandingPages extends TrafficRange {
+  pages: Array<{
+    path: string
+    section: string
+    sessions: number
+    active_users: number
+    page_views: number
+  }>
+}
+
+export interface TrafficHourRow {
+  /** 0–23, property time zone (Argentina). */
+  hour: number
+  active_users: number
+  sessions: number
+  page_views: number
+}
+
+export interface TrafficHours extends TrafficRange {
+  rows: TrafficHourRow[]
 }
 
 /** Breakdown file: the 30-day payload at the top level plus every period under `windows`. */
@@ -181,4 +217,47 @@ export function findWindow(
   key: TrafficWindowKey,
 ): TrafficWindow | undefined {
   return summary?.windows.find((window) => window.key === key)
+}
+
+const NOT_SET = new Set(['(not set)', '(other)', ''])
+
+let countryNames: Intl.DisplayNames | undefined
+
+/** `AR` → `Argentina`, in Spanish; unknown or missing codes → `Sin dato`. */
+export function countryLabel(code: string): string {
+  if (NOT_SET.has(code)) return 'Sin dato'
+  try {
+    countryNames ??= new Intl.DisplayNames(['es-AR', 'es'], { type: 'region' })
+    return countryNames.of(code.toUpperCase()) ?? code
+  } catch {
+    return code
+  }
+}
+
+const NEW_VS_RETURNING_LABELS: Record<string, string> = {
+  new: 'Nuevos',
+  returning: 'Recurrentes',
+}
+
+export function newVsReturningLabel(key: string): string {
+  return NEW_VS_RETURNING_LABELS[key] ?? 'Sin dato'
+}
+
+/** GA dimension values without data (`(not set)`) read as `Sin dato`. */
+export function breakdownLabel(key: string): string {
+  return NOT_SET.has(key) ? 'Sin dato' : key
+}
+
+/** Share of each row in the total sessions, for compact ranked lists. */
+export function sessionShares<T extends { sessions: number }>(rows: readonly T[]) {
+  const total = rows.reduce((sum, row) => sum + row.sessions, 0)
+  return rows.map((row) => ({ ...row, share: total > 0 ? row.sessions / total : 0 }))
+}
+
+/** Hour with the most sessions, or undefined when there are none. */
+export function peakHour(rows: readonly TrafficHourRow[]): TrafficHourRow | undefined {
+  return rows.reduce<TrafficHourRow | undefined>(
+    (best, row) => (row.sessions > (best?.sessions ?? 0) ? row : best),
+    undefined,
+  )
 }

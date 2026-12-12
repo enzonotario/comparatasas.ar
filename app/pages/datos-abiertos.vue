@@ -989,18 +989,29 @@ function removeProvider(provider: string) {
                 >provider_click</code
               >
               o <code>sponsor_click</code>), por lo que un mismo clic puede contarse dos veces. Los
-              totales toman, para cada día y proveedor, el mayor entre los clics automáticos y la
-              suma de los eventos propios.
+              totales toman, para cada día y proveedor (y página, cuando se conoce), el mayor entre
+              los clics automáticos y la suma de los eventos propios.
             </li>
             <li>
               <strong>Categorías:</strong> los eventos propios informan la categoría del producto.
               Para los clics que solo registró Google Analytics (por ejemplo, antes de que
-              existieran esos eventos) la categoría se infiere a partir del proveedor.
+              existieran esos eventos) la categoría se infiere a partir de la página donde ocurrió
+              el clic, cuando se conoce, o del proveedor.
             </li>
             <li>
               <strong>Proveedores:</strong> cada URL de destino se asocia a un nombre, incluidos los
               enlaces acortados que el sitio usaba antes. Las URLs que no corresponden a una entidad
               conocida aparecen con el nombre del dominio.
+            </li>
+            <li>
+              <strong>Solo el sitio publicado:</strong> desde diciembre de 2026 las visitas y los
+              clics excluyen el tráfico de entornos de desarrollo y de vistas previas: solo cuentan
+              las visitas a comparatasas.ar. Los datos anteriores pueden incluir algo de ese
+              tráfico.
+            </li>
+            <li>
+              <strong>Ubicación y horario:</strong> el país y la provincia son aproximados (Google
+              Analytics los estima a partir de la conexión) y las horas son de Argentina.
             </li>
             <li>
               <strong>Actualización:</strong> los datos se sincronizan una vez por día desde Google
