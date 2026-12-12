@@ -168,11 +168,50 @@ const HOSTNAME_TO_PROVIDER: Record<string, string> = {
   'bancodelsol.com': 'Banco del Sol',
   'btf.com.ar': 'BTF',
   'rs710.app.link': 'Cocos',
+  // Dominios propios de entidades conocidas que no coinciden con la URL de institutions.ts
+  // (antes aparecían con el nombre derivado del hostname, p. ej. "Bna").
+  'bna.com.ar': 'Banco Nación',
+  'bancomeridian.com.ar': 'Banco Meridian',
+  'bancocmf.com.ar': 'Banco CMF',
+  'bancocredicoop.coop': 'Banco Credicoop',
+  'bancodecomercio.com.ar': 'Banco de Comercio',
+  'bancochubut.com.ar': 'Banco del Chubut',
+  'bancomasventas.com.ar': 'Banco Masventas',
+  'masventas.com.ar': 'Banco Masventas',
+  'bancojulio.com.ar': 'Banco Julio',
+  'mariva.com.ar': 'Banco Mariva',
+  'brubank.com': 'Brubank',
+  'ad-cap.com.ar': 'Adcap',
+  'doctacapital.com': 'Docta Capital',
+  'bezzapay.com.ar': 'Bezza Pay',
+  'sipago.coop': 'Sipago',
+}
+
+/**
+ * URLs on shared hosts (CDNs) that belong to one provider, matched by host + path prefix.
+ * ArgentinaDatos links Banco del Sol's plazo fijo rate sheet to its Webflow site
+ * (`69133e8918ffcd96da9873de`).
+ */
+const PATH_PREFIX_TO_PROVIDER: ReadonlyArray<[prefix: string, provider: string]> = [
+  ['cdn.prod.website-files.com/69133e8918ffcd96da9873de/', 'Banco del Sol'],
+]
+
+/** Host and parent domains, most specific first: `pfweb.mariva.com.ar` → … → `mariva.com.ar`. */
+function hostCandidates(hostname: string): string[] {
+  const labels = hostname.split('.')
+  const candidates: string[] = []
+  for (let i = 0; i <= labels.length - 2; i++) candidates.push(labels.slice(i).join('.'))
+  return candidates
 }
 
 export function getProviderName(url: string): string {
   const shortLinkProvider = resolveShortLink(url)
   if (shortLinkProvider) return shortLinkProvider
+
+  const withoutScheme = url.trim().replace(/^https?:\/\/(www\.)?/i, '')
+  for (const [prefix, provider] of PATH_PREFIX_TO_PROVIDER) {
+    if (withoutScheme.startsWith(prefix)) return provider
+  }
 
   // Primero intentar match exacto
   if (URL_TO_PROVIDER[url]) {
@@ -190,9 +229,10 @@ export function getProviderName(url: string): string {
   try {
     const hostname = new URL(url).hostname.replace('www.', '')
 
-    // Buscar en el mapeo de hostnames
-    if (HOSTNAME_TO_PROVIDER[hostname]) {
-      return HOSTNAME_TO_PROVIDER[hostname]
+    // Buscar en el mapeo de hostnames (subdominios incluidos)
+    for (const candidate of hostCandidates(hostname)) {
+      const provider = HOSTNAME_TO_PROVIDER[candidate]
+      if (provider) return provider
     }
 
     // Si no está en el mapeo, formatear el hostname

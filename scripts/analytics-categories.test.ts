@@ -72,7 +72,7 @@ describe('getCategoryForProvider', () => {
   })
 
   it('classifies the main legacy providers', () => {
-    expect(getCategoryForProvider('Bancomeridian')).toBe(CATEGORY.plazoFijo)
+    expect(getCategoryForProvider('Banco Meridian')).toBe(CATEGORY.plazoFijo)
     expect(getCategoryForProvider('Nexo')).toBe(CATEGORY.criptomonedas)
     expect(getCategoryForProvider('Global66')).toBe(CATEGORY.remesas)
     expect(getCategoryForProvider('Viumi')).toBe(CATEGORY.comisionesCobro)

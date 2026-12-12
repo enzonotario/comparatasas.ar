@@ -80,3 +80,45 @@ describe('SHORT_LINKS', () => {
     expect(unclassified).toEqual([])
   })
 })
+
+describe('getProviderName: shared hosts and institution domains', () => {
+  it('maps Banco del Sol files on the Webflow CDN by path prefix', () => {
+    expect(
+      getProviderName(
+        'https://cdn.prod.website-files.com/69133e8918ffcd96da9873de/6913_Tarifario-Web_PF.pdf',
+      ),
+    ).toBe('Banco del Sol')
+    expect(getCategoryForProvider('Banco del Sol')).toBe(CATEGORY.plazoFijo)
+  })
+
+  it('keeps other Webflow CDN paths on the hostname fallback', () => {
+    expect(getProviderName('https://cdn.prod.website-files.com/otro-sitio/archivo.pdf')).toBe(
+      'Cdn.prod.website-files',
+    )
+  })
+
+  it('merges hostname-derived names into the known institution', () => {
+    const cases: Array<[string, string]> = [
+      ['https://www.bna.com.ar/Personas/PlazoFijo', 'Banco Nación'],
+      ['https://bna.com.ar/', 'Banco Nación'],
+      ['https://bancomeridian.com.ar/plazo-fijo', 'Banco Meridian'],
+      ['https://bancocmf.com.ar/pf', 'Banco CMF'],
+      ['https://www.bancocredicoop.coop/personas', 'Banco Credicoop'],
+      ['https://www.bancodecomercio.com.ar/x', 'Banco de Comercio'],
+      ['https://bancochubut.com.ar/x', 'Banco del Chubut'],
+      ['https://www.bancomasventas.com.ar/x', 'Banco Masventas'],
+      ['https://plazofijo.bancojulio.com.ar/', 'Banco Julio'],
+      ['https://pfweb.mariva.com.ar/', 'Banco Mariva'],
+      ['https://help.brubank.com/hc', 'Brubank'],
+      ['https://ad-cap.com.ar/', 'Adcap'],
+      ['https://asset.ad-cap.com.ar/fondos', 'Adcap'],
+      ['https://doctacapital.com/', 'Docta Capital'],
+      ['https://www.bezzapay.com.ar/', 'Bezza Pay'],
+      ['https://www.sipago.coop/', 'Sipago'],
+    ]
+    for (const [url, provider] of cases) {
+      expect(getProviderName(url), url).toBe(provider)
+      expect(getCategoryForProvider(provider), provider).not.toBe(CATEGORY.sinClasificar)
+    }
+  })
+})
