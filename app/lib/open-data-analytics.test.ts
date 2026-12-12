@@ -10,6 +10,9 @@ import {
   buildDailyCategorySeries,
   buildDailyEventSeries,
   buildProviderTrend,
+  buildSectionTotals,
+  mergeSectionProviders,
+  toDailySectionRows,
   eventTypeLabel,
   formatIsoDayMonth,
   formatYmd,
@@ -40,7 +43,9 @@ describe('endpoint catalog', () => {
     for (const file of files) expect(catalog).toContain(file)
     // …and every non-traffic entry exists. Traffic files appear after the
     // first production sync, so they may be missing locally.
-    const required = OPEN_DATA_ENDPOINTS.filter((endpoint) => !endpoint.traffic)
+    const required = OPEN_DATA_ENDPOINTS.filter(
+      (endpoint) => !endpoint.traffic && !endpoint.pendingSync,
+    )
     for (const endpoint of required) expect(files).toContain(endpoint.file)
     expect(new Set(catalog).size).toBe(catalog.length)
     expect(openDataEndpointPath('summary.json')).toBe('/api/analytics/summary.json')
@@ -201,5 +206,79 @@ describe('assignSeriesColors', () => {
   it('never repeats a color within the palette size', () => {
     const colors = Object.values(assignSeriesColors(['A', 'B', 'C', 'D', 'E', 'F']))
     expect(new Set(colors).size).toBe(6)
+  })
+})
+
+describe('sections', () => {
+  const categories = [
+    {
+      category: 'Cuenta Remunerada',
+      total_clicks: 100,
+      provider_count: 2,
+      top_providers: [
+        { provider: 'Ualá', clicks: 60 },
+        { provider: 'Naranja X', clicks: 40 },
+      ],
+    },
+    {
+      category: 'Billetera',
+      total_clicks: 50,
+      provider_count: 2,
+      top_providers: [
+        { provider: 'Ualá', clicks: 30 },
+        { provider: 'Mercado Pago', clicks: 20 },
+      ],
+    },
+    {
+      category: 'Plazo Fijo',
+      total_clicks: 120,
+      provider_count: 1,
+      top_providers: [{ provider: 'BBVA', clicks: 120 }],
+    },
+  ]
+  const byCategory = {
+    'Cuenta Remunerada': [
+      { provider: 'Ualá', total_clicks: 60, days_active: 10 },
+      { provider: 'Naranja X', total_clicks: 40, days_active: 4 },
+    ],
+    Billetera: [
+      { provider: 'Ualá', total_clicks: 30, days_active: 12 },
+      { provider: 'Mercado Pago', total_clicks: 20, days_active: 3 },
+    ],
+    'Plazo Fijo': [{ provider: 'BBVA', total_clicks: 120, days_active: 9 }],
+  }
+
+  it('section totals equal the sum of their categories', () => {
+    const sections = buildSectionTotals(categories, byCategory)
+    expect(sections.map((s) => [s.label, s.total, s.providerCount])).toEqual([
+      ['Cuentas y Billeteras', 150, 3],
+      ['Plazos Fijos', 120, 1],
+    ])
+    for (const section of sections) {
+      expect(section.total).toBe(section.categories.reduce((sum, c) => sum + c.total, 0))
+    }
+    expect(sections.reduce((sum, s) => sum + s.total, 0)).toBe(270)
+  })
+
+  it('lists a provider once per section with summed clicks', () => {
+    expect(mergeSectionProviders(byCategory, 'cuentas-billeteras')).toEqual([
+      { provider: 'Ualá', total_clicks: 90, days_active: 12 },
+      { provider: 'Naranja X', total_clicks: 40, days_active: 4 },
+      { provider: 'Mercado Pago', total_clicks: 20, days_active: 3 },
+    ])
+  })
+
+  it('regroups daily category rows by section label', () => {
+    expect(
+      toDailySectionRows([
+        {
+          date: '20261201',
+          categories: { 'Cuenta Remunerada': 3, Billetera: 2, 'Plazo Fijo': 4 },
+          total: 9,
+        },
+      ]),
+    ).toEqual([
+      { date: '20261201', categories: { 'Cuentas y Billeteras': 5, 'Plazos Fijos': 4 }, total: 9 },
+    ])
   })
 })

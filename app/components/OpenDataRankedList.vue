@@ -10,6 +10,8 @@ export interface OpenDataRankedItem {
   /** Section icon URL (categories). Ignored when `avatar` is set. */
   image?: string
   hint?: string
+  /** Optional breakdown (e.g. the categories of a section), shown collapsible under the row. */
+  children?: Array<{ key: string; label: string; value: number }>
 }
 
 const props = defineProps<{
@@ -22,6 +24,10 @@ const props = defineProps<{
 const numberFormat = new Intl.NumberFormat('es-AR')
 
 const max = computed(() => props.items.reduce((acc, item) => Math.max(acc, item.value), 0))
+
+function childWidth(value: number, parent: number) {
+  return parent > 0 ? `${Math.max((value / parent) * 100, 0.5)}%` : '0%'
+}
 
 function width(value: number) {
   return max.value > 0 ? `${Math.max((value / max.value) * 100, 0.5)}%` : '0%'
@@ -62,6 +68,37 @@ function width(value: number) {
         </div>
         <span v-if="item.hint" class="shrink-0 text-xs text-muted">{{ item.hint }}</span>
       </div>
+      <details
+        v-if="item.children && item.children.length > 1"
+        class="group mt-1"
+        :class="plain ? 'pl-7' : 'pl-[3.75rem]'"
+      >
+        <summary
+          class="flex cursor-pointer list-none items-center gap-1 text-xs text-muted hover:text-highlighted [&::-webkit-details-marker]:hidden"
+        >
+          <UIcon
+            name="i-lucide-chevron-right"
+            class="size-3.5 transition-transform group-open:rotate-90"
+          />
+          {{ item.children.length }} categorías
+        </summary>
+        <ul class="mt-1.5 space-y-1.5 border-l border-default pl-3">
+          <li v-for="child in item.children" :key="child.key" class="min-w-0">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="min-w-0 flex-1 truncate" :title="child.label">{{ child.label }}</span>
+              <span class="shrink-0 tabular-nums text-muted">
+                {{ numberFormat.format(child.value) }}
+              </span>
+            </div>
+            <div class="mt-0.5 h-1 overflow-hidden rounded-full bg-elevated">
+              <div
+                class="h-full rounded-full bg-blue-400"
+                :style="{ width: childWidth(child.value, item.value) }"
+              />
+            </div>
+          </li>
+        </ul>
+      </details>
     </li>
   </ol>
 </template>

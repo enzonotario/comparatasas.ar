@@ -6,6 +6,8 @@
  * Dates in the source files are `YYYYMMDD` strings.
  */
 
+import { analyticsSectionLabel, sectionForCategory } from './analytics-categories'
+
 export const OPEN_DATA_BASE_PATH = '/api/analytics'
 export const OPEN_DATA_SITE_URL = 'https://comparatasas.ar'
 
@@ -59,6 +61,8 @@ export interface ClicksByDateRow {
 
 export interface CategoryTotal {
   category: string
+  /** Site section (`CATEGORY_SECTION`); present since the section endpoints. */
+  section?: string
   total_clicks: number
   provider_count: number
   top_providers: Array<{ provider: string; clicks: number }>
@@ -106,6 +110,8 @@ export interface OpenDataEndpoint {
   description: string
   /** Site traffic file; published after the first production traffic sync. */
   traffic?: boolean
+  /** Published from the next production sync on; drop the flag once the file exists. */
+  pendingSync?: boolean
 }
 
 export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
@@ -137,6 +143,26 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     title: 'Clics por categoría',
     description:
       'Total de clics sin duplicar por categoría, cantidad de proveedores y los 5 proveedores con más clics de cada una.',
+  },
+  {
+    file: 'clicks-by-section.json',
+    title: 'Clics por sección',
+    description:
+      'Clics sin duplicar por sección del sitio (Cuentas y Billeteras, Plazos Fijos…), con el desglose por categoría y los 5 proveedores con más clics, sin repetir proveedores entre categorías.',
+    pendingSync: true,
+  },
+  {
+    file: 'daily-trend-by-section.json',
+    title: 'Tendencia diaria por sección',
+    description: 'Clics sin duplicar por día (últimos 30 días) desglosados por sección del sitio.',
+    pendingSync: true,
+  },
+  {
+    file: 'top-providers-by-section.json',
+    title: 'Top proveedores por sección',
+    description:
+      'Ranking completo de proveedores dentro de cada sección; un proveedor presente en varias categorías de la sección aparece una sola vez.',
+    pendingSync: true,
   },
   {
     file: 'clicks-by-event-type.json',
@@ -519,4 +545,87 @@ export function assignSeriesColors(
     used.add(free)
   }
   return result
+}
+
+// ---------------------------------------------------------------------------
+// Site sections: categories grouped as in the navigation (Cuentas y Billeteras…).
+// Derived from the category files, so they add up exactly to the category totals.
+// ---------------------------------------------------------------------------
+
+export interface SectionCategoryTotal {
+  category: string
+  total: number
+}
+
+export interface SectionTotal {
+  section: string
+  label: string
+  total: number
+  /** Distinct providers across the section's categories. */
+  providerCount: number
+  categories: SectionCategoryTotal[]
+}
+
+export function buildSectionTotals(
+  categories: readonly CategoryTotal[],
+  providersByCategory: Readonly<TopProvidersByCategory> = {},
+): SectionTotal[] {
+  const sections = new Map<string, { categories: SectionCategoryTotal[]; providers: Set<string> }>()
+  for (const row of categories) {
+    const section = sectionForCategory(row.category)
+    const entry = sections.get(section) ?? { categories: [], providers: new Set<string>() }
+    entry.categories.push({ category: row.category, total: Number(row.total_clicks || 0) })
+    const providers = providersByCategory[row.category] ?? row.top_providers
+    for (const provider of providers) entry.providers.add(provider.provider)
+    sections.set(section, entry)
+  }
+  return [...sections.entries()]
+    .map(([section, entry]) => ({
+      section,
+      label: analyticsSectionLabel(section),
+      total: entry.categories.reduce((sum, item) => sum + item.total, 0),
+      providerCount: entry.providers.size,
+      categories: entry.categories.sort((a, b) => b.total - a.total),
+    }))
+    .sort((a, b) => b.total - a.total)
+}
+
+/** Daily category rows regrouped by section label (input for `buildDailyCategorySeries`). */
+export function toDailySectionRows(rows: readonly DailyCategoryRow[]): DailyCategoryRow[] {
+  return rows.map((row) => {
+    const sections: Record<string, number> = {}
+    for (const [category, clicks] of Object.entries(row.categories)) {
+      const label = analyticsSectionLabel(sectionForCategory(category))
+      sections[label] = (sections[label] ?? 0) + clicks
+    }
+    return { date: row.date, categories: sections, total: row.total }
+  })
+}
+
+/**
+ * Providers of a section with their clicks summed across its categories, so a provider
+ * listed in both Cuenta Remunerada and Billetera appears once. `days_active` is the
+ * largest per-category value (a lower bound of the section's active days).
+ */
+export function mergeSectionProviders(
+  providersByCategory: Readonly<TopProvidersByCategory>,
+  section: string,
+): TopProvider[] {
+  const merged = new Map<string, TopProvider>()
+  for (const [category, providers] of Object.entries(providersByCategory)) {
+    if (sectionForCategory(category) !== section) continue
+    for (const row of providers) {
+      const entry = merged.get(row.provider) ?? {
+        provider: row.provider,
+        total_clicks: 0,
+        days_active: 0,
+      }
+      entry.total_clicks += Number(row.total_clicks || 0)
+      entry.days_active = Math.max(entry.days_active, Number(row.days_active || 0))
+      merged.set(row.provider, entry)
+    }
+  }
+  return [...merged.values()].sort(
+    (a, b) => b.total_clicks - a.total_clicks || a.provider.localeCompare(b.provider),
+  )
 }

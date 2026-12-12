@@ -9,14 +9,19 @@ import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
 import { jsonLdScript, sitePublisher } from '~/lib/json-ld'
 import {
   OPEN_DATA_ALL_CATEGORIES_ICON_FILE,
+  OPEN_DATA_FALLBACK_CATEGORY_ICON,
   openDataCategoryIconUrl,
   openDataProviderAvatar,
 } from '~/lib/open-data-icons'
 import { categoryIconUrl } from '~/lib/category-icon-url'
+import { analyticsSectionIcon } from '~/lib/analytics-categories'
 import {
   aggregateProviderComparison,
   buildDailyCategorySeries,
   buildDailyEventSeries,
+  buildSectionTotals,
+  mergeSectionProviders,
+  toDailySectionRows,
   assignSeriesColors,
   buildProviderTrendComparison,
   defaultComparisonProviders,
@@ -143,10 +148,11 @@ const kpis = computed(() => {
 })
 
 // Daily trend
-type TrendMode = 'evento' | 'categoria'
+type TrendMode = 'evento' | 'seccion' | 'categoria'
 const trendMode = ref<TrendMode>('evento')
 const trendTabs: TabsItem[] = [
-  { label: 'Por tipo de evento', value: 'evento' },
+  { label: 'Por origen', value: 'evento' },
+  { label: 'Por sección', value: 'seccion' },
   { label: 'Por categoría', value: 'categoria' },
 ]
 
@@ -155,9 +161,17 @@ const categorySeries = computed(() =>
   buildDailyCategorySeries(data.value?.dailyTrendByCategory ?? [], CATEGORY_COLORS.length),
 )
 
+const sectionSeries = computed(() =>
+  buildDailyCategorySeries(
+    toDailySectionRows(data.value?.dailyTrendByCategory ?? []),
+    CATEGORY_COLORS.length,
+  ),
+)
+
 const trendChart = computed(() => {
-  if (trendMode.value === 'categoria') {
-    const { points, series } = categorySeries.value
+  if (trendMode.value !== 'evento') {
+    const { points, series } =
+      trendMode.value === 'seccion' ? sectionSeries.value : categorySeries.value
     return {
       points,
       series,
@@ -180,13 +194,27 @@ function categoryIcon(category: string) {
   return openDataCategoryIconUrl(category, iconVersions)
 }
 
-const categoryItems = computed<OpenDataRankedItem[]>(() =>
-  (data.value?.clicksByCategory ?? []).map((row) => ({
-    key: row.category,
-    label: row.category,
-    value: row.total_clicks,
-    image: categoryIcon(row.category),
-    hint: `${formatNumber(row.provider_count)} prov.`,
+function sectionIcon(section: string) {
+  const file = analyticsSectionIcon(section)
+  return file ? categoryIconUrl(file, iconVersions[file]) : OPEN_DATA_FALLBACK_CATEGORY_ICON
+}
+
+const sectionTotals = computed(() =>
+  buildSectionTotals(data.value?.clicksByCategory ?? [], data.value?.topProvidersByCategory),
+)
+
+const sectionItems = computed<OpenDataRankedItem[]>(() =>
+  sectionTotals.value.map((row) => ({
+    key: row.section,
+    label: row.label,
+    value: row.total,
+    image: sectionIcon(row.section),
+    hint: `${formatNumber(row.providerCount)} prov.`,
+    children: row.categories.map((item) => ({
+      key: item.category,
+      label: item.category,
+      value: item.total,
+    })),
   })),
 )
 
@@ -227,31 +255,51 @@ const allCategoriesIcon = categoryIconUrl(
   iconVersions[OPEN_DATA_ALL_CATEGORIES_ICON_FILE],
 )
 
-const selectedCategoryAvatar = computed(() => ({
-  src:
-    selectedCategory.value === ALL_CATEGORIES
-      ? allCategoriesIcon
-      : categoryIcon(selectedCategory.value),
-  alt: '',
-}))
+// Filter values: `section:<key>` (providers merged across its categories) or
+// `category:<name>` (secondary level, only for sections with several categories).
+const selectedCategoryAvatar = computed(() => {
+  const value = selectedCategory.value
+  let src = allCategoriesIcon
+  if (value.startsWith('section:')) src = sectionIcon(value.slice('section:'.length))
+  else if (value.startsWith('category:')) src = categoryIcon(value.slice('category:'.length))
+  return { src, alt: '' }
+})
 
 const categoryOptions = computed(() => [
   {
-    label: 'Todas las categorías',
+    label: 'Todas las secciones',
     value: ALL_CATEGORIES,
     avatar: { src: allCategoriesIcon, alt: '' },
   },
-  ...(data.value?.clicksByCategory ?? []).map((row) => ({
-    label: row.category,
-    value: row.category,
-    avatar: { src: categoryIcon(row.category), alt: '' },
-  })),
+  ...sectionTotals.value.flatMap((row) => [
+    {
+      label: row.label,
+      value: `section:${row.section}`,
+      avatar: { src: sectionIcon(row.section), alt: '' },
+    },
+    ...(row.categories.length > 1
+      ? row.categories.map((item) => ({
+          label: `${row.label} › ${item.category}`,
+          value: `category:${item.category}`,
+          avatar: { src: categoryIcon(item.category), alt: '' },
+        }))
+      : []),
+  ]),
 ])
 
 const topProviderRows = computed(() => {
   if (!data.value) return []
-  if (selectedCategory.value === ALL_CATEGORIES) return data.value.topProviders.slice(0, 10)
-  return (data.value.topProvidersByCategory[selectedCategory.value] ?? []).slice(0, 10)
+  const value = selectedCategory.value
+  if (value.startsWith('section:')) {
+    return mergeSectionProviders(
+      data.value.topProvidersByCategory,
+      value.slice('section:'.length),
+    ).slice(0, 10)
+  }
+  if (value.startsWith('category:')) {
+    return (data.value.topProvidersByCategory[value.slice('category:'.length)] ?? []).slice(0, 10)
+  }
+  return data.value.topProviders.slice(0, 10)
 })
 
 const topProviderItems = computed<OpenDataRankedItem[]>(() =>
@@ -423,9 +471,11 @@ function removeProvider(provider: string) {
           :series="trendChart.series"
           :colors="trendChart.colors"
           :label="
-            trendMode === 'categoria'
-              ? 'Clics por día y categoría'
-              : 'Clics por día y tipo de evento'
+            trendMode === 'seccion'
+              ? 'Clics por día y sección'
+              : trendMode === 'categoria'
+                ? 'Clics por día y categoría'
+                : 'Clics por día según su origen'
           "
         />
       </UCard>
@@ -434,11 +484,14 @@ function removeProvider(provider: string) {
         <UCard>
           <template #header>
             <div>
-              <h2 class="text-base font-semibold">Clics por categoría</h2>
-              <p class="text-sm text-muted">Total por tipo de producto, sin duplicar eventos.</p>
+              <h2 class="text-base font-semibold">Clics por sección</h2>
+              <p class="text-sm text-muted">
+                Agrupados como en el menú del sitio, sin duplicar eventos. Abrí una sección para ver
+                sus categorías.
+              </p>
             </div>
           </template>
-          <OpenDataRankedList :items="categoryItems" label="Clics por categoría" />
+          <OpenDataRankedList :items="sectionItems" label="Clics por sección" />
         </UCard>
 
         <UCard>
@@ -489,7 +542,10 @@ function removeProvider(provider: string) {
           <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 class="text-base font-semibold">Proveedores con más clics</h2>
-              <p class="text-sm text-muted">Top 10, en total o dentro de una categoría.</p>
+              <p class="text-sm text-muted">
+                Top 10, en total, por sección o por categoría. En una sección, cada proveedor
+                aparece una vez con la suma de sus categorías.
+              </p>
             </div>
             <USelect
               v-model="selectedCategory"
@@ -497,7 +553,7 @@ function removeProvider(provider: string) {
               :avatar="selectedCategoryAvatar"
               size="sm"
               class="w-full sm:w-60"
-              aria-label="Filtrar por categoría"
+              aria-label="Filtrar por sección o categoría"
             />
           </div>
         </template>
