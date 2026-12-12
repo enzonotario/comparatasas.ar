@@ -1,43 +1,16 @@
 [
   {
-    "category": "Otro",
-    "total_clicks": 30653,
-    "provider_count": 86,
-    "top_providers": [
-      {
-        "provider": "Arqfinance",
-        "clicks": 6883
-      },
-      {
-        "provider": "Dub.link",
-        "clicks": 6302
-      },
-      {
-        "provider": "Nexo",
-        "clicks": 2811
-      },
-      {
-        "provider": "CapyFi",
-        "clicks": 1598
-      },
-      {
-        "provider": "Lune.fi",
-        "clicks": 1475
-      }
-    ]
-  },
-  {
     "category": "Plazo Fijo",
-    "total_clicks": 28677,
-    "provider_count": 39,
+    "total_clicks": 35136,
+    "provider_count": 50,
     "top_providers": [
       {
         "provider": "Banco Voii",
-        "clicks": 6095
+        "clicks": 6702
       },
       {
         "provider": "Crédito Regional",
-        "clicks": 2517
+        "clicks": 2845
       },
       {
         "provider": "Banco Galicia",
@@ -45,7 +18,7 @@
       },
       {
         "provider": "BBVA",
-        "clicks": 1775
+        "clicks": 1803
       },
       {
         "provider": "Banco CMF",
@@ -55,8 +28,8 @@
   },
   {
     "category": "Cuenta Remunerada",
-    "total_clicks": 21748,
-    "provider_count": 8,
+    "total_clicks": 22975,
+    "provider_count": 9,
     "top_providers": [
       {
         "provider": "Banco Nación",
@@ -82,8 +55,8 @@
   },
   {
     "category": "Billetera",
-    "total_clicks": 15285,
-    "provider_count": 12,
+    "total_clicks": 16883,
+    "provider_count": 13,
     "top_providers": [
       {
         "provider": "AstroPay",
@@ -98,19 +71,19 @@
         "clicks": 2091
       },
       {
-        "provider": "Ripio",
-        "clicks": 1324
+        "provider": "CapyFi",
+        "clicks": 1598
       },
       {
-        "provider": "Lemon",
-        "clicks": 718
+        "provider": "Ripio",
+        "clicks": 1324
       }
     ]
   },
   {
     "category": "Money Market",
-    "total_clicks": 13559,
-    "provider_count": 24,
+    "total_clicks": 13588,
+    "provider_count": 28,
     "top_providers": [
       {
         "provider": "IOL",
@@ -131,6 +104,60 @@
       {
         "provider": "Dub.link",
         "clicks": 1042
+      }
+    ]
+  },
+  {
+    "category": "Sponsors y recursos externos",
+    "total_clicks": 11868,
+    "provider_count": 17,
+    "top_providers": [
+      {
+        "provider": "Arqfinance",
+        "clicks": 6883
+      },
+      {
+        "provider": "DolarApp",
+        "clicks": 1306
+      },
+      {
+        "provider": "X Salinas",
+        "clicks": 958
+      },
+      {
+        "provider": "Estadisticas.cafci.org",
+        "clicks": 770
+      },
+      {
+        "provider": "GitHub",
+        "clicks": 535
+      }
+    ]
+  },
+  {
+    "category": "Criptomonedas",
+    "total_clicks": 9825,
+    "provider_count": 13,
+    "top_providers": [
+      {
+        "provider": "Nexo",
+        "clicks": 4779
+      },
+      {
+        "provider": "Lune.fi",
+        "clicks": 2489
+      },
+      {
+        "provider": "LB Finanzas",
+        "clicks": 727
+      },
+      {
+        "provider": "Vesseo",
+        "clicks": 380
+      },
+      {
+        "provider": "Lemon",
+        "clicks": 379
       }
     ]
   },
@@ -162,21 +189,48 @@
     ]
   },
   {
-    "category": "General",
-    "total_clicks": 5981,
-    "provider_count": 32,
+    "category": "Sin clasificar (histórico)",
+    "total_clicks": 6393,
+    "provider_count": 8,
+    "top_providers": [
+      {
+        "provider": "Dub.link",
+        "clicks": 6302
+      },
+      {
+        "provider": "Berry",
+        "clicks": 37
+      },
+      {
+        "provider": "Dub.sh",
+        "clicks": 25
+      },
+      {
+        "provider": "Buhobank",
+        "clicks": 22
+      },
+      {
+        "provider": "Help.brubank",
+        "clicks": 2
+      }
+    ]
+  },
+  {
+    "category": "Otros enlaces",
+    "total_clicks": 5828,
+    "provider_count": 12,
     "top_providers": [
       {
         "provider": "Carrefour Banco",
-        "clicks": 2454
+        "clicks": 2451
       },
       {
         "provider": "Fiwind",
-        "clicks": 1103
+        "clicks": 1092
       },
       {
         "provider": "Ualá",
-        "clicks": 883
+        "clicks": 881
       },
       {
         "provider": "Banco BICA Cuenta Positiva 1",
@@ -239,56 +293,29 @@
     ]
   },
   {
-    "category": "Criptomonedas",
-    "total_clicks": 4827,
-    "provider_count": 13,
+    "category": "Criptopesos",
+    "total_clicks": 2102,
+    "provider_count": 7,
     "top_providers": [
       {
-        "provider": "Nexo",
-        "clicks": 1968
+        "provider": "CapyFi",
+        "clicks": 925
       },
       {
-        "provider": "Lune.fi",
-        "clicks": 1014
-      },
-      {
-        "provider": "Vesseo",
-        "clicks": 380
-      },
-      {
-        "provider": "Lemon",
-        "clicks": 379
+        "provider": "Ripio",
+        "clicks": 692
       },
       {
         "provider": "Belo",
-        "clicks": 320
-      }
-    ]
-  },
-  {
-    "category": "plazo fijo tradicional",
-    "total_clicks": 3607,
-    "provider_count": 31,
-    "top_providers": [
-      {
-        "provider": "Reba",
-        "clicks": 748
+        "clicks": 171
       },
       {
-        "provider": "Banco Voii",
-        "clicks": 607
+        "provider": "ARGt Prime · Arbitrum",
+        "clicks": 124
       },
       {
-        "provider": "Bancomeridian",
-        "clicks": 594
-      },
-      {
-        "provider": "Crédito Regional",
-        "clicks": 328
-      },
-      {
-        "provider": "Bancocmf",
-        "clicks": 293
+        "provider": "KPK · Arc",
+        "clicks": 114
       }
     ]
   },
@@ -304,29 +331,6 @@
     ]
   },
   {
-    "category": "wARS",
-    "total_clicks": 1676,
-    "provider_count": 4,
-    "top_providers": [
-      {
-        "provider": "CapyFi",
-        "clicks": 925
-      },
-      {
-        "provider": "Ripio",
-        "clicks": 692
-      },
-      {
-        "provider": "KPK · Arc",
-        "clicks": 46
-      },
-      {
-        "provider": "KPK · Ethereum",
-        "clicks": 13
-      }
-    ]
-  },
-  {
     "category": "PF UVA pago periódico",
     "total_clicks": 1504,
     "provider_count": 1,
@@ -334,6 +338,33 @@
       {
         "provider": "Banco Nación",
         "clicks": 1504
+      }
+    ]
+  },
+  {
+    "category": "Brokers",
+    "total_clicks": 837,
+    "provider_count": 13,
+    "top_providers": [
+      {
+        "provider": "App.doctacapital",
+        "clicks": 233
+      },
+      {
+        "provider": "Help.bullmarketbrokers",
+        "clicks": 197
+      },
+      {
+        "provider": "PPI",
+        "clicks": 106
+      },
+      {
+        "provider": "Allaria",
+        "clicks": 69
+      },
+      {
+        "provider": "Eco Valores",
+        "clicks": 57
       }
     ]
   },
@@ -361,6 +392,33 @@
       {
         "provider": "Banco Galicia",
         "clicks": 1
+      }
+    ]
+  },
+  {
+    "category": "Remesas",
+    "total_clicks": 590,
+    "provider_count": 14,
+    "top_providers": [
+      {
+        "provider": "Share.global66",
+        "clicks": 304
+      },
+      {
+        "provider": "Global66",
+        "clicks": 98
+      },
+      {
+        "provider": "ARQ",
+        "clicks": 37
+      },
+      {
+        "provider": "Wallbit",
+        "clicks": 32
+      },
+      {
+        "provider": "Airtm",
+        "clicks": 30
       }
     ]
   },
@@ -403,43 +461,71 @@
     ]
   },
   {
-    "category": "Retorno total",
-    "total_clicks": 283,
-    "provider_count": 1,
+    "category": "Retorno Total",
+    "total_clicks": 291,
+    "provider_count": 2,
     "top_providers": [
       {
         "provider": "Cocos",
         "clicks": 283
-      }
-    ]
-  },
-  {
-    "category": "ARGt",
-    "total_clicks": 268,
-    "provider_count": 3,
-    "top_providers": [
-      {
-        "provider": "Belo",
-        "clicks": 171
       },
-      {
-        "provider": "ARGt Prime · Arbitrum",
-        "clicks": 57
-      },
-      {
-        "provider": "Dub.link",
-        "clicks": 40
-      }
-    ]
-  },
-  {
-    "category": "Retorno Total",
-    "total_clicks": 8,
-    "provider_count": 1,
-    "top_providers": [
       {
         "provider": "Fondociclonova",
         "clicks": 8
+      }
+    ]
+  },
+  {
+    "category": "Comisiones de cobro",
+    "total_clicks": 215,
+    "provider_count": 10,
+    "top_providers": [
+      {
+        "provider": "Viumi",
+        "clicks": 89
+      },
+      {
+        "provider": "Getnet",
+        "clicks": 49
+      },
+      {
+        "provider": "+Pagos Nación",
+        "clicks": 24
+      },
+      {
+        "provider": "Payway",
+        "clicks": 23
+      },
+      {
+        "provider": "Ualá Bis",
+        "clicks": 10
+      }
+    ]
+  },
+  {
+    "category": "Página de entidad",
+    "total_clicks": 41,
+    "provider_count": 16,
+    "top_providers": [
+      {
+        "provider": "Fiwind",
+        "clicks": 11
+      },
+      {
+        "provider": "ARGt Prime · Arbitrum",
+        "clicks": 5
+      },
+      {
+        "provider": "Lune.fi",
+        "clicks": 5
+      },
+      {
+        "provider": "Carrefour Banco",
+        "clicks": 3
+      },
+      {
+        "provider": "KPK · Ethereum",
+        "clicks": 2
       }
     ]
   }
