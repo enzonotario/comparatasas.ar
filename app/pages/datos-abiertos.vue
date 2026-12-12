@@ -260,7 +260,7 @@ const providerTrendTotal = computed(() =>
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="mx-auto w-full max-w-6xl space-y-6">
     <section class="space-y-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
       <p>
         Cada vez que alguien hace clic en un enlace hacia un banco, una billetera, un broker u otro
