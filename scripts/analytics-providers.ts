@@ -107,6 +107,12 @@ const URL_TO_PROVIDER: Record<string, string> = {
 // Mapeo de hostnames a nombres de providers (para URLs no mapeadas directamente)
 const HOSTNAME_TO_PROVIDER: Record<string, string> = {
   'cocos.capital': 'Cocos',
+  'share.global66.com': 'Global66',
+  'global66.com': 'Global66',
+  'help.bullmarketbrokers.com': 'Bull Market',
+  'bullmarketbrokers.com': 'Bull Market',
+  'app.doctacapital.com.ar': 'Docta Capital',
+  'doctacapital.com.ar': 'Docta Capital',
   'uala.com.ar': 'Ualá',
   'uala.ar': 'Ualá',
   'mercadopago.com.ar': 'Mercado Pago',

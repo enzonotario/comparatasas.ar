@@ -43,6 +43,14 @@ describe('resolveShortLink', () => {
 })
 
 describe('getProviderName', () => {
+  it('merges provider subdomains into the provider', () => {
+    expect(getProviderName('https://share.global66.com/OTRO?ref=x')).toBe('Global66')
+    expect(getProviderName('https://help.bullmarketbrokers.com/hc/es')).toBe('Bull Market')
+    expect(
+      getProviderName('https://app.doctacapital.com.ar/?utm_source=comparatasas&utm_medium=lecaps'),
+    ).toBe('Docta Capital')
+  })
+
   it('never returns the shortener as provider', () => {
     for (const url of ['https://dub.link/06hKI5u', 'https://dub.link/zzz', 'https://dub.sh/zzz']) {
       expect(getProviderName(url)).not.toMatch(/^dub\./i)
