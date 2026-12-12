@@ -1,0 +1,61 @@
+{
+  "windows": [
+    {
+      "key": "7d",
+      "label": "Últimos 7 días",
+      "start_date": "20261205",
+      "end_date": "20261211",
+      "active_users": 4074,
+      "new_users": 2340,
+      "sessions": 7959,
+      "page_views": 19885,
+      "engaged_sessions": 4167,
+      "avg_session_duration": 253.9,
+      "engagement_rate": 0.524,
+      "pages_per_session": 2.5
+    },
+    {
+      "key": "30d",
+      "label": "Últimos 30 días",
+      "start_date": "20261112",
+      "end_date": "20261211",
+      "active_users": 16047,
+      "new_users": 11574,
+      "sessions": 39927,
+      "page_views": 98052,
+      "engaged_sessions": 21762,
+      "avg_session_duration": 216.8,
+      "engagement_rate": 0.545,
+      "pages_per_session": 2.46
+    },
+    {
+      "key": "90d",
+      "label": "Últimos 90 días",
+      "start_date": "20260913",
+      "end_date": "20261211",
+      "active_users": 44739,
+      "new_users": 37923,
+      "sessions": 130495,
+      "page_views": 316609,
+      "engaged_sessions": 69845,
+      "avg_session_duration": 213.7,
+      "engagement_rate": 0.535,
+      "pages_per_session": 2.43
+    },
+    {
+      "key": "all",
+      "label": "Desde el inicio",
+      "start_date": "20241212",
+      "end_date": "20261211",
+      "active_users": 414284,
+      "new_users": 406528,
+      "sessions": 1561960,
+      "page_views": 3664101,
+      "engaged_sessions": 882977,
+      "avg_session_duration": 189.2,
+      "engagement_rate": 0.565,
+      "pages_per_session": 2.35
+    }
+  ],
+  "generated_at": "2026-12-12T12:57:26.959Z"
+}
