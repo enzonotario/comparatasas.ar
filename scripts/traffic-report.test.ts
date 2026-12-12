@@ -1,0 +1,159 @@
+import { describe, expect, it, vi } from 'vitest'
+import {
+  buildSections,
+  buildTopPages,
+  fetchBreakdown,
+  fetchTrafficWindows,
+  GA4_EARLIEST_DATE,
+  toDailyJson,
+  trafficWindows,
+} from './traffic-report'
+
+const PROPERTY = 'properties/123'
+
+function values(list: Array<string | number>) {
+  return list.map((value) => ({ value: String(value) }))
+}
+
+describe('trafficWindows', () => {
+  it('ends yesterday and spans exactly N days', () => {
+    const windows = trafficWindows(new Date('2026-12-12T15:00:00Z'), '2026-01-29')
+    expect(windows.map((w) => [w.key, w.startDate, w.endDate])).toEqual([
+      ['7d', '2026-12-05', '2026-12-11'],
+      ['30d', '2026-11-12', '2026-12-11'],
+      ['90d', '2026-09-13', '2026-12-11'],
+      ['all', '2026-01-29', '2026-12-11'],
+    ])
+  })
+
+  it('falls back to the earliest GA4 date for all-time', () => {
+    expect(trafficWindows(new Date('2026-12-12T00:00:00Z')).at(-1)!.startDate).toBe(
+      GA4_EARLIEST_DATE,
+    )
+  })
+})
+
+describe('fetchTrafficWindows', () => {
+  it('requests one named date range per window and keeps GA period uniques', async () => {
+    const client = {
+      runReport: vi.fn().mockResolvedValue([
+        {
+          rows: [
+            {
+              dimensionValues: [{ value: '30d' }],
+              metricValues: values([300, 120, 400, 1000, 250, 75.25, 0.625]),
+            },
+            {
+              dimensionValues: [{ value: '7d' }],
+              metricValues: values([90, 30, 100, 260, 60, 70, 0.6]),
+            },
+          ],
+        },
+      ]),
+    }
+    const windows = trafficWindows(new Date('2026-12-12T00:00:00Z'), '2026-01-29')
+    const summary = await fetchTrafficWindows(client, PROPERTY, windows)
+
+    expect(client.runReport).toHaveBeenCalledTimes(1)
+    expect(client.runReport.mock.calls[0]![0].dateRanges).toEqual(
+      windows.map((w) => ({ name: w.key, startDate: w.startDate, endDate: w.endDate })),
+    )
+    const last30 = summary.find((w) => w.key === '30d')!
+    // Unique users come straight from GA for the period, not from summing days.
+    expect(last30).toMatchObject({
+      start_date: '20261112',
+      end_date: '20261211',
+      active_users: 300,
+      sessions: 400,
+      page_views: 1000,
+      avg_session_duration: 75.3,
+      engagement_rate: 0.625,
+      pages_per_session: 2.5,
+    })
+    // Windows without rows are emitted with zeros.
+    expect(summary.find((w) => w.key === '90d')).toMatchObject({
+      active_users: 0,
+      pages_per_session: 0,
+    })
+  })
+})
+
+describe('sections and pages', () => {
+  const pages = [
+    { path: '/', pageViews: 500, activeUsers: 300 },
+    { path: '/plazos-fijos', pageViews: 200, activeUsers: 150 },
+    { path: '/plazos-fijos/uva-precancelable', pageViews: 100, activeUsers: 80 },
+    { path: '/fondos/algun-fondo/historico', pageViews: 50, activeUsers: 40 },
+    { path: '/wp-admin/setup.php', pageViews: 10, activeUsers: 9 },
+    { path: '/about', pageViews: 5, activeUsers: 5 },
+  ]
+
+  it('aggregates page views by section without summing users', () => {
+    const sections = buildSections(pages)
+    expect(sections.map((s) => [s.section, s.page_views, s.pages])).toEqual([
+      ['inicio', 500, 1],
+      ['plazos-fijos', 300, 2],
+      ['fondos', 50, 1],
+      ['otras', 10, 1],
+      ['institucional', 5, 1],
+    ])
+    expect(sections[0]).not.toHaveProperty('active_users')
+    expect(sections.reduce((sum, s) => sum + s.share, 0)).toBeCloseTo(1, 3)
+  })
+
+  it('lists top pages and leaves out paths outside known sections', () => {
+    const top = buildTopPages(pages, 3)
+    expect(top.map((p) => p.path)).toEqual([
+      '/',
+      '/plazos-fijos',
+      '/plazos-fijos/uva-precancelable',
+    ])
+    expect(buildTopPages(pages).some((p) => p.path.startsWith('/wp-admin'))).toBe(false)
+  })
+})
+
+describe('fetchBreakdown', () => {
+  it('maps dimension rows', async () => {
+    const client = {
+      runReport: vi.fn().mockResolvedValue([
+        {
+          rows: [{ dimensionValues: [{ value: 'mobile' }], metricValues: values([70, 90, 200]) }],
+        },
+      ]),
+    }
+    const window = trafficWindows(new Date('2026-12-12T00:00:00Z'))[1]!
+    expect(await fetchBreakdown(client, PROPERTY, 'deviceCategory', window)).toEqual([
+      { key: 'mobile', active_users: 70, sessions: 90, page_views: 200 },
+    ])
+  })
+})
+
+describe('toDailyJson', () => {
+  it('uses snake_case keys like the other endpoints', () => {
+    expect(
+      toDailyJson([
+        {
+          date: '20261211',
+          activeUsers: 1,
+          newUsers: 1,
+          sessions: 2,
+          pageViews: 3,
+          engagedSessions: 1,
+          averageSessionDuration: 12.345,
+          engagementRate: 0.51234,
+        },
+      ]),
+    ).toEqual([
+      {
+        date: '20261211',
+        active_users: 1,
+        new_users: 1,
+        sessions: 2,
+        page_views: 3,
+        engaged_sessions: 1,
+        avg_session_duration: 12.3,
+        engagement_rate: 0.512,
+      },
+    ])
+  })
+})

@@ -4,6 +4,19 @@ import { mkdir, writeFile } from 'fs/promises'
 import { join } from 'path'
 import { institutions } from '../app/lib/mappings/institutions'
 import { resolveCategory } from './analytics-categories'
+import { createAnalyticsClient, gaProperty } from './sync-analytics'
+import type { DailyTraffic, MonthlyTraffic } from './sync-traffic'
+import {
+  buildSections,
+  buildTopPages,
+  compactDate,
+  fetchBreakdown,
+  fetchPages,
+  fetchTrafficWindows,
+  toDailyJson,
+  toMonthlyJson,
+  trafficWindows,
+} from './traffic-report'
 
 function getEnv(key: string): string {
   const value = process.env[key]
@@ -568,6 +581,74 @@ async function writeJson(filename: string, data: unknown) {
   console.log(`Generated: ${filepath}`)
 }
 
+function trafficMetricsFromRow(row: Record<string, unknown>) {
+  return {
+    activeUsers: Number(row.active_users) || 0,
+    newUsers: Number(row.new_users) || 0,
+    sessions: Number(row.sessions) || 0,
+    pageViews: Number(row.page_views) || 0,
+    engagedSessions: Number(row.engaged_sessions) || 0,
+    averageSessionDuration: Number(row.avg_session_duration) || 0,
+    engagementRate: Number(row.engagement_rate) || 0,
+  }
+}
+
+/** Daily and monthly traffic stored by the sync scripts. */
+async function generateStoredTraffic(): Promise<string | undefined> {
+  try {
+    const daily = await query(`SELECT * FROM analytics_traffic_daily ORDER BY date`)
+    const monthly = await query(`SELECT * FROM analytics_traffic_monthly ORDER BY year_month`)
+    const dailyRows: DailyTraffic[] = daily.rows.map((row) => ({
+      date: String(row.date),
+      ...trafficMetricsFromRow(row),
+    }))
+    const monthlyRows: MonthlyTraffic[] = monthly.rows.map((row) => ({
+      yearMonth: String(row.year_month),
+      ...trafficMetricsFromRow(row),
+    }))
+    await writeJson('traffic-daily.json', toDailyJson(dailyRows))
+    await writeJson('traffic-monthly.json', toMonthlyJson(monthlyRows))
+    const first = dailyRows[0]?.date
+    return first ? `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}` : undefined
+  } catch (error) {
+    // Tables are created by sync-analytics.ts; skip until the first traffic sync.
+    console.warn('Skipping stored traffic:', error instanceof Error ? error.message : error)
+    return undefined
+  }
+}
+
+/**
+ * Rolling-window uniques, sections, pages, devices and channels, queried live
+ * from GA4 (6 requests). Skipped when GA credentials are not available, so
+ * the previous files are kept.
+ */
+async function generateLiveTraffic(earliest: string | undefined) {
+  if (!process.env.GA_PROPERTY_ID || !process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON) {
+    console.warn('Skipping live traffic: GA credentials not set')
+    return
+  }
+  const client = createAnalyticsClient()
+  const property = gaProperty()
+  const windows = trafficWindows(new Date(), earliest)
+  const last30 = windows.find((window) => window.key === '30d')!
+  const range = { start_date: compactDate(last30.startDate), end_date: compactDate(last30.endDate) }
+
+  const summary = await fetchTrafficWindows(client, property, windows)
+  await writeJson('traffic-summary.json', {
+    windows: summary,
+    generated_at: new Date().toISOString(),
+  })
+
+  const pages = await fetchPages(client, property, last30)
+  await writeJson('traffic-sections.json', { ...range, sections: buildSections(pages) })
+  await writeJson('traffic-pages.json', { ...range, pages: buildTopPages(pages) })
+
+  const devices = await fetchBreakdown(client, property, 'deviceCategory', last30)
+  await writeJson('traffic-devices.json', { ...range, rows: devices })
+  const channels = await fetchBreakdown(client, property, 'sessionDefaultChannelGroup', last30)
+  await writeJson('traffic-channels.json', { ...range, rows: channels })
+}
+
 async function main() {
   await mkdir(OUTPUT_DIR, { recursive: true })
 
@@ -590,6 +671,14 @@ async function main() {
   for (const endpoint of endpoints) {
     const data = await endpoint.fn()
     await writeJson(endpoint.name, data)
+  }
+
+  const earliestTrafficDate = await generateStoredTraffic()
+  try {
+    await generateLiveTraffic(earliestTrafficDate)
+  } catch (error) {
+    // Keep the click endpoints even if GA is unavailable.
+    console.error('Live traffic generation failed:', error)
   }
 
   db.close()
