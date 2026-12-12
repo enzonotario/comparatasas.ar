@@ -1,0 +1,364 @@
+/**
+ * Open analytics data ("Datos Abiertos"): types, endpoint catalog and pure
+ * transforms for the static JSON files generated daily by
+ * `scripts/generate-analytics-api.ts` into `public/api/analytics/`.
+ *
+ * Dates in the source files are `YYYYMMDD` strings.
+ */
+
+export const OPEN_DATA_BASE_PATH = '/api/analytics'
+export const OPEN_DATA_SITE_URL = 'https://comparatasas.ar'
+
+export type AnalyticsEventType = 'click' | 'provider_click' | 'sponsor_click' | (string & {})
+
+export interface EventTypeTotal {
+  event_type: AnalyticsEventType
+  total_clicks: number
+}
+
+export interface ProviderTotal {
+  provider: string
+  total_clicks: number
+}
+
+export interface TopProvider extends ProviderTotal {
+  days_active: number
+}
+
+export interface AnalyticsSummary {
+  total_records: number
+  total_clicks: number
+  unique_providers: number
+  days_tracked: number
+  first_date: string
+  last_date: string
+  by_event_type: EventTypeTotal[]
+  top_providers: TopProvider[]
+  generated_at: string
+}
+
+export interface DailyTrendRow {
+  date: string
+  event_type: AnalyticsEventType
+  clicks: number
+}
+
+export interface DailyCategoryRow {
+  date: string
+  categories: Record<string, number>
+  total: number
+}
+
+export interface ClicksByDateRow {
+  date: string
+  total_clicks: number
+}
+
+export interface CategoryTotal {
+  category: string
+  total_clicks: number
+  provider_count: number
+  top_providers: Array<{ provider: string; clicks: number }>
+}
+
+export interface EventTypeStatRow {
+  event_name: AnalyticsEventType
+  has_category: 'con_categoria' | 'sin_categoria'
+  total_clicks: number
+  unique_providers: number
+  days_tracked: number
+}
+
+export interface EventTypeStats {
+  legacy: EventTypeStatRow[]
+  new_events: EventTypeStatRow[]
+  summary: {
+    total_legacy: number
+    total_new: number
+    with_category: number
+    without_category: number
+  }
+}
+
+export interface ProviderComparisonRow {
+  provider: string
+  event_type: AnalyticsEventType
+  total_clicks: number
+  avg_daily_clicks: number
+}
+
+export interface ProviderTrendRow {
+  date: string
+  provider: string
+  clicks: number
+}
+
+export type TopProvidersByCategory = Record<string, TopProvider[]>
+
+export interface OpenDataEndpoint {
+  file: string
+  title: string
+  description: string
+  /** Approximate size hint shown to users for heavy files. */
+  heavy?: boolean
+}
+
+export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
+  {
+    file: 'summary.json',
+    title: 'Resumen',
+    description:
+      'Totales generales: clics, proveedores únicos, días registrados, rango de fechas, clics por tipo de evento y top 5 de proveedores.',
+  },
+  {
+    file: 'daily-trend.json',
+    title: 'Tendencia diaria por tipo de evento',
+    description: 'Clics por día y tipo de evento (últimas 90 filas).',
+  },
+  {
+    file: 'daily-trend-by-category.json',
+    title: 'Tendencia diaria por categoría',
+    description: 'Clics por día desglosados por categoría de producto.',
+  },
+  {
+    file: 'clicks-by-date.json',
+    title: 'Clics por fecha',
+    description: 'Total de clics por día (últimos 30 días).',
+  },
+  {
+    file: 'clicks-by-category.json',
+    title: 'Clics por categoría',
+    description:
+      'Total de clics por categoría, cantidad de proveedores y los 5 proveedores con más clics de cada una.',
+  },
+  {
+    file: 'clicks-by-event-type.json',
+    title: 'Clics por tipo de evento',
+    description: 'Total histórico de clics por tipo de evento registrado.',
+  },
+  {
+    file: 'clicks-by-provider.json',
+    title: 'Clics por proveedor',
+    description: 'Total histórico de clics para cada proveedor.',
+  },
+  {
+    file: 'event-type-stats.json',
+    title: 'Estadísticas por tipo de evento',
+    description:
+      'Eventos históricos frente a eventos nuevos, con y sin categoría, proveedores únicos y días registrados.',
+  },
+  {
+    file: 'provider-comparison.json',
+    title: 'Comparación de proveedores',
+    description: 'Clics totales y promedio por registro de cada proveedor según tipo de evento.',
+  },
+  {
+    file: 'provider-trend.json',
+    title: 'Tendencia por proveedor',
+    description: 'Clics por día y proveedor para todo el período registrado.',
+    heavy: true,
+  },
+  {
+    file: 'top-providers.json',
+    title: 'Top proveedores',
+    description: 'Los 10 proveedores con más clics y la cantidad de días con actividad.',
+  },
+  {
+    file: 'top-providers-by-category.json',
+    title: 'Top proveedores por categoría',
+    description: 'Ranking completo de proveedores dentro de cada categoría.',
+  },
+]
+
+export function openDataEndpointPath(file: string): string {
+  return `${OPEN_DATA_BASE_PATH}/${file}`
+}
+
+export function openDataEndpointUrl(file: string): string {
+  return `${OPEN_DATA_SITE_URL}${openDataEndpointPath(file)}`
+}
+
+const EVENT_TYPE_LABELS: Record<string, string> = {
+  click: 'Clic saliente (histórico)',
+  provider_click: 'Clic a proveedor',
+  sponsor_click: 'Clic a sponsor',
+}
+
+/** Fixed order so each event type keeps its color across charts. */
+export const EVENT_TYPE_ORDER = ['click', 'provider_click', 'sponsor_click'] as const
+
+export function eventTypeLabel(eventType: string): string {
+  return EVENT_TYPE_LABELS[eventType] ?? eventType
+}
+
+/** `20261212` → `2026-12-12`. Returns the input unchanged when it is not `YYYYMMDD`. */
+export function ymdToIso(ymd: string): string {
+  const match = /^(\d{4})(\d{2})(\d{2})$/.exec(ymd)
+  if (!match) return ymd
+  return `${match[1]}-${match[2]}-${match[3]}`
+}
+
+/** `20261212` → `12/12/2026` (es-AR numeric). */
+export function formatYmd(ymd: string | null | undefined): string {
+  if (!ymd) return '—'
+  const match = /^(\d{4})(\d{2})(\d{2})$/.exec(ymd)
+  if (!match) return ymd
+  return `${match[3]}/${match[2]}/${match[1]}`
+}
+
+/** `2026-12-12` → `12/12`, for compact axis ticks. */
+export function formatIsoDayMonth(iso: string): string {
+  const match = /^\d{4}-(\d{2})-(\d{2})$/.exec(iso)
+  if (!match) return iso
+  return `${match[2]}/${match[1]}`
+}
+
+/** One row per (date, series), with ISO dates, sorted by date ascending. */
+export interface SeriesPoint {
+  date: string
+  series: string
+  value: number
+}
+
+function addIsoDays(iso: string, days: number): string {
+  const date = new Date(`${iso}T00:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
+export function buildDailyEventSeries(rows: DailyTrendRow[]): {
+  points: SeriesPoint[]
+  series: string[]
+} {
+  const totals = new Map<string, number>()
+  for (const row of rows) {
+    const key = `${row.date}|${row.event_type}`
+    totals.set(key, (totals.get(key) ?? 0) + Number(row.clicks || 0))
+  }
+
+  const present = new Set(rows.map((row) => String(row.event_type)))
+  const ordered = [
+    ...EVENT_TYPE_ORDER.filter((type) => present.has(type)),
+    ...[...present].filter((type) => !(EVENT_TYPE_ORDER as readonly string[]).includes(type)),
+  ]
+
+  const points: SeriesPoint[] = [...totals.entries()].map(([key, value]) => {
+    const [date, eventType] = key.split('|') as [string, string]
+    return { date: ymdToIso(date), series: eventTypeLabel(eventType), value }
+  })
+
+  return {
+    points: points.sort(
+      (a, b) =>
+        a.date.localeCompare(b.date) ||
+        ordered.findIndex((t) => eventTypeLabel(t) === a.series) -
+          ordered.findIndex((t) => eventTypeLabel(t) === b.series),
+    ),
+    series: ordered.map(eventTypeLabel),
+  }
+}
+
+export const OTHER_CATEGORIES_LABEL = 'Resto de categorías'
+
+/**
+ * Stacks the `maxSeries` categories with the most clicks in the window and
+ * folds the remainder into {@link OTHER_CATEGORIES_LABEL}.
+ */
+export function buildDailyCategorySeries(
+  rows: DailyCategoryRow[],
+  maxSeries = 5,
+): { points: SeriesPoint[]; series: string[] } {
+  const totals = new Map<string, number>()
+  for (const row of rows) {
+    for (const [category, clicks] of Object.entries(row.categories)) {
+      totals.set(category, (totals.get(category) ?? 0) + clicks)
+    }
+  }
+
+  const ranked = [...totals.entries()].sort((a, b) => b[1] - a[1]).map(([category]) => category)
+  const top = ranked.slice(0, maxSeries)
+  const topSet = new Set(top)
+  const hasRest = ranked.length > top.length
+  const series = hasRest ? [...top, OTHER_CATEGORIES_LABEL] : top
+
+  const points: SeriesPoint[] = []
+  const sortedRows = [...rows].sort((a, b) => a.date.localeCompare(b.date))
+  for (const row of sortedRows) {
+    let rest = 0
+    const byCategory = new Map<string, number>()
+    for (const [category, clicks] of Object.entries(row.categories)) {
+      if (topSet.has(category)) byCategory.set(category, clicks)
+      else rest += clicks
+    }
+    const date = ymdToIso(row.date)
+    for (const category of top) {
+      const value = byCategory.get(category)
+      if (value) points.push({ date, series: category, value })
+    }
+    if (hasRest && rest > 0) points.push({ date, series: OTHER_CATEGORIES_LABEL, value: rest })
+  }
+
+  return { points, series }
+}
+
+export interface ProviderComparisonEntry {
+  provider: string
+  total: number
+  byEventType: Record<string, number>
+}
+
+/**
+ * Merges rows that map to the same provider name (several URLs can resolve
+ * to one provider) and sorts by total clicks.
+ */
+export function aggregateProviderComparison(
+  rows: ProviderComparisonRow[],
+  limit = 15,
+): ProviderComparisonEntry[] {
+  const byProvider = new Map<string, ProviderComparisonEntry>()
+  for (const row of rows) {
+    const entry = byProvider.get(row.provider) ?? {
+      provider: row.provider,
+      total: 0,
+      byEventType: {},
+    }
+    const clicks = Number(row.total_clicks || 0)
+    entry.total += clicks
+    entry.byEventType[row.event_type] = (entry.byEventType[row.event_type] ?? 0) + clicks
+    byProvider.set(row.provider, entry)
+  }
+  return [...byProvider.values()].sort((a, b) => b.total - a.total).slice(0, limit)
+}
+
+/**
+ * Daily clicks for one provider over the last `days` days of the dataset,
+ * merging duplicate rows and filling days without clicks with zero.
+ */
+export function buildProviderTrend(
+  rows: ProviderTrendRow[],
+  provider: string,
+  days = 90,
+): SeriesPoint[] {
+  if (!rows.length) return []
+
+  let lastDate = ''
+  const byDate = new Map<string, number>()
+  for (const row of rows) {
+    if (row.date > lastDate) lastDate = row.date
+    if (row.provider !== provider) continue
+    byDate.set(row.date, (byDate.get(row.date) ?? 0) + Number(row.clicks || 0))
+  }
+  if (!lastDate) return []
+
+  const end = ymdToIso(lastDate)
+  const start = addIsoDays(end, -(days - 1))
+  const points: SeriesPoint[] = []
+  for (let iso = start; iso <= end; iso = addIsoDays(iso, 1)) {
+    points.push({
+      date: iso,
+      series: provider,
+      value: byDate.get(iso.replaceAll('-', '')) ?? 0,
+    })
+  }
+  return points
+}
