@@ -53,8 +53,8 @@ describe('normalizeCategory', () => {
     expect(normalizeCategory('link', 'comisiones-cobro')).toBe('Comisiones de cobro')
     expect(normalizeCategory('link', 'comisiones-brokers')).toBe('Brokers')
     expect(normalizeCategory('link', 'remesas')).toBe('Remesas')
-    expect(normalizeCategory('link', 'desconocida')).toBe('Otros enlaces')
-    expect(normalizeCategory('link')).toBe('Otros enlaces')
+    expect(normalizeCategory('link', 'desconocida')).toBeUndefined()
+    expect(normalizeCategory('link')).toBeUndefined()
   })
 
   it('keeps unknown labels unchanged', () => {
@@ -114,6 +114,25 @@ describe('resolveCategory', () => {
     expect(
       resolveCategory({ eventName: 'provider_click', contentType: '', providerName: 'Belo' }),
     ).toBe(CATEGORY.billetera)
+  })
+
+  it('infers from the provider when a generic link comes from an unmapped section', () => {
+    expect(
+      resolveCategory({
+        eventName: 'provider_click',
+        contentType: 'link',
+        section: 'funds-list',
+        providerName: 'Carrefour Banco',
+      }),
+    ).toBe(CATEGORY.cuentaRemunerada)
+    expect(
+      resolveCategory({
+        eventName: 'provider_click',
+        contentType: 'link',
+        section: 'fal',
+        providerName: 'Carrefour Banco',
+      }),
+    ).toBe(CATEGORY.fal)
   })
 })
 

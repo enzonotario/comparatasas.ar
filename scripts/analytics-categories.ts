@@ -96,7 +96,9 @@ export function normalizeCategory(contentType: string, section = ''): string | u
   const lower = raw.toLowerCase()
 
   if (key === 'button' || key === 'link') {
-    return SECTION_CATEGORIES[section.trim()] ?? CATEGORY.otrosEnlaces
+    // Generic content type from a section we can't name: let the caller infer
+    // the category from the provider (e.g. Carrefour Banco → Cuenta Remunerada).
+    return SECTION_CATEGORIES[section.trim()]
   }
 
   const known = CONTENT_TYPE_ALIASES.get(key)
