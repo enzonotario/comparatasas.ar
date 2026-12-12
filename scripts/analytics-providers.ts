@@ -1,0 +1,198 @@
+/**
+ * Resolución de URLs de clics salientes (`provider_name` en Turso) a nombres de
+ * proveedor para los JSON públicos de analytics.
+ */
+import { institutions } from '../app/lib/mappings/institutions'
+import { SHORT_LINKS } from './data/short-links'
+
+/** Hosts of the URL shortener the site used before linking providers directly. */
+const SHORT_LINK_HOSTS = new Set(['dub.link', 'dub.sh', 'dub.co'])
+
+/** Neutral bucket for short links missing from `SHORT_LINKS`; never shown as "Dub.link". */
+export const UNRESOLVED_SHORT_LINK_PROVIDER = 'Enlace acortado (histórico)'
+
+/**
+ * Provider behind a historical short link, `UNRESOLVED_SHORT_LINK_PROVIDER` for unknown
+ * codes, or `null` when the URL is not a short link. Ignores scheme, `www.`, query string,
+ * hash and trailing slashes.
+ */
+export function resolveShortLink(url: string): string | null {
+  let parsed: URL
+  try {
+    parsed = new URL(url.trim())
+  } catch {
+    return null
+  }
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '')
+  if (!SHORT_LINK_HOSTS.has(host)) return null
+  const code = parsed.pathname.replace(/^\/+|\/+$/g, '')
+  return SHORT_LINKS[`${host}/${code}`]?.provider ?? UNRESOLVED_SHORT_LINK_PROVIDER
+}
+
+// Construir el mapa URL -> shortName desde institutions
+// Solo toma el primer valor encontrado para cada URL (evita sobrescribir con variantes como "Ualá Plus")
+const URL_TO_PROVIDER_FROM_INSTITUTIONS: Record<string, string> = {}
+for (const inst of institutions) {
+  if (inst.url && inst.url !== '#' && !URL_TO_PROVIDER_FROM_INSTITUTIONS[inst.url]) {
+    URL_TO_PROVIDER_FROM_INSTITUTIONS[inst.url] = inst.shortName
+  }
+}
+
+// URLs adicionales que no están en institutions.ts
+// (sitios externos, variantes de URLs, o providers específicos)
+const EXTRA_URL_TO_PROVIDER: Record<string, string> = {
+  // Variantes de DolarApp
+  'https://www.dolarapp.com/es-AR?utm_source=comparatasas&utm_medium=banner&utm_campaign=comparatasas_a':
+    'DolarApp',
+  'https://www.dolarapp.com/es-AR?utm_source=comparatasas&utm_medium=banner&utm_campaign=comparatasas_ad':
+    'DolarApp',
+  // Providers con URLs directos (no dub.link)
+  'https://bancodecomercio.com.ar/plazo-fijo-web': 'Banco de Comercio',
+  'https://www.creditoregional.com.ar/solplazofijoweb.html': 'Crédito Regional',
+  'https://plazofijo.bancobica.com.ar/': 'Banco BICA',
+  'https://www.reba.com.ar/plazo-fijo/?utm_source=web&utm_medium=bcra&utm_campaign=cantidad-visitas-bcr':
+    'Reba',
+  'https://www.btf.com.ar/contacto/solicitud_pf_web/': 'BTF',
+  // Páginas Amigas (friendlyPages)
+  'https://comparadolar.ar/': 'comparadolar.ar',
+  'https://comparadolar.ar': 'comparadolar.ar',
+  'https://comparapix.ar/': 'comparapix.ar',
+  'https://comparapix.ar': 'comparapix.ar',
+  'https://www.comparatiendas.com.ar/': 'comparatiendas.com.ar',
+  'https://www.comparatiendas.com.ar': 'comparatiendas.com.ar',
+  'https://icons.com.ar/': 'icons.com.ar',
+  'https://icons.com.ar': 'icons.com.ar',
+  'https://enqueinvierto.ar/': 'enqueinvierto.ar',
+  'https://enqueinvierto.ar': 'enqueinvierto.ar',
+  'https://betece.app/': 'betece.app',
+  'https://betece.app': 'betece.app',
+  'https://www.dolarya.info/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'dolarya.info',
+  'https://argentinadatos.com/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'argentinadatos.com',
+  'https://www.dolarito.ar/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'dolarito.ar',
+  'https://www.impuestito.org/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'impuestito.org',
+  'https://comparadolar.ar/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'comparadolar.ar',
+  'https://comparapix.ar/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'comparapix.ar',
+  'https://www.comparatiendas.com.ar/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'comparatiendas.com.ar',
+  'https://icons.com.ar/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'icons.com.ar',
+  'https://enqueinvierto.ar/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas':
+    'enqueinvierto.ar',
+  'https://betece.app/?utm_source=comparatasas&utm_medium=friendly&ref=comparatasas': 'betece.app',
+  // Legacy ref-only (eventos históricos)
+  'https://www.dolarya.info/?ref=comparatasas': 'dolarya.info',
+  'https://argentinadatos.com/?ref=comparatasas': 'argentinadatos.com',
+  'https://www.dolarito.ar/?ref=comparatasas': 'dolarito.ar',
+  'https://www.impuestito.org/?ref=comparatasas': 'impuestito.org',
+  // Recursos externos (no páginas amigas)
+  'https://www.cafci.org.ar/': 'CAFCI',
+  'https://github.com/enzonotario/comparatasas.ar': 'GitHub',
+  'https://cafecito.app/enzonotario': 'Cafecito',
+  'https://cafecito.app/salinaseconomia1': 'Cafecito Salinas',
+  'https://x.com/SalinasAndres': 'X Salinas',
+}
+
+// Combinar ambos mapas
+const URL_TO_PROVIDER: Record<string, string> = {
+  ...URL_TO_PROVIDER_FROM_INSTITUTIONS,
+  ...EXTRA_URL_TO_PROVIDER,
+}
+
+// Mapeo de hostnames a nombres de providers (para URLs no mapeadas directamente)
+const HOSTNAME_TO_PROVIDER: Record<string, string> = {
+  'cocos.capital': 'Cocos',
+  'uala.com.ar': 'Ualá',
+  'uala.ar': 'Ualá',
+  'mercadopago.com.ar': 'Mercado Pago',
+  'mercadopago.com': 'Mercado Pago',
+  'naranjax.com': 'Naranja X',
+  'personalpay.com.ar': 'Personal Pay',
+  'modo.com.ar': 'Modo',
+  'claropay.com.ar': 'Claro Pay',
+  'cencopay.ar': 'CencoPay',
+  'prex.com': 'Prex',
+  'fiwind.io': 'Fiwind',
+  'bfrbank.com': 'Brubank',
+  'brubank.com.ar': 'Brubank',
+  'galicia.ar': 'Banco Galicia',
+  'santander.com.ar': 'Banco Santander',
+  'bbva.com.ar': 'BBVA',
+  'macro.com.ar': 'Banco Macro',
+  'icbc.com.ar': 'ICBC',
+  'bancoprovincia.com.ar': 'Banco Provincia',
+  'bancociudad.com.ar': 'Banco Ciudad',
+  'hipotecario.com.ar': 'Banco Hipotecario',
+  'lemon.me': 'Lemon',
+  'buenbit.com': 'Buenbit',
+  'ripio.com': 'Ripio',
+  'capyfi.com': 'Capyfi',
+  'satoshitango.com': 'SatoshiTango',
+  'astropay.com': 'AstroPay',
+  'balanz.com': 'Balanz',
+  'invertironline.com': 'IOL',
+  'adcap.com.ar': 'Adcap',
+  'cocos.com.ar': 'Cocos',
+  'belo.app': 'Belo',
+  'dolarya.info': 'dolarya.info',
+  'comparadolar.ar': 'comparadolar.ar',
+  'comparapix.ar': 'comparapix.ar',
+  'comparatiendas.com.ar': 'comparatiendas.com.ar',
+  'icons.com.ar': 'icons.com.ar',
+  'enqueinvierto.ar': 'enqueinvierto.ar',
+  'betece.app': 'betece.app',
+  'dolarito.ar': 'dolarito.ar',
+  'impuestito.org': 'impuestito.org',
+  'argentinadatos.com': 'argentinadatos.com',
+  'dolarapp.com': 'DolarApp',
+  'bit.ly': 'Bit.ly (redirect)',
+  'github.com': 'GitHub',
+  'cafecito.app': 'Cafecito',
+  'x.com': 'X (Twitter)',
+  'twitter.com': 'X (Twitter)',
+  'cafci.org.ar': 'CAFCI',
+  'decrypto.la': 'Decrypto',
+  'lucamoney.com': 'LucaMoney',
+  'vesseo.com': 'Vesseo',
+  'bancodelsol.com': 'Banco del Sol',
+  'btf.com.ar': 'BTF',
+  'rs710.app.link': 'Cocos',
+}
+
+export function getProviderName(url: string): string {
+  const shortLinkProvider = resolveShortLink(url)
+  if (shortLinkProvider) return shortLinkProvider
+
+  // Primero intentar match exacto
+  if (URL_TO_PROVIDER[url]) {
+    return URL_TO_PROVIDER[url]
+  }
+
+  // Luego intentar match por prefijo (sin query params)
+  for (const [key, value] of Object.entries(URL_TO_PROVIDER)) {
+    if (url.startsWith(key.split('?')[0])) {
+      return value
+    }
+  }
+
+  // Intentar extraer el hostname y buscar en el mapeo
+  try {
+    const hostname = new URL(url).hostname.replace('www.', '')
+
+    // Buscar en el mapeo de hostnames
+    if (HOSTNAME_TO_PROVIDER[hostname]) {
+      return HOSTNAME_TO_PROVIDER[hostname]
+    }
+
+    // Si no está en el mapeo, formatear el hostname
+    const cleanHostname = hostname.replace('.com.ar', '').replace('.com', '').replace('.ar', '')
+    return cleanHostname.charAt(0).toUpperCase() + cleanHostname.slice(1)
+  } catch {
+    return url
+  }
+}

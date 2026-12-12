@@ -178,6 +178,7 @@ const PROVIDER_CATEGORY_ALIASES = keyed({
     'Banco Credicoop',
     'Bancocredicoop.coop',
     'Banco Comafi',
+    'HSBC',
     'Banco del Sol',
     'Bancodelsol',
     'Banco Voii',
@@ -219,6 +220,8 @@ const PROVIDER_CATEGORY_ALIASES = keyed({
     'Fondociclonova',
     'Fondosfima',
     'Ualá Fondos',
+    'Banza',
+    'Consultatio',
   ],
   [CATEGORY.brokers]: [
     'PPI',
@@ -281,6 +284,8 @@ const PROVIDER_CATEGORY_ALIASES = keyed({
     'Meli.la',
     'Cdn.prod.website-files',
     'Bit.ly (redirect)',
+    'Offramp',
+    'MiraPrecios',
   ],
 })
 

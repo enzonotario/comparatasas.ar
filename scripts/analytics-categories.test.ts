@@ -82,7 +82,7 @@ describe('getCategoryForProvider', () => {
   })
 
   it('falls back to the unclassified historical bucket', () => {
-    expect(getCategoryForProvider('Dub.link')).toBe('Sin clasificar (histórico)')
+    expect(getCategoryForProvider('Enlace acortado (histórico)')).toBe('Sin clasificar (histórico)')
   })
 })
 
