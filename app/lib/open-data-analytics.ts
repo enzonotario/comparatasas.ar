@@ -362,3 +362,93 @@ export function buildProviderTrend(
   }
   return points
 }
+
+export const PROVIDER_COMPARISON_MAX = 6
+export const PROVIDER_COMPARISON_DEFAULT_COUNT = 3
+
+/**
+ * Categorical palette for provider comparison lines. Validated for CVD
+ * separation and lightness on both the light and dark chart surfaces.
+ */
+export const PROVIDER_COMPARISON_COLORS = [
+  '#3b82f6',
+  '#d97706',
+  '#10b981',
+  '#8b5cf6',
+  '#ef4444',
+  '#0891b2',
+] as const
+
+export interface ProviderTrendSeries {
+  provider: string
+  total: number
+  points: SeriesPoint[]
+}
+
+/** One zero-filled daily series per provider, sharing the same date window. */
+export function buildProviderTrendComparison(
+  rows: ProviderTrendRow[],
+  providers: readonly string[],
+  days = 90,
+): ProviderTrendSeries[] {
+  return [...new Set(providers)].map((provider) => {
+    const points = buildProviderTrend(rows, provider, days)
+    return {
+      provider,
+      total: points.reduce((sum, point) => sum + point.value, 0),
+      points,
+    }
+  })
+}
+
+/**
+ * Default comparison: the providers with the most clicks inside the same
+ * window the chart shows, so inactive all-time leaders are not preselected.
+ */
+export function defaultComparisonProviders(
+  rows: readonly ProviderTrendRow[],
+  count = PROVIDER_COMPARISON_DEFAULT_COUNT,
+  days = 90,
+): string[] {
+  let lastDate = ''
+  for (const row of rows) if (row.date > lastDate) lastDate = row.date
+  if (!lastDate) return []
+
+  const start = addIsoDays(ymdToIso(lastDate), -(days - 1)).replaceAll('-', '')
+  const totals = new Map<string, number>()
+  for (const row of rows) {
+    if (row.date < start) continue
+    totals.set(row.provider, (totals.get(row.provider) ?? 0) + Number(row.clicks || 0))
+  }
+  return [...totals.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, count)
+    .map(([provider]) => provider)
+}
+
+/**
+ * Colors follow the provider, not its position: providers that stay selected
+ * keep their color and new ones take the first free palette slot.
+ */
+export function assignSeriesColors(
+  providers: readonly string[],
+  previous: Readonly<Record<string, string>> = {},
+  palette: readonly string[] = PROVIDER_COMPARISON_COLORS,
+): Record<string, string> {
+  const result: Record<string, string> = {}
+  const used = new Set<string>()
+  for (const provider of providers) {
+    const color = previous[provider]
+    if (color && !used.has(color)) {
+      result[provider] = color
+      used.add(color)
+    }
+  }
+  for (const provider of providers) {
+    if (result[provider]) continue
+    const free = palette.find((color) => !used.has(color)) ?? palette[0]!
+    result[provider] = free
+    used.add(free)
+  }
+  return result
+}

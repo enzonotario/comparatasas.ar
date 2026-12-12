@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { TabsItem } from '@nuxt/ui'
 import OpenDataDailyBarChart from '~/components/charts/OpenDataDailyBarChart.vue'
+import OpenDataMultiLineChart from '~/components/charts/OpenDataMultiLineChart.vue'
 import FciMarketDonutChart from '~/components/funds/market/FciMarketDonutChart.vue'
 import { useOpenDataAnalytics, useOpenDataProviderTrend } from '~/composables/useOpenDataAnalytics'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
@@ -15,7 +16,10 @@ import {
   aggregateProviderComparison,
   buildDailyCategorySeries,
   buildDailyEventSeries,
-  buildProviderTrend,
+  assignSeriesColors,
+  buildProviderTrendComparison,
+  defaultComparisonProviders,
+  PROVIDER_COMPARISON_MAX,
   EVENT_TYPE_ORDER,
   eventTypeLabel,
   formatYmd,
@@ -96,7 +100,6 @@ function formatNumber(value: number | null | undefined) {
 const EVENT_TYPE_COLORS = ['#3b82f6', '#f59e0b', '#10b981']
 const CATEGORY_COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#ef4444']
 const REST_COLOR = '#a3a3a3'
-const BAR_COLOR = '#3b82f6'
 
 const generatedAt = computed(() => {
   const value = data.value?.summary.generated_at
@@ -264,41 +267,68 @@ const comparisonRows = computed(() =>
   aggregateProviderComparison(data.value?.providerComparison ?? [], 15),
 )
 
-// Provider trend (lazy)
+// Provider trend comparison (lazy)
 const TREND_DAYS = 90
-const selectedProvider = ref<string>()
-
-// Built only once the series is requested: ~640 providers each resolve a logo.
-const providerOptions = computed(() => {
-  if (!providerTrend.rows.value) return []
-  return (data.value?.clicksByProvider ?? []).map((row) => ({
-    label: row.provider,
-    value: row.provider,
-    avatar: openDataProviderAvatar(row.provider),
-  }))
-})
-
-const selectedProviderAvatar = computed(() =>
-  selectedProvider.value ? openDataProviderAvatar(selectedProvider.value) : undefined,
-)
+const selectedProviders = ref<string[]>([])
+const providerColors = ref<Record<string, string>>({})
 
 watch(
-  () => data.value?.clicksByProvider,
+  () => providerTrend.rows.value,
   (rows) => {
-    if (!selectedProvider.value && rows?.[0]) selectedProvider.value = rows[0].provider
+    if (rows && !selectedProviders.value.length) {
+      selectedProviders.value = defaultComparisonProviders(rows, undefined, TREND_DAYS)
+    }
   },
   { immediate: true },
 )
 
-const providerTrendPoints = computed(() => {
-  const rows = providerTrend.rows.value
-  if (!rows || !selectedProvider.value) return []
-  return buildProviderTrend(rows, selectedProvider.value, TREND_DAYS)
+watch(
+  selectedProviders,
+  (providers) => {
+    if (providers.length > PROVIDER_COMPARISON_MAX) {
+      selectedProviders.value = providers.slice(0, PROVIDER_COMPARISON_MAX)
+      return
+    }
+    providerColors.value = assignSeriesColors(providers, providerColors.value)
+  },
+  { immediate: true },
+)
+
+const comparisonFull = computed(() => selectedProviders.value.length >= PROVIDER_COMPARISON_MAX)
+
+// Built only once the series is requested: ~640 providers each resolve a logo.
+const providerOptions = computed(() => {
+  if (!providerTrend.rows.value) return []
+  const selected = new Set(selectedProviders.value)
+  return (data.value?.clicksByProvider ?? []).map((row) => ({
+    label: row.provider,
+    value: row.provider,
+    avatar: openDataProviderAvatar(row.provider),
+    disabled: comparisonFull.value && !selected.has(row.provider),
+  }))
 })
 
-const providerTrendTotal = computed(() =>
-  providerTrendPoints.value.reduce((sum, point) => sum + point.value, 0),
+const providerTrendSeries = computed(() => {
+  const rows = providerTrend.rows.value
+  if (!rows || !selectedProviders.value.length) return []
+  return buildProviderTrendComparison(rows, selectedProviders.value, TREND_DAYS)
+})
+
+// Fetch the ~1 MB series once, shortly before the card scrolls into view.
+const providerTrendCard = useTemplateRef<HTMLElement>('providerTrendCard')
+const { stop: stopProviderTrendObserver } = useIntersectionObserver(
+  providerTrendCard,
+  ([entry]) => {
+    if (!entry?.isIntersecting) return
+    stopProviderTrendObserver()
+    void providerTrend.load()
+  },
+  { rootMargin: '200px' },
 )
+
+function removeProvider(provider: string) {
+  selectedProviders.value = selectedProviders.value.filter((item) => item !== provider)
+}
 </script>
 
 <template>
@@ -527,71 +557,115 @@ const providerTrendTotal = computed(() =>
         </div>
       </UCard>
 
-      <UCard>
-        <template #header>
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h2 class="text-base font-semibold">Evolución por proveedor</h2>
-              <p class="text-sm text-muted">
-                Clics diarios de un proveedor en los últimos {{ TREND_DAYS }} días con datos.
-              </p>
+      <div ref="providerTrendCard">
+        <UCard>
+          <template #header>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h2 class="text-base font-semibold">Evolución por proveedor</h2>
+                <p class="text-sm text-muted">
+                  Compará los clics diarios de hasta {{ PROVIDER_COMPARISON_MAX }} proveedores en
+                  los últimos {{ TREND_DAYS }} días con datos.
+                </p>
+              </div>
+              <USelectMenu
+                v-if="providerTrend.rows.value"
+                v-model="selectedProviders"
+                :items="providerOptions"
+                value-key="value"
+                multiple
+                :search-input="{ placeholder: 'Buscar proveedor…' }"
+                virtualize
+                icon="i-lucide-users"
+                size="sm"
+                class="w-full sm:w-64"
+                aria-label="Elegir proveedores para comparar"
+              >
+                <span class="truncate">
+                  {{ selectedProviders.length }} de {{ PROVIDER_COMPARISON_MAX }} proveedores
+                </span>
+              </USelectMenu>
             </div>
-            <USelectMenu
-              v-if="providerTrend.rows.value"
-              v-model="selectedProvider"
-              :items="providerOptions"
-              value-key="value"
-              :avatar="selectedProviderAvatar"
-              :search-input="{ placeholder: 'Buscar proveedor…' }"
-              virtualize
-              size="sm"
-              class="w-full sm:w-60"
-              aria-label="Elegir proveedor"
+          </template>
+
+          <div
+            v-if="providerTrend.error.value && !providerTrend.rows.value"
+            class="flex flex-col items-center gap-3 py-10"
+          >
+            <p class="text-center text-sm text-muted">
+              No se pudo cargar la evolución por proveedor.
+            </p>
+            <UButton
+              :loading="providerTrend.loading.value"
+              icon="i-lucide-refresh-cw"
+              color="neutral"
+              variant="outline"
+              @click="providerTrend.load()"
+            >
+              Reintentar
+            </UButton>
+          </div>
+
+          <div
+            v-else-if="!providerTrend.rows.value"
+            class="space-y-3"
+            role="status"
+            aria-label="Cargando evolución por proveedor"
+          >
+            <div class="flex flex-wrap gap-2">
+              <USkeleton v-for="n in 3" :key="n" class="h-8 w-40 rounded-full" />
+            </div>
+            <USkeleton class="h-80 w-full" />
+          </div>
+
+          <div v-else class="space-y-3">
+            <ul class="flex flex-wrap gap-2" aria-label="Proveedores seleccionados">
+              <li
+                v-for="item in providerTrendSeries"
+                :key="item.provider"
+                class="flex min-w-0 max-w-full items-center gap-2 rounded-full border border-default bg-elevated/40 py-1 pl-1 pr-1.5 text-sm"
+              >
+                <UAvatar
+                  v-bind="openDataProviderAvatar(item.provider)"
+                  size="xs"
+                  referrerpolicy="no-referrer"
+                  :ui="{ image: 'object-contain bg-white' }"
+                  class="size-6 shrink-0"
+                />
+                <span
+                  class="h-0.5 w-4 shrink-0 rounded-full"
+                  :style="{ background: providerColors[item.provider] }"
+                  aria-hidden="true"
+                />
+                <span class="min-w-0 truncate font-medium text-highlighted">{{
+                  item.provider
+                }}</span>
+                <span class="shrink-0 tabular-nums text-muted">{{ formatNumber(item.total) }}</span>
+                <UButton
+                  icon="i-lucide-x"
+                  size="xs"
+                  color="neutral"
+                  variant="ghost"
+                  class="shrink-0 rounded-full"
+                  :aria-label="`Quitar ${item.provider}`"
+                  @click="removeProvider(item.provider)"
+                />
+              </li>
+            </ul>
+            <p class="text-xs text-muted">
+              Total de clics de cada proveedor en el período.
+              <template v-if="comparisonFull">
+                Llegaste al máximo de {{ PROVIDER_COMPARISON_MAX }}: quitá uno para sumar otro.
+              </template>
+            </p>
+            <OpenDataMultiLineChart
+              :series="providerTrendSeries"
+              :colors="providerColors"
+              label="Clics diarios por proveedor"
             />
           </div>
-        </template>
-
-        <div v-if="!providerTrend.rows.value" class="flex flex-col items-center gap-3 py-10">
-          <p class="max-w-md text-center text-sm text-muted">
-            La serie por proveedor pesa cerca de 1 MB, por eso se carga solo cuando la pedís.
-          </p>
-          <UButton
-            :loading="providerTrend.loading.value"
-            icon="i-lucide-chart-column"
-            color="neutral"
-            variant="outline"
-            @click="providerTrend.load()"
-          >
-            Cargar evolución por proveedor
-          </UButton>
-          <p v-if="providerTrend.error.value" class="text-sm text-error">
-            No se pudo cargar la serie. Probá de nuevo.
-          </p>
-        </div>
-
-        <div v-else class="space-y-2">
-          <p class="flex items-center gap-2 text-sm text-muted">
-            <UAvatar
-              v-if="selectedProviderAvatar"
-              v-bind="selectedProviderAvatar"
-              size="xs"
-              referrerpolicy="no-referrer"
-              :ui="{ image: 'object-contain bg-white' }"
-              class="size-6 shrink-0"
-            />
-            <span class="min-w-0">
-              <span class="font-medium text-highlighted">{{ selectedProvider }}</span>
-              · {{ formatNumber(providerTrendTotal) }} clics en el período
-            </span>
-          </p>
-          <OpenDataDailyBarChart
-            :points="providerTrendPoints"
-            :series="selectedProvider ? [selectedProvider] : []"
-            :colors="[BAR_COLOR]"
-            :label="`Clics diarios de ${selectedProvider ?? 'proveedor'}`"
-          />
-        </div>
-      </UCard>
+        </UCard>
+      </div>
     </div>
 
     <UCard id="endpoints" class="scroll-mt-20">

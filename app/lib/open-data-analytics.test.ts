@@ -3,6 +3,10 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   aggregateProviderComparison,
+  assignSeriesColors,
+  buildProviderTrendComparison,
+  defaultComparisonProviders,
+  PROVIDER_COMPARISON_COLORS,
   buildDailyCategorySeries,
   buildDailyEventSeries,
   buildProviderTrend,
@@ -114,5 +118,77 @@ describe('buildProviderTrend', () => {
 
   it('returns no points without data', () => {
     expect(buildProviderTrend([], 'X')).toEqual([])
+  })
+})
+
+describe('buildProviderTrendComparison', () => {
+  const rows = [
+    { date: '20261212', provider: 'A', clicks: 2 },
+    { date: '20261211', provider: 'B', clicks: 4 },
+    { date: '20261211', provider: 'A', clicks: 1 },
+    { date: '20261211', provider: 'A', clicks: 1 },
+  ]
+
+  it('builds aligned zero-filled series with totals per provider', () => {
+    const series = buildProviderTrendComparison(rows, ['A', 'B', 'C'], 3)
+    expect(series.map((s) => [s.provider, s.total])).toEqual([
+      ['A', 4],
+      ['B', 4],
+      ['C', 0],
+    ])
+    for (const item of series) {
+      expect(item.points.map((p) => p.date)).toEqual(['2026-12-10', '2026-12-11', '2026-12-12'])
+      expect(item.points.every((p) => p.series === item.provider)).toBe(true)
+    }
+    expect(series[0]!.points.map((p) => p.value)).toEqual([0, 2, 2])
+  })
+
+  it('ignores duplicated providers', () => {
+    expect(buildProviderTrendComparison(rows, ['A', 'A'], 3)).toHaveLength(1)
+  })
+})
+
+describe('defaultComparisonProviders', () => {
+  it('picks the top providers inside the chart window', () => {
+    expect(
+      defaultComparisonProviders(
+        [
+          { date: '20261212', provider: 'A', clicks: 1 },
+          { date: '20261211', provider: 'B', clicks: 9 },
+          { date: '20261211', provider: 'C', clicks: 5 },
+          { date: '20261210', provider: 'C', clicks: 3 },
+          { date: '20261210', provider: 'D', clicks: 7 },
+          { date: '20260101', provider: 'Old', clicks: 1000 },
+        ],
+        3,
+        3,
+      ),
+    ).toEqual(['B', 'C', 'D'])
+  })
+
+  it('returns no providers without data', () => {
+    expect(defaultComparisonProviders([])).toEqual([])
+  })
+})
+
+describe('assignSeriesColors', () => {
+  it('assigns palette colors in order', () => {
+    expect(assignSeriesColors(['A', 'B'])).toEqual({
+      A: PROVIDER_COMPARISON_COLORS[0],
+      B: PROVIDER_COMPARISON_COLORS[1],
+    })
+  })
+
+  it('keeps colors stable when the selection changes', () => {
+    const first = assignSeriesColors(['A', 'B', 'C'])
+    const next = assignSeriesColors(['A', 'C', 'D'], first)
+    expect(next.A).toBe(first.A)
+    expect(next.C).toBe(first.C)
+    expect(next.D).toBe(first.B)
+  })
+
+  it('never repeats a color within the palette size', () => {
+    const colors = Object.values(assignSeriesColors(['A', 'B', 'C', 'D', 'E', 'F']))
+    expect(new Set(colors).size).toBe(6)
   })
 })
