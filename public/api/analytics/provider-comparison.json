@@ -534,7 +534,13 @@
     "avg_daily_clicks": 2.44
   },
   {
-    "provider": "App.doctacapital",
+    "provider": "Bull Market",
+    "event_type": "click",
+    "total_clicks": 252,
+    "avg_daily_clicks": 3.82
+  },
+  {
+    "provider": "Docta Capital",
     "event_type": "click",
     "total_clicks": 233,
     "avg_daily_clicks": 2.65
@@ -550,6 +556,12 @@
     "event_type": "click",
     "total_clicks": 225,
     "avg_daily_clicks": 2.08
+  },
+  {
+    "provider": "Global66",
+    "event_type": "provider_click",
+    "total_clicks": 223,
+    "avg_daily_clicks": 2.32
   },
   {
     "provider": "Bancocmf",
@@ -574,12 +586,6 @@
     "event_type": "provider_click",
     "total_clicks": 205,
     "avg_daily_clicks": 1.8
-  },
-  {
-    "provider": "Help.bullmarketbrokers",
-    "event_type": "click",
-    "total_clicks": 197,
-    "avg_daily_clicks": 3.23
   },
   {
     "provider": "IEB+",
@@ -624,10 +630,10 @@
     "avg_daily_clicks": 1.66
   },
   {
-    "provider": "Share.global66",
-    "event_type": "provider_click",
-    "total_clicks": 169,
-    "avg_daily_clicks": 2.19
+    "provider": "Global66",
+    "event_type": "click",
+    "total_clicks": 154,
+    "avg_daily_clicks": 1.93
   },
   {
     "provider": "Brubank",
@@ -682,12 +688,6 @@
     "event_type": "click",
     "total_clicks": 114,
     "avg_daily_clicks": 2.11
-  },
-  {
-    "provider": "Share.global66",
-    "event_type": "click",
-    "total_clicks": 114,
-    "avg_daily_clicks": 1.93
   },
   {
     "provider": "Banco Hipotecario",
@@ -792,22 +792,10 @@
     "avg_daily_clicks": 1.72
   },
   {
-    "provider": "Bull Market",
-    "event_type": "click",
-    "total_clicks": 55,
-    "avg_daily_clicks": 2.5
-  },
-  {
     "provider": "Bibank",
     "event_type": "click",
     "total_clicks": 54,
     "avg_daily_clicks": 1.29
-  },
-  {
-    "provider": "Global66",
-    "event_type": "provider_click",
-    "total_clicks": 54,
-    "avg_daily_clicks": 2.84
   },
   {
     "provider": "Buenbit",
@@ -856,12 +844,6 @@
     "event_type": "provider_click",
     "total_clicks": 42,
     "avg_daily_clicks": 1.27
-  },
-  {
-    "provider": "Global66",
-    "event_type": "click",
-    "total_clicks": 40,
-    "avg_daily_clicks": 1.9
   },
   {
     "provider": "Tuplazofijo",

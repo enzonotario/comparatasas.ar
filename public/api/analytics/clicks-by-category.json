@@ -110,7 +110,7 @@
   {
     "category": "Billetera",
     "total_clicks": 8523,
-    "provider_count": 14,
+    "provider_count": 13,
     "top_providers": [
       {
         "provider": "AstroPay",
@@ -136,8 +136,8 @@
   },
   {
     "category": "Sponsors y recursos externos",
-    "total_clicks": 8140,
-    "provider_count": 16,
+    "total_clicks": 8374,
+    "provider_count": 18,
     "top_providers": [
       {
         "provider": "Arqfinance",
@@ -163,7 +163,7 @@
   },
   {
     "category": "Criptomonedas",
-    "total_clicks": 6491,
+    "total_clicks": 6506,
     "provider_count": 13,
     "top_providers": [
       {
@@ -284,33 +284,6 @@
     ]
   },
   {
-    "category": "Brokers",
-    "total_clicks": 783,
-    "provider_count": 13,
-    "top_providers": [
-      {
-        "provider": "App.doctacapital",
-        "clicks": 233
-      },
-      {
-        "provider": "Help.bullmarketbrokers",
-        "clicks": 197
-      },
-      {
-        "provider": "PPI",
-        "clicks": 106
-      },
-      {
-        "provider": "Eco Valores",
-        "clicks": 57
-      },
-      {
-        "provider": "Allaria",
-        "clicks": 55
-      }
-    ]
-  },
-  {
     "category": "Cuenta Remunerada USD",
     "total_clicks": 617,
     "provider_count": 5,
@@ -349,17 +322,40 @@
     ]
   },
   {
-    "category": "Remesas",
-    "total_clicks": 316,
-    "provider_count": 14,
+    "category": "Brokers",
+    "total_clicks": 549,
+    "provider_count": 10,
     "top_providers": [
       {
-        "provider": "Share.global66",
-        "clicks": 136
+        "provider": "Bull Market",
+        "clicks": 252
       },
       {
+        "provider": "PPI",
+        "clicks": 106
+      },
+      {
+        "provider": "Eco Valores",
+        "clicks": 57
+      },
+      {
+        "provider": "Allaria",
+        "clicks": 55
+      },
+      {
+        "provider": "Galicia Securities",
+        "clicks": 30
+      }
+    ]
+  },
+  {
+    "category": "Remesas",
+    "total_clicks": 316,
+    "provider_count": 13,
+    "top_providers": [
+      {
         "provider": "Global66",
-        "clicks": 44
+        "clicks": 180
       },
       {
         "provider": "ARQ",
@@ -372,6 +368,10 @@
       {
         "provider": "Wallbit",
         "clicks": 21
+      },
+      {
+        "provider": "Takenos",
+        "clicks": 19
       }
     ]
   },
@@ -469,13 +469,9 @@
   },
   {
     "category": "Sin clasificar (histórico)",
-    "total_clicks": 30,
-    "provider_count": 5,
+    "total_clicks": 15,
+    "provider_count": 4,
     "top_providers": [
-      {
-        "provider": "Berry",
-        "clicks": 15
-      },
       {
         "provider": "Buhobank",
         "clicks": 10
