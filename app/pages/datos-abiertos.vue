@@ -13,6 +13,19 @@ import {
 } from '~/composables/useOpenDataAnalytics'
 import { useOpenDataScrollSpy } from '~/composables/useOpenDataDashboard'
 import { findWindow } from '~/lib/open-data-traffic'
+import {
+  clickSeries,
+  clicksPer100Sessions,
+  clicksPerSessionsSeries,
+  deltaLabel,
+  KPI_COLORS,
+  kpiTrend,
+  periodDelta,
+  TRAFFIC_METRICS,
+  trafficSeries,
+  type TrafficMetric,
+} from '~/lib/open-data-kpi-trends'
+import OpenDataKpiCard, { type OpenDataKpi } from '~/components/open-data/OpenDataKpiCard.vue'
 import { clickWindowView, openDataPeriodDays, ymdRangeDays } from '~/lib/open-data-periods'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
 import { jsonLdScript, sitePublisher } from '~/lib/json-ld'
@@ -167,43 +180,74 @@ const providersByCategory = computed(
   () => clicksView.value?.window.top_providers_by_category ?? data.value?.topProvidersByCategory,
 )
 
-const kpis = computed(() => {
+// Clicks section: what the overview does not show already (clicks and providers are there).
+const kpis = computed<OpenDataKpi[]>(() => {
   const summary = clicksSummary.value
   if (!summary) return []
   const perDay = summary.days_tracked > 0 ? summary.total_clicks / summary.days_tracked : 0
-  return [
-    {
-      label: 'Clics salientes',
-      value: formatNumber(summary.total_clicks),
-      hint: 'Sin duplicar eventos',
-      icon: 'i-lucide-mouse-pointer-click',
-    },
+  const items: OpenDataKpi[] = [
     {
       label: 'Promedio diario',
       value: decimalFormat.format(perDay),
       hint: 'Clics por día registrado',
       icon: 'i-lucide-activity',
-    },
-    {
-      label: 'Proveedores',
-      value: formatNumber(summary.unique_providers),
-      hint: 'Con al menos un clic',
-      icon: 'i-lucide-building-2',
-    },
-    {
-      label: 'Días con datos',
-      value: formatNumber(summary.days_tracked),
-      hint: `${formatYmd(summary.first_date)} → ${formatYmd(summary.last_date)}`,
-      icon: 'i-lucide-calendar-days',
+      color: KPI_COLORS.clicks,
     },
   ]
+  const events = clicksView.value?.window.total_events
+  if (events != null) {
+    items.push({
+      label: 'Eventos registrados',
+      value: formatNumber(events),
+      hint: 'Antes de quitar duplicados',
+      icon: 'i-lucide-list',
+      color: KPI_COLORS.clicks,
+    })
+  }
+  items.push({
+    label: 'Días con datos',
+    value: formatNumber(summary.days_tracked),
+    hint: `${formatYmd(summary.first_date)} → ${formatYmd(summary.last_date)}`,
+    icon: 'i-lucide-calendar-days',
+    color: KPI_COLORS.clicks,
+  })
+  return items
 })
 
 // Overview: the key numbers of both sections for the period.
-const overviewKpis = computed(() => {
+const overviewKpis = computed<OpenDataKpi[]>(() => {
   const visits = trafficWindow.value
   const clicks = clicksSummary.value
-  const items: Array<{ label: string; value: string; hint: string; icon: string }> = []
+  const clickWindow = clicksView.value?.window
+  const byWindow = data.value?.byWindow
+  const p = period.value
+  const vs = deltaLabel(p)
+  const sessionsSeries = visits
+    ? trafficSeries(
+        p,
+        visits,
+        traffic.data.value?.daily ?? [],
+        traffic.data.value?.monthly ?? [],
+        TRAFFIC_METRICS.sessions,
+      )
+    : null
+  const visitsTrend = (metric: TrafficMetric, noun: string) =>
+    visits
+      ? kpiTrend(
+          trafficSeries(
+            p,
+            visits,
+            traffic.data.value?.daily ?? [],
+            traffic.data.value?.monthly ?? [],
+            metric,
+          ),
+          noun,
+          formatNumber,
+        )
+      : null
+  const clicksSeries = clickWindow ? clickSeries(p, byWindow, (bucket) => bucket.total) : null
+
+  const items: OpenDataKpi[] = []
   if (visits) {
     items.push(
       {
@@ -211,18 +255,31 @@ const overviewKpis = computed(() => {
         value: formatNumber(visits.active_users),
         hint: 'Calculados por GA para el período',
         icon: 'i-lucide-users',
+        color: KPI_COLORS.users,
+        // Daily users are unique per day only: the line is a daily series, not the total.
+        trend: visitsTrend(TRAFFIC_METRICS.activeUsers, 'Usuarios únicos'),
+        delta: periodDelta(p, visits.active_users, visits.previous?.active_users),
+        deltaLabel: vs,
       },
       {
         label: 'Sesiones',
         value: formatNumber(visits.sessions),
         hint: `${percentFormat.format(visits.engagement_rate)} con interacción`,
         icon: 'i-lucide-log-in',
+        color: KPI_COLORS.sessions,
+        trend: visitsTrend(TRAFFIC_METRICS.sessions, 'Sesiones'),
+        delta: periodDelta(p, visits.sessions, visits.previous?.sessions),
+        deltaLabel: vs,
       },
       {
         label: 'Páginas vistas',
         value: formatNumber(visits.page_views),
         hint: `${decimalFormat.format(visits.pages_per_session)} por sesión`,
         icon: 'i-lucide-eye',
+        color: KPI_COLORS.pageViews,
+        trend: visitsTrend(TRAFFIC_METRICS.pageViews, 'Páginas vistas'),
+        delta: periodDelta(p, visits.page_views, visits.previous?.page_views),
+        deltaLabel: vs,
       },
     )
   }
@@ -233,21 +290,53 @@ const overviewKpis = computed(() => {
         value: formatNumber(clicks.total_clicks),
         hint: 'Sin duplicar eventos',
         icon: 'i-lucide-mouse-pointer-click',
+        color: KPI_COLORS.clicks,
+        trend: kpiTrend(clicksSeries, 'Clics', formatNumber),
+        delta: periodDelta(p, clickWindow?.total_clicks, clickWindow?.previous?.total_clicks),
+        deltaLabel: vs,
       },
       {
         label: 'Proveedores',
         value: formatNumber(clicks.unique_providers),
         hint: 'Con al menos un clic',
         icon: 'i-lucide-building-2',
+        color: KPI_COLORS.providers,
+        trend: clickWindow
+          ? kpiTrend(
+              clickSeries(p, byWindow, (bucket) => bucket.providers),
+              'Proveedores',
+              formatNumber,
+            )
+          : null,
+        delta: periodDelta(
+          p,
+          clickWindow?.unique_providers,
+          clickWindow?.previous?.unique_providers,
+        ),
+        deltaLabel: vs,
       },
     )
   }
-  if (visits && clicks && clicksView.value && visits.sessions > 0) {
+  if (visits && clicks && clickWindow && visits.sessions > 0) {
     items.push({
       label: 'Clics cada 100 sesiones',
       value: decimalFormat.format((clicks.total_clicks / visits.sessions) * 100),
       hint: 'Clics salientes / sesiones',
       icon: 'i-lucide-percent',
+      color: KPI_COLORS.ratio,
+      trend: sessionsSeries
+        ? kpiTrend(
+            clicksPerSessionsSeries(clicksSeries, sessionsSeries),
+            'Clics cada 100 sesiones',
+            (value) => decimalFormat.format(value),
+          )
+        : null,
+      delta: periodDelta(
+        p,
+        clicksPer100Sessions(clickWindow.total_clicks, visits.sessions),
+        clicksPer100Sessions(clickWindow.previous?.total_clicks, visits.previous?.sessions),
+      ),
+      deltaLabel: vs,
     })
   }
   return items
@@ -547,20 +636,7 @@ function removeProvider(provider: string) {
           v-if="overviewKpis.length"
           class="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6"
         >
-          <div
-            v-for="kpi in overviewKpis"
-            :key="kpi.label"
-            class="rounded-xl border border-default bg-elevated/40 px-3 py-3 min-w-0"
-          >
-            <div class="flex items-center gap-1.5 mb-1">
-              <UIcon :name="kpi.icon" class="size-3.5 text-muted shrink-0" />
-              <p class="text-[10px] uppercase tracking-wide text-muted truncate">{{ kpi.label }}</p>
-            </div>
-            <p class="text-lg font-semibold text-highlighted truncate tabular-nums">
-              {{ kpi.value }}
-            </p>
-            <p class="text-xs text-muted truncate">{{ kpi.hint }}</p>
-          </div>
+          <OpenDataKpiCard v-for="kpi in overviewKpis" :key="kpi.label" :kpi="kpi" />
         </div>
       </section>
 
@@ -585,21 +661,8 @@ function removeProvider(provider: string) {
       />
 
       <div v-else-if="data" class="space-y-4">
-        <div class="grid grid-cols-2 gap-2 lg:grid-cols-4">
-          <div
-            v-for="kpi in kpis"
-            :key="kpi.label"
-            class="rounded-xl border border-default bg-elevated/40 px-3 py-3 min-w-0"
-          >
-            <div class="flex items-center gap-1.5 mb-1">
-              <UIcon :name="kpi.icon" class="size-3.5 text-muted shrink-0" />
-              <p class="text-[10px] uppercase tracking-wide text-muted truncate">{{ kpi.label }}</p>
-            </div>
-            <p class="text-lg font-semibold text-highlighted truncate tabular-nums">
-              {{ kpi.value }}
-            </p>
-            <p class="text-xs text-muted truncate">{{ kpi.hint }}</p>
-          </div>
+        <div class="grid grid-cols-2 gap-2 lg:grid-cols-3">
+          <OpenDataKpiCard v-for="kpi in kpis" :key="kpi.label" :kpi="kpi" />
         </div>
 
         <UCard id="clics-por-dia" :class="ANCHOR">

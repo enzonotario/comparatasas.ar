@@ -7,6 +7,16 @@ import { useOpenDataTraffic } from '~/composables/useOpenDataAnalytics'
 import { openDataPeriodDays, pickWindow, type OpenDataPeriod } from '~/lib/open-data-periods'
 import { categoryIconUrl } from '~/lib/category-icon-url'
 import { OPEN_DATA_FALLBACK_CATEGORY_ICON } from '~/lib/open-data-icons'
+import OpenDataKpiCard, { type OpenDataKpi } from '~/components/open-data/OpenDataKpiCard.vue'
+import {
+  deltaLabel,
+  KPI_COLORS,
+  kpiTrend,
+  periodDelta,
+  TRAFFIC_METRICS,
+  trafficSeries,
+  type TrafficMetric,
+} from '~/lib/open-data-kpi-trends'
 import {
   buildMonthlyUsers,
   buildTrafficSeries,
@@ -56,33 +66,68 @@ const period = toRef(props, 'period')
 // Unique users always come from GA's own query for the window (never summed days).
 const current = computed(() => findWindow(data.value?.summary, period.value))
 
-const kpis = computed(() => {
+// Only what "Resumen" does not show already (unique users, sessions and page views are there).
+const kpis = computed<OpenDataKpi[]>(() => {
   const window = current.value
   if (!window) return []
+  const p = period.value
+  const vs = deltaLabel(p)
+  const previous = window.previous
+  const trend = (metric: TrafficMetric, noun: string, format: (value: number) => string) =>
+    kpiTrend(
+      trafficSeries(p, window, data.value?.daily ?? [], data.value?.monthly ?? [], metric),
+      noun,
+      format,
+    )
+  const pagesPerSession = (row: { sessions: number; page_views: number }) =>
+    row.sessions > 0 ? row.page_views / row.sessions : null
   return [
     {
-      label: 'Usuarios únicos',
-      value: formatNumber(window.active_users),
-      hint: `${formatNumber(window.new_users)} nuevos`,
-      icon: 'i-lucide-users',
-    },
-    {
-      label: 'Sesiones',
-      value: formatNumber(window.sessions),
-      hint: `${percentFormat.format(window.engagement_rate)} con interacción`,
-      icon: 'i-lucide-log-in',
-    },
-    {
-      label: 'Páginas vistas',
-      value: formatNumber(window.page_views),
-      hint: `${decimalFormat.format(window.pages_per_session)} por sesión`,
-      icon: 'i-lucide-eye',
+      label: 'Usuarios nuevos',
+      value: formatNumber(window.new_users),
+      hint:
+        window.active_users > 0
+          ? `${percentFormat.format(window.new_users / window.active_users)} de los usuarios`
+          : 'Primera visita en el período',
+      icon: 'i-lucide-user-plus',
+      color: KPI_COLORS.newUsers,
+      trend: trend(TRAFFIC_METRICS.newUsers, 'Usuarios nuevos', formatNumber),
+      delta: periodDelta(p, window.new_users, previous?.new_users),
+      deltaLabel: vs,
     },
     {
       label: 'Duración media',
       value: formatDuration(window.avg_session_duration),
       hint: 'Por sesión',
       icon: 'i-lucide-timer',
+      color: KPI_COLORS.duration,
+      trend: trend(TRAFFIC_METRICS.avgSessionDuration, 'Duración media', formatDuration),
+      delta: periodDelta(p, window.avg_session_duration, previous?.avg_session_duration),
+      deltaLabel: vs,
+    },
+    {
+      label: 'Interacción',
+      value: percentFormat.format(window.engagement_rate),
+      hint: `${formatNumber(window.engaged_sessions)} sesiones con interacción`,
+      icon: 'i-lucide-hand',
+      color: KPI_COLORS.engagement,
+      trend: trend(TRAFFIC_METRICS.engagementRate, 'Interacción', (value) =>
+        percentFormat.format(value),
+      ),
+      delta: periodDelta(p, window.engagement_rate, previous?.engagement_rate),
+      deltaLabel: vs,
+    },
+    {
+      label: 'Páginas por sesión',
+      value: decimalFormat.format(window.pages_per_session),
+      hint: 'Páginas vistas / sesiones',
+      icon: 'i-lucide-layers',
+      color: KPI_COLORS.pagesPerSession,
+      trend: trend(TRAFFIC_METRICS.pagesPerSession, 'Páginas por sesión', (value) =>
+        decimalFormat.format(value),
+      ),
+      delta: periodDelta(p, pagesPerSession(window), previous && pagesPerSession(previous)),
+      deltaLabel: vs,
     },
   ]
 })
@@ -190,22 +235,7 @@ const breakdownMissing = computed(
     <template v-else>
       <div v-if="kpis.length" class="space-y-2">
         <div class="grid grid-cols-2 gap-2 lg:grid-cols-4">
-          <div
-            v-for="kpi in kpis"
-            :key="kpi.label"
-            class="rounded-xl border border-default bg-elevated/40 px-3 py-3 min-w-0"
-          >
-            <div class="flex items-center gap-1.5 mb-1">
-              <UIcon :name="kpi.icon" class="size-3.5 text-muted shrink-0" />
-              <p class="text-[10px] uppercase tracking-wide text-muted truncate">
-                {{ kpi.label }}
-              </p>
-            </div>
-            <p class="text-lg font-semibold text-highlighted truncate tabular-nums">
-              {{ kpi.value }}
-            </p>
-            <p class="text-xs text-muted truncate">{{ kpi.hint }}</p>
-          </div>
+          <OpenDataKpiCard v-for="kpi in kpis" :key="kpi.label" :kpi="kpi" />
         </div>
       </div>
 
