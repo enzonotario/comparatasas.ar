@@ -99,8 +99,6 @@ export interface OpenDataEndpoint {
   file: string
   title: string
   description: string
-  /** Approximate size hint shown to users for heavy files. */
-  heavy?: boolean
   /** Site traffic file; published after the first production traffic sync. */
   traffic?: boolean
 }
@@ -158,7 +156,6 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     file: 'provider-trend.json',
     title: 'Tendencia por proveedor',
     description: 'Clics por día y proveedor para todo el período registrado.',
-    heavy: true,
   },
   {
     file: 'top-providers.json',

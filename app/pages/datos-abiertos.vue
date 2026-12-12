@@ -315,7 +315,7 @@ const providerTrendSeries = computed(() => {
   return buildProviderTrendComparison(rows, selectedProviders.value, TREND_DAYS)
 })
 
-// Fetch the ~1 MB series once, shortly before the card scrolls into view.
+// Fetch the full series once, shortly before the card scrolls into view.
 const providerTrendCard = useTemplateRef<HTMLElement>('providerTrendCard')
 const { stop: stopProviderTrendObserver } = useIntersectionObserver(
   providerTrendCard,
@@ -584,6 +584,7 @@ function removeProvider(provider: string) {
                 icon="i-lucide-users"
                 size="sm"
                 class="w-full sm:w-64"
+                :ui="{ item: 'data-disabled:cursor-not-allowed data-disabled:opacity-40' }"
                 aria-label="Elegir proveedores para comparar"
               >
                 <span class="truncate">
