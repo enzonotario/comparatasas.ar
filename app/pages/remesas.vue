@@ -49,6 +49,7 @@ const companyDisplayNames: Record<string, string> = {
   ripio: 'Ripio',
   lbfinanzas: 'LB Finanzas',
   letsbit: 'LB Finanzas',
+  peanut: 'Peanut',
 }
 
 interface RemesaComparaDolarMapping {
@@ -72,6 +73,7 @@ const remesaComparaDolarProviderMap: Record<string, RemesaComparaDolarMapping | 
   wise: null,
   lbfinanzas: { asset: 'usdc', slug: 'letsbit' },
   letsbit: { asset: 'usdc', slug: 'letsbit' },
+  peanut: { asset: 'usdc', slug: 'peanut' },
 }
 
 const { trackProviderClick } = useAnalytics()

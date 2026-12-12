@@ -502,6 +502,13 @@ export const institutions: Array<{
     url: 'https://www.wallbit.io/en?ref=comparatasas',
   },
   {
+    names: ['peanut', 'Peanut'],
+    logo: 'https://api.argentinadatos.com/static/logos/peanut.svg',
+    shortName: 'Peanut',
+    url: 'https://peanut.me/?ref=comparatasas',
+  },
+
+  {
     names: ['SBS', 'SBS Fondos', 'SBS Asset Management'],
     logo: 'https://api.argentinadatos.com/static/logos/sbs.jpg',
     shortName: 'SBS',
