@@ -42,17 +42,8 @@ export function useAnalytics() {
     })
   }
 
-  function trackOutboundLink(params: { url: string; label?: string }) {
-    gtag('event', 'click', {
-      event_category: 'outbound',
-      event_label: params.label || params.url,
-      link_url: params.url,
-    })
-  }
-
   return {
     trackProviderClick,
     trackSponsorClick,
-    trackOutboundLink,
   }
 }

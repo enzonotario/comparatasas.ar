@@ -2,8 +2,22 @@ import 'dotenv/config'
 import { createClient } from '@libsql/client'
 import { mkdir, writeFile } from 'fs/promises'
 import { join } from 'path'
-import { resolveCategory } from './analytics-categories'
-import { getProviderName } from './analytics-providers'
+import {
+  buildClicksByCategory,
+  buildClicksByDate,
+  buildClicksByProvider,
+  buildDailyTrend,
+  buildDailyTrendByCategory,
+  buildEventTypeTotals,
+  buildProviderComparison,
+  buildProviderTrend,
+  buildTopProviders,
+  buildTopProvidersByCategory,
+  dedupeOutboundClicks,
+  totalClicks,
+  type EventRow,
+  type OutboundClick,
+} from './analytics-clicks'
 import { createAnalyticsClient, gaProperty } from './sync-analytics'
 import type { DailyTraffic, MonthlyTraffic } from './sync-traffic'
 import {
@@ -48,278 +62,59 @@ async function query(sql: string): Promise<QueryResult> {
   }
 }
 
-async function generateClicksByProvider() {
-  const result = await query(`
-    SELECT
-      provider_name as provider_url,
-      SUM(event_count) as total_clicks
-    FROM analytics_events
-    WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY provider_name
-    ORDER BY total_clicks DESC
-  `)
-  const aggregated: Record<string, number> = {}
-  for (const row of result.rows) {
-    const name = getProviderName(row.provider_url as string)
-    aggregated[name] = (aggregated[name] || 0) + (row.total_clicks as number)
-  }
-  return Object.entries(aggregated)
-    .map(([provider, total_clicks]) => ({ provider, total_clicks }))
-    .sort((a, b) => b.total_clicks - a.total_clicks)
-}
-
-async function generateClicksByDate() {
+/** Raw event rows, the single input of every click endpoint (deduplicated in `analytics-clicks`). */
+async function loadEventRows(): Promise<EventRow[]> {
   const result = await query(`
     SELECT
       date,
-      SUM(event_count) as total_clicks
-    FROM analytics_events
-    GROUP BY date
-    ORDER BY date DESC
-    LIMIT 30
-  `)
-  return result.rows
-}
-
-async function generateClicksByEventType() {
-  const result = await query(`
-    SELECT
-      event_name as event_type,
-      SUM(event_count) as total_clicks
-    FROM analytics_events
-    GROUP BY event_name
-    ORDER BY total_clicks DESC
-  `)
-  return result.rows
-}
-
-async function generateTopProviders(limit: number = 10) {
-  const result = await query(`
-    SELECT
-      provider_name as provider_url,
-      SUM(event_count) as total_clicks,
-      COUNT(DISTINCT date) as days_active
-    FROM analytics_events
-    WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY provider_name
-    ORDER BY total_clicks DESC
-  `)
-  const aggregated: Record<string, { total_clicks: number; days_active: number }> = {}
-  for (const row of result.rows) {
-    const name = getProviderName(row.provider_url as string)
-    if (!aggregated[name]) {
-      aggregated[name] = { total_clicks: 0, days_active: 0 }
-    }
-    aggregated[name].total_clicks += row.total_clicks as number
-    aggregated[name].days_active = Math.max(aggregated[name].days_active, row.days_active as number)
-  }
-  return Object.entries(aggregated)
-    .map(([provider, data]) => ({ provider, ...data }))
-    .sort((a, b) => b.total_clicks - a.total_clicks)
-    .slice(0, limit)
-}
-
-async function generateDailyTrend() {
-  const result = await query(`
-    SELECT
-      date,
-      event_name as event_type,
+      event_name,
+      COALESCE(provider_name, '') as provider_url,
+      COALESCE(content_type, '') as content_type,
+      CASE WHEN LOWER(content_type) IN ('button', 'link') THEN COALESCE(section, '') ELSE '' END as section_hint,
       SUM(event_count) as clicks
     FROM analytics_events
-    GROUP BY date, event_name
-    ORDER BY date DESC
-    LIMIT 90
-  `)
-  return result.rows
-}
-
-async function generateProviderTrend() {
-  const result = await query(`
-    SELECT
-      date,
-      provider_name as provider_url,
-      SUM(event_count) as clicks
-    FROM analytics_events
-    WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY date, provider_name
-    ORDER BY date DESC, clicks DESC
+    GROUP BY date, event_name, provider_url, content_type, section_hint
   `)
   return result.rows.map((row) => ({
-    date: row.date,
-    provider: getProviderName(row.provider_url as string),
-    clicks: row.clicks,
+    date: String(row.date),
+    eventName: String(row.event_name),
+    providerUrl: String(row.provider_url ?? ''),
+    contentType: String(row.content_type ?? ''),
+    section: String(row.section_hint ?? ''),
+    clicks: Number(row.clicks) || 0,
   }))
 }
 
-async function generateSummary() {
-  const totals = await query(`
-    SELECT
-      COUNT(*) as total_records,
-      SUM(event_count) as total_clicks,
-      COUNT(DISTINCT provider_name) as unique_providers,
-      COUNT(DISTINCT date) as days_tracked,
-      MIN(date) as first_date,
-      MAX(date) as last_date
-    FROM analytics_events
-  `)
-
-  const byEventType = await generateClicksByEventType()
-  const topProviders = await generateTopProviders(5)
+async function generateSummary(rows: EventRow[], clicks: OutboundClick[]) {
+  const records = await query(`SELECT COUNT(*) as total_records FROM analytics_events`)
+  const dates = [...new Set(rows.map((row) => row.date))].sort()
+  const byEventType = buildEventTypeTotals(rows)
 
   return {
-    ...totals.rows[0],
+    total_records: Number(records.rows[0]?.total_records ?? 0),
+    // Outbound clicks deduplicated per day and provider (see scripts/analytics-clicks.ts).
+    total_clicks: totalClicks(clicks),
+    // Raw sum of all events; `click` overlaps provider_click / sponsor_click.
+    total_events: byEventType.reduce((sum, row) => sum + row.total_clicks, 0),
+    unique_providers: new Set(clicks.map((click) => click.provider).filter(Boolean)).size,
+    days_tracked: dates.length,
+    first_date: dates[0] ?? null,
+    last_date: dates.at(-1) ?? null,
     by_event_type: byEventType,
-    top_providers: topProviders,
+    top_providers: buildTopProviders(clicks, 5),
     generated_at: new Date().toISOString(),
   }
 }
 
-async function generateProviderComparison() {
-  const result = await query(`
-    SELECT
-      provider_name as provider_url,
-      event_name as event_type,
-      SUM(event_count) as total_clicks,
-      ROUND(AVG(event_count), 2) as avg_daily_clicks
-    FROM analytics_events
-    WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY provider_name, event_name
-    ORDER BY total_clicks DESC
-  `)
-  return result.rows.map((row) => ({
-    provider: getProviderName(row.provider_url as string),
-    event_type: row.event_type,
-    total_clicks: row.total_clicks,
-    avg_daily_clicks: row.avg_daily_clicks,
-  }))
-}
-
-// Generar clicks agrupados por categoría (content_type)
-async function generateClicksByCategory() {
-  const result = await query(`
-    SELECT
-      content_type,
-      CASE WHEN LOWER(content_type) IN ('button', 'link') THEN section ELSE '' END as section_hint,
-      event_name,
-      provider_name as provider_url,
-      SUM(event_count) as total_clicks
-    FROM analytics_events
-    WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY content_type, section_hint, event_name, provider_name
-    ORDER BY total_clicks DESC
-  `)
-
-  const categories: Record<string, { total_clicks: number; providers: Record<string, number> }> = {}
-
-  for (const row of result.rows) {
-    const contentType = row.content_type as string
-    const eventName = row.event_name as string
-    const providerUrl = row.provider_url as string
-    const clicks = row.total_clicks as number
-    const providerName = getProviderName(providerUrl)
-
-    // Para eventos nuevos (provider_click), usar el content_type directamente
-    // Para eventos legacy (click), inferir la categoría del provider
-    const category = resolveCategory({
-      eventName,
-      contentType,
-      section: row.section_hint as string,
-      providerName,
-    })
-
-    if (!categories[category]) {
-      categories[category] = { total_clicks: 0, providers: {} }
-    }
-    categories[category].total_clicks += clicks
-    categories[category].providers[providerName] =
-      (categories[category].providers[providerName] || 0) + clicks
-  }
-
-  // Convertir a array ordenado
-  return Object.entries(categories)
-    .map(([category, data]) => ({
-      category,
-      total_clicks: data.total_clicks,
-      provider_count: Object.keys(data.providers).length,
-      top_providers: Object.entries(data.providers)
-        .map(([provider, clicks]) => ({ provider, clicks }))
-        .sort((a, b) => b.clicks - a.clicks)
-        .slice(0, 5),
-    }))
-    .sort((a, b) => b.total_clicks - a.total_clicks)
-}
-
-// Generar top providers por categoría
-async function generateTopProvidersByCategory() {
-  const result = await query(`
-    SELECT
-      content_type,
-      CASE WHEN LOWER(content_type) IN ('button', 'link') THEN section ELSE '' END as section_hint,
-      event_name,
-      provider_name as provider_url,
-      SUM(event_count) as total_clicks,
-      COUNT(DISTINCT date) as days_active
-    FROM analytics_events
-    WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY content_type, section_hint, event_name, provider_name
-    ORDER BY total_clicks DESC
-  `)
-
-  const categories: Record<
-    string,
-    Array<{ provider: string; total_clicks: number; days_active: number }>
-  > = {}
-
-  for (const row of result.rows) {
-    const contentType = row.content_type as string
-    const eventName = row.event_name as string
-    const providerUrl = row.provider_url as string
-    const clicks = row.total_clicks as number
-    const daysActive = row.days_active as number
-    const providerName = getProviderName(providerUrl)
-
-    const category = resolveCategory({
-      eventName,
-      contentType,
-      section: row.section_hint as string,
-      providerName,
-    })
-
-    if (!categories[category]) {
-      categories[category] = []
-    }
-
-    // Buscar si ya existe el provider en esta categoría
-    const existing = categories[category].find((p) => p.provider === providerName)
-    if (existing) {
-      existing.total_clicks += clicks
-      existing.days_active = Math.max(existing.days_active, daysActive)
-    } else {
-      categories[category].push({
-        provider: providerName,
-        total_clicks: clicks,
-        days_active: daysActive,
-      })
-    }
-  }
-
-  // Ordenar providers dentro de cada categoría
-  for (const category of Object.keys(categories)) {
-    categories[category].sort((a, b) => b.total_clicks - a.total_clicks)
-  }
-
-  return categories
-}
-
-// Generar estadísticas separadas: legacy vs nuevos eventos
-async function generateEventTypeStats() {
+// Raw counts per event type (they overlap) plus the deduplicated click total.
+async function generateEventTypeStats(clicks: OutboundClick[]) {
   const result = await query(`
     SELECT
       event_name,
-      CASE 
-        WHEN content_type IS NOT NULL AND content_type != '' AND content_type != '(not set)' 
-        THEN 'con_categoria' 
-        ELSE 'sin_categoria' 
+      CASE
+        WHEN content_type IS NOT NULL AND content_type != '' AND content_type != '(not set)'
+        THEN 'con_categoria'
+        ELSE 'sin_categoria'
       END as has_category,
       SUM(event_count) as total_clicks,
       COUNT(DISTINCT provider_name) as unique_providers,
@@ -328,77 +123,24 @@ async function generateEventTypeStats() {
     GROUP BY event_name, has_category
     ORDER BY total_clicks DESC
   `)
+  const sum = (filter: (row: Record<string, unknown>) => boolean) =>
+    result.rows.filter(filter).reduce((acc, row) => acc + Number(row.total_clicks || 0), 0)
 
   return {
+    // `legacy` keeps its name for compatibility: it is GA's automatic outbound `click`.
     legacy: result.rows.filter((r) => r.event_name === 'click'),
     new_events: result.rows.filter(
       (r) => r.event_name === 'provider_click' || r.event_name === 'sponsor_click',
     ),
     summary: {
-      total_legacy: result.rows
-        .filter((r) => r.event_name === 'click')
-        .reduce((sum, r) => sum + (r.total_clicks as number), 0),
-      total_new: result.rows
-        .filter((r) => r.event_name !== 'click')
-        .reduce((sum, r) => sum + (r.total_clicks as number), 0),
-      with_category: result.rows
-        .filter((r) => r.has_category === 'con_categoria')
-        .reduce((sum, r) => sum + (r.total_clicks as number), 0),
-      without_category: result.rows
-        .filter((r) => r.has_category === 'sin_categoria')
-        .reduce((sum, r) => sum + (r.total_clicks as number), 0),
+      total_legacy: sum((r) => r.event_name === 'click'),
+      total_new: sum((r) => r.event_name !== 'click'),
+      total_events: sum(() => true),
+      deduplicated_total: totalClicks(clicks),
+      with_category: sum((r) => r.has_category === 'con_categoria'),
+      without_category: sum((r) => r.has_category === 'sin_categoria'),
     },
   }
-}
-
-// Generar clicks por fecha y categoría
-async function generateDailyTrendByCategory() {
-  const result = await query(`
-    SELECT
-      date,
-      content_type,
-      CASE WHEN LOWER(content_type) IN ('button', 'link') THEN section ELSE '' END as section_hint,
-      event_name,
-      provider_name as provider_url,
-      SUM(event_count) as clicks
-    FROM analytics_events
-    WHERE provider_name IS NOT NULL AND provider_name != ''
-    GROUP BY date, content_type, section_hint, event_name, provider_name
-    ORDER BY date DESC
-    LIMIT 500
-  `)
-
-  const dailyData: Record<string, Record<string, number>> = {}
-
-  for (const row of result.rows) {
-    const date = row.date as string
-    const contentType = row.content_type as string
-    const eventName = row.event_name as string
-    const providerUrl = row.provider_url as string
-    const clicks = row.clicks as number
-    const providerName = getProviderName(providerUrl)
-
-    const category = resolveCategory({
-      eventName,
-      contentType,
-      section: row.section_hint as string,
-      providerName,
-    })
-
-    if (!dailyData[date]) {
-      dailyData[date] = {}
-    }
-    dailyData[date][category] = (dailyData[date][category] || 0) + clicks
-  }
-
-  // Convertir a array
-  return Object.entries(dailyData)
-    .map(([date, categories]) => ({
-      date,
-      categories,
-      total: Object.values(categories).reduce((sum, c) => sum + c, 0),
-    }))
-    .sort((a, b) => b.date.localeCompare(a.date))
 }
 
 async function writeJson(filename: string, data: unknown) {
@@ -478,20 +220,22 @@ async function generateLiveTraffic(earliest: string | undefined) {
 async function main() {
   await mkdir(OUTPUT_DIR, { recursive: true })
 
-  const endpoints = [
-    { name: 'summary.json', fn: generateSummary },
-    { name: 'clicks-by-provider.json', fn: generateClicksByProvider },
-    { name: 'clicks-by-date.json', fn: generateClicksByDate },
-    { name: 'clicks-by-event-type.json', fn: generateClicksByEventType },
-    { name: 'top-providers.json', fn: () => generateTopProviders(10) },
-    { name: 'daily-trend.json', fn: generateDailyTrend },
-    { name: 'provider-trend.json', fn: generateProviderTrend },
-    { name: 'provider-comparison.json', fn: generateProviderComparison },
-    // Nuevos endpoints por categoría
-    { name: 'clicks-by-category.json', fn: generateClicksByCategory },
-    { name: 'top-providers-by-category.json', fn: generateTopProvidersByCategory },
-    { name: 'event-type-stats.json', fn: generateEventTypeStats },
-    { name: 'daily-trend-by-category.json', fn: generateDailyTrendByCategory },
+  const rows = await loadEventRows()
+  const clicks = dedupeOutboundClicks(rows)
+
+  const endpoints: Array<{ name: string; fn: () => unknown }> = [
+    { name: 'summary.json', fn: () => generateSummary(rows, clicks) },
+    { name: 'clicks-by-provider.json', fn: () => buildClicksByProvider(clicks) },
+    { name: 'clicks-by-date.json', fn: () => buildClicksByDate(clicks) },
+    { name: 'clicks-by-event-type.json', fn: () => buildEventTypeTotals(rows) },
+    { name: 'top-providers.json', fn: () => buildTopProviders(clicks, 10) },
+    { name: 'daily-trend.json', fn: () => buildDailyTrend(clicks) },
+    { name: 'provider-trend.json', fn: () => buildProviderTrend(clicks) },
+    { name: 'provider-comparison.json', fn: () => buildProviderComparison(clicks) },
+    { name: 'clicks-by-category.json', fn: () => buildClicksByCategory(clicks) },
+    { name: 'top-providers-by-category.json', fn: () => buildTopProvidersByCategory(clicks) },
+    { name: 'event-type-stats.json', fn: () => generateEventTypeStats(clicks) },
+    { name: 'daily-trend-by-category.json', fn: () => buildDailyTrendByCategory(clicks) },
   ]
 
   for (const endpoint of endpoints) {

@@ -1,0 +1,186 @@
+import { describe, expect, it } from 'vitest'
+import { CATEGORY, getCategoryForProvider } from './analytics-categories'
+import {
+  buildClicksByCategory,
+  buildDailyTrend,
+  buildEventTypeTotals,
+  buildProviderComparison,
+  buildTopProviders,
+  dedupeOutboundClicks,
+  totalClicks,
+  type EventRow,
+} from './analytics-clicks'
+
+const GALICIA = 'https://www.galicia.ar/personas?ref=comparatasas'
+const DOLARAPP =
+  'https://www.dolarapp.com/es-AR?utm_source=comparatasas&utm_medium=banner&utm_campaign=comparatasas_a'
+
+function row(partial: Partial<EventRow> & Pick<EventRow, 'eventName' | 'clicks'>): EventRow {
+  return {
+    date: '20261201',
+    providerUrl: GALICIA,
+    contentType: '',
+    section: '',
+    ...partial,
+  }
+}
+
+const providerClick = (clicks: number, extra: Partial<EventRow> = {}) =>
+  row({
+    eventName: 'provider_click',
+    contentType: CATEGORY.cuentaRemunerada,
+    clicks,
+    ...extra,
+  })
+const autoClick = (clicks: number, extra: Partial<EventRow> = {}) =>
+  row({ eventName: 'click', contentType: '(not set)', clicks, ...extra })
+
+describe('dedupeOutboundClicks', () => {
+  it('counts automatic clicks alone with the legacy provider category', () => {
+    const clicks = dedupeOutboundClicks([autoClick(7)])
+    expect(clicks).toEqual([
+      {
+        date: '20261201',
+        provider: 'Banco Galicia',
+        category: getCategoryForProvider('Banco Galicia'),
+        source: 'click',
+        clicks: 7,
+      },
+    ])
+  })
+
+  it('counts provider_click alone with its content type category', () => {
+    const clicks = dedupeOutboundClicks([providerClick(4)])
+    expect(clicks).toEqual([
+      {
+        date: '20261201',
+        provider: 'Banco Galicia',
+        category: CATEGORY.cuentaRemunerada,
+        source: 'provider_click',
+        clicks: 4,
+      },
+    ])
+  })
+
+  it('takes the automatic clicks in excess of provider_click when click >= provider_click', () => {
+    const clicks = dedupeOutboundClicks([autoClick(10), providerClick(6)])
+    expect(totalClicks(clicks)).toBe(10)
+    expect(clicks).toContainEqual(
+      expect.objectContaining({
+        source: 'provider_click',
+        category: CATEGORY.cuentaRemunerada,
+        clicks: 6,
+      }),
+    )
+    expect(clicks).toContainEqual(
+      expect.objectContaining({
+        source: 'click',
+        category: getCategoryForProvider('Banco Galicia'),
+        clicks: 4,
+      }),
+    )
+  })
+
+  it('keeps provider_click and drops the automatic clicks when provider_click > click', () => {
+    // Mixed day (old PWA sends only `click`, some explicit events lack the automatic one):
+    // max() keeps 9 even if the true number could be higher. See the tradeoff note.
+    const clicks = dedupeOutboundClicks([autoClick(5), providerClick(9)])
+    expect(totalClicks(clicks)).toBe(9)
+    expect(clicks.every((click) => click.source === 'provider_click')).toBe(true)
+  })
+
+  it('dedupes per resolved provider across URL variants, sections and content types', () => {
+    const clicks = dedupeOutboundClicks([
+      autoClick(6, {
+        providerUrl: 'https://www.galicia.ar/personas?ref=comparatasas&utm_source=x',
+      }),
+      autoClick(2, { providerUrl: GALICIA }),
+      providerClick(3, { section: 'a' }),
+      providerClick(2, { contentType: CATEGORY.plazoFijo }),
+    ])
+    expect(totalClicks(clicks)).toBe(8)
+    expect(clicks.find((click) => click.source === 'click')?.clicks).toBe(3)
+  })
+
+  it('does not dedupe across days', () => {
+    const clicks = dedupeOutboundClicks([
+      autoClick(5, { date: '20261201' }),
+      providerClick(5, { date: '20261202' }),
+    ])
+    expect(totalClicks(clicks)).toBe(10)
+  })
+
+  it('keeps clicks to unknown URLs as they are', () => {
+    const clicks = dedupeOutboundClicks([
+      autoClick(3, { providerUrl: 'https://github.com/enzonotario/comparatasas.ar' }),
+      autoClick(2, { providerUrl: 'https://some-unknown-site.example/' }),
+      autoClick(1, { providerUrl: '' }),
+    ])
+    expect(totalClicks(clicks)).toBe(6)
+    expect(clicks.find((click) => click.provider === 'GitHub')?.category).toBe(CATEGORY.sponsors)
+    expect(clicks.find((click) => click.provider === null)?.clicks).toBe(1)
+  })
+
+  it('counts sponsor_click on the explicit side, since sponsor anchors also fire click', () => {
+    const clicks = dedupeOutboundClicks([
+      autoClick(5, { providerUrl: DOLARAPP }),
+      row({ eventName: 'sponsor_click', providerUrl: DOLARAPP, clicks: 4 }),
+    ])
+    expect(totalClicks(clicks)).toBe(5)
+    expect(clicks).toContainEqual(
+      expect.objectContaining({ provider: 'DolarApp', source: 'sponsor_click', clicks: 4 }),
+    )
+    expect(clicks.every((click) => click.category === CATEGORY.sponsors)).toBe(true)
+  })
+
+  it('adds provider_click and sponsor_click before comparing with click', () => {
+    const clicks = dedupeOutboundClicks([
+      autoClick(6),
+      providerClick(3),
+      row({ eventName: 'sponsor_click', clicks: 2 }),
+    ])
+    expect(totalClicks(clicks)).toBe(6)
+  })
+
+  it('ignores empty or non-positive counts', () => {
+    expect(dedupeOutboundClicks([autoClick(0), providerClick(-1)])).toEqual([])
+  })
+})
+
+describe('endpoint builders', () => {
+  const rows = [
+    autoClick(10),
+    providerClick(6),
+    autoClick(3, { date: '20261202' }),
+    autoClick(5, { providerUrl: DOLARAPP }),
+    row({ eventName: 'sponsor_click', providerUrl: DOLARAPP, clicks: 5 }),
+  ]
+  const clicks = dedupeOutboundClicks(rows)
+
+  it('share the deduplicated total', () => {
+    const total = totalClicks(clicks)
+    expect(total).toBe(18)
+    const sum = <T>(list: T[], pick: (item: T) => number) =>
+      list.reduce((acc, item) => acc + pick(item), 0)
+    expect(sum(buildDailyTrend(clicks), (r) => r.clicks)).toBe(total)
+    expect(sum(buildProviderComparison(clicks), (r) => r.total_clicks)).toBe(total)
+    expect(sum(buildClicksByCategory(clicks), (r) => r.total_clicks)).toBe(total)
+    expect(sum(buildTopProviders(clicks), (r) => r.total_clicks)).toBe(total)
+  })
+
+  it('counts active days per provider', () => {
+    expect(buildTopProviders(clicks)[0]).toEqual({
+      provider: 'Banco Galicia',
+      total_clicks: 13,
+      days_active: 2,
+    })
+  })
+
+  it('keeps raw overlapping counts in the event type breakdown', () => {
+    expect(buildEventTypeTotals(rows)).toEqual([
+      { event_type: 'click', total_clicks: 18 },
+      { event_type: 'provider_click', total_clicks: 6 },
+      { event_type: 'sponsor_click', total_clicks: 5 },
+    ])
+  })
+})
