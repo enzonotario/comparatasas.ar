@@ -12,6 +12,10 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: write
+  actions: write
+
 jobs:
   initial-sync:
     runs-on: ubuntu-latest
@@ -51,9 +55,23 @@ jobs:
           TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
 
       - name: Commit and push analytics data
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/api/analytics/
-          git diff --staged --quiet || git commit -m "chore: initial analytics data sync [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: initial analytics data sync [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made with GITHUB_TOKEN never trigger other workflows, so the
+      # Docker image (which bakes public/api/analytics) must be dispatched explicitly.
+      - name: Trigger Docker image build
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run docker-image.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -2,7 +2,8 @@ name: Docker image
 
 # Build the Coolify (Bun SSR) image on GitHub runners and push it to GHCR,
 # so the shared Coolify host only pulls and runs it (no on-host builds).
-# Commits with [skip ci] (e.g. analytics sync) do not trigger this workflow.
+# Analytics sync commits ([skip ci], pushed with GITHUB_TOKEN) do not trigger
+# this workflow on push; the sync workflows dispatch it explicitly instead.
 on:
   push:
     branches: [main]
