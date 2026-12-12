@@ -6,13 +6,16 @@ import {
   buildClicksByCategory,
   buildClicksByDate,
   buildClicksByProvider,
+  buildClicksBySection,
   buildDailyTrend,
   buildDailyTrendByCategory,
+  buildDailyTrendBySection,
   buildEventTypeTotals,
   buildProviderComparison,
   buildProviderTrend,
   buildTopProviders,
   buildTopProvidersByCategory,
+  buildTopProvidersBySection,
   dedupeOutboundClicks,
   totalClicks,
   type EventRow,
@@ -236,6 +239,9 @@ async function main() {
     { name: 'top-providers-by-category.json', fn: () => buildTopProvidersByCategory(clicks) },
     { name: 'event-type-stats.json', fn: () => generateEventTypeStats(clicks) },
     { name: 'daily-trend-by-category.json', fn: () => buildDailyTrendByCategory(clicks) },
+    { name: 'clicks-by-section.json', fn: () => buildClicksBySection(clicks) },
+    { name: 'daily-trend-by-section.json', fn: () => buildDailyTrendBySection(clicks) },
+    { name: 'top-providers-by-section.json', fn: () => buildTopProvidersBySection(clicks) },
   ]
 
   for (const endpoint of endpoints) {

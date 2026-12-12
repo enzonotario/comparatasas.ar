@@ -18,6 +18,7 @@
  * from clients that only sent `click`, e.g. an old cached PWA, or links without an explicit
  * event) are classified with the legacy provider → category inference.
  */
+import { analyticsSectionLabel, sectionForCategory } from '../app/lib/analytics-categories'
 import { resolveCategory } from './analytics-categories'
 import { getProviderName } from './analytics-providers'
 
@@ -285,6 +286,7 @@ export function buildClicksByCategory(clicks: readonly OutboundClick[]) {
   return [...categories.entries()]
     .map(([category, providers]) => ({
       category,
+      section: sectionForCategory(category),
       total_clicks: [...providers.values()].reduce((sum, value) => sum + value, 0),
       provider_count: providers.size,
       top_providers: [...providers.entries()]
@@ -314,4 +316,63 @@ export function buildEventTypeTotals(rows: readonly EventRow[]) {
   return [...totals.entries()]
     .map(([event_type, total_clicks]) => ({ event_type, total_clicks }))
     .sort((a, b) => b.total_clicks - a.total_clicks)
+}
+
+// ---------------------------------------------------------------------------
+// Site sections (`CATEGORY_SECTION` in app/lib/analytics-categories.ts).
+// ---------------------------------------------------------------------------
+
+/** Clicks per section with their category breakdown; providers deduplicated across categories. */
+export function buildClicksBySection(clicks: readonly OutboundClick[]) {
+  const sections = new Map<
+    string,
+    { categories: Map<string, number>; providers: Map<string, number> }
+  >()
+  for (const click of withProvider(clicks)) {
+    const section = sectionForCategory(click.category)
+    const entry = sections.get(section) ?? { categories: new Map(), providers: new Map() }
+    addTo(entry.categories, click.category, click.clicks)
+    addTo(entry.providers, click.provider, click.clicks)
+    sections.set(section, entry)
+  }
+  return [...sections.entries()]
+    .map(([section, entry]) => ({
+      section,
+      label: analyticsSectionLabel(section),
+      total_clicks: [...entry.categories.values()].reduce((sum, value) => sum + value, 0),
+      provider_count: entry.providers.size,
+      categories: [...entry.categories.entries()]
+        .map(([category, value]) => ({ category, total_clicks: value }))
+        .sort((a, b) => b.total_clicks - a.total_clicks),
+      top_providers: [...entry.providers.entries()]
+        .map(([provider, value]) => ({ provider, clicks: value }))
+        .sort((a, b) => b.clicks - a.clicks)
+        .slice(0, 5),
+    }))
+    .sort((a, b) => b.total_clicks - a.total_clicks)
+}
+
+export function buildDailyTrendBySection(clicks: readonly OutboundClick[], days = 30) {
+  return buildDailyTrendByCategory(clicks, days).map(({ date, categories, total }) => {
+    const sections: Record<string, number> = {}
+    for (const [category, value] of Object.entries(categories)) {
+      const section = sectionForCategory(category)
+      sections[section] = (sections[section] ?? 0) + value
+    }
+    return { date, sections, total }
+  })
+}
+
+/** Full provider ranking per section; a provider in several categories of a section appears once. */
+export function buildTopProvidersBySection(clicks: readonly OutboundClick[]) {
+  const bySection = new Map<string, (OutboundClick & { provider: string })[]>()
+  for (const click of withProvider(clicks)) {
+    const section = sectionForCategory(click.category)
+    const list = bySection.get(section) ?? []
+    list.push(click)
+    bySection.set(section, list)
+  }
+  return Object.fromEntries(
+    [...bySection.entries()].map(([section, list]) => [section, providerStats(list)]),
+  )
 }

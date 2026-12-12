@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { CATEGORY, getCategoryForProvider } from './analytics-categories'
 import {
   buildClicksByCategory,
+  buildClicksBySection,
+  buildDailyTrendBySection,
+  buildTopProvidersBySection,
   buildDailyTrend,
   buildEventTypeTotals,
   buildProviderComparison,
@@ -181,6 +184,56 @@ describe('endpoint builders', () => {
       { event_type: 'click', total_clicks: 18 },
       { event_type: 'provider_click', total_clicks: 6 },
       { event_type: 'sponsor_click', total_clicks: 5 },
+    ])
+  })
+})
+
+describe('section builders', () => {
+  const UALA = 'https://www.uala.com.ar/?ref=comparatasas'
+  const rows: EventRow[] = [
+    row({
+      eventName: 'provider_click',
+      providerUrl: UALA,
+      contentType: CATEGORY.cuentaRemunerada,
+      clicks: 6,
+    }),
+    row({
+      eventName: 'provider_click',
+      providerUrl: UALA,
+      contentType: CATEGORY.billetera,
+      clicks: 4,
+    }),
+    row({ eventName: 'provider_click', contentType: CATEGORY.plazoFijo, clicks: 5 }),
+  ]
+  const clicks = dedupeOutboundClicks(rows)
+
+  it('section totals equal the sum of their categories', () => {
+    const sections = buildClicksBySection(clicks)
+    const categories = buildClicksByCategory(clicks)
+    for (const section of sections) {
+      const fromCategories = categories
+        .filter((category) => category.section === section.section)
+        .reduce((sum, category) => sum + category.total_clicks, 0)
+      expect(section.total_clicks).toBe(fromCategories)
+      expect(section.categories.reduce((sum, c) => sum + c.total_clicks, 0)).toBe(fromCategories)
+    }
+    expect(sections.find((s) => s.section === 'cuentas-billeteras')).toMatchObject({
+      label: 'Cuentas y Billeteras',
+      total_clicks: 10,
+      provider_count: 1,
+      top_providers: [{ provider: 'Ualá', clicks: 10 }],
+    })
+  })
+
+  it('dedupes providers across the categories of a section', () => {
+    expect(buildTopProvidersBySection(clicks)['cuentas-billeteras']).toEqual([
+      { provider: 'Ualá', total_clicks: 10, days_active: 1 },
+    ])
+  })
+
+  it('adds daily section totals', () => {
+    expect(buildDailyTrendBySection(clicks)).toEqual([
+      { date: '20261201', sections: { 'cuentas-billeteras': 10, 'plazos-fijos': 5 }, total: 15 },
     ])
   })
 })

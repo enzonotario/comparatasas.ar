@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest'
+import {
+  ANALYTICS_CATEGORY,
+  ANALYTICS_SECTIONS,
+  CATEGORY_SECTION,
+  analyticsSectionIcon,
+  analyticsSectionLabel,
+  sectionForCategory,
+} from './analytics-categories'
+import { TRAFFIC_SECTIONS } from './traffic-sections'
+
+describe('CATEGORY_SECTION', () => {
+  it('maps every canonical category to a known section', () => {
+    for (const category of Object.values(ANALYTICS_CATEGORY)) {
+      const section = CATEGORY_SECTION[category]
+      expect(section, category).toBeDefined()
+      expect(ANALYTICS_SECTIONS, category).toHaveProperty(section)
+      expect(sectionForCategory(category)).toBe(section)
+    }
+  })
+
+  it('groups accounts and wallets into one section, as on /cuentas-billeteras', () => {
+    expect(sectionForCategory(ANALYTICS_CATEGORY.cuentaRemunerada)).toBe('cuentas-billeteras')
+    expect(sectionForCategory(ANALYTICS_CATEGORY.billetera)).toBe('cuentas-billeteras')
+    expect(sectionForCategory(ANALYTICS_CATEGORY.frascos)).toBe('cuentas-billeteras')
+  })
+
+  it('groups the USD variants under /usd and PF UVA under /plazos-fijos', () => {
+    expect(sectionForCategory(ANALYTICS_CATEGORY.cuentaRemuneradaUsd)).toBe('usd')
+    expect(sectionForCategory(ANALYTICS_CATEGORY.billeteraUsd)).toBe('usd')
+    expect(sectionForCategory(ANALYTICS_CATEGORY.plazoFijoUsd)).toBe('usd')
+    expect(sectionForCategory(ANALYTICS_CATEGORY.pfUvaPrecancelable)).toBe('plazos-fijos')
+    expect(sectionForCategory(ANALYTICS_CATEGORY.pfUvaPagoPeriodico)).toBe('plazos-fijos')
+  })
+
+  it('uses the navigation labels and icons for site sections', () => {
+    for (const [key, section] of Object.entries(ANALYTICS_SECTIONS)) {
+      const nav = (TRAFFIC_SECTIONS as Record<string, { label: string; icon?: string }>)[key]
+      if (!nav) continue
+      expect(section.label).toBe(nav.label)
+      expect(analyticsSectionIcon(key)).toBe(nav.icon)
+    }
+    expect(analyticsSectionLabel('cuentas-billeteras')).toBe('Cuentas y Billeteras')
+  })
+
+  it('normalizes case and accents, and buckets unknown categories', () => {
+    expect(sectionForCategory('cuenta remunerada')).toBe('cuentas-billeteras')
+    expect(sectionForCategory('PF UVA PAGO PERIODICO')).toBe('plazos-fijos')
+    expect(sectionForCategory('Pymes')).toBe('fondos')
+    expect(sectionForCategory('algo nuevo')).toBe('otros-enlaces')
+  })
+})
