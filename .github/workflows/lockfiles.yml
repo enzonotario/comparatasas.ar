@@ -1,0 +1,41 @@
+name: Lockfiles
+
+# pnpm (CI/analytics workflows) and bun (Docker image) lockfiles must both match
+# every workspace package.json. A stale pnpm-lock.yaml silently broke the daily
+# analytics sync for a week, so fail fast on the push that introduces the drift.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'packages/*/package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'bun.lock'
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'packages/*/package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'bun.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - name: Check pnpm-lock.yaml is up to date
+        run: pnpm install --frozen-lockfile --lockfile-only --ignore-scripts
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Check bun.lock is up to date
+        run: bun install --frozen-lockfile --ignore-scripts
