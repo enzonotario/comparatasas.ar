@@ -1,12 +1,17 @@
 [
   {
     "category": "Plazo Fijo",
-    "total_clicks": 25429,
-    "provider_count": 48,
+    "section": "plazos-fijos",
+    "total_clicks": 25284,
+    "provider_count": 38,
     "top_providers": [
       {
         "provider": "Banco Voii",
         "clicks": 4000
+      },
+      {
+        "provider": "Banco Meridian",
+        "clicks": 1872
       },
       {
         "provider": "BBVA",
@@ -19,21 +24,18 @@
       {
         "provider": "Banco BICA",
         "clicks": 1595
-      },
-      {
-        "provider": "Banco Galicia",
-        "clicks": 1585
       }
     ]
   },
   {
     "category": "Cuenta Remunerada",
-    "total_clicks": 17368,
+    "section": "cuentas-billeteras",
+    "total_clicks": 17513,
     "provider_count": 9,
     "top_providers": [
       {
         "provider": "Banco Nación",
-        "clicks": 7074
+        "clicks": 7219
       },
       {
         "provider": "Carrefour Banco",
@@ -55,7 +57,8 @@
   },
   {
     "category": "Página Amiga",
-    "total_clicks": 10180,
+    "section": "paginas-amigas",
+    "total_clicks": 10195,
     "provider_count": 10,
     "top_providers": [
       {
@@ -72,7 +75,7 @@
       },
       {
         "provider": "argentinadatos.com",
-        "clicks": 880
+        "clicks": 895
       },
       {
         "provider": "dolarya.info",
@@ -82,8 +85,9 @@
   },
   {
     "category": "Money Market",
+    "section": "fondos",
     "total_clicks": 10053,
-    "provider_count": 26,
+    "provider_count": 25,
     "top_providers": [
       {
         "provider": "IOL",
@@ -109,6 +113,7 @@
   },
   {
     "category": "Billetera",
+    "section": "cuentas-billeteras",
     "total_clicks": 8523,
     "provider_count": 13,
     "top_providers": [
@@ -136,20 +141,21 @@
   },
   {
     "category": "Sponsors y recursos externos",
-    "total_clicks": 8374,
-    "provider_count": 18,
+    "section": "sponsors",
+    "total_clicks": 8359,
+    "provider_count": 15,
     "top_providers": [
       {
         "provider": "Arqfinance",
         "clicks": 3667
       },
       {
-        "provider": "X Salinas",
-        "clicks": 961
+        "provider": "CAFCI",
+        "clicks": 1082
       },
       {
-        "provider": "Estadisticas.cafci.org",
-        "clicks": 770
+        "provider": "X Salinas",
+        "clicks": 961
       },
       {
         "provider": "DolarApp",
@@ -163,6 +169,7 @@
   },
   {
     "category": "Criptomonedas",
+    "section": "criptomonedas",
     "total_clicks": 6506,
     "provider_count": 13,
     "top_providers": [
@@ -190,6 +197,7 @@
   },
   {
     "category": "Renta Fija",
+    "section": "fondos",
     "total_clicks": 5441,
     "provider_count": 9,
     "top_providers": [
@@ -217,6 +225,7 @@
   },
   {
     "category": "Billetera USD",
+    "section": "usd",
     "total_clicks": 5096,
     "provider_count": 3,
     "top_providers": [
@@ -236,6 +245,7 @@
   },
   {
     "category": "Criptopesos",
+    "section": "criptopesos",
     "total_clicks": 1995,
     "provider_count": 6,
     "top_providers": [
@@ -263,6 +273,7 @@
   },
   {
     "category": "Frascos",
+    "section": "cuentas-billeteras",
     "total_clicks": 1766,
     "provider_count": 1,
     "top_providers": [
@@ -274,6 +285,7 @@
   },
   {
     "category": "PF UVA pago periódico",
+    "section": "plazos-fijos",
     "total_clicks": 1504,
     "provider_count": 1,
     "top_providers": [
@@ -285,6 +297,7 @@
   },
   {
     "category": "Cuenta Remunerada USD",
+    "section": "usd",
     "total_clicks": 617,
     "provider_count": 5,
     "top_providers": [
@@ -312,6 +325,7 @@
   },
   {
     "category": "Renta Mixta",
+    "section": "fondos",
     "total_clicks": 613,
     "provider_count": 1,
     "top_providers": [
@@ -323,6 +337,7 @@
   },
   {
     "category": "Brokers",
+    "section": "comisiones-brokers",
     "total_clicks": 549,
     "provider_count": 10,
     "top_providers": [
@@ -350,6 +365,7 @@
   },
   {
     "category": "Remesas",
+    "section": "remesas",
     "total_clicks": 316,
     "provider_count": 13,
     "top_providers": [
@@ -377,11 +393,12 @@
   },
   {
     "category": "PF UVA precancelable",
+    "section": "plazos-fijos",
     "total_clicks": 297,
     "provider_count": 4,
     "top_providers": [
       {
-        "provider": "Bna",
+        "provider": "Banco Nación",
         "clicks": 205
       },
       {
@@ -393,13 +410,14 @@
         "clicks": 21
       },
       {
-        "provider": "Cdn.prod.website-files",
+        "provider": "Banco del Sol",
         "clicks": 4
       }
     ]
   },
   {
     "category": "Retorno Total",
+    "section": "fondos",
     "total_clicks": 291,
     "provider_count": 2,
     "top_providers": [
@@ -415,8 +433,9 @@
   },
   {
     "category": "Comisiones de cobro",
+    "section": "comisiones-cobro",
     "total_clicks": 215,
-    "provider_count": 10,
+    "provider_count": 8,
     "top_providers": [
       {
         "provider": "Viumi",
@@ -435,13 +454,14 @@
         "clicks": 23
       },
       {
-        "provider": "Ualá Bis",
+        "provider": "Bezza Pay",
         "clicks": 10
       }
     ]
   },
   {
     "category": "Página de entidad",
+    "section": "entidades",
     "total_clicks": 41,
     "provider_count": 16,
     "top_providers": [
@@ -469,6 +489,7 @@
   },
   {
     "category": "Sin clasificar (histórico)",
+    "section": "sin-clasificar",
     "total_clicks": 15,
     "provider_count": 4,
     "top_providers": [

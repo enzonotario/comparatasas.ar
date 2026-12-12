@@ -26,5 +26,129 @@
       "sessions": 1,
       "page_views": 1
     }
-  ]
+  ],
+  "windows": {
+    "7d": {
+      "key": "7d",
+      "label": "Últimos 7 días",
+      "start_date": "20261205",
+      "end_date": "20261211",
+      "rows": [
+        {
+          "key": "mobile",
+          "active_users": 2167,
+          "sessions": 4024,
+          "page_views": 9749
+        },
+        {
+          "key": "desktop",
+          "active_users": 1896,
+          "sessions": 3963,
+          "page_views": 9993
+        },
+        {
+          "key": "tablet",
+          "active_users": 16,
+          "sessions": 28,
+          "page_views": 143
+        }
+      ]
+    },
+    "30d": {
+      "key": "30d",
+      "label": "Últimos 30 días",
+      "start_date": "20261112",
+      "end_date": "20261211",
+      "rows": [
+        {
+          "key": "desktop",
+          "active_users": 7769,
+          "sessions": 20301,
+          "page_views": 50334
+        },
+        {
+          "key": "mobile",
+          "active_users": 8201,
+          "sessions": 19868,
+          "page_views": 47333
+        },
+        {
+          "key": "tablet",
+          "active_users": 58,
+          "sessions": 121,
+          "page_views": 384
+        },
+        {
+          "key": "smart tv",
+          "active_users": 0,
+          "sessions": 1,
+          "page_views": 1
+        }
+      ]
+    },
+    "90d": {
+      "key": "90d",
+      "label": "Últimos 90 días",
+      "start_date": "20260913",
+      "end_date": "20261211",
+      "rows": [
+        {
+          "key": "desktop",
+          "active_users": 21392,
+          "sessions": 66466,
+          "page_views": 162854
+        },
+        {
+          "key": "mobile",
+          "active_users": 23365,
+          "sessions": 64833,
+          "page_views": 152640
+        },
+        {
+          "key": "tablet",
+          "active_users": 188,
+          "sessions": 402,
+          "page_views": 1114
+        },
+        {
+          "key": "smart tv",
+          "active_users": 0,
+          "sessions": 1,
+          "page_views": 1
+        }
+      ]
+    },
+    "all": {
+      "key": "all",
+      "label": "Desde el inicio",
+      "start_date": "20241212",
+      "end_date": "20261211",
+      "rows": [
+        {
+          "key": "mobile",
+          "active_users": 224867,
+          "sessions": 900810,
+          "page_views": 2141231
+        },
+        {
+          "key": "desktop",
+          "active_users": 184605,
+          "sessions": 695808,
+          "page_views": 1512442
+        },
+        {
+          "key": "tablet",
+          "active_users": 1305,
+          "sessions": 3930,
+          "page_views": 10396
+        },
+        {
+          "key": "smart tv",
+          "active_users": 11,
+          "sessions": 25,
+          "page_views": 32
+        }
+      ]
+    }
+  }
 }

@@ -156,5 +156,655 @@
       "share": 0.0001,
       "pages": 5
     }
-  ]
+  ],
+  "windows": {
+    "7d": {
+      "key": "7d",
+      "label": "Últimos 7 días",
+      "start_date": "20261205",
+      "end_date": "20261211",
+      "sections": [
+        {
+          "section": "inicio",
+          "label": "Inicio (cuentas y billeteras)",
+          "page_views": 7400,
+          "share": 0.3721,
+          "pages": 1
+        },
+        {
+          "section": "fondos",
+          "label": "Fondos (FCI)",
+          "page_views": 2636,
+          "share": 0.1326,
+          "pages": 363
+        },
+        {
+          "section": "plazos-fijos",
+          "label": "Plazos Fijos",
+          "page_views": 1730,
+          "share": 0.087,
+          "pages": 6
+        },
+        {
+          "section": "lecaps",
+          "label": "LECAPs y BONCAPs",
+          "page_views": 1705,
+          "share": 0.0857,
+          "pages": 2
+        },
+        {
+          "section": "cauciones",
+          "label": "Cauciones",
+          "page_views": 959,
+          "share": 0.0482,
+          "pages": 2
+        },
+        {
+          "section": "usd",
+          "label": "Inversiones en USD",
+          "page_views": 911,
+          "share": 0.0458,
+          "pages": 3
+        },
+        {
+          "section": "cuentas-billeteras",
+          "label": "Cuentas y Billeteras",
+          "page_views": 771,
+          "share": 0.0388,
+          "pages": 20
+        },
+        {
+          "section": "contado-cuotas",
+          "label": "Contado vs Cuotas",
+          "page_views": 685,
+          "share": 0.0344,
+          "pages": 2
+        },
+        {
+          "section": "entidades",
+          "label": "Entidades",
+          "page_views": 651,
+          "share": 0.0327,
+          "pages": 58
+        },
+        {
+          "section": "prestamos-personales",
+          "label": "Préstamos Personales",
+          "page_views": 513,
+          "share": 0.0258,
+          "pages": 3
+        },
+        {
+          "section": "creditos-hipotecarios-uva",
+          "label": "Créditos Hipotecarios UVA",
+          "page_views": 463,
+          "share": 0.0233,
+          "pages": 5
+        },
+        {
+          "section": "bonos-cer",
+          "label": "Bonos CER",
+          "page_views": 391,
+          "share": 0.0197,
+          "pages": 2
+        },
+        {
+          "section": "criptomonedas",
+          "label": "Criptomonedas",
+          "page_views": 355,
+          "share": 0.0179,
+          "pages": 2
+        },
+        {
+          "section": "comisiones-brokers",
+          "label": "Comisiones de brokers",
+          "page_views": 323,
+          "share": 0.0162,
+          "pages": 13
+        },
+        {
+          "section": "criptopesos",
+          "label": "Criptopesos",
+          "page_views": 183,
+          "share": 0.0092,
+          "pages": 2
+        },
+        {
+          "section": "fal",
+          "label": "FAL",
+          "page_views": 77,
+          "share": 0.0039,
+          "pages": 1
+        },
+        {
+          "section": "comisiones-cobro",
+          "label": "Comisiones de cobro",
+          "page_views": 49,
+          "share": 0.0025,
+          "pages": 2
+        },
+        {
+          "section": "remesas",
+          "label": "Remesas",
+          "page_views": 26,
+          "share": 0.0013,
+          "pages": 1
+        },
+        {
+          "section": "otras",
+          "label": "Otras páginas",
+          "page_views": 25,
+          "share": 0.0013,
+          "pages": 7
+        },
+        {
+          "section": "metodologia",
+          "label": "Metodología",
+          "page_views": 19,
+          "share": 0.001,
+          "pages": 7
+        },
+        {
+          "section": "institucional",
+          "label": "Acerca de, contacto y privacidad",
+          "page_views": 9,
+          "share": 0.0005,
+          "pages": 2
+        },
+        {
+          "section": "sumarse",
+          "label": "Sumarse",
+          "page_views": 4,
+          "share": 0.0002,
+          "pages": 2
+        }
+      ]
+    },
+    "30d": {
+      "key": "30d",
+      "label": "Últimos 30 días",
+      "start_date": "20261112",
+      "end_date": "20261211",
+      "sections": [
+        {
+          "section": "inicio",
+          "label": "Inicio (cuentas y billeteras)",
+          "page_views": 36008,
+          "share": 0.3672,
+          "pages": 1
+        },
+        {
+          "section": "fondos",
+          "label": "Fondos (FCI)",
+          "page_views": 13928,
+          "share": 0.142,
+          "pages": 884
+        },
+        {
+          "section": "lecaps",
+          "label": "LECAPs y BONCAPs",
+          "page_views": 9996,
+          "share": 0.1019,
+          "pages": 2
+        },
+        {
+          "section": "plazos-fijos",
+          "label": "Plazos Fijos",
+          "page_views": 8833,
+          "share": 0.0901,
+          "pages": 6
+        },
+        {
+          "section": "cauciones",
+          "label": "Cauciones",
+          "page_views": 5451,
+          "share": 0.0556,
+          "pages": 2
+        },
+        {
+          "section": "usd",
+          "label": "Inversiones en USD",
+          "page_views": 4100,
+          "share": 0.0418,
+          "pages": 3
+        },
+        {
+          "section": "contado-cuotas",
+          "label": "Contado vs Cuotas",
+          "page_views": 3071,
+          "share": 0.0313,
+          "pages": 2
+        },
+        {
+          "section": "cuentas-billeteras",
+          "label": "Cuentas y Billeteras",
+          "page_views": 3050,
+          "share": 0.0311,
+          "pages": 26
+        },
+        {
+          "section": "entidades",
+          "label": "Entidades",
+          "page_views": 2355,
+          "share": 0.024,
+          "pages": 77
+        },
+        {
+          "section": "creditos-hipotecarios-uva",
+          "label": "Créditos Hipotecarios UVA",
+          "page_views": 2300,
+          "share": 0.0235,
+          "pages": 6
+        },
+        {
+          "section": "prestamos-personales",
+          "label": "Préstamos Personales",
+          "page_views": 2230,
+          "share": 0.0227,
+          "pages": 3
+        },
+        {
+          "section": "bonos-cer",
+          "label": "Bonos CER",
+          "page_views": 2103,
+          "share": 0.0214,
+          "pages": 2
+        },
+        {
+          "section": "criptomonedas",
+          "label": "Criptomonedas",
+          "page_views": 1438,
+          "share": 0.0147,
+          "pages": 2
+        },
+        {
+          "section": "comisiones-brokers",
+          "label": "Comisiones de brokers",
+          "page_views": 1304,
+          "share": 0.0133,
+          "pages": 18
+        },
+        {
+          "section": "criptopesos",
+          "label": "Criptopesos",
+          "page_views": 683,
+          "share": 0.007,
+          "pages": 2
+        },
+        {
+          "section": "fal",
+          "label": "FAL",
+          "page_views": 433,
+          "share": 0.0044,
+          "pages": 2
+        },
+        {
+          "section": "comisiones-cobro",
+          "label": "Comisiones de cobro",
+          "page_views": 283,
+          "share": 0.0029,
+          "pages": 2
+        },
+        {
+          "section": "remesas",
+          "label": "Remesas",
+          "page_views": 264,
+          "share": 0.0027,
+          "pages": 2
+        },
+        {
+          "section": "otras",
+          "label": "Otras páginas",
+          "page_views": 133,
+          "share": 0.0014,
+          "pages": 15
+        },
+        {
+          "section": "institucional",
+          "label": "Acerca de, contacto y privacidad",
+          "page_views": 43,
+          "share": 0.0004,
+          "pages": 3
+        },
+        {
+          "section": "metodologia",
+          "label": "Metodología",
+          "page_views": 33,
+          "share": 0.0003,
+          "pages": 7
+        },
+        {
+          "section": "sumarse",
+          "label": "Sumarse",
+          "page_views": 13,
+          "share": 0.0001,
+          "pages": 5
+        }
+      ]
+    },
+    "90d": {
+      "key": "90d",
+      "label": "Últimos 90 días",
+      "start_date": "20260913",
+      "end_date": "20261211",
+      "sections": [
+        {
+          "section": "inicio",
+          "label": "Inicio (cuentas y billeteras)",
+          "page_views": 117239,
+          "share": 0.3703,
+          "pages": 1
+        },
+        {
+          "section": "fondos",
+          "label": "Fondos (FCI)",
+          "page_views": 52006,
+          "share": 0.1643,
+          "pages": 2080
+        },
+        {
+          "section": "lecaps",
+          "label": "LECAPs y BONCAPs",
+          "page_views": 30788,
+          "share": 0.0972,
+          "pages": 2
+        },
+        {
+          "section": "plazos-fijos",
+          "label": "Plazos Fijos",
+          "page_views": 28955,
+          "share": 0.0915,
+          "pages": 7
+        },
+        {
+          "section": "cauciones",
+          "label": "Cauciones",
+          "page_views": 14467,
+          "share": 0.0457,
+          "pages": 2
+        },
+        {
+          "section": "usd",
+          "label": "Inversiones en USD",
+          "page_views": 12420,
+          "share": 0.0392,
+          "pages": 3
+        },
+        {
+          "section": "contado-cuotas",
+          "label": "Contado vs Cuotas",
+          "page_views": 10177,
+          "share": 0.0321,
+          "pages": 2
+        },
+        {
+          "section": "creditos-hipotecarios-uva",
+          "label": "Créditos Hipotecarios UVA",
+          "page_views": 9045,
+          "share": 0.0286,
+          "pages": 6
+        },
+        {
+          "section": "cuentas-billeteras",
+          "label": "Cuentas y Billeteras",
+          "page_views": 8908,
+          "share": 0.0281,
+          "pages": 38
+        },
+        {
+          "section": "bonos-cer",
+          "label": "Bonos CER",
+          "page_views": 7102,
+          "share": 0.0224,
+          "pages": 2
+        },
+        {
+          "section": "prestamos-personales",
+          "label": "Préstamos Personales",
+          "page_views": 6858,
+          "share": 0.0217,
+          "pages": 4
+        },
+        {
+          "section": "comisiones-brokers",
+          "label": "Comisiones de brokers",
+          "page_views": 5255,
+          "share": 0.0166,
+          "pages": 24
+        },
+        {
+          "section": "criptomonedas",
+          "label": "Criptomonedas",
+          "page_views": 4687,
+          "share": 0.0148,
+          "pages": 2
+        },
+        {
+          "section": "criptopesos",
+          "label": "Criptopesos",
+          "page_views": 2736,
+          "share": 0.0086,
+          "pages": 2
+        },
+        {
+          "section": "entidades",
+          "label": "Entidades",
+          "page_views": 2355,
+          "share": 0.0074,
+          "pages": 77
+        },
+        {
+          "section": "comisiones-cobro",
+          "label": "Comisiones de cobro",
+          "page_views": 1238,
+          "share": 0.0039,
+          "pages": 2
+        },
+        {
+          "section": "remesas",
+          "label": "Remesas",
+          "page_views": 931,
+          "share": 0.0029,
+          "pages": 2
+        },
+        {
+          "section": "fal",
+          "label": "FAL",
+          "page_views": 742,
+          "share": 0.0023,
+          "pages": 2
+        },
+        {
+          "section": "otras",
+          "label": "Otras páginas",
+          "page_views": 395,
+          "share": 0.0012,
+          "pages": 46
+        },
+        {
+          "section": "metodologia",
+          "label": "Metodología",
+          "page_views": 164,
+          "share": 0.0005,
+          "pages": 8
+        },
+        {
+          "section": "institucional",
+          "label": "Acerca de, contacto y privacidad",
+          "page_views": 90,
+          "share": 0.0003,
+          "pages": 3
+        },
+        {
+          "section": "sumarse",
+          "label": "Sumarse",
+          "page_views": 51,
+          "share": 0.0002,
+          "pages": 10
+        }
+      ]
+    },
+    "all": {
+      "key": "all",
+      "label": "Desde el inicio",
+      "start_date": "20241212",
+      "end_date": "20261211",
+      "sections": [
+        {
+          "section": "inicio",
+          "label": "Inicio (cuentas y billeteras)",
+          "page_views": 2301595,
+          "share": 0.6281,
+          "pages": 1
+        },
+        {
+          "section": "plazos-fijos",
+          "label": "Plazos Fijos",
+          "page_views": 356041,
+          "share": 0.0972,
+          "pages": 8
+        },
+        {
+          "section": "cuentas-billeteras",
+          "label": "Cuentas y Billeteras",
+          "page_views": 290181,
+          "share": 0.0792,
+          "pages": 46
+        },
+        {
+          "section": "otras",
+          "label": "Otras páginas",
+          "page_views": 188713,
+          "share": 0.0515,
+          "pages": 437
+        },
+        {
+          "section": "fondos",
+          "label": "Fondos (FCI)",
+          "page_views": 107942,
+          "share": 0.0295,
+          "pages": 2483
+        },
+        {
+          "section": "lecaps",
+          "label": "LECAPs y BONCAPs",
+          "page_views": 79239,
+          "share": 0.0216,
+          "pages": 3
+        },
+        {
+          "section": "usd",
+          "label": "Inversiones en USD",
+          "page_views": 72160,
+          "share": 0.0197,
+          "pages": 4
+        },
+        {
+          "section": "criptomonedas",
+          "label": "Criptomonedas",
+          "page_views": 64735,
+          "share": 0.0177,
+          "pages": 2
+        },
+        {
+          "section": "creditos-hipotecarios-uva",
+          "label": "Créditos Hipotecarios UVA",
+          "page_views": 52156,
+          "share": 0.0142,
+          "pages": 7
+        },
+        {
+          "section": "contado-cuotas",
+          "label": "Contado vs Cuotas",
+          "page_views": 38959,
+          "share": 0.0106,
+          "pages": 2
+        },
+        {
+          "section": "criptopesos",
+          "label": "Criptopesos",
+          "page_views": 33462,
+          "share": 0.0091,
+          "pages": 2
+        },
+        {
+          "section": "bonos-cer",
+          "label": "Bonos CER",
+          "page_views": 23425,
+          "share": 0.0064,
+          "pages": 2
+        },
+        {
+          "section": "cauciones",
+          "label": "Cauciones",
+          "page_views": 20277,
+          "share": 0.0055,
+          "pages": 2
+        },
+        {
+          "section": "prestamos-personales",
+          "label": "Préstamos Personales",
+          "page_views": 11659,
+          "share": 0.0032,
+          "pages": 4
+        },
+        {
+          "section": "comisiones-brokers",
+          "label": "Comisiones de brokers",
+          "page_views": 10161,
+          "share": 0.0028,
+          "pages": 24
+        },
+        {
+          "section": "remesas",
+          "label": "Remesas",
+          "page_views": 5788,
+          "share": 0.0016,
+          "pages": 2
+        },
+        {
+          "section": "comisiones-cobro",
+          "label": "Comisiones de cobro",
+          "page_views": 3653,
+          "share": 0.001,
+          "pages": 2
+        },
+        {
+          "section": "entidades",
+          "label": "Entidades",
+          "page_views": 2355,
+          "share": 0.0006,
+          "pages": 77
+        },
+        {
+          "section": "fal",
+          "label": "FAL",
+          "page_views": 742,
+          "share": 0.0002,
+          "pages": 2
+        },
+        {
+          "section": "sumarse",
+          "label": "Sumarse",
+          "page_views": 388,
+          "share": 0.0001,
+          "pages": 14
+        },
+        {
+          "section": "metodologia",
+          "label": "Metodología",
+          "page_views": 343,
+          "share": 0.0001,
+          "pages": 8
+        },
+        {
+          "section": "institucional",
+          "label": "Acerca de, contacto y privacidad",
+          "page_views": 127,
+          "share": 0,
+          "pages": 4
+        }
+      ]
+    }
+  }
 }
