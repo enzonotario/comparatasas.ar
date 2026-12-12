@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
+@theme {
+  /* `max-w-8xl`: wide pages and the dashboards stop growing at 1920px. */
+  --container-8xl: 120rem;
+}
+
 .text-muted {
   @apply text-gray-600 dark:text-gray-400;
 }

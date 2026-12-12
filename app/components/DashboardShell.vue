@@ -2,6 +2,7 @@
 /**
  * Dashboard chrome shared by the dashboard layouts (/fondos, /datos-abiertos): site header,
  * resizable sidebar (a drawer on mobile, opened from `UDashboardNavbar`) and the panel area.
+ * On very wide screens the dashboard stops at `max-w-8xl` (1920px) and is centered.
  */
 defineProps<{
   /** `UDashboardSidebar` id. */
@@ -11,6 +12,11 @@ defineProps<{
 }>()
 
 const nuxtApp = useNuxtApp()
+
+// Desktop: the panel is the only scroll container (fixed between the header and the bottom
+// of the viewport), so the document never scrolls. Anything injected after the app (dev
+// tools, toasts) cannot add a second scrollbar. Mobile keeps normal page scrolling.
+useHead({ htmlAttrs: { class: 'lg:overflow-hidden' } })
 
 const open = ref(false)
 
@@ -26,6 +32,7 @@ function close() {
     <UHeader
       class="top-0 left-0 right-0 z-[60] bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md max-lg:sticky lg:fixed"
       :ui="{
+        container: 'max-w-8xl',
         center: '!flex',
         toggle: '!hidden',
       }"
@@ -85,7 +92,7 @@ function close() {
       unit="rem"
       storage="local"
       :storage-key="storageKey"
-      class="bg-neutral-50 dark:bg-neutral-950 max-lg:relative max-lg:!inset-auto max-lg:!top-auto max-lg:!bottom-auto max-lg:overflow-visible max-lg:h-auto max-lg:min-h-0 lg:fixed lg:!inset-x-0 lg:!top-[var(--ui-header-height)] lg:!bottom-0 lg:overflow-hidden"
+      class="lg:mx-auto lg:max-w-8xl lg:border-x lg:border-default bg-neutral-50 dark:bg-neutral-950 max-lg:relative max-lg:!inset-auto max-lg:!top-auto max-lg:!bottom-auto max-lg:overflow-visible max-lg:h-auto max-lg:min-h-0 lg:fixed lg:!inset-x-0 lg:!top-[var(--ui-header-height)] lg:!bottom-0 lg:overflow-hidden"
     >
       <UDashboardSidebar
         :id="sidebarId"
