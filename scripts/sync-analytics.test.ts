@@ -196,6 +196,31 @@ describe('fetchAnalyticsData', () => {
     expect(events[0]).toMatchObject({ pagePath: '/', contentDetail: '' })
   })
 
+  it('stores (not set) as an empty string, so fresh and processed days share one key', async () => {
+    const row = (section: string, contentType: string) => ({
+      dimensionValues: [
+        '20261113',
+        'click',
+        'https://bna.com.ar',
+        section,
+        contentType,
+        '/',
+        '',
+      ].map((value) => ({ value })),
+      metricValues: [{ value: '12' }],
+    })
+    const mockClient = {
+      runReport: vi
+        .fn()
+        .mockResolvedValueOnce([{ rows: [row('', '')] }])
+        .mockResolvedValueOnce([{ rows: [row('(not set)', '(not set)')] }]),
+    }
+    const fresh = await fetchAnalyticsData(mockClient as any, '2026-11-13', '2026-11-13')
+    const processed = await fetchAnalyticsData(mockClient as any, '2026-11-13', '2026-11-13')
+    expect(processed).toEqual(fresh)
+    expect(processed[0]).toMatchObject({ section: '', contentType: '' })
+  })
+
   it('rethrows other errors', async () => {
     const mockClient = {
       runReport: vi.fn().mockRejectedValue(Object.assign(new Error('quota'), { code: 8 })),

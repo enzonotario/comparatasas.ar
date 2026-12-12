@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import { BetaAnalyticsDataClient } from '@google-analytics/data'
 import { createClient } from '@libsql/client'
+import { normalizeDimension } from './analytics-stored-rows'
 import { initializeTrafficTables, syncTraffic, withHostFilter } from './sync-traffic'
 
 function getEnv(key: string): string {
@@ -185,7 +186,10 @@ export async function fetchAnalyticsData(
   return rows.map((row) => {
     const dimensions = row.dimensionValues || []
     const metrics = row.metricValues || []
-    const value = (index: number) => dimensions[index]?.value || ''
+    // `(not set)` → '': GA spells "no value" both ways (fresh vs processed days), which would
+    // store the same events under two UNIQUE keys (see analytics-stored-rows.ts).
+    const value = (index: number) =>
+      index < 2 ? dimensions[index]?.value || '' : normalizeDimension(dimensions[index]?.value)
     return {
       date: value(0),
       eventName: value(1),

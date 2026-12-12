@@ -23,6 +23,12 @@ import {
   type EventRow,
   type OutboundClick,
 } from './analytics-clicks'
+import {
+  buildEventTypeStatsRows,
+  collapseNotSetVariants,
+  toEventRows,
+  type StoredEventRow,
+} from './analytics-stored-rows'
 import { createAnalyticsClient, EVENTS_V2_TABLE, gaProperty } from './sync-analytics'
 import type { DailyTraffic, MonthlyTraffic } from './sync-traffic'
 import {
@@ -84,46 +90,41 @@ async function tableHasRows(table: string): Promise<boolean> {
 }
 
 /**
- * Raw event rows, the single input of every click endpoint (deduplicated in `analytics-clicks`).
+ * Stored event rows, the single input of every click endpoint.
  *
  * `analytics_events_v2` (with the page) is used for every date it has; dates it does not have
- * yet (before its first sync, or until a backfill with `initial-sync-analytics.ts`) come from
- * the v1 table, without page. Both tables are written from the same GA report per synced day,
- * so a date is never mixed. Without v2 rows, only v1 is read.
+ * (GA's Data API only serves these dimensions for the last ~2 months, so older history only
+ * exists in v1) come from the v1 table, without page. Both tables are written from the same GA
+ * report per synced day, so a date is never mixed. Without v2 rows, only v1 is read.
+ * Rows that only differ by `''` / `(not set)` are collapsed (see `analytics-stored-rows.ts`).
  */
-async function loadEventRows(): Promise<EventRow[]> {
+async function loadStoredRows(): Promise<StoredEventRow[]> {
   const v1 = `
-    SELECT date, event_name, provider_name, content_type, section, '' AS page_path, event_count
+    SELECT date, event_name, provider_name, section, content_type,
+      '' AS page_path, '' AS content_detail, event_count
     FROM analytics_events`
   const source = (await tableHasRows(EVENTS_V2_TABLE))
     ? `
-    SELECT date, event_name, provider_name, content_type, section, page_path, event_count
+    SELECT date, event_name, provider_name, section, content_type,
+      page_path, content_detail, event_count
     FROM ${EVENTS_V2_TABLE}
     UNION ALL
     ${v1}
     WHERE date NOT IN (SELECT DISTINCT date FROM ${EVENTS_V2_TABLE})`
     : v1
-  const result = await query(`
-    SELECT
-      date,
-      event_name,
-      COALESCE(provider_name, '') as provider_url,
-      COALESCE(content_type, '') as content_type,
-      CASE WHEN LOWER(content_type) IN ('button', 'link') THEN COALESCE(section, '') ELSE '' END as section_hint,
-      COALESCE(page_path, '') as page_path,
-      SUM(event_count) as clicks
-    FROM (${source})
-    GROUP BY date, event_name, provider_url, content_type, section_hint, page_path
-  `)
-  return result.rows.map((row) => ({
-    date: String(row.date),
-    eventName: String(row.event_name),
-    providerUrl: String(row.provider_url ?? ''),
-    contentType: String(row.content_type ?? ''),
-    section: String(row.section_hint ?? ''),
-    pagePath: String(row.page_path ?? ''),
-    clicks: Number(row.clicks) || 0,
-  }))
+  const result = await query(source)
+  return collapseNotSetVariants(
+    result.rows.map((row) => ({
+      date: String(row.date),
+      eventName: String(row.event_name),
+      providerUrl: String(row.provider_name ?? ''),
+      section: String(row.section ?? ''),
+      contentType: String(row.content_type ?? ''),
+      pagePath: String(row.page_path ?? ''),
+      contentDetail: String(row.content_detail ?? ''),
+      eventCount: Number(row.event_count) || 0,
+    })),
+  )
 }
 
 async function generateSummary(rows: EventRow[], clicks: OutboundClick[]) {
@@ -148,29 +149,15 @@ async function generateSummary(rows: EventRow[], clicks: OutboundClick[]) {
 }
 
 // Raw counts per event type (they overlap) plus the deduplicated click total.
-async function generateEventTypeStats(clicks: OutboundClick[]) {
-  const result = await query(`
-    SELECT
-      event_name,
-      CASE
-        WHEN content_type IS NOT NULL AND content_type != '' AND content_type != '(not set)'
-        THEN 'con_categoria'
-        ELSE 'sin_categoria'
-      END as has_category,
-      SUM(event_count) as total_clicks,
-      COUNT(DISTINCT provider_name) as unique_providers,
-      COUNT(DISTINCT date) as days_tracked
-    FROM analytics_events
-    GROUP BY event_name, has_category
-    ORDER BY total_clicks DESC
-  `)
-  const sum = (filter: (row: Record<string, unknown>) => boolean) =>
-    result.rows.filter(filter).reduce((acc, row) => acc + Number(row.total_clicks || 0), 0)
+function generateEventTypeStats(stored: StoredEventRow[], clicks: OutboundClick[]) {
+  const rows = buildEventTypeStatsRows(stored)
+  const sum = (filter: (row: (typeof rows)[number]) => boolean) =>
+    rows.filter(filter).reduce((acc, row) => acc + row.total_clicks, 0)
 
   return {
     // `legacy` keeps its name for compatibility: it is GA's automatic outbound `click`.
-    legacy: result.rows.filter((r) => r.event_name === 'click'),
-    new_events: result.rows.filter(
+    legacy: rows.filter((r) => r.event_name === 'click'),
+    new_events: rows.filter(
       (r) => r.event_name === 'provider_click' || r.event_name === 'sponsor_click',
     ),
     summary: {
@@ -372,7 +359,8 @@ function clickWindowRanges(rows: EventRow[]): ClickWindowRange[] {
 async function main() {
   await mkdir(OUTPUT_DIR, { recursive: true })
 
-  const rows = await loadEventRows()
+  const stored = await loadStoredRows()
+  const rows = toEventRows(stored)
   const clicks = dedupeOutboundClicks(rows)
 
   const endpoints: Array<{ name: string; fn: () => unknown }> = [
@@ -386,7 +374,7 @@ async function main() {
     { name: 'provider-comparison.json', fn: () => buildProviderComparison(clicks) },
     { name: 'clicks-by-category.json', fn: () => buildClicksByCategory(clicks) },
     { name: 'top-providers-by-category.json', fn: () => buildTopProvidersByCategory(clicks) },
-    { name: 'event-type-stats.json', fn: () => generateEventTypeStats(clicks) },
+    { name: 'event-type-stats.json', fn: () => generateEventTypeStats(stored, clicks) },
     { name: 'daily-trend-by-category.json', fn: () => buildDailyTrendByCategory(clicks) },
     { name: 'clicks-by-section.json', fn: () => buildClicksBySection(clicks) },
     { name: 'daily-trend-by-section.json', fn: () => buildDailyTrendBySection(clicks) },
