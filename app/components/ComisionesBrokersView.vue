@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickListeners, trackedClickProps } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
@@ -425,7 +426,7 @@ function renderBrokerCell(row: ComisionRow) {
     {
       ...row.providerLink,
       class: 'group flex items-center gap-3',
-      onClick: () => handleProviderClick(row),
+      ...trackedClickProps(() => handleProviderClick(row)),
     },
     () => [avatar, content],
   )
@@ -710,7 +711,7 @@ const hasActiveFilters = computed(
                     v-if="row.providerLink"
                     v-bind="row.providerLink"
                     class="font-medium text-primary-600 dark:text-primary-400"
-                    @click="handleProviderClick(row)"
+                    v-on="trackedClickListeners(() => handleProviderClick(row))"
                   >
                     {{ row.displayName }}
                   </NuxtLink>

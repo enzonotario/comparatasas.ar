@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickListeners } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { ENTITY_TYPE_LABELS, getEntityBySlug, getEntityLogo, getEntityUrl } from '~/lib/entities'
 import AccountHistoryCharts from '~/components/charts/AccountHistoryCharts.vue'
@@ -140,7 +141,7 @@ useHead({
         color="primary"
         icon="i-lucide-external-link"
         :label="`Ir a ${entity.name}`"
-        @click="handleProviderClick"
+        v-on="trackedClickListeners(handleProviderClick)"
       />
     </div>
 

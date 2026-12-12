@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickProps } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h, resolveComponent } from 'vue'
@@ -290,7 +291,7 @@ function renderProviderCell(row: FalRow) {
     {
       ...row.providerLink,
       class: 'group flex min-w-0 items-center gap-3',
-      onClick: () => {
+      ...trackedClickProps(() => {
         // Only outbound clicks are tracked; entity pages are internal navigation.
         if (row.hasEntityPage || !row.providerUrl) return
         trackProviderClick({
@@ -299,7 +300,7 @@ function renderProviderCell(row: FalRow) {
           providerUrl: row.providerUrl,
           contentType: ANALYTICS_CATEGORY.fal,
         })
-      },
+      }),
     },
     () => [avatar, content],
   )

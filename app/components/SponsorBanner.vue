@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickListeners } from '~/lib/tracked-click'
 import { useAnalytics } from '~/composables/useAnalytics'
 
 interface Banner {
@@ -114,7 +115,7 @@ const handleSponsorClick = () => {
       target="_blank"
       rel="noopener noreferrer"
       class="block w-full h-full"
-      @click="handleSponsorClick"
+      v-on="trackedClickListeners(handleSponsorClick)"
     >
       <img
         :src="bannerImageUrl"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickListeners } from '~/lib/tracked-click'
 import {
   getInstitutionLogo,
   getInstitutionShortName,
@@ -190,7 +191,7 @@ useHead({
                     <NuxtLink
                       v-bind="getExchangeLinkProps(entity.entidad)"
                       class="flex flex-col items-center gap-2 hover:underline"
-                      @click="handleExchangeClick(entity.entidad)"
+                      v-on="trackedClickListeners(() => handleExchangeClick(entity.entidad))"
                     >
                       <UAvatar
                         :src="getInstitutionLogo(entity.entidad)"
@@ -244,7 +245,11 @@ useHead({
                             : 'outline'
                         "
                         v-bind="getExchangeLinkProps(entity.entidad)"
-                        @click.stop="handleExchangeClick(entity.entidad, crypto)"
+                        v-on="
+                          trackedClickListeners(() => handleExchangeClick(entity.entidad, crypto), {
+                            stop: true,
+                          })
+                        "
                       >
                         {{ entity.rendimientos.find((r) => r.moneda === crypto)?.apy.toFixed(2) }}%
                       </UButton>
@@ -272,7 +277,7 @@ useHead({
           <template #header>
             <NuxtLink
               v-bind="getExchangeLinkProps(entity.entidad)"
-              @click="handleExchangeClick(entity.entidad)"
+              v-on="trackedClickListeners(() => handleExchangeClick(entity.entidad))"
             >
               <div class="flex items-center gap-3">
                 <UAvatar
@@ -308,7 +313,11 @@ useHead({
                   color="primary"
                   variant="soft"
                   v-bind="getExchangeLinkProps(entity.entidad)"
-                  @click="handleExchangeClick(entity.entidad, cryptoYield.moneda)"
+                  v-on="
+                    trackedClickListeners(() =>
+                      handleExchangeClick(entity.entidad, cryptoYield.moneda),
+                    )
+                  "
                 >
                   {{ cryptoYield.apy.toFixed(2) }}% APY
                 </UButton>

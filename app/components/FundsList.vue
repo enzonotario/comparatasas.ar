@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickListeners } from '~/lib/tracked-click'
 import {
   ACCOUNT_HISTORY_PROVIDER_SLUGS,
   getProviderApiName,
@@ -393,7 +394,7 @@ function handleProviderClick(item: any) {
         :rel="item.url ? 'noopener noreferrer' : undefined"
         class="relative block"
         :class="item.condicionesEspeciales ? 'mt-2' : undefined"
-        @click="handleProviderClick(item)"
+        v-on="trackedClickListeners(() => handleProviderClick(item))"
       >
         <UBadge
           v-if="item.condicionesEspeciales"

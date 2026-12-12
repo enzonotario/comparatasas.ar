@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickListeners } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { UAvatar, UBadge, UButton } from '#components'
 import type { TableColumn } from '@nuxt/ui'
@@ -343,7 +344,7 @@ function handleProviderClick(row: PlazoFijoTableRow) {
               :target="getEntityPath(row.original) ? undefined : '_blank'"
               class="flex items-center gap-3 min-w-[12rem] hover:underline text-neutral-900 dark:text-white"
               :class="row.original.simulationDisabled ? 'opacity-50' : ''"
-              @click="handleProviderClick(row.original)"
+              v-on="trackedClickListeners(() => handleProviderClick(row.original))"
             >
               <UAvatar
                 v-if="row.original.logo"
@@ -416,7 +417,7 @@ function handleProviderClick(row: PlazoFijoTableRow) {
                 :external="!getEntityPath(row)"
                 :target="getEntityPath(row) ? undefined : '_blank'"
                 class="font-medium text-neutral-900 dark:text-white hover:underline"
-                @click="handleProviderClick(row)"
+                v-on="trackedClickListeners(() => handleProviderClick(row))"
               >
                 {{ row.institution }}
               </NuxtLink>

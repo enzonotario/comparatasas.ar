@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickProps } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h, resolveComponent } from 'vue'
@@ -429,7 +430,7 @@ function renderProviderCell(row: ComisionRowSimulada) {
         {
           ...row.providerLink,
           class: 'group flex items-center gap-3',
-          onClick: () => {
+          ...trackedClickProps(() => {
             // Only outbound clicks are tracked; entity pages are internal navigation.
             if (row.hasEntityPage || !row.providerUrl) return
             trackProviderClick({
@@ -438,7 +439,7 @@ function renderProviderCell(row: ComisionRowSimulada) {
               providerUrl: row.providerUrl,
               contentType: ANALYTICS_CATEGORY.comisionesCobro,
             })
-          },
+          }),
         },
         () => [avatar, content],
       )

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trackedClickListeners, trackedClickProps } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h, resolveComponent } from 'vue'
@@ -817,7 +818,7 @@ function renderProviderCell(row: RemesaRow) {
         ...row.providerLink,
         class:
           'group -m-1 flex items-center gap-3 rounded-lg p-1 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50',
-        onClick: () => handleProviderClick(row),
+        ...trackedClickProps(() => handleProviderClick(row)),
       },
       () => [avatar, content],
     )
@@ -1137,7 +1138,7 @@ const columns: TableColumn<RemesaRow>[] = [
                   v-if="row.providerLink"
                   v-bind="row.providerLink"
                   class="group flex min-w-0 flex-1 items-center gap-3 rounded-lg -m-1 p-1 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50"
-                  @click="handleProviderClick(row)"
+                  v-on="trackedClickListeners(() => handleProviderClick(row))"
                 >
                   <img
                     v-if="row.logo"
