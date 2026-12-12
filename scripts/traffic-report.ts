@@ -226,21 +226,47 @@ export function buildTopPages(pages: PageRow[], limit = 50) {
     }))
 }
 
-export type BreakdownDimension = 'deviceCategory' | 'sessionDefaultChannelGroup'
+export type BreakdownDimension =
+  | 'deviceCategory'
+  | 'sessionDefaultChannelGroup'
+  | 'countryId'
+  | 'region'
+  | 'newVsReturning'
+  | 'landingPage'
+  | 'hour'
+  | 'operatingSystem'
+
+export interface BreakdownRow {
+  key: string
+  active_users: number
+  sessions: number
+  page_views: number
+}
+
+type DimensionFilter = NonNullable<Parameters<ReportClient['runReport']>[0]>['dimensionFilter']
+
+export interface BreakdownOptions {
+  /** Extra filter, AND-ed with the hostname filter (`runReportRows`). */
+  dimensionFilter?: DimensionFilter
+  /** Max rows (GA default 50 here). */
+  limit?: number
+}
 
 export async function fetchBreakdown(
   client: ReportClient,
   property: string,
   dimension: BreakdownDimension,
   window: DateWindow,
-) {
+  options: BreakdownOptions = {},
+): Promise<BreakdownRow[]> {
   const rows = await runReportRows(client, {
     property,
     dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
     dimensions: [{ name: dimension }],
     metrics: [{ name: 'activeUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }],
     orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
-    limit: 50,
+    limit: options.limit ?? 50,
+    ...(options.dimensionFilter ? { dimensionFilter: options.dimensionFilter } : {}),
   })
   return rows.map((row) => ({
     key: row.dimensionValues?.[0]?.value || '(not set)',
@@ -248,6 +274,69 @@ export async function fetchBreakdown(
     sessions: Math.round(Number(row.metricValues?.[1]?.value) || 0),
     page_views: Math.round(Number(row.metricValues?.[2]?.value) || 0),
   }))
+}
+
+/** Argentina's ISO code: provinces are GA `region` rows filtered by `countryId`. */
+export const ARGENTINA_COUNTRY_ID = 'AR'
+
+export const ARGENTINA_FILTER: DimensionFilter = {
+  filter: { fieldName: 'countryId', stringFilter: { value: ARGENTINA_COUNTRY_ID } },
+}
+
+/**
+ * `/Plazos-Fijos/?utm_source=x` → `/plazos-fijos`. GA's `landingPage` is already a path, but
+ * case, trailing slashes or a stray query string would split one page into several rows.
+ */
+export function normalizeLandingPath(path: string): string {
+  const clean = (path || '').split(/[?#]/)[0]!.trim().toLowerCase()
+  if (!clean.startsWith('/')) return clean
+  return clean.length > 1 ? clean.replace(/\/+$/, '') || '/' : clean
+}
+
+/**
+ * Sessions per landing page, merged by normalized path. Paths outside known sections are
+ * left out like in `buildTopPages` (mistyped or spam URLs).
+ */
+export function buildLandingPages(rows: readonly BreakdownRow[], limit = 20) {
+  const byPath = new Map<string, BreakdownRow>()
+  for (const row of rows) {
+    const path = normalizeLandingPath(row.key)
+    if (!path.startsWith('/') || sectionForPath(path) === 'otras') continue
+    const entry = byPath.get(path) ?? { key: path, active_users: 0, sessions: 0, page_views: 0 }
+    // Users of the same page with different query strings can overlap: summed as an upper bound.
+    entry.active_users += row.active_users
+    entry.sessions += row.sessions
+    entry.page_views += row.page_views
+    byPath.set(path, entry)
+  }
+  return [...byPath.values()]
+    .sort((a, b) => b.sessions - a.sessions)
+    .slice(0, limit)
+    .map((row) => ({
+      path: row.key,
+      section: sectionForPath(row.key),
+      sessions: row.sessions,
+      active_users: row.active_users,
+      page_views: row.page_views,
+    }))
+}
+
+/** One row per hour of the day (0–23, property time zone), zero-filled. */
+export function buildHours(rows: readonly BreakdownRow[]) {
+  const byHour = new Map<number, BreakdownRow>()
+  for (const row of rows) {
+    const hour = Number.parseInt(row.key, 10)
+    if (Number.isInteger(hour) && hour >= 0 && hour <= 23) byHour.set(hour, row)
+  }
+  return Array.from({ length: 24 }, (_, hour) => {
+    const row = byHour.get(hour)
+    return {
+      hour,
+      active_users: row?.active_users ?? 0,
+      sessions: row?.sessions ?? 0,
+      page_views: row?.page_views ?? 0,
+    }
+  })
 }
 
 /**

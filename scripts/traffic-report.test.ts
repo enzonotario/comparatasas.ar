@@ -1,10 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
+  ARGENTINA_FILTER,
+  buildHours,
+  buildLandingPages,
   buildSections,
   buildTopPages,
   fetchBreakdown,
   fetchTrafficWindows,
   GA4_EARLIEST_DATE,
+  normalizeLandingPath,
   toDailyJson,
   previousTrafficWindows,
   trafficWindows,
@@ -150,6 +154,75 @@ describe('fetchBreakdown', () => {
     expect(await fetchBreakdown(client, PROPERTY, 'deviceCategory', window)).toEqual([
       { key: 'mobile', active_users: 70, sessions: 90, page_views: 200 },
     ])
+  })
+})
+
+describe('fetchBreakdown options', () => {
+  it('ANDs an extra filter with the hostname filter and honors the limit', async () => {
+    const client = { runReport: vi.fn().mockResolvedValue([{ rows: [] }]) }
+    const window = trafficWindows(new Date('2026-12-12T00:00:00Z'))[1]!
+    await fetchBreakdown(client, PROPERTY, 'region', window, {
+      dimensionFilter: ARGENTINA_FILTER,
+      limit: 30,
+    })
+    const request = client.runReport.mock.calls[0]![0]
+    expect(request.limit).toBe(30)
+    expect(request.dimensionFilter.andGroup.expressions).toEqual([
+      expect.objectContaining({ filter: expect.objectContaining({ fieldName: 'hostName' }) }),
+      ARGENTINA_FILTER,
+    ])
+  })
+})
+
+const breakdown = (key: string, sessions: number) => ({
+  key,
+  active_users: sessions,
+  sessions,
+  page_views: sessions * 2,
+})
+
+describe('normalizeLandingPath', () => {
+  it('drops query, hash, case and trailing slashes', () => {
+    expect(normalizeLandingPath('/Plazos-Fijos/?utm_source=x')).toBe('/plazos-fijos')
+    expect(normalizeLandingPath('/')).toBe('/')
+    expect(normalizeLandingPath('/usd//#top')).toBe('/usd')
+    expect(normalizeLandingPath('(not set)')).toBe('(not set)')
+  })
+})
+
+describe('buildLandingPages', () => {
+  it('merges variants of the same path, drops unknown paths and keeps the top N', () => {
+    const pages = buildLandingPages(
+      [
+        breakdown('/plazos-fijos', 10),
+        breakdown('/plazos-fijos/', 5),
+        breakdown('/', 12),
+        breakdown('/wp-login.php', 50),
+        breakdown('(not set)', 40),
+        breakdown('/usd', 1),
+      ],
+      2,
+    )
+    expect(pages).toEqual([
+      {
+        path: '/plazos-fijos',
+        section: 'plazos-fijos',
+        sessions: 15,
+        active_users: 15,
+        page_views: 30,
+      },
+      { path: '/', section: 'cuentas-billeteras', sessions: 12, active_users: 12, page_views: 24 },
+    ])
+  })
+})
+
+describe('buildHours', () => {
+  it('returns 24 zero-filled hours', () => {
+    const hours = buildHours([breakdown('09', 4), breakdown('23', 1), breakdown('x', 9)])
+    expect(hours).toHaveLength(24)
+    expect(hours[9]).toEqual({ hour: 9, active_users: 4, sessions: 4, page_views: 8 })
+    expect(hours[0]!.sessions).toBe(0)
+    expect(hours[23]!.sessions).toBe(1)
   })
 })
 

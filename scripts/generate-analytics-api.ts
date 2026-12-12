@@ -26,6 +26,9 @@ import {
 import { createAnalyticsClient, EVENTS_V2_TABLE, gaProperty } from './sync-analytics'
 import type { DailyTraffic, MonthlyTraffic } from './sync-traffic'
 import {
+  ARGENTINA_FILTER,
+  buildHours,
+  buildLandingPages,
   buildSections,
   buildTopPages,
   compactDate,
@@ -37,6 +40,7 @@ import {
   toMonthlyJson,
   trafficWindows,
   windowedPayload,
+  type DateWindow,
 } from './traffic-report'
 
 function getEnv(key: string): string {
@@ -223,8 +227,8 @@ async function generateStoredTraffic(): Promise<string | undefined> {
 }
 
 /**
- * Rolling-window uniques, sections, pages, devices and channels, queried live
- * from GA4 (6 requests). Skipped when GA credentials are not available, so
+ * Rolling-window uniques, sections, pages, devices, channels and the extra breakdowns
+ * (`generateTrafficBreakdowns`), queried live from GA4. Skipped when GA credentials are not available, so
  * the previous files are kept.
  */
 async function generateLiveTraffic(earliest: string | undefined) {
@@ -274,6 +278,73 @@ async function generateLiveTraffic(earliest: string | undefined) {
   await writeJson('traffic-pages.json', windowedPayload(pages))
   await writeJson('traffic-devices.json', windowedPayload(devices))
   await writeJson('traffic-channels.json', windowedPayload(channels))
+
+  await generateTrafficBreakdowns(client, property, windows)
+}
+
+type AnalyticsClient = ReturnType<typeof createAnalyticsClient>
+
+/**
+ * Geography, new vs returning, landing pages, hour of day and operating system per window
+ * (6 requests × 4 windows). Each file is generated on its own: a rejected request skips only
+ * that file and keeps its previous version (the dashboard treats missing files as optional).
+ */
+async function generateTrafficBreakdowns(
+  client: AnalyticsClient,
+  property: string,
+  windows: DateWindow[],
+) {
+  const files: Array<{
+    name: string
+    payload: (window: DateWindow) => Promise<Record<string, unknown>>
+  }> = [
+    {
+      name: 'traffic-geo.json',
+      payload: async (window) => ({
+        countries: await fetchBreakdown(client, property, 'countryId', window, { limit: 30 }),
+        regions: await fetchBreakdown(client, property, 'region', window, {
+          dimensionFilter: ARGENTINA_FILTER,
+          limit: 30,
+        }),
+      }),
+    },
+    {
+      name: 'traffic-new-returning.json',
+      payload: async (window) => ({
+        rows: await fetchBreakdown(client, property, 'newVsReturning', window),
+      }),
+    },
+    {
+      name: 'traffic-landing-pages.json',
+      payload: async (window) => ({
+        pages: buildLandingPages(
+          await fetchBreakdown(client, property, 'landingPage', window, { limit: 1000 }),
+        ),
+      }),
+    },
+    {
+      name: 'traffic-hours.json',
+      payload: async (window) => ({
+        rows: buildHours(await fetchBreakdown(client, property, 'hour', window)),
+      }),
+    },
+    {
+      name: 'traffic-os.json',
+      payload: async (window) => ({
+        rows: await fetchBreakdown(client, property, 'operatingSystem', window, { limit: 20 }),
+      }),
+    },
+  ]
+
+  for (const file of files) {
+    try {
+      const entries = []
+      for (const window of windows) entries.push({ window, payload: await file.payload(window) })
+      await writeJson(file.name, windowedPayload(entries))
+    } catch (error) {
+      console.error(`Skipping ${file.name}:`, error instanceof Error ? error.message : error)
+    }
+  }
 }
 
 /** Click windows end on the last complete day, like the traffic windows. */
