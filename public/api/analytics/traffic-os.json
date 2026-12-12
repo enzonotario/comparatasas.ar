@@ -1,0 +1,322 @@
+{
+  "start_date": "20261112",
+  "end_date": "20261211",
+  "rows": [
+    {
+      "key": "Windows",
+      "active_users": 6763,
+      "sessions": 17572,
+      "page_views": 43533
+    },
+    {
+      "key": "Android",
+      "active_users": 6101,
+      "sessions": 14900,
+      "page_views": 38309
+    },
+    {
+      "key": "iOS",
+      "active_users": 2212,
+      "sessions": 4913,
+      "page_views": 9383
+    },
+    {
+      "key": "Macintosh",
+      "active_users": 703,
+      "sessions": 1497,
+      "page_views": 3408
+    },
+    {
+      "key": "Linux",
+      "active_users": 313,
+      "sessions": 979,
+      "page_views": 2946
+    },
+    {
+      "key": "(not set)",
+      "active_users": 27,
+      "sessions": 27,
+      "page_views": 135
+    },
+    {
+      "key": "Chrome OS",
+      "active_users": 4,
+      "sessions": 10,
+      "page_views": 16
+    },
+    {
+      "key": "samsung/r8qxxx/r8q:13/TP1A.220624.014/G781BXXU9HXA5:user/release-keys",
+      "active_users": 1,
+      "sessions": 1,
+      "page_views": 15
+    }
+  ],
+  "windows": {
+    "7d": {
+      "key": "7d",
+      "label": "Últimos 7 días",
+      "start_date": "20261205",
+      "end_date": "20261211",
+      "rows": [
+        {
+          "key": "Windows",
+          "active_users": 1645,
+          "sessions": 3467,
+          "page_views": 8554
+        },
+        {
+          "key": "Android",
+          "active_users": 1687,
+          "sessions": 3053,
+          "page_views": 7963
+        },
+        {
+          "key": "iOS",
+          "active_users": 492,
+          "sessions": 995,
+          "page_views": 1925
+        },
+        {
+          "key": "Macintosh",
+          "active_users": 173,
+          "sessions": 282,
+          "page_views": 620
+        },
+        {
+          "key": "Linux",
+          "active_users": 72,
+          "sessions": 183,
+          "page_views": 629
+        },
+        {
+          "key": "(not set)",
+          "active_users": 8,
+          "sessions": 8,
+          "page_views": 116
+        }
+      ]
+    },
+    "30d": {
+      "key": "30d",
+      "label": "Últimos 30 días",
+      "start_date": "20261112",
+      "end_date": "20261211",
+      "rows": [
+        {
+          "key": "Windows",
+          "active_users": 6763,
+          "sessions": 17572,
+          "page_views": 43533
+        },
+        {
+          "key": "Android",
+          "active_users": 6101,
+          "sessions": 14900,
+          "page_views": 38309
+        },
+        {
+          "key": "iOS",
+          "active_users": 2212,
+          "sessions": 4913,
+          "page_views": 9383
+        },
+        {
+          "key": "Macintosh",
+          "active_users": 703,
+          "sessions": 1497,
+          "page_views": 3408
+        },
+        {
+          "key": "Linux",
+          "active_users": 313,
+          "sessions": 979,
+          "page_views": 2946
+        },
+        {
+          "key": "(not set)",
+          "active_users": 27,
+          "sessions": 27,
+          "page_views": 135
+        },
+        {
+          "key": "Chrome OS",
+          "active_users": 4,
+          "sessions": 10,
+          "page_views": 16
+        },
+        {
+          "key": "samsung/r8qxxx/r8q:13/TP1A.220624.014/G781BXXU9HXA5:user/release-keys",
+          "active_users": 1,
+          "sessions": 1,
+          "page_views": 15
+        }
+      ]
+    },
+    "90d": {
+      "key": "90d",
+      "label": "Últimos 90 días",
+      "start_date": "20260913",
+      "end_date": "20261211",
+      "rows": [
+        {
+          "key": "Windows",
+          "active_users": 18237,
+          "sessions": 57894,
+          "page_views": 141155
+        },
+        {
+          "key": "Android",
+          "active_users": 15885,
+          "sessions": 47860,
+          "page_views": 121690
+        },
+        {
+          "key": "iOS",
+          "active_users": 7895,
+          "sessions": 16501,
+          "page_views": 31985
+        },
+        {
+          "key": "Macintosh",
+          "active_users": 2120,
+          "sessions": 5019,
+          "page_views": 12094
+        },
+        {
+          "key": "Linux",
+          "active_users": 941,
+          "sessions": 2704,
+          "page_views": 8706
+        },
+        {
+          "key": "(not set)",
+          "active_users": 75,
+          "sessions": 75,
+          "page_views": 187
+        },
+        {
+          "key": "Chrome OS",
+          "active_users": 19,
+          "sessions": 56,
+          "page_views": 117
+        },
+        {
+          "key": "samsung/r8qxxx/r8q:13/TP1A.220624.014/G781BXXU9HXA5:user/release-keys",
+          "active_users": 1,
+          "sessions": 6,
+          "page_views": 23
+        },
+        {
+          "key": "Tizen",
+          "active_users": 2,
+          "sessions": 2,
+          "page_views": 10
+        }
+      ]
+    },
+    "all": {
+      "key": "all",
+      "label": "Desde el inicio",
+      "start_date": "20241212",
+      "end_date": "20261211",
+      "rows": [
+        {
+          "key": "Android",
+          "active_users": 144520,
+          "sessions": 694345,
+          "page_views": 1693535
+        },
+        {
+          "key": "Windows",
+          "active_users": 160563,
+          "sessions": 615621,
+          "page_views": 1327673
+        },
+        {
+          "key": "iOS",
+          "active_users": 80281,
+          "sessions": 237883,
+          "page_views": 457387
+        },
+        {
+          "key": "Macintosh",
+          "active_users": 16757,
+          "sessions": 54012,
+          "page_views": 123042
+        },
+        {
+          "key": "Linux",
+          "active_users": 5937,
+          "sessions": 20221,
+          "page_views": 52923
+        },
+        {
+          "key": "Chrome OS",
+          "active_users": 190,
+          "sessions": 674,
+          "page_views": 1564
+        },
+        {
+          "key": "(not set)",
+          "active_users": 376,
+          "sessions": 378,
+          "page_views": 487
+        },
+        {
+          "key": "samsung/r8qxxx/r8q:13/TP1A.220624.014/G781BXXU9HXA5:user/release-keys",
+          "active_users": 2,
+          "sessions": 58,
+          "page_views": 105
+        },
+        {
+          "key": "samsung/dm1qxxx/dm1q:14/UP1A.231005.007/S911BXXU8CYB4:user/release-keys",
+          "active_users": 1,
+          "sessions": 30,
+          "page_views": 99
+        },
+        {
+          "key": "Tizen",
+          "active_users": 5,
+          "sessions": 6,
+          "page_views": 20
+        },
+        {
+          "key": "FreeBSD",
+          "active_users": 1,
+          "sessions": 1,
+          "page_views": 2
+        },
+        {
+          "key": "MacOS",
+          "active_users": 1,
+          "sessions": 1,
+          "page_views": 10
+        },
+        {
+          "key": "Nokia",
+          "active_users": 1,
+          "sessions": 1,
+          "page_views": 2
+        },
+        {
+          "key": "OpenBSD",
+          "active_users": 1,
+          "sessions": 1,
+          "page_views": 1
+        },
+        {
+          "key": "Sony",
+          "active_users": 1,
+          "sessions": 1,
+          "page_views": 1
+        },
+        {
+          "key": "Windows Phone",
+          "active_users": 1,
+          "sessions": 1,
+          "page_views": 1
+        }
+      ]
+    }
+  }
+}
