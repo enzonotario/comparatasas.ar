@@ -9,7 +9,10 @@ import {
   useOpenDataAnalytics,
   useOpenDataPeriodQuery,
   useOpenDataProviderTrend,
+  useOpenDataTraffic,
 } from '~/composables/useOpenDataAnalytics'
+import { useOpenDataScrollSpy } from '~/composables/useOpenDataDashboard'
+import { findWindow } from '~/lib/open-data-traffic'
 import { clickWindowView, openDataPeriodDays, ymdRangeDays } from '~/lib/open-data-periods'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
 import { jsonLdScript, sitePublisher } from '~/lib/json-ld'
@@ -45,9 +48,7 @@ const PAGE_DESCRIPTION =
   'Estadísticas públicas de Compara Tasas: visitas al sitio y clics hacia bancos, billeteras, brokers y otros proveedores, por día, sección y proveedor. Se actualizan todos los días.'
 
 definePageMeta({
-  pageTitle: 'Datos Abiertos',
-  pageDescription:
-    'Las estadísticas públicas de Compara Tasas: cuántas personas visitan el sitio y cuántas hacen clic hacia cada banco, billetera o broker. Se actualizan todos los días.',
+  layout: 'datos-abiertos',
 })
 
 useSeoMeta({
@@ -121,15 +122,23 @@ const generatedAt = computed(() => {
   return Number.isNaN(date.getTime()) ? null : dateTimeFormat.format(date)
 })
 
-// Period of the clicks section, kept in the URL (`?clics=all`). Until the generator
-// publishes `clicks-by-window.json` the section shows the all-time files without selector.
-const clicksPeriod = useOpenDataPeriodQuery('clics')
-const clicksView = computed(() => clickWindowView(data.value?.byWindow, clicksPeriod.value))
+// Global period of the dashboard (visits and clicks), kept in the URL (`?periodo=90d`).
+const period = useOpenDataPeriodQuery('periodo')
+const clicksView = computed(() => clickWindowView(data.value?.byWindow, period.value))
 
-const clicksRange = computed(() => {
-  const window = clicksView.value?.window
+const traffic = useOpenDataTraffic()
+const trafficWindow = computed(() => findWindow(traffic.data.value?.summary, period.value))
+
+/** Both windows end on the last complete day; visits and clicks share the range. */
+const periodRange = computed(() => {
+  const window = trafficWindow.value ?? clicksView.value?.window
   return window ? `${formatYmd(window.start_date)} al ${formatYmd(window.end_date)}` : null
 })
+
+/** Scroll offset for anchors: below the sticky header on mobile, inside the panel on desktop. */
+const ANCHOR = 'scroll-mt-32 lg:scroll-mt-4'
+
+useOpenDataScrollSpy()
 
 /** Totals of the selected period (or all time without per-period data). */
 const clicksSummary = computed(() => {
@@ -188,6 +197,60 @@ const kpis = computed(() => {
       icon: 'i-lucide-calendar-days',
     },
   ]
+})
+
+// Overview: the key numbers of both sections for the period.
+const overviewKpis = computed(() => {
+  const visits = trafficWindow.value
+  const clicks = clicksSummary.value
+  const items: Array<{ label: string; value: string; hint: string; icon: string }> = []
+  if (visits) {
+    items.push(
+      {
+        label: 'Usuarios únicos',
+        value: formatNumber(visits.active_users),
+        hint: 'Calculados por GA para el período',
+        icon: 'i-lucide-users',
+      },
+      {
+        label: 'Sesiones',
+        value: formatNumber(visits.sessions),
+        hint: `${percentFormat.format(visits.engagement_rate)} con interacción`,
+        icon: 'i-lucide-log-in',
+      },
+      {
+        label: 'Páginas vistas',
+        value: formatNumber(visits.page_views),
+        hint: `${decimalFormat.format(visits.pages_per_session)} por sesión`,
+        icon: 'i-lucide-eye',
+      },
+    )
+  }
+  if (clicks) {
+    items.push(
+      {
+        label: 'Clics salientes',
+        value: formatNumber(clicks.total_clicks),
+        hint: 'Sin duplicar eventos',
+        icon: 'i-lucide-mouse-pointer-click',
+      },
+      {
+        label: 'Proveedores',
+        value: formatNumber(clicks.unique_providers),
+        hint: 'Con al menos un clic',
+        icon: 'i-lucide-building-2',
+      },
+    )
+  }
+  if (visits && clicks && clicksView.value && visits.sessions > 0) {
+    items.push({
+      label: 'Clics cada 100 sesiones',
+      value: decimalFormat.format((clicks.total_clicks / visits.sessions) * 100),
+      hint: 'Clics salientes / sesiones',
+      icon: 'i-lucide-percent',
+    })
+  }
+  return items
 })
 
 // Daily trend
@@ -278,7 +341,7 @@ const eventTypeRows = computed(() => {
 // Providers and active days per event type exist only for all time.
 const eventTypeDetails = computed(() => {
   const stats = data.value?.eventTypeStats
-  if (!stats || (clicksView.value && clicksPeriod.value !== 'all'))
+  if (!stats || (clicksView.value && period.value !== 'all'))
     return new Map<string, { providers: number; days: number }>()
   return new Map(
     [...stats.legacy, ...stats.new_events].map((row) => [
@@ -367,7 +430,7 @@ const comparisonRows = computed(() =>
 const trendDays = computed(() => {
   const window = clicksView.value?.window
   if (!window) return 90
-  return openDataPeriodDays(clicksPeriod.value) ?? ymdRangeDays(window.start_date, window.end_date)
+  return openDataPeriodDays(period.value) ?? ymdRangeDays(window.start_date, window.end_date)
 })
 const selectedProviders = ref<string[]>([])
 const providerColors = ref<Record<string, string>>({})
@@ -432,411 +495,461 @@ function removeProvider(provider: string) {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-6xl space-y-6">
-    <section class="space-y-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
-      <p>
-        Estas son las estadísticas públicas de Compara Tasas: cuántas personas visitan el sitio y
-        cuántas hacen clic hacia un banco, una billetera, un broker u otro proveedor. Los datos
-        vienen de Google Analytics y se muestran solo de forma agregada, sin datos personales.
-      </p>
-      <div class="flex flex-wrap items-center gap-2">
-        <UBadge color="success" variant="subtle" icon="i-lucide-refresh-cw">
-          Se actualiza todos los días
-        </UBadge>
-        <UBadge v-if="generatedAt" color="neutral" variant="subtle" icon="i-lucide-clock">
-          Última generación: {{ generatedAt }}
-        </UBadge>
-      </div>
-    </section>
+  <UDashboardPanel
+    id="datos-abiertos"
+    class="max-lg:h-auto max-lg:min-h-0 lg:h-full lg:min-h-0"
+    :ui="{
+      root: 'max-lg:!min-h-0 max-lg:h-auto lg:h-full lg:max-h-full lg:!min-h-0 lg:!overflow-hidden lg:!shrink',
+    }"
+  >
+    <UDashboardNavbar
+      title="Datos Abiertos"
+      class="shrink-0"
+      :ui="{
+        root: 'max-lg:sticky max-lg:top-[var(--ui-header-height)] max-lg:z-40 max-lg:bg-default/95 max-lg:backdrop-blur-md',
+        title: 'max-sm:hidden',
+      }"
+    >
+      <template #right>
+        <OpenDataPeriodSelector
+          v-model="period"
+          :range="periodRange"
+          label="Período de las estadísticas"
+          inline
+        />
+      </template>
+    </UDashboardNavbar>
 
-    <OpenDataTrafficSection />
+    <div
+      class="flex min-h-0 flex-1 flex-col gap-6 p-3 *:shrink-0 sm:p-4 max-lg:flex-none max-lg:overflow-visible lg:overflow-y-auto"
+    >
+      <section id="resumen" class="space-y-3" :class="ANCHOR">
+        <div class="space-y-1">
+          <h2 class="text-xl font-semibold text-highlighted">Resumen</h2>
+          <p class="text-sm text-muted">
+            Las estadísticas públicas de Compara Tasas: cuántas personas visitan el sitio y cuántas
+            hacen clic hacia un banco, una billetera, un broker u otro proveedor. Los datos vienen
+            de Google Analytics y se muestran solo de forma agregada, sin datos personales.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <UBadge v-if="periodRange" color="neutral" variant="subtle" icon="i-lucide-calendar">
+            {{ periodRange }}
+          </UBadge>
+          <UBadge color="success" variant="subtle" icon="i-lucide-refresh-cw">
+            Se actualiza todos los días
+          </UBadge>
+          <UBadge v-if="generatedAt" color="neutral" variant="subtle" icon="i-lucide-clock">
+            Última generación: {{ generatedAt }}
+          </UBadge>
+        </div>
+        <div
+          v-if="overviewKpis.length"
+          class="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6"
+        >
+          <div
+            v-for="kpi in overviewKpis"
+            :key="kpi.label"
+            class="rounded-xl border border-default bg-elevated/40 px-3 py-3 min-w-0"
+          >
+            <div class="flex items-center gap-1.5 mb-1">
+              <UIcon :name="kpi.icon" class="size-3.5 text-muted shrink-0" />
+              <p class="text-[10px] uppercase tracking-wide text-muted truncate">{{ kpi.label }}</p>
+            </div>
+            <p class="text-lg font-semibold text-highlighted truncate tabular-nums">
+              {{ kpi.value }}
+            </p>
+            <p class="text-xs text-muted truncate">{{ kpi.hint }}</p>
+          </div>
+        </div>
+      </section>
 
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-      <h2 id="clics" class="text-xl font-semibold text-highlighted scroll-mt-20">
+      <OpenDataTrafficSection :period="period" />
+
+      <h2 id="clics" class="text-xl font-semibold text-highlighted" :class="ANCHOR">
         Clics salientes
       </h2>
-      <OpenDataPeriodSelector
-        v-if="data?.byWindow"
-        v-model="clicksPeriod"
-        :range="clicksRange"
-        label="Período de los clics"
+
+      <FundsLoading v-if="loading && !data" />
+
+      <UAlert
+        v-else-if="error && !data"
+        color="error"
+        variant="soft"
+        icon="i-lucide-triangle-alert"
+        title="No se pudieron cargar los datos"
+        description="Probá de nuevo en unos instantes."
+        :actions="[
+          { label: 'Reintentar', color: 'neutral', variant: 'outline', onClick: () => refresh() },
+        ]"
       />
-    </div>
 
-    <FundsLoading v-if="loading && !data" />
-
-    <UAlert
-      v-else-if="error && !data"
-      color="error"
-      variant="soft"
-      icon="i-lucide-triangle-alert"
-      title="No se pudieron cargar los datos"
-      description="Probá de nuevo en unos instantes."
-      :actions="[
-        { label: 'Reintentar', color: 'neutral', variant: 'outline', onClick: () => refresh() },
-      ]"
-    />
-
-    <div v-else-if="data" class="space-y-4">
-      <div class="grid grid-cols-2 gap-2 lg:grid-cols-4">
-        <div
-          v-for="kpi in kpis"
-          :key="kpi.label"
-          class="rounded-xl border border-default bg-elevated/40 px-3 py-3 min-w-0"
-        >
-          <div class="flex items-center gap-1.5 mb-1">
-            <UIcon :name="kpi.icon" class="size-3.5 text-muted shrink-0" />
-            <p class="text-[10px] uppercase tracking-wide text-muted truncate">{{ kpi.label }}</p>
-          </div>
-          <p class="text-lg font-semibold text-highlighted truncate tabular-nums">
-            {{ kpi.value }}
-          </p>
-          <p class="text-xs text-muted truncate">{{ kpi.hint }}</p>
-        </div>
-      </div>
-
-      <UCard>
-        <template #header>
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h2 class="text-base font-semibold">Clics por día</h2>
-              <p class="text-sm text-muted">
-                Clics de cada día del período, o de cada mes con «Todo».
-              </p>
+      <div v-else-if="data" class="space-y-4">
+        <div class="grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div
+            v-for="kpi in kpis"
+            :key="kpi.label"
+            class="rounded-xl border border-default bg-elevated/40 px-3 py-3 min-w-0"
+          >
+            <div class="flex items-center gap-1.5 mb-1">
+              <UIcon :name="kpi.icon" class="size-3.5 text-muted shrink-0" />
+              <p class="text-[10px] uppercase tracking-wide text-muted truncate">{{ kpi.label }}</p>
             </div>
-            <UTabs
-              v-model="trendMode"
-              :items="trendTabs"
-              :content="false"
-              color="neutral"
-              size="xs"
-              class="w-full sm:w-auto"
-            />
-          </div>
-        </template>
-        <OpenDataDailyBarChart
-          :points="trendChart.points"
-          :series="trendChart.series"
-          :colors="trendChart.colors"
-          :granularity="clicksView?.granularity ?? 'day'"
-          :label="
-            trendMode === 'seccion'
-              ? 'Clics por día y sección'
-              : trendMode === 'categoria'
-                ? 'Clics por día y categoría'
-                : 'Clics por día según su origen'
-          "
-        />
-      </UCard>
-
-      <div class="grid gap-4 xl:grid-cols-2">
-        <UCard>
-          <template #header>
-            <div>
-              <h2 class="text-base font-semibold">Clics por sección</h2>
-              <p class="text-sm text-muted">
-                Agrupados como en el menú del sitio, sin duplicar eventos. Abrí una sección para ver
-                sus categorías.
-              </p>
-            </div>
-          </template>
-          <OpenDataRankedList :items="sectionItems" label="Clics por sección" />
-        </UCard>
-
-        <UCard>
-          <template #header>
-            <div>
-              <h2 class="text-base font-semibold">Tipos de evento</h2>
-              <p class="text-sm text-muted">
-                El clic saliente automático de Google Analytics se registra junto con los clics a
-                proveedor y a sponsor, así que los eventos se superponen. Acá se muestran sin
-                deduplicar; el total del centro está deduplicado por día y proveedor.
-              </p>
-            </div>
-          </template>
-          <div class="grid gap-4 items-center md:grid-cols-[minmax(0,14rem)_1fr] xl:grid-cols-1">
-            <FciMarketDonutChart
-              :labels="eventTypeRows.map((row) => row.label)"
-              :values="eventTypeRows.map((row) => row.clicks)"
-              :colors="eventTypeRows.map((row) => row.color)"
-              :center-label="formatNumber(clicksSummary?.total_clicks)"
-              center-hint="clics sin duplicar"
-              height-class="h-56 w-full"
-              class="max-md:mx-auto"
-            />
-            <ul class="space-y-3 min-w-0">
-              <li v-for="row in eventTypeRows" :key="row.key" class="min-w-0">
-                <div class="flex items-center justify-between gap-3 text-sm">
-                  <span class="flex items-center gap-2 min-w-0">
-                    <span class="size-2 rounded-full shrink-0" :style="{ background: row.color }" />
-                    <span class="truncate">{{ row.label }}</span>
-                  </span>
-                  <span class="tabular-nums shrink-0">
-                    {{ formatNumber(row.clicks) }}
-                    <span class="text-muted">· {{ percentFormat.format(row.share) }}</span>
-                  </span>
-                </div>
-                <p v-if="eventTypeDetails.get(row.key)" class="mt-0.5 pl-4 text-xs text-muted">
-                  {{ formatNumber(eventTypeDetails.get(row.key)!.providers) }} proveedores ·
-                  {{ formatNumber(eventTypeDetails.get(row.key)!.days) }} días con datos
-                </p>
-              </li>
-            </ul>
-          </div>
-        </UCard>
-      </div>
-
-      <UCard>
-        <template #header>
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h2 class="text-base font-semibold">Proveedores con más clics</h2>
-              <p class="text-sm text-muted">
-                Top 10, en total, por sección o por categoría. En una sección, cada proveedor
-                aparece una vez con la suma de sus categorías.
-              </p>
-            </div>
-            <USelect
-              v-model="selectedCategory"
-              :items="categoryOptions"
-              :avatar="selectedCategoryAvatar"
-              size="sm"
-              class="w-full sm:w-60"
-              aria-label="Filtrar por sección o categoría"
-            />
-          </div>
-        </template>
-        <OpenDataRankedList
-          v-if="topProviderItems.length"
-          :items="topProviderItems"
-          label="Proveedores con más clics"
-        />
-        <p v-else class="py-12 text-center text-sm text-muted">Sin datos para esta categoría.</p>
-      </UCard>
-
-      <UCard>
-        <template #header>
-          <div>
-            <h2 class="text-base font-semibold">Comparación por tipo de evento</h2>
-            <p class="text-sm text-muted">
-              Los 15 proveedores con más clics, sin duplicar. «Solo automático de GA» son los clics
-              que Google Analytics registró sin un evento propio del sitio (por ejemplo, desde
-              versiones anteriores de la app).
+            <p class="text-lg font-semibold text-highlighted truncate tabular-nums">
+              {{ kpi.value }}
             </p>
+            <p class="text-xs text-muted truncate">{{ kpi.hint }}</p>
           </div>
-        </template>
-        <div class="-mx-4 overflow-x-auto sm:mx-0">
-          <table class="w-full min-w-[36rem] text-sm">
-            <thead>
-              <tr class="border-b border-default text-left text-xs uppercase text-muted">
-                <th scope="col" class="px-4 py-2 font-medium sm:pl-0">Proveedor</th>
-                <th
-                  v-for="type in EVENT_TYPE_ORDER"
-                  :key="type"
-                  scope="col"
-                  class="px-2 py-2 text-right font-medium"
-                >
-                  {{ clickSourceLabel(type) }}
-                </th>
-                <th scope="col" class="px-4 py-2 text-right font-medium sm:pr-0">Total</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-default">
-              <tr v-for="row in comparisonRows" :key="row.provider">
-                <th scope="row" class="px-4 py-2 text-left font-medium sm:pl-0">
-                  <span class="flex items-center gap-2 min-w-0">
-                    <UAvatar
-                      v-bind="openDataProviderAvatar(row.provider)"
-                      size="xs"
-                      loading="lazy"
-                      referrerpolicy="no-referrer"
-                      :ui="{ image: 'object-contain bg-white' }"
-                      class="size-6 shrink-0"
-                    />
-                    <span class="truncate">{{ row.provider }}</span>
-                  </span>
-                </th>
-                <td
-                  v-for="type in EVENT_TYPE_ORDER"
-                  :key="type"
-                  class="px-2 py-2 text-right tabular-nums text-muted"
-                >
-                  {{ formatNumber(row.byEventType[type] ?? 0) }}
-                </td>
-                <td class="px-4 py-2 text-right font-semibold tabular-nums sm:pr-0">
-                  {{ formatNumber(row.total) }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
         </div>
-      </UCard>
 
-      <div ref="providerTrendCard">
-        <UCard>
+        <UCard id="clics-por-dia" :class="ANCHOR">
           <template #header>
             <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <h2 class="text-base font-semibold">Evolución por proveedor</h2>
+                <h2 class="text-base font-semibold">Clics por día</h2>
                 <p class="text-sm text-muted">
-                  Compará los clics diarios de hasta {{ PROVIDER_COMPARISON_MAX }} proveedores en
-                  los últimos {{ trendDays }} días con datos.
+                  Clics de cada día del período, o de cada mes con «Todo».
                 </p>
               </div>
-              <USelectMenu
-                v-if="providerTrend.rows.value"
-                v-model="selectedProviders"
-                :items="providerOptions"
-                value-key="value"
-                multiple
-                :search-input="{ placeholder: 'Buscar proveedor…' }"
-                virtualize
-                icon="i-lucide-users"
-                size="sm"
-                class="w-full sm:w-64"
-                :ui="{ item: 'data-disabled:cursor-not-allowed data-disabled:opacity-40' }"
-                aria-label="Elegir proveedores para comparar"
-              >
-                <span class="truncate">
-                  {{ selectedProviders.length }} de {{ PROVIDER_COMPARISON_MAX }} proveedores
-                </span>
-              </USelectMenu>
+              <UTabs
+                v-model="trendMode"
+                :items="trendTabs"
+                :content="false"
+                color="neutral"
+                size="xs"
+                class="w-full sm:w-auto"
+              />
             </div>
           </template>
+          <OpenDataDailyBarChart
+            :points="trendChart.points"
+            :series="trendChart.series"
+            :colors="trendChart.colors"
+            :granularity="clicksView?.granularity ?? 'day'"
+            :label="
+              trendMode === 'seccion'
+                ? 'Clics por día y sección'
+                : trendMode === 'categoria'
+                  ? 'Clics por día y categoría'
+                  : 'Clics por día según su origen'
+            "
+          />
+        </UCard>
 
-          <div
-            v-if="providerTrend.error.value && !providerTrend.rows.value"
-            class="flex flex-col items-center gap-3 py-10"
-          >
-            <p class="text-center text-sm text-muted">
-              No se pudo cargar la evolución por proveedor.
-            </p>
-            <UButton
-              :loading="providerTrend.loading.value"
-              icon="i-lucide-refresh-cw"
-              color="neutral"
-              variant="outline"
-              @click="providerTrend.load()"
-            >
-              Reintentar
-            </UButton>
-          </div>
+        <div class="grid gap-4 xl:grid-cols-2">
+          <UCard id="clics-por-seccion" :class="ANCHOR">
+            <template #header>
+              <div>
+                <h2 class="text-base font-semibold">Clics por sección</h2>
+                <p class="text-sm text-muted">
+                  Agrupados como en el menú del sitio, sin duplicar eventos. Abrí una sección para
+                  ver sus categorías.
+                </p>
+              </div>
+            </template>
+            <OpenDataRankedList :items="sectionItems" label="Clics por sección" />
+          </UCard>
 
-          <div
-            v-else-if="!providerTrend.rows.value"
-            class="space-y-3"
-            role="status"
-            aria-label="Cargando evolución por proveedor"
-          >
-            <div class="flex flex-wrap gap-2">
-              <USkeleton v-for="n in 3" :key="n" class="h-8 w-40 rounded-full" />
+          <UCard id="clics-eventos" :class="ANCHOR">
+            <template #header>
+              <div>
+                <h2 class="text-base font-semibold">Tipos de evento</h2>
+                <p class="text-sm text-muted">
+                  El clic saliente automático de Google Analytics se registra junto con los clics a
+                  proveedor y a sponsor, así que los eventos se superponen. Acá se muestran sin
+                  deduplicar; el total del centro está deduplicado por día y proveedor.
+                </p>
+              </div>
+            </template>
+            <div class="grid gap-4 items-center md:grid-cols-[minmax(0,14rem)_1fr] xl:grid-cols-1">
+              <FciMarketDonutChart
+                :labels="eventTypeRows.map((row) => row.label)"
+                :values="eventTypeRows.map((row) => row.clicks)"
+                :colors="eventTypeRows.map((row) => row.color)"
+                :center-label="formatNumber(clicksSummary?.total_clicks)"
+                center-hint="clics sin duplicar"
+                height-class="h-56 w-full"
+                class="max-md:mx-auto"
+              />
+              <ul class="space-y-3 min-w-0">
+                <li v-for="row in eventTypeRows" :key="row.key" class="min-w-0">
+                  <div class="flex items-center justify-between gap-3 text-sm">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <span
+                        class="size-2 rounded-full shrink-0"
+                        :style="{ background: row.color }"
+                      />
+                      <span class="truncate">{{ row.label }}</span>
+                    </span>
+                    <span class="tabular-nums shrink-0">
+                      {{ formatNumber(row.clicks) }}
+                      <span class="text-muted">· {{ percentFormat.format(row.share) }}</span>
+                    </span>
+                  </div>
+                  <p v-if="eventTypeDetails.get(row.key)" class="mt-0.5 pl-4 text-xs text-muted">
+                    {{ formatNumber(eventTypeDetails.get(row.key)!.providers) }} proveedores ·
+                    {{ formatNumber(eventTypeDetails.get(row.key)!.days) }} días con datos
+                  </p>
+                </li>
+              </ul>
             </div>
-            <USkeleton class="h-80 w-full" />
-          </div>
+          </UCard>
+        </div>
 
-          <div v-else class="space-y-3">
-            <ul class="flex flex-wrap gap-2" aria-label="Proveedores seleccionados">
-              <li
-                v-for="item in providerTrendSeries"
-                :key="item.provider"
-                class="flex min-w-0 max-w-full items-center gap-2 rounded-full border border-default bg-elevated/40 py-1 pl-1 pr-1.5 text-sm"
-              >
-                <UAvatar
-                  v-bind="openDataProviderAvatar(item.provider)"
-                  size="xs"
-                  referrerpolicy="no-referrer"
-                  :ui="{ image: 'object-contain bg-white' }"
-                  class="size-6 shrink-0"
-                />
-                <span
-                  class="h-0.5 w-4 shrink-0 rounded-full"
-                  :style="{ background: providerColors[item.provider] }"
-                  aria-hidden="true"
-                />
-                <span class="min-w-0 truncate font-medium text-highlighted">{{
-                  item.provider
-                }}</span>
-                <span class="shrink-0 tabular-nums text-muted">{{ formatNumber(item.total) }}</span>
-                <UButton
-                  icon="i-lucide-x"
-                  size="xs"
-                  color="neutral"
-                  variant="ghost"
-                  class="shrink-0 rounded-full"
-                  :aria-label="`Quitar ${item.provider}`"
-                  @click="removeProvider(item.provider)"
-                />
-              </li>
-            </ul>
-            <p class="text-xs text-muted">
-              Total de clics de cada proveedor en el período.
-              <template v-if="comparisonFull">
-                Llegaste al máximo de {{ PROVIDER_COMPARISON_MAX }}: quitá uno para sumar otro.
-              </template>
-            </p>
-            <OpenDataMultiLineChart
-              :series="providerTrendSeries"
-              :colors="providerColors"
-              label="Clics diarios por proveedor"
-            />
+        <UCard id="clics-proveedores" :class="ANCHOR">
+          <template #header>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h2 class="text-base font-semibold">Proveedores con más clics</h2>
+                <p class="text-sm text-muted">
+                  Top 10, en total, por sección o por categoría. En una sección, cada proveedor
+                  aparece una vez con la suma de sus categorías.
+                </p>
+              </div>
+              <USelect
+                v-model="selectedCategory"
+                :items="categoryOptions"
+                :avatar="selectedCategoryAvatar"
+                size="sm"
+                class="w-full sm:w-60"
+                aria-label="Filtrar por sección o categoría"
+              />
+            </div>
+          </template>
+          <OpenDataRankedList
+            v-if="topProviderItems.length"
+            :items="topProviderItems"
+            label="Proveedores con más clics"
+          />
+          <p v-else class="py-12 text-center text-sm text-muted">Sin datos para esta categoría.</p>
+        </UCard>
+
+        <UCard id="clics-comparacion" :class="ANCHOR">
+          <template #header>
+            <div>
+              <h2 class="text-base font-semibold">Comparación por tipo de evento</h2>
+              <p class="text-sm text-muted">
+                Los 15 proveedores con más clics, sin duplicar. «Solo automático de GA» son los
+                clics que Google Analytics registró sin un evento propio del sitio (por ejemplo,
+                desde versiones anteriores de la app).
+              </p>
+            </div>
+          </template>
+          <div class="-mx-4 overflow-x-auto sm:mx-0">
+            <table class="w-full min-w-[36rem] text-sm">
+              <thead>
+                <tr class="border-b border-default text-left text-xs uppercase text-muted">
+                  <th scope="col" class="px-4 py-2 font-medium sm:pl-0">Proveedor</th>
+                  <th
+                    v-for="type in EVENT_TYPE_ORDER"
+                    :key="type"
+                    scope="col"
+                    class="px-2 py-2 text-right font-medium"
+                  >
+                    {{ clickSourceLabel(type) }}
+                  </th>
+                  <th scope="col" class="px-4 py-2 text-right font-medium sm:pr-0">Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-default">
+                <tr v-for="row in comparisonRows" :key="row.provider">
+                  <th scope="row" class="px-4 py-2 text-left font-medium sm:pl-0">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <UAvatar
+                        v-bind="openDataProviderAvatar(row.provider)"
+                        size="xs"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        :ui="{ image: 'object-contain bg-white' }"
+                        class="size-6 shrink-0"
+                      />
+                      <span class="truncate">{{ row.provider }}</span>
+                    </span>
+                  </th>
+                  <td
+                    v-for="type in EVENT_TYPE_ORDER"
+                    :key="type"
+                    class="px-2 py-2 text-right tabular-nums text-muted"
+                  >
+                    {{ formatNumber(row.byEventType[type] ?? 0) }}
+                  </td>
+                  <td class="px-4 py-2 text-right font-semibold tabular-nums sm:pr-0">
+                    {{ formatNumber(row.total) }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </UCard>
-      </div>
-    </div>
 
-    <UCard id="endpoints" class="scroll-mt-20">
-      <template #header>
-        <div class="space-y-1">
-          <h2 class="text-base font-semibold">Archivos JSON</h2>
-          <p class="text-sm text-muted">
-            Todos los datos de esta página están disponibles como JSON público, sin autenticación.
-            Las fechas usan el formato <code>AAAAMMDD</code>. Se regeneran una vez por día; si los
-            usás, citá a ComparaTasas.ar como fuente.
+        <div id="clics-evolucion" ref="providerTrendCard" :class="ANCHOR">
+          <UCard>
+            <template #header>
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h2 class="text-base font-semibold">Evolución por proveedor</h2>
+                  <p class="text-sm text-muted">
+                    Compará los clics diarios de hasta {{ PROVIDER_COMPARISON_MAX }} proveedores en
+                    los últimos {{ trendDays }} días con datos.
+                  </p>
+                </div>
+                <USelectMenu
+                  v-if="providerTrend.rows.value"
+                  v-model="selectedProviders"
+                  :items="providerOptions"
+                  value-key="value"
+                  multiple
+                  :search-input="{ placeholder: 'Buscar proveedor…' }"
+                  virtualize
+                  icon="i-lucide-users"
+                  size="sm"
+                  class="w-full sm:w-64"
+                  :ui="{ item: 'data-disabled:cursor-not-allowed data-disabled:opacity-40' }"
+                  aria-label="Elegir proveedores para comparar"
+                >
+                  <span class="truncate">
+                    {{ selectedProviders.length }} de {{ PROVIDER_COMPARISON_MAX }} proveedores
+                  </span>
+                </USelectMenu>
+              </div>
+            </template>
+
+            <div
+              v-if="providerTrend.error.value && !providerTrend.rows.value"
+              class="flex flex-col items-center gap-3 py-10"
+            >
+              <p class="text-center text-sm text-muted">
+                No se pudo cargar la evolución por proveedor.
+              </p>
+              <UButton
+                :loading="providerTrend.loading.value"
+                icon="i-lucide-refresh-cw"
+                color="neutral"
+                variant="outline"
+                @click="providerTrend.load()"
+              >
+                Reintentar
+              </UButton>
+            </div>
+
+            <div
+              v-else-if="!providerTrend.rows.value"
+              class="space-y-3"
+              role="status"
+              aria-label="Cargando evolución por proveedor"
+            >
+              <div class="flex flex-wrap gap-2">
+                <USkeleton v-for="n in 3" :key="n" class="h-8 w-40 rounded-full" />
+              </div>
+              <USkeleton class="h-80 w-full" />
+            </div>
+
+            <div v-else class="space-y-3">
+              <ul class="flex flex-wrap gap-2" aria-label="Proveedores seleccionados">
+                <li
+                  v-for="item in providerTrendSeries"
+                  :key="item.provider"
+                  class="flex min-w-0 max-w-full items-center gap-2 rounded-full border border-default bg-elevated/40 py-1 pl-1 pr-1.5 text-sm"
+                >
+                  <UAvatar
+                    v-bind="openDataProviderAvatar(item.provider)"
+                    size="xs"
+                    referrerpolicy="no-referrer"
+                    :ui="{ image: 'object-contain bg-white' }"
+                    class="size-6 shrink-0"
+                  />
+                  <span
+                    class="h-0.5 w-4 shrink-0 rounded-full"
+                    :style="{ background: providerColors[item.provider] }"
+                    aria-hidden="true"
+                  />
+                  <span class="min-w-0 truncate font-medium text-highlighted">{{
+                    item.provider
+                  }}</span>
+                  <span class="shrink-0 tabular-nums text-muted">{{
+                    formatNumber(item.total)
+                  }}</span>
+                  <UButton
+                    icon="i-lucide-x"
+                    size="xs"
+                    color="neutral"
+                    variant="ghost"
+                    class="shrink-0 rounded-full"
+                    :aria-label="`Quitar ${item.provider}`"
+                    @click="removeProvider(item.provider)"
+                  />
+                </li>
+              </ul>
+              <p class="text-xs text-muted">
+                Total de clics de cada proveedor en el período.
+                <template v-if="comparisonFull">
+                  Llegaste al máximo de {{ PROVIDER_COMPARISON_MAX }}: quitá uno para sumar otro.
+                </template>
+              </p>
+              <OpenDataMultiLineChart
+                :series="providerTrendSeries"
+                :colors="providerColors"
+                label="Clics diarios por proveedor"
+              />
+            </div>
+          </UCard>
+        </div>
+      </div>
+
+      <UCard id="datos" :class="ANCHOR">
+        <template #header>
+          <div class="space-y-1">
+            <h2 class="text-base font-semibold">Archivos JSON</h2>
+            <p class="text-sm text-muted">
+              Todos los datos de esta página están disponibles como JSON público, sin autenticación.
+              Las fechas usan el formato <code>AAAAMMDD</code>. Se regeneran una vez por día; si los
+              usás, citá a ComparaTasas.ar como fuente.
+            </p>
+          </div>
+        </template>
+        <OpenDataEndpointList />
+      </UCard>
+
+      <UCard id="como-leer" :class="ANCHOR">
+        <template #header>
+          <h2 class="text-base font-semibold">Cómo leer estos datos</h2>
+        </template>
+        <div class="space-y-4 text-sm leading-relaxed text-toned">
+          <ul class="list-disc list-inside space-y-2">
+            <li>
+              <strong>Qué se cuenta:</strong> clics en enlaces que salen de Compara Tasas hacia el
+              sitio de un proveedor. No mide aperturas de cuenta ni inversiones.
+            </li>
+            <li>
+              <strong>Eventos y duplicados:</strong> Google Analytics registra automáticamente cada
+              clic saliente (<code>click</code>) y el sitio además envía su propio evento (<code
+                >provider_click</code
+              >
+              o <code>sponsor_click</code>), por lo que un mismo clic puede contarse dos veces. Los
+              totales toman, para cada día y proveedor, el mayor entre los clics automáticos y la
+              suma de los eventos propios.
+            </li>
+            <li>
+              <strong>Categorías:</strong> los eventos propios informan la categoría del producto.
+              Para los clics que solo registró Google Analytics (por ejemplo, antes de que
+              existieran esos eventos) la categoría se infiere a partir del proveedor.
+            </li>
+            <li>
+              <strong>Proveedores:</strong> cada URL de destino se asocia a un nombre, incluidos los
+              enlaces acortados que el sitio usaba antes. Las URLs que no corresponden a una entidad
+              conocida aparecen con el nombre del dominio.
+            </li>
+            <li>
+              <strong>Actualización:</strong> los datos se sincronizan una vez por día desde Google
+              Analytics, por lo que el último día puede figurar incompleto.
+            </li>
+          </ul>
+          <p>
+            ¿Querés saber cómo calculamos las tasas? Mirá la
+            <NuxtLink to="/metodologia" class="underline">metodología</NuxtLink>.
           </p>
         </div>
-      </template>
-      <OpenDataEndpointList />
-    </UCard>
-
-    <section
-      class="mt-16 pt-12 border-t border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300"
-    >
-      <div class="max-w-4xl mx-auto space-y-4 text-sm leading-relaxed">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-white">Cómo leer estos datos</h2>
-        <ul class="list-disc list-inside space-y-2">
-          <li>
-            <strong>Qué se cuenta:</strong> clics en enlaces que salen de Compara Tasas hacia el
-            sitio de un proveedor. No mide aperturas de cuenta ni inversiones.
-          </li>
-          <li>
-            <strong>Eventos y duplicados:</strong> Google Analytics registra automáticamente cada
-            clic saliente (<code>click</code>) y el sitio además envía su propio evento (<code
-              >provider_click</code
-            >
-            o <code>sponsor_click</code>), por lo que un mismo clic puede contarse dos veces. Los
-            totales toman, para cada día y proveedor, el mayor entre los clics automáticos y la suma
-            de los eventos propios.
-          </li>
-          <li>
-            <strong>Categorías:</strong> los eventos propios informan la categoría del producto.
-            Para los clics que solo registró Google Analytics (por ejemplo, antes de que existieran
-            esos eventos) la categoría se infiere a partir del proveedor.
-          </li>
-          <li>
-            <strong>Proveedores:</strong> cada URL de destino se asocia a un nombre, incluidos los
-            enlaces acortados que el sitio usaba antes. Las URLs que no corresponden a una entidad
-            conocida aparecen con el nombre del dominio.
-          </li>
-          <li>
-            <strong>Actualización:</strong> los datos se sincronizan una vez por día desde Google
-            Analytics, por lo que el último día puede figurar incompleto.
-          </li>
-        </ul>
-        <p>
-          ¿Querés saber cómo calculamos las tasas? Mirá la
-          <NuxtLink to="/metodologia" class="underline">metodología</NuxtLink>.
-        </p>
-      </div>
-    </section>
-  </div>
+      </UCard>
+    </div>
+  </UDashboardPanel>
 </template>

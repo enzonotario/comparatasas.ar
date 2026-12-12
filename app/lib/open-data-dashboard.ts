@@ -1,0 +1,69 @@
+/**
+ * Anchors of the "Datos Abiertos" dashboard, shared by the sidebar and the scroll-spy.
+ */
+export interface OpenDataNavItem {
+  id: string
+  label: string
+  icon: string
+}
+
+export interface OpenDataNavGroup {
+  label?: string
+  items: OpenDataNavItem[]
+}
+
+export const OPEN_DATA_NAV: readonly OpenDataNavGroup[] = [
+  { items: [{ id: 'resumen', label: 'Resumen', icon: 'i-lucide-layout-dashboard' }] },
+  {
+    label: 'Visitas',
+    items: [
+      { id: 'visitas-por-dia', label: 'Por día', icon: 'i-lucide-chart-line' },
+      { id: 'visitas-por-mes', label: 'Usuarios por mes', icon: 'i-lucide-calendar-range' },
+      { id: 'visitas-secciones', label: 'Secciones', icon: 'i-lucide-layout-grid' },
+      { id: 'visitas-paginas', label: 'Páginas', icon: 'i-lucide-file-text' },
+      { id: 'visitas-dispositivos', label: 'Dispositivos', icon: 'i-lucide-smartphone' },
+      { id: 'visitas-canales', label: 'Canales', icon: 'i-lucide-signpost' },
+    ],
+  },
+  {
+    label: 'Clics salientes',
+    items: [
+      { id: 'clics-por-dia', label: 'Por día', icon: 'i-lucide-chart-column' },
+      { id: 'clics-por-seccion', label: 'Por sección', icon: 'i-lucide-layout-list' },
+      { id: 'clics-eventos', label: 'Tipos de evento', icon: 'i-lucide-mouse-pointer-click' },
+      { id: 'clics-proveedores', label: 'Proveedores', icon: 'i-lucide-building-2' },
+      { id: 'clics-comparacion', label: 'Comparación', icon: 'i-lucide-columns-3' },
+      { id: 'clics-evolucion', label: 'Evolución por proveedor', icon: 'i-lucide-chart-spline' },
+    ],
+  },
+  {
+    label: 'Datos',
+    items: [
+      { id: 'datos', label: 'Descargar datos', icon: 'i-lucide-download' },
+      { id: 'como-leer', label: 'Cómo leer estos datos', icon: 'i-lucide-info' },
+    ],
+  },
+]
+
+export const OPEN_DATA_NAV_IDS: readonly string[] = OPEN_DATA_NAV.flatMap((group) =>
+  group.items.map((item) => item.id),
+)
+
+/**
+ * Active anchor for the scroll-spy: the last section whose top has passed the reading line
+ * (`offset` px from the top of the scroll area), in document order. At the end of the scroll
+ * the last sections can never reach the reading line, so the last one wins.
+ */
+export function activeNavId(
+  tops: ReadonlyArray<{ id: string; top: number }>,
+  offset: number,
+  atEnd = false,
+): string | undefined {
+  if (atEnd && tops.length) return tops.at(-1)!.id
+  let active = tops[0]?.id
+  for (const { id, top } of tops) {
+    if (top - offset <= 0) active = id
+    else break
+  }
+  return active
+}

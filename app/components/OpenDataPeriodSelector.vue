@@ -6,6 +6,8 @@ defineProps<{
   /** Resolved date range of the selected period, shown under the tabs. */
   range?: string | null
   label: string
+  /** Range next to the tabs (navbar) instead of under them; hidden on small screens. */
+  inline?: boolean
 }>()
 
 const period = defineModel<OpenDataPeriod>({ required: true })
@@ -17,7 +19,14 @@ const items: TabsItem[] = OPEN_DATA_PERIODS.map((item) => ({
 </script>
 
 <template>
-  <div class="flex w-full flex-col gap-1 sm:w-auto sm:items-end">
+  <div
+    class="flex gap-1"
+    :class="
+      inline
+        ? 'min-w-0 flex-row-reverse items-center gap-3'
+        : 'w-full flex-col sm:w-auto sm:items-end'
+    "
+  >
     <UTabs
       v-model="period"
       :items="items"
@@ -25,8 +34,14 @@ const items: TabsItem[] = OPEN_DATA_PERIODS.map((item) => ({
       color="neutral"
       size="xs"
       :aria-label="label"
-      class="w-full sm:w-auto"
+      :class="inline ? 'shrink-0' : 'w-full sm:w-auto'"
     />
-    <p v-if="range" class="text-xs text-muted tabular-nums">{{ range }}</p>
+    <p
+      v-if="range"
+      class="text-xs text-muted tabular-nums"
+      :class="inline ? 'whitespace-nowrap max-md:hidden' : ''"
+    >
+      {{ range }}
+    </p>
   </div>
 </template>

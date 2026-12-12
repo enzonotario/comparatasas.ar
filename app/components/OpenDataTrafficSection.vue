@@ -3,11 +3,9 @@ import OpenDataDailyBarChart from '~/components/charts/OpenDataDailyBarChart.vue
 import OpenDataMultiLineChart from '~/components/charts/OpenDataMultiLineChart.vue'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
 import FciMarketDonutChart from '~/components/funds/market/FciMarketDonutChart.vue'
-import OpenDataPeriodSelector from '~/components/OpenDataPeriodSelector.vue'
-import { useOpenDataPeriodQuery, useOpenDataTraffic } from '~/composables/useOpenDataAnalytics'
-import { openDataPeriodDays, pickWindow } from '~/lib/open-data-periods'
+import { useOpenDataTraffic } from '~/composables/useOpenDataAnalytics'
+import { openDataPeriodDays, pickWindow, type OpenDataPeriod } from '~/lib/open-data-periods'
 import { categoryIconUrl } from '~/lib/category-icon-url'
-import { formatYmd } from '~/lib/open-data-analytics'
 import { OPEN_DATA_FALLBACK_CATEGORY_ICON } from '~/lib/open-data-icons'
 import {
   buildMonthlyUsers,
@@ -20,6 +18,9 @@ import {
 import { trafficSectionIcon, trafficSectionLabel } from '~/lib/traffic-sections'
 
 const { data, loading, hasData } = useOpenDataTraffic()
+
+/** Scroll offset for anchors: below the sticky header on mobile, inside the panel on desktop. */
+const ANCHOR = 'scroll-mt-32 lg:scroll-mt-4'
 
 const numberFormat = new Intl.NumberFormat('es-AR')
 const decimalFormat = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 })
@@ -46,17 +47,14 @@ function sectionImage(section: string) {
   return file ? categoryIconUrl(file, iconVersions[file]) : OPEN_DATA_FALLBACK_CATEGORY_ICON
 }
 
-// Period shared by every card of the section, kept in the URL (`?visitas=90d`).
-const period = useOpenDataPeriodQuery('visitas')
+const props = defineProps<{
+  /** Global dashboard period (`?periodo=`). */
+  period: OpenDataPeriod
+}>()
+const period = toRef(props, 'period')
 
 // Unique users always come from GA's own query for the window (never summed days).
 const current = computed(() => findWindow(data.value?.summary, period.value))
-
-const periodRange = computed(() =>
-  current.value
-    ? `${formatYmd(current.value.start_date)} al ${formatYmd(current.value.end_date)}`
-    : null,
-)
 
 const kpis = computed(() => {
   const window = current.value
@@ -165,19 +163,13 @@ const breakdownMissing = computed(
   <section class="space-y-4" aria-labelledby="visitas">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
       <div class="min-w-0">
-        <h2 id="visitas" class="text-xl font-semibold text-highlighted scroll-mt-20">
+        <h2 id="visitas" class="text-xl font-semibold text-highlighted" :class="ANCHOR">
           Visitas al sitio
         </h2>
         <p class="text-sm text-muted">
           Usuarios, sesiones y páginas vistas de Compara Tasas, agregados por Google Analytics.
         </p>
       </div>
-      <OpenDataPeriodSelector
-        v-if="hasData"
-        v-model="period"
-        :range="periodRange"
-        label="Período de las visitas"
-      />
     </div>
 
     <FundsLoading v-if="loading && !data" />
@@ -217,7 +209,7 @@ const breakdownMissing = computed(
         </div>
       </div>
 
-      <UCard v-if="dailySeries.length">
+      <UCard v-if="dailySeries.length" id="visitas-por-dia" :class="ANCHOR">
         <template #header>
           <div>
             <h3 class="text-base font-semibold">Visitas por día</h3>
@@ -252,7 +244,7 @@ const breakdownMissing = computed(
       </p>
 
       <div class="grid gap-4 xl:grid-cols-2">
-        <UCard v-if="monthlyPoints.length">
+        <UCard v-if="monthlyPoints.length" id="visitas-por-mes" :class="ANCHOR">
           <template #header>
             <div>
               <h3 class="text-base font-semibold">Usuarios únicos por mes</h3>
@@ -271,7 +263,7 @@ const breakdownMissing = computed(
           />
         </UCard>
 
-        <UCard v-if="sectionItems.length">
+        <UCard v-if="sectionItems.length" id="visitas-secciones" :class="ANCHOR">
           <template #header>
             <div>
               <h3 class="text-base font-semibold">Secciones más visitadas</h3>
@@ -283,7 +275,7 @@ const breakdownMissing = computed(
       </div>
 
       <div class="grid gap-4 xl:grid-cols-2">
-        <UCard v-if="deviceRows.length">
+        <UCard v-if="deviceRows.length" id="visitas-dispositivos" :class="ANCHOR">
           <template #header>
             <div>
               <h3 class="text-base font-semibold">Dispositivos</h3>
@@ -319,7 +311,7 @@ const breakdownMissing = computed(
           </div>
         </UCard>
 
-        <UCard v-if="channelItems.length">
+        <UCard v-if="channelItems.length" id="visitas-canales" :class="ANCHOR">
           <template #header>
             <div>
               <h3 class="text-base font-semibold">Cómo llegan las visitas</h3>
@@ -330,7 +322,7 @@ const breakdownMissing = computed(
         </UCard>
       </div>
 
-      <UCard v-if="topPages.length">
+      <UCard v-if="topPages.length" id="visitas-paginas" :class="ANCHOR">
         <template #header>
           <div>
             <h3 class="text-base font-semibold">Páginas más vistas</h3>

@@ -48,7 +48,6 @@ const isWideLayout = computed(() => {
     'cauciones',
     'bonos-cer',
     'entidades',
-    'datos-abiertos',
   ].includes(route.name as string)
 })
 
