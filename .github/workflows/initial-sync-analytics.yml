@@ -33,6 +33,10 @@ jobs:
 
       - run: pnpm install
 
+      # Also backfills analytics_events_v2 (clicks with page path and content
+      # detail): run it once after deploying v2 so the generator can categorize
+      # history by page. GA4's Data API serves the full history and upserts are
+      # idempotent, so re-running is safe.
       - name: Initial sync analytics from GA4 to Turso
         run: |
           if [ -n "${{ github.event.inputs.start_date }}" ]; then

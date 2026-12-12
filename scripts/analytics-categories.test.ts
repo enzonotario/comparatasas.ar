@@ -3,7 +3,9 @@ import { ANALYTICS_CATEGORY, sectionForCategory } from '../app/lib/analytics-cat
 import {
   CATEGORY,
   CRIPTOPESO_TOKENS,
+  categoryForPage,
   getCategoryForProvider,
+  inferCategory,
   normalizeCategory,
   resolveCategory,
 } from './analytics-categories'
@@ -179,5 +181,80 @@ describe('USD fixed-term clicks', () => {
     })
     expect(category).toBe(ANALYTICS_CATEGORY.plazoFijoUsd)
     expect(sectionForCategory(category)).toBe('usd')
+  })
+})
+
+describe('categoryForPage', () => {
+  it('uses the product of single-product pages', () => {
+    expect(categoryForPage('/remesas', CATEGORY.sinClasificar)).toBe(CATEGORY.remesas)
+    expect(categoryForPage('/criptomonedas', CATEGORY.billetera)).toBe(CATEGORY.criptomonedas)
+    expect(categoryForPage('/contado-cuotas', CATEGORY.sinClasificar)).toBe(CATEGORY.contadoCuotas)
+    expect(categoryForPage('/prestamos-personales/bcra', CATEGORY.plazoFijo)).toBe(
+      CATEGORY.prestamosPersonales,
+    )
+    expect(categoryForPage('/entidades/banco-galicia', CATEGORY.plazoFijo)).toBe(
+      CATEGORY.paginaEntidad,
+    )
+  })
+
+  it('splits plazos fijos pages by product', () => {
+    expect(categoryForPage('/plazos-fijos', CATEGORY.cuentaRemunerada)).toBe(CATEGORY.plazoFijo)
+    expect(categoryForPage('/plazos-fijos/uva-pago-periodico', CATEGORY.plazoFijo)).toBe(
+      CATEGORY.pfUvaPagoPeriodico,
+    )
+    expect(categoryForPage('/usd/plazos-fijos', CATEGORY.plazoFijo)).toBe(CATEGORY.plazoFijoUsd)
+  })
+
+  it('keeps the provider category when a multi-product page lists it', () => {
+    expect(categoryForPage('/', CATEGORY.billetera)).toBe(CATEGORY.billetera)
+    expect(categoryForPage('/cuentas-billeteras', CATEGORY.moneyMarket)).toBe(CATEGORY.moneyMarket)
+    expect(categoryForPage('/', CATEGORY.plazoFijo)).toBe(CATEGORY.cuentaRemunerada)
+    expect(categoryForPage('/usd', CATEGORY.billetera)).toBe(CATEGORY.billeteraUsd)
+    expect(categoryForPage('/usd', CATEGORY.cuentaRemunerada)).toBe(CATEGORY.cuentaRemuneradaUsd)
+    expect(categoryForPage('/fondos/algun-fondo', CATEGORY.rentaFija)).toBe(CATEGORY.rentaFija)
+    expect(categoryForPage('/fondos', CATEGORY.plazoFijo)).toBe(CATEGORY.fondos)
+  })
+
+  it('returns undefined for pages without a product', () => {
+    expect(categoryForPage('/lecaps', CATEGORY.plazoFijo)).toBeUndefined()
+    expect(categoryForPage('/metodologia', CATEGORY.sinClasificar)).toBeUndefined()
+  })
+})
+
+describe('inferCategory', () => {
+  it('falls back to the provider without a page (v1 rows)', () => {
+    expect(inferCategory('Banco Galicia')).toBe(CATEGORY.plazoFijo)
+    expect(inferCategory('Banco Galicia', '')).toBe(CATEGORY.plazoFijo)
+    expect(inferCategory('Banco Galicia', '(not set)')).toBe(CATEGORY.plazoFijo)
+  })
+
+  it('prefers the page over the provider guess', () => {
+    expect(inferCategory('Banco Galicia', '/prestamos-personales')).toBe(
+      CATEGORY.prestamosPersonales,
+    )
+  })
+
+  it('keeps friendly pages and sponsors regardless of the page', () => {
+    expect(inferCategory('comparadolar.ar', '/remesas')).toBe(CATEGORY.paginaAmiga)
+    expect(inferCategory('Cafecito', '/plazos-fijos')).toBe(CATEGORY.sponsors)
+  })
+
+  it('buckets unknown providers on pages without a product as other links', () => {
+    expect(inferCategory('Desconocido', '/lecaps')).toBe(CATEGORY.otrosEnlaces)
+    expect(inferCategory('Banco Galicia', '/lecaps')).toBe(CATEGORY.plazoFijo)
+  })
+
+  it('is used by resolveCategory for clicks without an explicit category', () => {
+    expect(
+      resolveCategory({ eventName: 'click', providerName: 'Lemon', pagePath: '/criptomonedas' }),
+    ).toBe(CATEGORY.criptomonedas)
+    expect(
+      resolveCategory({
+        eventName: 'provider_click',
+        contentType: CATEGORY.brokers,
+        providerName: 'Lemon',
+        pagePath: '/criptomonedas',
+      }),
+    ).toBe(CATEGORY.brokers)
   })
 })

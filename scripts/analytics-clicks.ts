@@ -9,14 +9,15 @@
  * - `sponsor_click`: sent by the site for sponsor banners (plain `target="_blank"` anchors,
  *   so they also trigger the automatic `click`).
  *
- * Summing all events double counts every provider/sponsor click. Per (date, resolved provider)
- * the outbound clicks are:
+ * Summing all events double counts every provider/sponsor click. Per (date, resolved provider,
+ * page when known) the outbound clicks are:
  *
  *   max(click, provider_click + sponsor_click)
  *
  * The explicit events keep their own category; the automatic clicks in excess of them (clicks
  * from clients that only sent `click`, e.g. an old cached PWA, or links without an explicit
- * event) are classified with the legacy provider → category inference.
+ * event) are classified from the page where they happened when known, else with the legacy
+ * provider → category inference (`inferCategory`).
  */
 import { analyticsSectionLabel, sectionForCategory } from '../app/lib/analytics-categories'
 import { resolveCategory } from './analytics-categories'
@@ -30,6 +31,11 @@ export interface EventRow {
   contentType: string
   /** Section, only meaningful for generic `button` / `link` content types. */
   section: string
+  /**
+   * Page where the event happened (`analytics_events_v2`); empty for days only in the v1
+   * table. Optional so v1-shaped rows keep working.
+   */
+  pagePath?: string
   clicks: number
 }
 
@@ -50,13 +56,16 @@ const EXPLICIT_EVENTS = new Set<string>(['provider_click', 'sponsor_click'])
 interface Group {
   date: string
   provider: string | null
+  pagePath: string
   explicit: Map<string, OutboundClick>
   explicitTotal: number
   automatic: number
 }
 
 /**
- * Deduplicates raw event rows into outbound clicks, per (date, resolved provider).
+ * Deduplicates raw event rows into outbound clicks, per (date, resolved provider, page).
+ * The page is empty for v1-only days, so those keep the per-(date, provider) grouping; with
+ * the page, the explicit event and the automatic `click` it triggers share the same group.
  *
  * Tradeoff: `max` assumes the automatic `click` covers every explicit event. That holds for
  * anchors (all provider/sponsor links), so on a day mixing old-PWA clients (only `click`) and
@@ -85,10 +94,18 @@ export function dedupeOutboundClicks(
       providerCache.set(url, provider)
     }
 
-    const key = `${row.date}\u0000${provider ?? ''}`
+    const pagePath = (row.pagePath ?? '').trim()
+    const key = `${row.date}\u0000${provider ?? ''}\u0000${pagePath}`
     let group = groups.get(key)
     if (!group) {
-      group = { date: row.date, provider, explicit: new Map(), explicitTotal: 0, automatic: 0 }
+      group = {
+        date: row.date,
+        provider,
+        pagePath,
+        explicit: new Map(),
+        explicitTotal: 0,
+        automatic: 0,
+      }
       groups.set(key, group)
     }
 
@@ -102,6 +119,7 @@ export function dedupeOutboundClicks(
       contentType: row.contentType,
       section: row.section,
       providerName: provider ?? '',
+      pagePath,
     })
     const sliceKey = `${row.eventName}\u0000${category}`
     const slice = group.explicit.get(sliceKey)
@@ -126,7 +144,11 @@ export function dedupeOutboundClicks(
       result.push({
         date: group.date,
         provider: group.provider,
-        category: resolveCategory({ eventName: 'click', providerName: group.provider ?? '' }),
+        category: resolveCategory({
+          eventName: 'click',
+          providerName: group.provider ?? '',
+          pagePath: group.pagePath,
+        }),
         source: 'click',
         clicks: remainder,
       })

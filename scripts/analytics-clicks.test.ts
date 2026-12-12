@@ -40,6 +40,36 @@ const autoClick = (clicks: number, extra: Partial<EventRow> = {}) =>
   row({ eventName: 'click', contentType: '(not set)', clicks, ...extra })
 
 describe('dedupeOutboundClicks', () => {
+  it('categorizes automatic clicks by the page where they happened', () => {
+    const clicks = dedupeOutboundClicks([
+      autoClick(3, { pagePath: '/plazos-fijos/uva-precancelable' }),
+    ])
+    expect(clicks).toEqual([
+      expect.objectContaining({
+        category: CATEGORY.pfUvaPrecancelable,
+        source: 'click',
+        clicks: 3,
+      }),
+    ])
+  })
+
+  it('deduplicates per page: explicit and automatic clicks on the same page overlap', () => {
+    const clicks = dedupeOutboundClicks([
+      providerClick(2, { pagePath: '/' }),
+      autoClick(2, { pagePath: '/' }),
+      autoClick(5, { pagePath: '/plazos-fijos' }),
+    ])
+    expect(totalClicks(clicks)).toBe(7)
+    expect(clicks).toEqual([
+      expect.objectContaining({
+        category: CATEGORY.cuentaRemunerada,
+        source: 'provider_click',
+        clicks: 2,
+      }),
+      expect.objectContaining({ category: CATEGORY.plazoFijo, source: 'click', clicks: 5 }),
+    ])
+  })
+
   it('counts automatic clicks alone with the legacy provider category', () => {
     const clicks = dedupeOutboundClicks([autoClick(7)])
     expect(clicks).toEqual([

@@ -8,10 +8,12 @@
  *   `plazo fijo tradicional`, `crypto-<symbol>`, criptopeso token symbols, or
  *   the `button`/`link` defaults) plus a `section`.
  * - Legacy `click` and `sponsor_click` events have no category, so it is
- *   inferred from the provider name.
+ *   inferred from the provider name and, when synced (`analytics_events_v2`),
+ *   the page where the click happened (`pagePath`).
  */
 
-import { ANALYTICS_CATEGORY } from '../app/lib/analytics-categories'
+import { ANALYTICS_CATEGORY, sectionForCategory } from '../app/lib/analytics-categories'
+import { sectionForPath } from '../app/lib/traffic-sections'
 
 /** Canonical labels, shared with the tracking calls in the app. */
 export const CATEGORY = ANALYTICS_CATEGORY
@@ -292,19 +294,86 @@ export function getCategoryForProvider(providerName: string): string {
   return PROVIDER_CATEGORY_ALIASES.get(categoryKey(providerName)) ?? CATEGORY.sinClasificar
 }
 
+/** Single-product pages: any outbound click there belongs to that product. */
+const PAGE_SECTION_CATEGORY: Partial<Record<ReturnType<typeof sectionForPath>, string>> = {
+  criptomonedas: CATEGORY.criptomonedas,
+  criptopesos: CATEGORY.criptopesos,
+  'comisiones-brokers': CATEGORY.brokers,
+  'comisiones-cobro': CATEGORY.comisionesCobro,
+  remesas: CATEGORY.remesas,
+  fal: CATEGORY.fal,
+  entidades: CATEGORY.paginaEntidad,
+  'contado-cuotas': CATEGORY.contadoCuotas,
+  'prestamos-personales': CATEGORY.prestamosPersonales,
+}
+
+/**
+ * Category from the page where a click happened. Pages listing several product types keep
+ * the provider's category when the page lists it (e.g. Belo on `/` stays Billetera, a fund
+ * embedded in `/usd` stays Money Market); otherwise the page's main product is used.
+ * Returns `undefined` for pages without a product (LECAPs, metodología…).
+ */
+export function categoryForPage(pagePath: string, providerCategory: string): string | undefined {
+  const path = (pagePath || '').split(/[?#]/)[0]!.trim().toLowerCase()
+  const section = sectionForPath(path)
+  const providerSection = sectionForCategory(providerCategory)
+  switch (section) {
+    case 'cuentas-billeteras':
+      if (providerSection === 'cuentas-billeteras' || providerSection === 'fondos') {
+        return providerCategory
+      }
+      return CATEGORY.cuentaRemunerada
+    case 'usd':
+      if (path.startsWith('/usd/plazos-fijos')) return CATEGORY.plazoFijoUsd
+      if (providerSection === 'usd' || providerSection === 'fondos') return providerCategory
+      return providerCategory === CATEGORY.billetera
+        ? CATEGORY.billeteraUsd
+        : CATEGORY.cuentaRemuneradaUsd
+    case 'plazos-fijos':
+      if (path.includes('uva-precancelable')) return CATEGORY.pfUvaPrecancelable
+      if (path.includes('uva-pago-periodico')) return CATEGORY.pfUvaPagoPeriodico
+      return CATEGORY.plazoFijo
+    case 'fondos':
+      return providerSection === 'fondos' ? providerCategory : CATEGORY.fondos
+    default:
+      return PAGE_SECTION_CATEGORY[section]
+  }
+}
+
+/** Destinations that are not products: their bucket wins over the page. */
+const NON_PRODUCT_CATEGORIES = new Set<string>([CATEGORY.paginaAmiga, CATEGORY.sponsors])
+
+/**
+ * Category of a click without an explicit one: the page where it happened when known (the
+ * GA4 `pagePath` synced into `analytics_events_v2`), else the provider inference. A click from
+ * a known page without a product is "Otros enlaces" rather than "Sin clasificar".
+ */
+export function inferCategory(providerName: string, pagePath?: string | null): string {
+  const providerCategory = getCategoryForProvider(providerName)
+  const path = (pagePath ?? '').trim()
+  if (!path || path === '(not set)' || NON_PRODUCT_CATEGORIES.has(providerCategory)) {
+    return providerCategory
+  }
+  const pageCategory = categoryForPage(path, providerCategory)
+  if (pageCategory) return pageCategory
+  return providerCategory === CATEGORY.sinClasificar ? CATEGORY.otrosEnlaces : providerCategory
+}
+
 export interface CategoryInput {
   eventName: string
   contentType?: string | null
   section?: string | null
   providerName: string
+  /** Page where the event happened; empty for rows synced before `analytics_events_v2`. */
+  pagePath?: string | null
 }
 
-/** Category for an analytics row: explicit content type first, then provider inference. */
+/** Category for an analytics row: explicit content type first, then page/provider inference. */
 export function resolveCategory(row: CategoryInput): string {
   if (row.eventName === 'sponsor_click') return CATEGORY.sponsors
   if (row.eventName === 'provider_click') {
     const category = normalizeCategory(row.contentType ?? '', row.section ?? '')
     if (category) return category
   }
-  return getCategoryForProvider(row.providerName)
+  return inferCategory(row.providerName, row.pagePath)
 }

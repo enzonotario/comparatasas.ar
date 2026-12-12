@@ -23,7 +23,7 @@ import {
   type EventRow,
   type OutboundClick,
 } from './analytics-clicks'
-import { createAnalyticsClient, gaProperty } from './sync-analytics'
+import { createAnalyticsClient, EVENTS_V2_TABLE, gaProperty } from './sync-analytics'
 import type { DailyTraffic, MonthlyTraffic } from './sync-traffic'
 import {
   buildSections,
@@ -69,8 +69,36 @@ async function query(sql: string): Promise<QueryResult> {
   }
 }
 
-/** Raw event rows, the single input of every click endpoint (deduplicated in `analytics-clicks`). */
+async function tableHasRows(table: string): Promise<boolean> {
+  try {
+    const result = await query(`SELECT 1 AS present FROM ${table} LIMIT 1`)
+    return result.rows.length > 0
+  } catch {
+    // Table not created yet (created by sync-analytics.ts).
+    return false
+  }
+}
+
+/**
+ * Raw event rows, the single input of every click endpoint (deduplicated in `analytics-clicks`).
+ *
+ * `analytics_events_v2` (with the page) is used for every date it has; dates it does not have
+ * yet (before its first sync, or until a backfill with `initial-sync-analytics.ts`) come from
+ * the v1 table, without page. Both tables are written from the same GA report per synced day,
+ * so a date is never mixed. Without v2 rows, only v1 is read.
+ */
 async function loadEventRows(): Promise<EventRow[]> {
+  const v1 = `
+    SELECT date, event_name, provider_name, content_type, section, '' AS page_path, event_count
+    FROM analytics_events`
+  const source = (await tableHasRows(EVENTS_V2_TABLE))
+    ? `
+    SELECT date, event_name, provider_name, content_type, section, page_path, event_count
+    FROM ${EVENTS_V2_TABLE}
+    UNION ALL
+    ${v1}
+    WHERE date NOT IN (SELECT DISTINCT date FROM ${EVENTS_V2_TABLE})`
+    : v1
   const result = await query(`
     SELECT
       date,
@@ -78,9 +106,10 @@ async function loadEventRows(): Promise<EventRow[]> {
       COALESCE(provider_name, '') as provider_url,
       COALESCE(content_type, '') as content_type,
       CASE WHEN LOWER(content_type) IN ('button', 'link') THEN COALESCE(section, '') ELSE '' END as section_hint,
+      COALESCE(page_path, '') as page_path,
       SUM(event_count) as clicks
-    FROM analytics_events
-    GROUP BY date, event_name, provider_url, content_type, section_hint
+    FROM (${source})
+    GROUP BY date, event_name, provider_url, content_type, section_hint, page_path
   `)
   return result.rows.map((row) => ({
     date: String(row.date),
@@ -88,6 +117,7 @@ async function loadEventRows(): Promise<EventRow[]> {
     providerUrl: String(row.provider_url ?? ''),
     contentType: String(row.content_type ?? ''),
     section: String(row.section_hint ?? ''),
+    pagePath: String(row.page_path ?? ''),
     clicks: Number(row.clicks) || 0,
   }))
 }
