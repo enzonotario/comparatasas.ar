@@ -336,18 +336,6 @@ async function generateSummary() {
   }
 }
 
-async function generateHourlyPattern() {
-  const result = await query(`
-    SELECT
-      date,
-      SUM(event_count) as clicks
-    FROM analytics_events
-    GROUP BY date
-    ORDER BY date
-  `)
-  return result.rows
-}
-
 async function generateProviderComparison() {
   const result = await query(`
     SELECT
