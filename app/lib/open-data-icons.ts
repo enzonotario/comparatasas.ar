@@ -61,29 +61,39 @@ export const OPEN_DATA_FALLBACK_CATEGORY_ICON = '/assets/logo.png'
 export const OPEN_DATA_ALL_CATEGORIES_ICON_FILE = 'graficos.png'
 
 /**
- * Analytics category → section PNG in `public/assets/icons/`, matching the
- * images `useNavigationPages` assigns to the same sections. Keys are
- * normalized with `normalizeEntityName` (case, accents and spacing ignored).
+ * Canonical analytics category (see `scripts/analytics-categories.ts`) →
+ * section PNG in `public/assets/icons/`, matching the images
+ * `useNavigationPages` assigns to the same sections. Keys are normalized with
+ * `normalizeEntityName` (case, accents and spacing ignored). Categories that
+ * are not a site section (Página Amiga, sponsors, unclassified) use the logo.
  */
 const CATEGORY_ICON_FILES: Record<string, string> = {
   cuentaremunerada: 'wallet.png',
   billetera: 'wallet.png',
+  frascos: 'wallet.png',
   cuentaremuneradausd: 'dolar.png',
   billeterausd: 'dolar.png',
+  plazofijousd: 'dolar.png',
   plazofijo: 'safe.png',
-  plazofijotradicional: 'safe.png',
   pfuvaprecancelable: 'safe.png',
   pfuvapagoperiodico: 'safe.png',
-  frascos: 'safe.png',
   moneymarket: 'fondos.png',
   rentafija: 'fondos.png',
   rentamixta: 'fondos.png',
   rentavariable: 'fondos.png',
   retornototal: 'fondos.png',
+  pymes: 'fondos.png',
+  infraestructura: 'fondos.png',
+  asg: 'fondos.png',
+  fondoscerrados: 'fondos.png',
+  rg900: 'fondos.png',
   criptomonedas: 'bitcoin.png',
   criptopesos: 'criptopesos.png',
-  argt: 'criptopesos.png',
-  wars: 'criptopesos.png',
+  brokers: 'brokers.png',
+  comisionesdecobro: 'cobros.png',
+  remesas: 'dolar-baja.png',
+  fal: 'fal.png',
+  paginadeentidad: 'ahorro.png',
 }
 
 export function openDataCategoryIconFile(category: string): string | undefined {

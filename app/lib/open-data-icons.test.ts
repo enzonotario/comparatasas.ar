@@ -40,15 +40,29 @@ describe('openDataProviderAvatar', () => {
 })
 
 describe('openDataCategoryIconUrl', () => {
-  it('maps categories to section PNGs regardless of case and accents', () => {
-    expect(openDataCategoryIconUrl('Plazo Fijo')).toBe('/assets/icons/safe.png')
-    expect(openDataCategoryIconUrl('plazo fijo tradicional')).toBe('/assets/icons/safe.png')
-    expect(openDataCategoryIconUrl('PF UVA pago periódico')).toBe('/assets/icons/safe.png')
-    expect(openDataCategoryIconUrl('Cuenta Remunerada')).toBe('/assets/icons/wallet.png')
-    expect(openDataCategoryIconUrl('Money Market')).toBe('/assets/icons/fondos.png')
-    expect(openDataCategoryIconUrl('Retorno Total')).toBe(openDataCategoryIconUrl('Retorno total'))
-    expect(openDataCategoryIconUrl('wARS')).toBe('/assets/icons/criptopesos.png')
-    expect(openDataCategoryIconUrl('Criptomonedas')).toBe('/assets/icons/bitcoin.png')
+  it('maps canonical categories to section PNGs regardless of case and accents', () => {
+    const cases: Array<[string, string]> = [
+      ['Plazo Fijo', 'safe.png'],
+      ['PF UVA pago periódico', 'safe.png'],
+      ['PF UVA precancelable', 'safe.png'],
+      ['Plazo Fijo USD', 'dolar.png'],
+      ['Cuenta Remunerada', 'wallet.png'],
+      ['Frascos', 'wallet.png'],
+      ['Billetera USD', 'dolar.png'],
+      ['Money Market', 'fondos.png'],
+      ['Retorno Total', 'fondos.png'],
+      ['Criptomonedas', 'bitcoin.png'],
+      ['Criptopesos', 'criptopesos.png'],
+      ['Brokers', 'brokers.png'],
+      ['Comisiones de cobro', 'cobros.png'],
+      ['Remesas', 'dolar-baja.png'],
+      ['FAL', 'fal.png'],
+      ['Página de entidad', 'ahorro.png'],
+    ]
+    for (const [category, file] of cases) {
+      expect(openDataCategoryIconUrl(category)).toBe(`/assets/icons/${file}`)
+    }
+    expect(openDataCategoryIconUrl('retorno total')).toBe(openDataCategoryIconUrl('Retorno Total'))
   })
 
   it('appends the content hash when a version is known', () => {
@@ -58,8 +72,14 @@ describe('openDataCategoryIconUrl', () => {
   })
 
   it('uses the site logo for categories without a section', () => {
-    expect(openDataCategoryIconUrl('Otro')).toBe(OPEN_DATA_FALLBACK_CATEGORY_ICON)
-    expect(openDataCategoryIconUrl('Página Amiga')).toBe(OPEN_DATA_FALLBACK_CATEGORY_ICON)
+    for (const category of [
+      'Página Amiga',
+      'Sponsors y recursos externos',
+      'Otros enlaces',
+      'Sin clasificar (histórico)',
+    ]) {
+      expect(openDataCategoryIconUrl(category)).toBe(OPEN_DATA_FALLBACK_CATEGORY_ICON)
+    }
   })
 
   it('only references icon files that exist', () => {
@@ -70,7 +90,12 @@ describe('openDataCategoryIconUrl', () => {
       'Plazo Fijo',
       'Money Market',
       'Criptomonedas',
-      'ARGt',
+      'Criptopesos',
+      'Brokers',
+      'Comisiones de cobro',
+      'Remesas',
+      'FAL',
+      'Página de entidad',
     ]) {
       expect(files).toContain(openDataCategoryIconFile(category))
     }
