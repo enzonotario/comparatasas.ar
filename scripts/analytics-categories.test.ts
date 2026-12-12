@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { ANALYTICS_CATEGORY } from '../app/lib/analytics-categories'
 import {
   CATEGORY,
   CRIPTOPESO_TOKENS,
@@ -113,5 +114,30 @@ describe('resolveCategory', () => {
     expect(
       resolveCategory({ eventName: 'provider_click', contentType: '', providerName: 'Belo' }),
     ).toBe(CATEGORY.billetera)
+  })
+})
+
+describe('categories emitted by the app', () => {
+  it('normalize to themselves, so tracking and the generator cannot drift', () => {
+    for (const category of Object.values(ANALYTICS_CATEGORY)) {
+      expect(normalizeCategory(category)).toBe(category)
+    }
+  })
+
+  it('cover the explicit contentType of every tracking call site', () => {
+    const emitted = [
+      ANALYTICS_CATEGORY.paginaEntidad,
+      ANALYTICS_CATEGORY.fal,
+      ANALYTICS_CATEGORY.remesas,
+      ANALYTICS_CATEGORY.comisionesCobro,
+      ANALYTICS_CATEGORY.brokers,
+      ANALYTICS_CATEGORY.plazoFijo,
+      ANALYTICS_CATEGORY.criptopesos,
+    ]
+    for (const category of emitted) {
+      expect(
+        resolveCategory({ eventName: 'provider_click', contentType: category, providerName: 'X' }),
+      ).toBe(category)
+    }
   })
 })

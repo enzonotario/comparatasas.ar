@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { ENTITY_TYPE_LABELS, getEntityBySlug, getEntityLogo, getEntityUrl } from '~/lib/entities'
 import AccountHistoryCharts from '~/components/charts/AccountHistoryCharts.vue'
 import {
@@ -98,7 +99,7 @@ function handleProviderClick() {
     providerName: entity!.name,
     providerUrl,
     section: 'entidades-detalle',
-    contentType: 'button',
+    contentType: ANALYTICS_CATEGORY.paginaEntidad,
   })
 }
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
@@ -296,6 +297,7 @@ function renderProviderCell(row: FalRow) {
           section: 'fal',
           providerName: row.entidad,
           providerUrl: row.providerUrl,
+          contentType: ANALYTICS_CATEGORY.fal,
         })
       },
     },

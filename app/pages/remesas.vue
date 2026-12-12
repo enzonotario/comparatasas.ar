@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
@@ -223,6 +224,7 @@ function handleProviderClick(row: RemesaRow) {
     providerName: row.displayName,
     providerUrl: row.providerUrl,
     section: 'remesas',
+    contentType: ANALYTICS_CATEGORY.remesas,
   })
 }
 

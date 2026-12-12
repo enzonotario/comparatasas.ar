@@ -1,3 +1,4 @@
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import {
   getInstitutionLogo,
   getInstitutionShortName,
@@ -23,6 +24,10 @@ export interface CriptopesoItem {
   logo?: string
   type?: string
   typeLabel?: string
+  /** Category sent to analytics; `typeLabel` keeps the token for display. */
+  analyticsCategory?: string
+  /** Extra analytics detail (the token symbol). */
+  analyticsDetail?: string
   url?: string
 }
 
@@ -46,6 +51,8 @@ export function useCriptopesos() {
       logo: getLogoForEntity(a.entidad) || getInstitutionLogo(a.entidad),
       type: 'criptopeso',
       typeLabel: a.token,
+      analyticsCategory: ANALYTICS_CATEGORY.criptopesos,
+      analyticsDetail: a.token,
       url: getInstitutionUrl(a.entidad, 'criptopesos'),
     }
   }

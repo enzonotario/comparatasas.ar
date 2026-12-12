@@ -11,33 +11,10 @@
  *   inferred from the provider name.
  */
 
-export const CATEGORY = {
-  cuentaRemunerada: 'Cuenta Remunerada',
-  cuentaRemuneradaUsd: 'Cuenta Remunerada USD',
-  billetera: 'Billetera',
-  billeteraUsd: 'Billetera USD',
-  frascos: 'Frascos',
-  plazoFijo: 'Plazo Fijo',
-  plazoFijoUsd: 'Plazo Fijo USD',
-  pfUvaPrecancelable: 'PF UVA precancelable',
-  pfUvaPagoPeriodico: 'PF UVA pago periódico',
-  moneyMarket: 'Money Market',
-  rentaFija: 'Renta Fija',
-  rentaMixta: 'Renta Mixta',
-  rentaVariable: 'Renta Variable',
-  retornoTotal: 'Retorno Total',
-  criptomonedas: 'Criptomonedas',
-  criptopesos: 'Criptopesos',
-  brokers: 'Brokers',
-  comisionesCobro: 'Comisiones de cobro',
-  remesas: 'Remesas',
-  fal: 'FAL',
-  paginaEntidad: 'Página de entidad',
-  paginaAmiga: 'Página Amiga',
-  sponsors: 'Sponsors y recursos externos',
-  otrosEnlaces: 'Otros enlaces',
-  sinClasificar: 'Sin clasificar (histórico)',
-} as const
+import { ANALYTICS_CATEGORY } from '../app/lib/analytics-categories'
+
+/** Canonical labels, shared with the tracking calls in the app. */
+export const CATEGORY = ANALYTICS_CATEGORY
 
 /** Lowercase, no accents, only `[a-z0-9]`: makes matching case/spacing insensitive. */
 export function categoryKey(value: string): string {

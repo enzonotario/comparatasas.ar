@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
 import { useRouteQuery } from '@vueuse/router'
@@ -379,6 +380,7 @@ function handleProviderClick(row: ComisionRow) {
     section: 'comisiones-brokers',
     providerName: row.entidad,
     providerUrl: row.providerUrl,
+    contentType: ANALYTICS_CATEGORY.brokers,
   })
 }
 

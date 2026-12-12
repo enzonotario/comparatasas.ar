@@ -177,7 +177,10 @@ function handleProviderClick(item: any) {
       providerName,
       providerUrl: item.url,
       section: 'funds-list',
-      contentType: item.typeLabel || 'fund',
+      // Explicit tracking category first: `typeLabel` is a display label
+      // (e.g. the criptopeso token) and is only a fallback.
+      contentType: item.analyticsCategory || item.typeLabel || 'fund',
+      contentDetail: item.analyticsDetail,
     })
   }
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { UAvatar, UBadge, UButton } from '#components'
 import type { TableColumn } from '@nuxt/ui'
 import { resolvePlazoFijoRateAtDays } from '~/composables/usePlazosFijos'
@@ -317,7 +318,7 @@ function handleProviderClick(row: PlazoFijoTableRow) {
     providerName: row.institution,
     providerUrl: row.url,
     section: 'plazos-fijos-rates-table',
-    contentType: 'plazo fijo tradicional',
+    contentType: ANALYTICS_CATEGORY.plazoFijo,
   })
 }
 </script>

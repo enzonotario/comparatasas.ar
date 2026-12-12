@@ -1,3 +1,8 @@
+import type { AnalyticsCategory } from '~/lib/analytics-categories'
+
+/** Sent when a caller omits `contentType`; callers should pass an explicit category. */
+const FALLBACK_CONTENT_TYPE = 'link'
+
 export function useAnalytics() {
   const { gtag } = useGtag()
 
@@ -5,14 +10,22 @@ export function useAnalytics() {
     providerName: string
     providerUrl: string
     section: string
-    contentType?: string
+    /** Canonical category (`ANALYTICS_CATEGORY`) or a product type label. */
+    contentType?: AnalyticsCategory | (string & {})
+    /**
+     * Optional detail (e.g. a criptopeso token). Sent as the `content_detail`
+     * event parameter; GA4 keeps it but only reports it once registered as a
+     * custom dimension.
+     */
+    contentDetail?: string
   }) {
     gtag('event', 'provider_click', {
       event_category: 'outbound',
       provider_name: params.providerName,
       link_url: params.providerUrl,
       section: params.section,
-      content_type: params.contentType || 'link',
+      content_type: params.contentType || FALLBACK_CONTENT_TYPE,
+      ...(params.contentDetail ? { content_detail: params.contentDetail } : {}),
     })
   }
 
