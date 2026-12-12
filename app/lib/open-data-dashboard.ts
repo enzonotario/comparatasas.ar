@@ -20,9 +20,9 @@ export const OPEN_DATA_NAV: readonly OpenDataNavGroup[] = [
       { id: 'visitas-por-dia', label: 'Por día', icon: 'i-lucide-chart-line' },
       { id: 'visitas-por-mes', label: 'Usuarios por mes', icon: 'i-lucide-calendar-range' },
       { id: 'visitas-secciones', label: 'Secciones', icon: 'i-lucide-layout-grid' },
-      { id: 'visitas-paginas', label: 'Páginas', icon: 'i-lucide-file-text' },
       { id: 'visitas-dispositivos', label: 'Dispositivos', icon: 'i-lucide-smartphone' },
       { id: 'visitas-canales', label: 'Canales', icon: 'i-lucide-signpost' },
+      { id: 'visitas-paginas', label: 'Páginas', icon: 'i-lucide-file-text' },
     ],
   },
   {
