@@ -101,6 +101,8 @@ export interface OpenDataEndpoint {
   description: string
   /** Approximate size hint shown to users for heavy files. */
   heavy?: boolean
+  /** Site traffic file; published after the first production traffic sync. */
+  traffic?: boolean
 }
 
 export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
@@ -167,6 +169,50 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     file: 'top-providers-by-category.json',
     title: 'Top proveedores por categoría',
     description: 'Ranking completo de proveedores dentro de cada categoría.',
+  },
+  {
+    file: 'traffic-summary.json',
+    title: 'Visitas: resumen por período',
+    description:
+      'Usuarios únicos, sesiones y páginas vistas de los últimos 7, 30 y 90 días y desde el inicio, calculados por Google Analytics para cada período.',
+    traffic: true,
+  },
+  {
+    file: 'traffic-daily.json',
+    title: 'Visitas por día',
+    description:
+      'Usuarios, usuarios nuevos, sesiones, páginas vistas y engagement de cada día. Los usuarios son únicos solo dentro del día.',
+    traffic: true,
+  },
+  {
+    file: 'traffic-monthly.json',
+    title: 'Visitas por mes',
+    description: 'Las mismas métricas por mes; los usuarios son únicos dentro de cada mes.',
+    traffic: true,
+  },
+  {
+    file: 'traffic-sections.json',
+    title: 'Páginas vistas por sección',
+    description: 'Páginas vistas de los últimos 30 días agrupadas por sección del sitio.',
+    traffic: true,
+  },
+  {
+    file: 'traffic-pages.json',
+    title: 'Páginas más vistas',
+    description: 'Las 50 páginas con más vistas en los últimos 30 días, con sus usuarios.',
+    traffic: true,
+  },
+  {
+    file: 'traffic-devices.json',
+    title: 'Visitas por dispositivo',
+    description: 'Usuarios, sesiones y páginas vistas por tipo de dispositivo (últimos 30 días).',
+    traffic: true,
+  },
+  {
+    file: 'traffic-channels.json',
+    title: 'Visitas por canal',
+    description: 'Usuarios, sesiones y páginas vistas por canal de adquisición (últimos 30 días).',
+    traffic: true,
   },
 ]
 

@@ -2,6 +2,7 @@
 import type { TabsItem } from '@nuxt/ui'
 import OpenDataDailyBarChart from '~/components/charts/OpenDataDailyBarChart.vue'
 import OpenDataMultiLineChart from '~/components/charts/OpenDataMultiLineChart.vue'
+import OpenDataTrafficSection from '~/components/OpenDataTrafficSection.vue'
 import FciMarketDonutChart from '~/components/funds/market/FciMarketDonutChart.vue'
 import { useOpenDataAnalytics, useOpenDataProviderTrend } from '~/composables/useOpenDataAnalytics'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
@@ -360,6 +361,10 @@ function removeProvider(provider: string) {
         </UButton>
       </div>
     </section>
+
+    <OpenDataTrafficSection />
+
+    <h2 class="text-xl font-semibold text-highlighted">Clics salientes</h2>
 
     <FundsLoading v-if="loading && !data" />
 

@@ -15,6 +15,8 @@ export interface OpenDataRankedItem {
 const props = defineProps<{
   items: OpenDataRankedItem[]
   label: string
+  /** Hide the logo/icon column (rows without a natural image). */
+  plain?: boolean
 }>()
 
 const numberFormat = new Intl.NumberFormat('es-AR')
@@ -31,8 +33,9 @@ function width(value: number) {
     <li v-for="(item, index) in items" :key="item.key" class="min-w-0">
       <div class="flex items-center gap-2 text-sm">
         <span class="w-5 shrink-0 text-right text-xs tabular-nums text-muted">{{ index + 1 }}</span>
+        <template v-if="plain" />
         <UAvatar
-          v-if="item.avatar"
+          v-else-if="item.avatar"
           v-bind="item.avatar"
           size="xs"
           loading="lazy"
@@ -53,7 +56,7 @@ function width(value: number) {
         <span class="min-w-0 flex-1 truncate" :title="item.label">{{ item.label }}</span>
         <span class="shrink-0 font-medium tabular-nums">{{ numberFormat.format(item.value) }}</span>
       </div>
-      <div class="mt-1 flex items-center gap-2 pl-[3.75rem]">
+      <div class="mt-1 flex items-center gap-2" :class="plain ? 'pl-7' : 'pl-[3.75rem]'">
         <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-elevated">
           <div class="h-full rounded-full bg-blue-500" :style="{ width: width(item.value) }" />
         </div>

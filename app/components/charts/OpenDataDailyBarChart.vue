@@ -14,16 +14,29 @@ const props = defineProps<{
   colors: string[]
   label: string
   heightClass?: string
+  /** `month`: points are first days of months (axis `MM/AA`, tooltip `mes año`). */
+  granularity?: 'day' | 'month'
 }>()
 
 const { textColor, gridLineColor } = useChartTheme()
 
 const numberFormat = new Intl.NumberFormat('es-AR')
 const dateFormat = new Intl.DateTimeFormat('es-AR', { dateStyle: 'medium', timeZone: 'UTC' })
+const monthFormat = new Intl.DateTimeFormat('es-AR', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
 
 function formatLongDate(iso: string) {
   const date = new Date(`${iso}T00:00:00Z`)
-  return Number.isNaN(date.getTime()) ? iso : dateFormat.format(date)
+  if (Number.isNaN(date.getTime())) return iso
+  return props.granularity === 'month' ? monthFormat.format(date) : dateFormat.format(date)
+}
+
+function formatTick(iso: string) {
+  if (props.granularity === 'month') return `${iso.slice(5, 7)}/${iso.slice(2, 4)}`
+  return formatIsoDayMonth(iso)
 }
 
 const showLegend = computed(() => props.series.length > 1)
@@ -52,7 +65,7 @@ const definition = computed(() => {
           grid: false,
           axis: {
             line: { stroke: gridLineColor.value },
-            ticks: { format: (value: string) => formatIsoDayMonth(value) },
+            ticks: { format: (value: string) => formatTick(value) },
             tickLabels: { thin: true },
           },
         },

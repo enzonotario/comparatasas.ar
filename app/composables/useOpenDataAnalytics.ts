@@ -11,6 +11,14 @@ import {
   type TopProvider,
   type TopProvidersByCategory,
 } from '~/lib/open-data-analytics'
+import type {
+  TrafficBreakdown,
+  TrafficDailyRow,
+  TrafficMonthlyRow,
+  TrafficPages,
+  TrafficSections,
+  TrafficSummary,
+} from '~/lib/open-data-traffic'
 
 export interface OpenDataAnalytics {
   summary: AnalyticsSummary
@@ -98,4 +106,57 @@ export function useOpenDataProviderTrend() {
   }
 
   return { rows, loading, error, load }
+}
+
+export interface OpenDataTraffic {
+  summary: TrafficSummary | null
+  daily: TrafficDailyRow[] | null
+  monthly: TrafficMonthlyRow[] | null
+  sections: TrafficSections | null
+  pages: TrafficPages | null
+  devices: TrafficBreakdown | null
+  channels: TrafficBreakdown | null
+}
+
+/** Missing traffic files (before the first production sync) resolve to `null`. */
+async function fetchOptionalFile<T>(file: string, isValid: (value: unknown) => boolean) {
+  try {
+    const value = await fetchAnalyticsFile<unknown>(file)
+    return isValid(value) ? (value as T) : null
+  } catch {
+    return null
+  }
+}
+
+const isObject = (value: unknown) =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+/**
+ * Site traffic files, fetched on the client like the click data. Each file is
+ * optional; `hasData` is false until the traffic sync has run in production.
+ */
+export function useOpenDataTraffic() {
+  const { data, status } = useAsyncData(
+    'open-data-traffic',
+    async (): Promise<OpenDataTraffic> => {
+      const [summary, daily, monthly, sections, pages, devices, channels] = await Promise.all([
+        fetchOptionalFile<TrafficSummary>('traffic-summary.json', isObject),
+        fetchOptionalFile<TrafficDailyRow[]>('traffic-daily.json', Array.isArray),
+        fetchOptionalFile<TrafficMonthlyRow[]>('traffic-monthly.json', Array.isArray),
+        fetchOptionalFile<TrafficSections>('traffic-sections.json', isObject),
+        fetchOptionalFile<TrafficPages>('traffic-pages.json', isObject),
+        fetchOptionalFile<TrafficBreakdown>('traffic-devices.json', isObject),
+        fetchOptionalFile<TrafficBreakdown>('traffic-channels.json', isObject),
+      ])
+      return { summary, daily, monthly, sections, pages, devices, channels }
+    },
+    { server: false, lazy: true },
+  )
+
+  const loading = computed(() => status.value === 'idle' || status.value === 'pending')
+  const hasData = computed(() =>
+    Boolean(data.value && Object.values(data.value).some((value) => value !== null)),
+  )
+
+  return { data, loading, hasData }
 }

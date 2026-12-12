@@ -35,7 +35,14 @@ describe('endpoint catalog', () => {
     const files = readdirSync(dir)
       .filter((file) => file.endsWith('.json'))
       .sort()
-    expect(OPEN_DATA_ENDPOINTS.map((endpoint) => endpoint.file).sort()).toEqual(files)
+    const catalog = OPEN_DATA_ENDPOINTS.map((endpoint) => endpoint.file)
+    // Every published file is listed…
+    for (const file of files) expect(catalog).toContain(file)
+    // …and every non-traffic entry exists. Traffic files appear after the
+    // first production sync, so they may be missing locally.
+    const required = OPEN_DATA_ENDPOINTS.filter((endpoint) => !endpoint.traffic)
+    for (const endpoint of required) expect(files).toContain(endpoint.file)
+    expect(new Set(catalog).size).toBe(catalog.length)
     expect(openDataEndpointPath('summary.json')).toBe('/api/analytics/summary.json')
   })
 })
