@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { TabsItem } from '@nuxt/ui'
+import OpenDataDailyBarChart from '~/components/charts/OpenDataDailyBarChart.vue'
+import FciMarketBarChart from '~/components/funds/market/FciMarketBarChart.vue'
+import FciMarketDonutChart from '~/components/funds/market/FciMarketDonutChart.vue'
 import { useOpenDataAnalytics, useOpenDataProviderTrend } from '~/composables/useOpenDataAnalytics'
 import { jsonLdScript, sitePublisher } from '~/lib/json-ld'
 import {
