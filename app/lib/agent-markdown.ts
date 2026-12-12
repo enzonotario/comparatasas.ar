@@ -31,6 +31,7 @@ Compará tasas de interés y rendimientos en Argentina: cuentas remuneradas, pla
 - [Plazos fijos](https://comparatasas.ar/plazos-fijos)
 - [Fondos (FCI)](https://comparatasas.ar/fondos)
 - [Metodología](https://comparatasas.ar/metodologia)
+- [Datos abiertos](https://comparatasas.ar/datos-abiertos) — clics salientes agregados; JSON en \`/api/analytics/*.json\`
 - [Acerca de](https://comparatasas.ar/about)
 - [Contacto](https://comparatasas.ar/contact)
 - [Privacidad](https://comparatasas.ar/privacy)

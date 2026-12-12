@@ -43,6 +43,7 @@ const CATALOG_ROUTES = [
   '/cauciones',
   '/bonos-cer',
   '/entidades',
+  '/datos-abiertos',
 ] as const
 
 const PUBLIC_ROUTES = new Set<string>([

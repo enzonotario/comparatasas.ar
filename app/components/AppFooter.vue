@@ -50,6 +50,7 @@ const projectColumn: FooterColumn = {
   links: [
     { to: '/entidades', label: 'Entidades' },
     { to: '/metodologia', label: 'Metodología de cálculos' },
+    { to: '/datos-abiertos', label: 'Datos abiertos' },
     { to: '/about', label: 'Acerca de' },
     { to: '/contact', label: 'Contacto' },
     { to: '/sumarse', label: 'Sumar tu entidad' },

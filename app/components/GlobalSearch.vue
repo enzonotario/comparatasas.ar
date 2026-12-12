@@ -233,6 +233,14 @@ const groups = [
         to: '/sumarse',
       },
       {
+        id: 'datos-abiertos',
+        label: 'Datos abiertos',
+        suffix: 'Estadísticas',
+        icon: 'i-lucide-chart-column',
+        to: '/datos-abiertos',
+        keywords: ['analytics', 'estadisticas', 'clics', 'json', 'api', 'open data'],
+      },
+      {
         id: 'github',
         label: 'GitHub',
         suffix: 'Código abierto',
