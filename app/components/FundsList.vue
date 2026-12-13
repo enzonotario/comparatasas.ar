@@ -212,7 +212,7 @@ function handleProviderClick(item: any) {
           variant="outline"
           size="sm"
           icon="i-lucide-badge-info"
-          class="absolute -top-2.5 left-3 z-10 pointer-events-none !bg-white dark:!bg-black !text-neutral-900 dark:!text-white !ring-warning"
+          class="absolute -top-2.5 left-3 z-10 pointer-events-none !bg-warning-50 dark:!bg-warning-950 !text-warning-950 dark:!text-warning-100 !ring-warning-500"
         >
           {{ item.condicionesEspecialesLabel || 'Condiciones especiales' }}
         </UBadge>
@@ -256,7 +256,7 @@ function handleProviderClick(item: any) {
                       v-if="item.typeLabel"
                       color="info"
                       variant="outline"
-                      class="text-blue-800 dark:text-blue-100 bg-blue-50 dark:bg-blue-950/30"
+                      class="text-info-900 dark:text-info-100 bg-info-50 dark:bg-info-950/40"
                     >
                       {{ item.typeLabel }}
                     </UBadge>
@@ -264,7 +264,7 @@ function handleProviderClick(item: any) {
                       v-if="item.tope"
                       color="error"
                       variant="outline"
-                      class="text-red-800 dark:text-red-100 bg-red-50 dark:bg-red-950/30"
+                      class="text-error-900 dark:text-error-100 bg-error-50 dark:bg-error-950/40"
                     >
                       Límite:
                       {{
@@ -406,7 +406,7 @@ function handleProviderClick(item: any) {
           variant="outline"
           size="sm"
           icon="i-lucide-badge-info"
-          class="absolute -top-2.5 left-3 z-10 shadow-sm pointer-events-none !bg-white dark:!bg-black !text-neutral-900 dark:!text-white !ring-warning"
+          class="absolute -top-2.5 left-3 z-10 shadow-sm pointer-events-none !bg-warning-50 dark:!bg-warning-950 !text-warning-950 dark:!text-warning-100 !ring-warning-500"
         >
           {{ item.condicionesEspecialesLabel || 'Condiciones especiales' }}
         </UBadge>
@@ -450,7 +450,7 @@ function handleProviderClick(item: any) {
                       v-if="item.typeLabel"
                       color="info"
                       variant="outline"
-                      class="text-blue-800 dark:text-blue-100 bg-blue-50 dark:bg-blue-950/30"
+                      class="text-info-900 dark:text-info-100 bg-info-50 dark:bg-info-950/40"
                     >
                       {{ item.typeLabel }}
                     </UBadge>
@@ -458,7 +458,7 @@ function handleProviderClick(item: any) {
                       v-if="item.tope"
                       color="error"
                       variant="outline"
-                      class="text-red-800 dark:text-red-100 bg-red-50 dark:bg-red-950/30"
+                      class="text-error-900 dark:text-error-100 bg-error-50 dark:bg-error-950/40"
                     >
                       Límite:
                       {{

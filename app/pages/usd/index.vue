@@ -289,16 +289,8 @@ const fundsByRiskWithSimulation = computed(() => {
         </div>
 
         <UAlert
-          color="warning"
-          variant="soft"
-          icon="i-lucide-badge-info"
-          class="mb-3"
-          :description="USD_SIN_RETIRO_BANCARIO_ALERT"
-        />
-
-        <UAlert
           v-if="errorAccounts"
-          color="red"
+          color="error"
           variant="soft"
           title="Error cargando cuentas USD"
         />
@@ -327,6 +319,14 @@ const fundsByRiskWithSimulation = computed(() => {
           </h3>
           <p class="text-muted">No hay cuentas o billeteras en USD disponibles en este momento.</p>
         </div>
+
+        <UAlert
+          color="warning"
+          variant="soft"
+          icon="i-lucide-badge-info"
+          class="mt-3"
+          :description="USD_SIN_RETIRO_BANCARIO_ALERT"
+        />
       </div>
 
       <!-- Fondos de Inversión USD -->
@@ -349,7 +349,7 @@ const fundsByRiskWithSimulation = computed(() => {
           </p>
         </div>
 
-        <UAlert v-if="error" color="red" variant="soft" title="Error cargando fondos" />
+        <UAlert v-if="error" color="error" variant="soft" title="Error cargando fondos" />
 
         <FundsLoading
           v-if="loading && Object.values(fundsByRisk).every((group) => group.length === 0)"
