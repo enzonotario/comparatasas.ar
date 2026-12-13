@@ -22,6 +22,7 @@ const routes = [
   { path: '/lecaps', name: 'lecaps' },
   { path: '/cauciones', name: 'cauciones' },
   { path: '/bonos-cer', name: 'bonos-cer' },
+  { path: '/datos-abiertos', name: 'datos-abiertos' },
 ]
 
 function parseOgImageUrl(html: string): string | null {

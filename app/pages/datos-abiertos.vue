@@ -12,7 +12,7 @@ import {
   useOpenDataTraffic,
 } from '~/composables/useOpenDataAnalytics'
 import { useOpenDataScrollSpy } from '~/composables/useOpenDataDashboard'
-import { findWindow } from '~/lib/open-data-traffic'
+import { findWindow, type TrafficSummary } from '~/lib/open-data-traffic'
 import {
   clickSeries,
   clicksPer100Sessions,
@@ -26,9 +26,15 @@ import {
   type TrafficMetric,
 } from '~/lib/open-data-kpi-trends'
 import OpenDataKpiCard, { type OpenDataKpi } from '~/components/open-data/OpenDataKpiCard.vue'
-import { clickWindowView, openDataPeriodDays, ymdRangeDays } from '~/lib/open-data-periods'
+import {
+  clickWindowView,
+  openDataPeriodDays,
+  ymdRangeDays,
+  type ClicksByWindow,
+} from '~/lib/open-data-periods'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
 import { jsonLdScript, sitePublisher } from '~/lib/json-ld'
+import { buildOpenDataOgSnapshot } from '~/utils/og-data'
 import {
   OPEN_DATA_ALL_CATEGORIES_ICON_FILE,
   OPEN_DATA_FALLBACK_CATEGORY_ICON,
@@ -53,6 +59,7 @@ import {
   eventTypeLabel,
   formatYmd,
   OPEN_DATA_ENDPOINTS,
+  openDataEndpointPath,
   openDataEndpointUrl,
 } from '~/lib/open-data-analytics'
 
@@ -99,10 +106,38 @@ useHead({
   ],
 })
 
-defineOgImage('ComparaTasas.takumi', {
+/**
+ * OG data is read during SSR/prerender from the same static JSON the dashboard
+ * loads on the client. Same-origin first (Nitro serves `public/`); the live site
+ * as a fallback for runtimes without local static assets. Any failure renders
+ * the static branded card.
+ */
+async function fetchOgAnalyticsFile<T>(file: string): Promise<T | null> {
+  try {
+    return await $fetch<T>(openDataEndpointPath(file))
+  } catch {
+    try {
+      return await $fetch<T>(openDataEndpointUrl(file))
+    } catch {
+      return null
+    }
+  }
+}
+
+const { data: ogSnapshot } = await useAsyncData('og-datos-abiertos', async () => {
+  const [trafficSummary, clicksByWindow] = await Promise.all([
+    fetchOgAnalyticsFile<TrafficSummary>('traffic-summary.json'),
+    fetchOgAnalyticsFile<ClicksByWindow>('clicks-by-window.json'),
+  ])
+  return buildOpenDataOgSnapshot(trafficSummary, clicksByWindow, { windowKey: '30d' })
+})
+
+defineOgImage('DatosAbiertos.takumi', {
   title: 'Datos Abiertos',
-  items: [],
   subtitle: 'Visitas al sitio y clics a bancos, billeteras y brokers, actualizados a diario.',
+  range: ogSnapshot.value?.range,
+  kpis: ogSnapshot.value?.kpis,
+  providers: ogSnapshot.value?.providers,
 })
 
 const { data, loading, error, refresh } = useOpenDataAnalytics()

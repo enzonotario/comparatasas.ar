@@ -8,6 +8,8 @@ import {
   top3Funds,
   top3Crypto,
   top3Hipotecarios,
+  formatOgDelta,
+  buildOpenDataOgSnapshot,
 } from './og-data'
 
 describe('formatTna', () => {
@@ -207,5 +209,135 @@ describe('top3Hipotecarios', () => {
   it('formats rate correctly', () => {
     const result = top3Hipotecarios(data)
     expect(result[0]!.rate).toBe('3.5% TNA')
+  })
+})
+
+describe('formatOgDelta', () => {
+  it('formats growth with a plus sign and es-AR decimals', () => {
+    expect(formatOgDelta(110, 100)).toEqual({ delta: '+10,0%', trend: 'up' })
+  })
+
+  it('formats a drop with a minus sign', () => {
+    expect(formatOgDelta(38486, 42781)).toEqual({ delta: '-10,0%', trend: 'down' })
+  })
+
+  it('marks changes that round to zero as flat', () => {
+    expect(formatOgDelta(1000, 1000.2)).toEqual({ delta: '0,0%', trend: 'flat' })
+  })
+
+  it('omits the delta without a usable baseline', () => {
+    expect(formatOgDelta(10, null)).toEqual({})
+    expect(formatOgDelta(10, undefined)).toEqual({})
+    expect(formatOgDelta(10, 0)).toEqual({})
+    expect(formatOgDelta(Number.NaN, 10)).toEqual({})
+  })
+})
+
+describe('buildOpenDataOgSnapshot', () => {
+  const traffic = {
+    windows: [
+      {
+        key: '7d',
+        start_date: '20261206',
+        end_date: '20261212',
+        sessions: 1,
+        active_users: 1,
+        previous: null,
+      },
+      {
+        key: '30d',
+        start_date: '20261113',
+        end_date: '20261212',
+        sessions: 38486,
+        active_users: 15730,
+        previous: { sessions: 42781, active_users: 15730 },
+      },
+    ],
+  }
+  const clicks = {
+    windows: {
+      '30d': {
+        start_date: '20261113',
+        end_date: '20261212',
+        total_clicks: 4000,
+        previous: { total_clicks: 3200 },
+        top_providers: [
+          { provider: 'Cocos', total_clicks: 125 },
+          { provider: 'AstroPay', total_clicks: 1289 },
+          { provider: 'Banco Nación', total_clicks: 234 },
+          { provider: 'Arqfinance', total_clicks: 184 },
+          { provider: 'Naranja X', total_clicks: 144 },
+          { provider: 'Fiwind', total_clicks: 92 },
+        ],
+      },
+    },
+  }
+
+  it('builds the 30-day range, KPIs and deltas', () => {
+    const snapshot = buildOpenDataOgSnapshot(traffic, clicks)
+    expect(snapshot?.range).toBe('13/11/2026 al 12/12/2026')
+    expect(snapshot?.kpis).toEqual([
+      { label: 'Sesiones', value: '38.486', delta: '-10,0%', trend: 'down' },
+      { label: 'Usuarios únicos', value: '15.730', delta: '0,0%', trend: 'flat' },
+      { label: 'Clics salientes', value: '4.000', delta: '+25,0%', trend: 'up' },
+    ])
+  })
+
+  it('keeps the top providers sorted by clicks, capped at maxProviders', () => {
+    const snapshot = buildOpenDataOgSnapshot(traffic, clicks, { maxProviders: 3 })
+    expect(snapshot?.providers).toEqual([
+      { name: 'AstroPay', clicks: '1.289' },
+      { name: 'Banco Nación', clicks: '234' },
+      { name: 'Arqfinance', clicks: '184' },
+    ])
+  })
+
+  it('defaults to five providers and drops invalid or empty rows', () => {
+    const snapshot = buildOpenDataOgSnapshot(traffic, {
+      windows: {
+        '30d': {
+          ...clicks.windows['30d'],
+          top_providers: [
+            ...clicks.windows['30d'].top_providers,
+            { provider: '', total_clicks: 9999 },
+            { provider: 'Nadie', total_clicks: 0 },
+          ],
+        },
+      },
+    })
+    expect(snapshot?.providers.map((p) => p.name)).toEqual([
+      'AstroPay',
+      'Banco Nación',
+      'Arqfinance',
+      'Naranja X',
+      'Cocos',
+    ])
+  })
+
+  it('omits deltas when there is no previous period', () => {
+    const snapshot = buildOpenDataOgSnapshot(
+      { windows: [{ ...traffic.windows[1]!, previous: null }] },
+      { windows: { '30d': { ...clicks.windows['30d'], previous: null } } },
+    )
+    expect(snapshot?.kpis.every((kpi) => kpi.delta === undefined)).toBe(true)
+  })
+
+  it('returns null when a source or the requested window is missing', () => {
+    expect(buildOpenDataOgSnapshot(null, clicks)).toBeNull()
+    expect(buildOpenDataOgSnapshot(traffic, null)).toBeNull()
+    expect(buildOpenDataOgSnapshot(traffic, { windows: {} })).toBeNull()
+    expect(buildOpenDataOgSnapshot(traffic, clicks, { windowKey: '90d' })).toBeNull()
+  })
+
+  it('returns null on malformed numbers or dates', () => {
+    expect(
+      buildOpenDataOgSnapshot(
+        { windows: [{ ...traffic.windows[1]!, sessions: Number.NaN }] },
+        clicks,
+      ),
+    ).toBeNull()
+    expect(
+      buildOpenDataOgSnapshot({ windows: [{ ...traffic.windows[1]!, start_date: 'x' }] }, clicks),
+    ).toBeNull()
   })
 })
