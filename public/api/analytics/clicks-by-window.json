@@ -5,8 +5,8 @@
       "label": "Últimos 7 días",
       "start_date": "20261206",
       "end_date": "20261212",
-      "total_clicks": 687,
-      "total_events": 1014,
+      "total_clicks": 690,
+      "total_events": 1020,
       "unique_providers": 68,
       "days_tracked": 7,
       "previous": {
@@ -18,15 +18,15 @@
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 643
+          "total_clicks": 646
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 323
+          "total_clicks": 325
         },
         {
           "event_type": "sponsor_click",
-          "total_clicks": 48
+          "total_clicks": 49
         }
       ],
       "clicks_by_category": [
@@ -117,12 +117,12 @@
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 70,
+          "total_clicks": 71,
           "provider_count": 5,
           "top_providers": [
             {
               "provider": "Arqfinance",
-              "clicks": 51
+              "clicks": 52
             },
             {
               "provider": "CAFCI",
@@ -249,24 +249,24 @@
         {
           "category": "Página de entidad",
           "section": "entidades",
-          "total_clicks": 30,
+          "total_clicks": 32,
           "provider_count": 11,
           "top_providers": [
             {
               "provider": "ARGt Prime · Arbitrum",
-              "clicks": 9
+              "clicks": 10
             },
             {
               "provider": "Lune.fi",
               "clicks": 5
             },
             {
-              "provider": "Banco BICA",
+              "provider": "Fiwind",
               "clicks": 4
             },
             {
-              "provider": "Fiwind",
-              "clicks": 3
+              "provider": "Banco BICA",
+              "clicks": 4
             },
             {
               "provider": "KPK · Ethereum",
@@ -454,7 +454,7 @@
       "top_providers": [
         {
           "provider": "ARGt Prime · Arbitrum",
-          "total_clicks": 64,
+          "total_clicks": 65,
           "days_active": 5
         },
         {
@@ -464,7 +464,7 @@
         },
         {
           "provider": "Arqfinance",
-          "total_clicks": 51,
+          "total_clicks": 52,
           "days_active": 7
         },
         {
@@ -483,14 +483,14 @@
           "days_active": 5
         },
         {
+          "provider": "Fiwind",
+          "total_clicks": 21,
+          "days_active": 7
+        },
+        {
           "provider": "Naranja X",
           "total_clicks": 21,
           "days_active": 4
-        },
-        {
-          "provider": "Fiwind",
-          "total_clicks": 20,
-          "days_active": 6
         },
         {
           "provider": "ICBC",
@@ -776,7 +776,7 @@
         "Sponsors y recursos externos": [
           {
             "provider": "Arqfinance",
-            "total_clicks": 51,
+            "total_clicks": 52,
             "days_active": 7
           },
           {
@@ -803,7 +803,7 @@
         "Página de entidad": [
           {
             "provider": "ARGt Prime · Arbitrum",
-            "total_clicks": 9,
+            "total_clicks": 10,
             "days_active": 2
           },
           {
@@ -818,8 +818,8 @@
           },
           {
             "provider": "Fiwind",
-            "total_clicks": 3,
-            "days_active": 1
+            "total_clicks": 4,
+            "days_active": 2
           },
           {
             "provider": "KPK · Ethereum",
@@ -1082,14 +1082,14 @@
         {
           "provider": "ARGt Prime · Arbitrum",
           "event_type": "provider_click",
-          "total_clicks": 62,
-          "avg_daily_clicks": 12.4
+          "total_clicks": 63,
+          "avg_daily_clicks": 12.6
         },
         {
           "provider": "Arqfinance",
           "event_type": "sponsor_click",
-          "total_clicks": 48,
-          "avg_daily_clicks": 6.86
+          "total_clicks": 49,
+          "avg_daily_clicks": 7
         },
         {
           "provider": "Banco Nación",
@@ -1158,6 +1158,12 @@
           "avg_daily_clicks": 2.8
         },
         {
+          "provider": "Fiwind",
+          "event_type": "provider_click",
+          "total_clicks": 14,
+          "avg_daily_clicks": 2
+        },
+        {
           "provider": "Bull Market",
           "event_type": "click",
           "total_clicks": 14,
@@ -1168,12 +1174,6 @@
           "event_type": "click",
           "total_clicks": 14,
           "avg_daily_clicks": 2.8
-        },
-        {
-          "provider": "Fiwind",
-          "event_type": "provider_click",
-          "total_clicks": 13,
-          "avg_daily_clicks": 2.17
         },
         {
           "provider": "Nexo",
@@ -1464,8 +1464,8 @@
       "label": "Últimos 30 días",
       "start_date": "20261113",
       "end_date": "20261212",
-      "total_clicks": 3417,
-      "total_events": 5106,
+      "total_clicks": 3420,
+      "total_events": 5112,
       "unique_providers": 94,
       "days_tracked": 30,
       "previous": {
@@ -1477,15 +1477,15 @@
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 3211
+          "total_clicks": 3214
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 1726
+          "total_clicks": 1728
         },
         {
           "event_type": "sponsor_click",
-          "total_clicks": 169
+          "total_clicks": 170
         }
       ],
       "clicks_by_category": [
@@ -1568,12 +1568,12 @@
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 288,
+          "total_clicks": 289,
           "provider_count": 9,
           "top_providers": [
             {
               "provider": "Arqfinance",
-              "clicks": 183
+              "clicks": 184
             },
             {
               "provider": "CAFCI",
@@ -1780,16 +1780,16 @@
         {
           "category": "Página de entidad",
           "section": "entidades",
-          "total_clicks": 51,
+          "total_clicks": 53,
           "provider_count": 17,
           "top_providers": [
             {
               "provider": "Fiwind",
-              "clicks": 11
+              "clicks": 12
             },
             {
               "provider": "ARGt Prime · Arbitrum",
-              "clicks": 9
+              "clicks": 10
             },
             {
               "provider": "Lune.fi",
@@ -1991,7 +1991,7 @@
         },
         {
           "provider": "Arqfinance",
-          "total_clicks": 183,
+          "total_clicks": 184,
           "days_active": 30
         },
         {
@@ -2006,8 +2006,8 @@
         },
         {
           "provider": "Fiwind",
-          "total_clicks": 91,
-          "days_active": 27
+          "total_clicks": 92,
+          "days_active": 28
         },
         {
           "provider": "Reba",
@@ -2331,7 +2331,7 @@
         "Sponsors y recursos externos": [
           {
             "provider": "Arqfinance",
-            "total_clicks": 183,
+            "total_clicks": 184,
             "days_active": 30
           },
           {
@@ -2671,12 +2671,12 @@
         "Página de entidad": [
           {
             "provider": "Fiwind",
-            "total_clicks": 11,
-            "days_active": 7
+            "total_clicks": 12,
+            "days_active": 8
           },
           {
             "provider": "ARGt Prime · Arbitrum",
-            "total_clicks": 9,
+            "total_clicks": 10,
             "days_active": 2
           },
           {
@@ -2877,8 +2877,8 @@
         {
           "provider": "Arqfinance",
           "event_type": "sponsor_click",
-          "total_clicks": 169,
-          "avg_daily_clicks": 5.63
+          "total_clicks": 170,
+          "avg_daily_clicks": 5.67
         },
         {
           "provider": "Naranja X",
@@ -2931,8 +2931,8 @@
         {
           "provider": "Fiwind",
           "event_type": "provider_click",
-          "total_clicks": 74,
-          "avg_daily_clicks": 2.96
+          "total_clicks": 75,
+          "avg_daily_clicks": 2.88
         },
         {
           "provider": "Lune.fi",
@@ -2949,8 +2949,8 @@
         {
           "provider": "ARGt Prime · Arbitrum",
           "event_type": "provider_click",
-          "total_clicks": 66,
-          "avg_daily_clicks": 8.25
+          "total_clicks": 67,
+          "avg_daily_clicks": 8.38
         },
         {
           "provider": "Banco BICA",
@@ -3337,8 +3337,8 @@
       "label": "Últimos 90 días",
       "start_date": "20260914",
       "end_date": "20261212",
-      "total_clicks": 11663,
-      "total_events": 17559,
+      "total_clicks": 11666,
+      "total_events": 17565,
       "unique_providers": 106,
       "days_tracked": 90,
       "previous": {
@@ -3350,15 +3350,15 @@
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 10966
+          "total_clicks": 10969
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 6076
+          "total_clicks": 6078
         },
         {
           "event_type": "sponsor_click",
-          "total_clicks": 517
+          "total_clicks": 518
         }
       ],
       "clicks_by_category": [
@@ -3469,12 +3469,12 @@
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 1013,
+          "total_clicks": 1014,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "Arqfinance",
-              "clicks": 563
+              "clicks": 564
             },
             {
               "provider": "CAFCI",
@@ -3761,16 +3761,16 @@
         {
           "category": "Página de entidad",
           "section": "entidades",
-          "total_clicks": 51,
+          "total_clicks": 53,
           "provider_count": 17,
           "top_providers": [
             {
               "provider": "Fiwind",
-              "clicks": 11
+              "clicks": 12
             },
             {
               "provider": "ARGt Prime · Arbitrum",
-              "clicks": 9
+              "clicks": 10
             },
             {
               "provider": "Lune.fi",
@@ -3906,7 +3906,7 @@
         },
         {
           "provider": "Arqfinance",
-          "total_clicks": 563,
+          "total_clicks": 564,
           "days_active": 90
         },
         {
@@ -4236,7 +4236,7 @@
         "Sponsors y recursos externos": [
           {
             "provider": "Arqfinance",
-            "total_clicks": 563,
+            "total_clicks": 564,
             "days_active": 90
           },
           {
@@ -4782,12 +4782,12 @@
         "Página de entidad": [
           {
             "provider": "Fiwind",
-            "total_clicks": 11,
-            "days_active": 7
+            "total_clicks": 12,
+            "days_active": 8
           },
           {
             "provider": "ARGt Prime · Arbitrum",
-            "total_clicks": 9,
+            "total_clicks": 10,
             "days_active": 2
           },
           {
@@ -4896,8 +4896,8 @@
         {
           "provider": "Arqfinance",
           "event_type": "sponsor_click",
-          "total_clicks": 517,
-          "avg_daily_clicks": 5.74
+          "total_clicks": 518,
+          "avg_daily_clicks": 5.76
         },
         {
           "provider": "Banco Nación",
@@ -5070,8 +5070,8 @@
         {
           "provider": "Fiwind",
           "event_type": "provider_click",
-          "total_clicks": 103,
-          "avg_daily_clicks": 2.58
+          "total_clicks": 104,
+          "avg_daily_clicks": 2.54
         },
         {
           "provider": "LB Finanzas",
@@ -5088,8 +5088,8 @@
         {
           "provider": "ARGt Prime · Arbitrum",
           "event_type": "provider_click",
-          "total_clicks": 66,
-          "avg_daily_clicks": 8.25
+          "total_clicks": 67,
+          "avg_daily_clicks": 8.38
         },
         {
           "provider": "Docta Capital",
@@ -5398,23 +5398,23 @@
       "label": "Desde el inicio",
       "start_date": "20260123",
       "end_date": "20261212",
-      "total_clicks": 69620,
-      "total_events": 117016,
+      "total_clicks": 69623,
+      "total_events": 117022,
       "unique_providers": 125,
       "days_tracked": 324,
       "previous": null,
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 67876
+          "total_clicks": 67879
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 46415
+          "total_clicks": 46417
         },
         {
           "event_type": "sponsor_click",
-          "total_clicks": 2725
+          "total_clicks": 2726
         }
       ],
       "clicks_by_category": [
@@ -5561,12 +5561,12 @@
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 5395,
+          "total_clicks": 5396,
           "provider_count": 15,
           "top_providers": [
             {
               "provider": "Arqfinance",
-              "clicks": 2306
+              "clicks": 2307
             },
             {
               "provider": "CAFCI",
@@ -5909,16 +5909,16 @@
         {
           "category": "Página de entidad",
           "section": "entidades",
-          "total_clicks": 51,
+          "total_clicks": 53,
           "provider_count": 17,
           "top_providers": [
             {
               "provider": "Fiwind",
-              "clicks": 11
+              "clicks": 12
             },
             {
               "provider": "ARGt Prime · Arbitrum",
-              "clicks": 9
+              "clicks": 10
             },
             {
               "provider": "Lune.fi",
@@ -6040,7 +6040,7 @@
         },
         {
           "provider": "Arqfinance",
-          "total_clicks": 2306,
+          "total_clicks": 2307,
           "days_active": 286
         },
         {
@@ -6365,7 +6365,7 @@
         "Sponsors y recursos externos": [
           {
             "provider": "Arqfinance",
-            "total_clicks": 2306,
+            "total_clicks": 2307,
             "days_active": 286
           },
           {
@@ -7106,12 +7106,12 @@
         "Página de entidad": [
           {
             "provider": "Fiwind",
-            "total_clicks": 11,
-            "days_active": 7
+            "total_clicks": 12,
+            "days_active": 8
           },
           {
             "provider": "ARGt Prime · Arbitrum",
-            "total_clicks": 9,
+            "total_clicks": 10,
             "days_active": 2
           },
           {
@@ -7315,7 +7315,7 @@
         {
           "provider": "Arqfinance",
           "event_type": "sponsor_click",
-          "total_clicks": 2181,
+          "total_clicks": 2182,
           "avg_daily_clicks": 7.63
         },
         {
@@ -7345,8 +7345,8 @@
         {
           "provider": "Fiwind",
           "event_type": "provider_click",
-          "total_clicks": 1564,
-          "avg_daily_clicks": 6.49
+          "total_clicks": 1565,
+          "avg_daily_clicks": 6.47
         },
         {
           "provider": "Reba",
@@ -10112,20 +10112,20 @@
     },
     {
       "date": "20261212",
-      "total": 21,
+      "total": 24,
       "sources": {
-        "provider_click": 9,
-        "sponsor_click": 8,
+        "provider_click": 11,
+        "sponsor_click": 9,
         "click": 4
       },
       "categories": {
-        "Página de entidad": 9,
-        "Sponsors y recursos externos": 8,
+        "Página de entidad": 11,
+        "Sponsors y recursos externos": 9,
         "Fondos (FCI)": 2,
         "Página Amiga": 1,
         "Brokers": 1
       },
-      "providers": 9
+      "providers": 10
     }
   ],
   "monthly": [
@@ -10432,11 +10432,11 @@
     },
     {
       "month": "202612",
-      "total": 1412,
+      "total": 1415,
       "sources": {
-        "provider_click": 706,
+        "provider_click": 708,
         "click": 629,
-        "sponsor_click": 77
+        "sponsor_click": 78
       },
       "categories": {
         "Billetera USD": 119,
@@ -10449,9 +10449,9 @@
         "Cuenta Remunerada": 116,
         "Criptopesos": 136,
         "Criptomonedas": 69,
-        "Sponsors y recursos externos": 118,
+        "Sponsors y recursos externos": 119,
         "FAL": 9,
-        "Página de entidad": 41,
+        "Página de entidad": 43,
         "PF UVA pago periódico": 25,
         "Money Market": 13,
         "Comisiones de cobro": 8,
@@ -10462,5 +10462,5 @@
       "providers": 79
     }
   ],
-  "generated_at": "2026-12-13T01:18:57.092Z"
+  "generated_at": "2026-12-13T09:18:55.013Z"
 }
