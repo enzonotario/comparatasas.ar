@@ -261,15 +261,18 @@ export function buildClicksByProvider(clicks: readonly OutboundClick[]) {
  * providers, so they only show up in their own section/category rankings.
  */
 export function buildTopProviders(clicks: readonly OutboundClick[], limit = 10) {
-  const products = withProvider(clicks).filter(
-    (click) => click.category !== ANALYTICS_CATEGORY.paginaAmiga,
-  )
-  return providerStats(products).slice(0, limit)
+  return providerStats(productClicks(clicks)).slice(0, limit)
 }
 
+/** Provider clicks without friendly pages, which are sister sites rather than providers. */
+function productClicks(clicks: readonly OutboundClick[]) {
+  return withProvider(clicks).filter((click) => click.category !== ANALYTICS_CATEGORY.paginaAmiga)
+}
+
+/** Daily clicks per provider for the comparison chart; friendly pages are left out. */
 export function buildProviderTrend(clicks: readonly OutboundClick[]) {
   const totals = new Map<string, number>()
-  for (const click of withProvider(clicks)) {
+  for (const click of productClicks(clicks)) {
     addTo(totals, `${click.date}\u0000${click.provider}`, click.clicks)
   }
   return [...totals.entries()]

@@ -550,14 +550,19 @@ const comparisonFull = computed(() => selectedProviders.value.length >= PROVIDER
 
 // Built only once the series is requested: ~640 providers each resolve a logo.
 const providerOptions = computed(() => {
-  if (!providerTrend.rows.value) return []
+  const rows = providerTrend.rows.value
+  if (!rows) return []
   const selected = new Set(selectedProviders.value)
-  return (data.value?.clicksByProvider ?? []).map((row) => ({
-    label: row.provider,
-    value: row.provider,
-    avatar: openDataProviderAvatar(row.provider),
-    disabled: comparisonFull.value && !selected.has(row.provider),
-  }))
+  // Only providers present in the trend file (it leaves friendly pages out).
+  const inTrend = new Set(rows.map((row) => row.provider))
+  return (data.value?.clicksByProvider ?? [])
+    .filter((row) => inTrend.has(row.provider))
+    .map((row) => ({
+      label: row.provider,
+      value: row.provider,
+      avatar: openDataProviderAvatar(row.provider),
+      disabled: comparisonFull.value && !selected.has(row.provider),
+    }))
 })
 
 const providerTrendSeries = computed(() => {

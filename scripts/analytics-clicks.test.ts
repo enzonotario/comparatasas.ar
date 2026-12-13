@@ -9,6 +9,7 @@ import {
   buildDailyTrend,
   buildEventTypeTotals,
   buildProviderComparison,
+  buildProviderTrend,
   buildTopProviders,
   dedupeOutboundClicks,
   totalClicks,
@@ -214,6 +215,7 @@ describe('endpoint builders', () => {
       },
     ]
     expect(buildTopProviders(friendly).map((r) => r.provider)).not.toContain('comparadolar.ar')
+    expect(buildProviderTrend(friendly).map((r) => r.provider)).not.toContain('comparadolar.ar')
   })
 
   it('counts active days per provider', () => {
