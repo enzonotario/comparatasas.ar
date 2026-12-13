@@ -236,8 +236,9 @@ function handleProviderClick(item: any) {
                 </div>
 
                 <div class="flex flex-col gap-1 flex-1">
-                  <div class="font-medium">
+                  <div class="font-medium flex items-center gap-1.5 flex-wrap">
                     {{ item.fondo || item.institution }}
+                    <ProviderMcpBadge :names="[item.entidad, item.fondo, item.institution]" />
                   </div>
                   <span v-if="item.displayName" class="text-sm">
                     {{ item.displayName }}
@@ -430,8 +431,9 @@ function handleProviderClick(item: any) {
                 </div>
 
                 <div class="flex flex-col gap-1 flex-1">
-                  <div class="font-medium">
+                  <div class="font-medium flex items-center gap-1.5 flex-wrap">
                     {{ item.fondo || item.institution }}
+                    <ProviderMcpBadge :names="[item.entidad, item.fondo, item.institution]" />
                   </div>
                   <span v-if="item.displayName" class="text-sm">
                     {{ item.displayName }}

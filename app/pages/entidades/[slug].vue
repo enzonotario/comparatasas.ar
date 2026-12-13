@@ -157,7 +157,10 @@ useHead({
           {{ entity.name }}
         </h1>
 
-        <UBadge color="neutral" variant="soft">{{ typeLabel }}</UBadge>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <UBadge color="neutral" variant="soft">{{ typeLabel }}</UBadge>
+          <ProviderMcpBadge :names="[entity.slug, entity.name, ...entity.aliases]" />
+        </div>
       </div>
     </div>
 
