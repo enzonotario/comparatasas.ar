@@ -202,6 +202,20 @@ describe('endpoint builders', () => {
     expect(sum(buildTopProviders(clicks), (r) => r.total_clicks)).toBe(total)
   })
 
+  it('leaves friendly pages out of the overall provider ranking', () => {
+    const friendly = [
+      ...clicks,
+      {
+        date: '20250101',
+        provider: 'comparadolar.ar',
+        category: 'Página Amiga',
+        source: 'provider_click' as const,
+        clicks: 99,
+      },
+    ]
+    expect(buildTopProviders(friendly).map((r) => r.provider)).not.toContain('comparadolar.ar')
+  })
+
   it('counts active days per provider', () => {
     expect(buildTopProviders(clicks)[0]).toEqual({
       provider: 'Banco Galicia',

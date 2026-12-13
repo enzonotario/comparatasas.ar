@@ -19,7 +19,11 @@
  * event) are classified from the page where they happened when known, else with the legacy
  * provider → category inference (`inferCategory`).
  */
-import { analyticsSectionLabel, sectionForCategory } from '../app/lib/analytics-categories'
+import {
+  ANALYTICS_CATEGORY,
+  analyticsSectionLabel,
+  sectionForCategory,
+} from '../app/lib/analytics-categories'
 import { resolveCategory } from './analytics-categories'
 import { getProviderName } from './analytics-providers'
 
@@ -252,8 +256,15 @@ export function buildClicksByProvider(clicks: readonly OutboundClick[]) {
   }))
 }
 
+/**
+ * Overall provider ranking. Friendly pages (sister sites such as comparadolar.ar) are not
+ * providers, so they only show up in their own section/category rankings.
+ */
 export function buildTopProviders(clicks: readonly OutboundClick[], limit = 10) {
-  return providerStats(withProvider(clicks)).slice(0, limit)
+  const products = withProvider(clicks).filter(
+    (click) => click.category !== ANALYTICS_CATEGORY.paginaAmiga,
+  )
+  return providerStats(products).slice(0, limit)
 }
 
 export function buildProviderTrend(clicks: readonly OutboundClick[]) {
