@@ -1,590 +1,590 @@
 {
-  "start_date": "20261112",
-  "end_date": "20261211",
+  "start_date": "20261113",
+  "end_date": "20261212",
   "pages": [
     {
       "path": "/",
       "section": "cuentas-billeteras",
-      "sessions": 25937,
-      "active_users": 10790,
-      "page_views": 65438
+      "sessions": 25087,
+      "active_users": 10553,
+      "page_views": 63871
     },
     {
       "path": "/plazos-fijos",
       "section": "plazos-fijos",
-      "sessions": 2841,
-      "active_users": 1391,
-      "page_views": 5534
+      "sessions": 2774,
+      "active_users": 1362,
+      "page_views": 5446
     },
     {
       "path": "/lecaps",
       "section": "lecaps",
-      "sessions": 1909,
-      "active_users": 918,
-      "page_views": 6043
+      "sessions": 1851,
+      "active_users": 887,
+      "page_views": 5840
     },
     {
       "path": "/bonos-cer",
       "section": "bonos-cer",
-      "sessions": 765,
-      "active_users": 454,
-      "page_views": 1615
+      "sessions": 743,
+      "active_users": 440,
+      "page_views": 1573
     },
     {
       "path": "/usd",
       "section": "usd",
-      "sessions": 733,
-      "active_users": 421,
-      "page_views": 1786
+      "sessions": 723,
+      "active_users": 419,
+      "page_views": 1744
     },
     {
       "path": "/creditos-hipotecarios-uva",
       "section": "creditos-hipotecarios-uva",
-      "sessions": 651,
-      "active_users": 424,
-      "page_views": 1228
+      "sessions": 635,
+      "active_users": 416,
+      "page_views": 1199
     },
     {
       "path": "/cauciones",
       "section": "cauciones",
-      "sessions": 625,
-      "active_users": 390,
-      "page_views": 1936
+      "sessions": 590,
+      "active_users": 370,
+      "page_views": 1848
     },
     {
       "path": "/fondos",
       "section": "fondos",
-      "sessions": 485,
-      "active_users": 252,
-      "page_views": 2041
+      "sessions": 482,
+      "active_users": 253,
+      "page_views": 2054
     },
     {
       "path": "/contado-cuotas",
       "section": "contado-cuotas",
-      "sessions": 480,
+      "sessions": 477,
       "active_users": 303,
-      "page_views": 2237
-    },
-    {
-      "path": "/prestamos-personales",
-      "section": "prestamos-personales",
-      "sessions": 346,
-      "active_users": 300,
-      "page_views": 1498
+      "page_views": 2259
     },
     {
       "path": "/criptomonedas",
       "section": "criptomonedas",
-      "sessions": 340,
+      "sessions": 335,
       "active_users": 149,
-      "page_views": 705
+      "page_views": 702
+    },
+    {
+      "path": "/prestamos-personales",
+      "section": "prestamos-personales",
+      "sessions": 332,
+      "active_users": 288,
+      "page_views": 1423
     },
     {
       "path": "/fondos/comparar",
       "section": "fondos",
-      "sessions": 216,
+      "sessions": 211,
       "active_users": 70,
       "page_views": 1226
     },
     {
       "path": "/creditos-hipotecarios-uva/simulador",
       "section": "creditos-hipotecarios-uva",
-      "sessions": 149,
-      "active_users": 37,
-      "page_views": 198
+      "sessions": 142,
+      "active_users": 34,
+      "page_views": 180
     },
     {
       "path": "/creditos-hipotecarios-uva/uva-dolar",
       "section": "creditos-hipotecarios-uva",
-      "sessions": 136,
-      "active_users": 79,
-      "page_views": 215
-    },
-    {
-      "path": "/comisiones-brokers",
-      "section": "comisiones-brokers",
-      "sessions": 97,
-      "active_users": 77,
-      "page_views": 291
+      "sessions": 132,
+      "active_users": 76,
+      "page_views": 209
     },
     {
       "path": "/plazos-fijos/uva-pago-periodico",
       "section": "plazos-fijos",
-      "sessions": 96,
-      "active_users": 68,
-      "page_views": 186
+      "sessions": 98,
+      "active_users": 70,
+      "page_views": 189
     },
     {
-      "path": "/fondos/mp-ahorro-clase-a",
-      "section": "fondos",
-      "sessions": 90,
-      "active_users": 15,
-      "page_views": 129
+      "path": "/comisiones-brokers",
+      "section": "comisiones-brokers",
+      "sessions": 95,
+      "active_users": 76,
+      "page_views": 290
     },
     {
       "path": "/entidades",
       "section": "entidades",
+      "sessions": 95,
+      "active_users": 63,
+      "page_views": 215
+    },
+    {
+      "path": "/fondos/mp-ahorro-clase-a",
+      "section": "fondos",
       "sessions": 88,
-      "active_users": 58,
-      "page_views": 194
+      "active_users": 15,
+      "page_views": 127
     },
     {
       "path": "/fal",
       "section": "fal",
-      "sessions": 77,
-      "active_users": 63,
-      "page_views": 117
+      "sessions": 76,
+      "active_users": 62,
+      "page_views": 110
     },
     {
       "path": "/cuentas-billeteras/graficos",
       "section": "cuentas-billeteras",
-      "sessions": 60,
-      "active_users": 40,
-      "page_views": 182
+      "sessions": 61,
+      "active_users": 41,
+      "page_views": 183
     }
   ],
   "windows": {
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261205",
-      "end_date": "20261211",
+      "start_date": "20261206",
+      "end_date": "20261212",
       "pages": [
         {
           "path": "/",
           "section": "cuentas-billeteras",
-          "sessions": 5069,
-          "active_users": 2889,
-          "page_views": 13260
+          "sessions": 4899,
+          "active_users": 2774,
+          "page_views": 13016
         },
         {
           "path": "/plazos-fijos",
           "section": "plazos-fijos",
-          "sessions": 553,
-          "active_users": 324,
-          "page_views": 1022
+          "sessions": 551,
+          "active_users": 323,
+          "page_views": 1043
         },
         {
           "path": "/lecaps",
           "section": "lecaps",
-          "sessions": 373,
-          "active_users": 198,
-          "page_views": 1194
+          "sessions": 385,
+          "active_users": 204,
+          "page_views": 1266
         },
         {
           "path": "/bonos-cer",
           "section": "bonos-cer",
-          "sessions": 147,
-          "active_users": 95,
-          "page_views": 269
+          "sessions": 146,
+          "active_users": 94,
+          "page_views": 267
         },
         {
           "path": "/usd",
           "section": "usd",
-          "sessions": 130,
-          "active_users": 88,
-          "page_views": 322
+          "sessions": 137,
+          "active_users": 89,
+          "page_views": 344
         },
         {
           "path": "/creditos-hipotecarios-uva",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 119,
-          "active_users": 88,
-          "page_views": 231
+          "sessions": 120,
+          "active_users": 91,
+          "page_views": 232
         },
         {
           "path": "/fondos",
           "section": "fondos",
-          "sessions": 113,
-          "active_users": 69,
-          "page_views": 600
+          "sessions": 119,
+          "active_users": 73,
+          "page_views": 616
         },
         {
           "path": "/contado-cuotas",
           "section": "contado-cuotas",
-          "sessions": 100,
-          "active_users": 65,
-          "page_views": 526
+          "sessions": 96,
+          "active_users": 62,
+          "page_views": 523
         },
         {
           "path": "/cauciones",
           "section": "cauciones",
-          "sessions": 97,
-          "active_users": 75,
-          "page_views": 288
+          "sessions": 95,
+          "active_users": 73,
+          "page_views": 300
         },
         {
           "path": "/criptomonedas",
           "section": "criptomonedas",
-          "sessions": 82,
-          "active_users": 36,
-          "page_views": 181
+          "sessions": 86,
+          "active_users": 37,
+          "page_views": 183
         },
         {
           "path": "/prestamos-personales",
           "section": "prestamos-personales",
-          "sessions": 74,
-          "active_users": 69,
-          "page_views": 359
+          "sessions": 71,
+          "active_users": 65,
+          "page_views": 340
         },
         {
           "path": "/fondos/comparar",
           "section": "fondos",
-          "sessions": 53,
-          "active_users": 21,
-          "page_views": 186
+          "sessions": 54,
+          "active_users": 22,
+          "page_views": 206
         },
         {
           "path": "/creditos-hipotecarios-uva/uva-dolar",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 32,
-          "active_users": 14,
-          "page_views": 51
+          "sessions": 31,
+          "active_users": 13,
+          "page_views": 49
         },
         {
           "path": "/creditos-hipotecarios-uva/simulador",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 30,
+          "sessions": 28,
           "active_users": 8,
-          "page_views": 35
+          "page_views": 34
         },
         {
           "path": "/entidades",
           "section": "entidades",
-          "sessions": 24,
-          "active_users": 10,
-          "page_views": 35
+          "sessions": 26,
+          "active_users": 15,
+          "page_views": 46
         },
         {
           "path": "/comisiones-brokers",
           "section": "comisiones-brokers",
-          "sessions": 22,
-          "active_users": 16,
-          "page_views": 89
+          "sessions": 25,
+          "active_users": 19,
+          "page_views": 96
         },
         {
           "path": "/cuentas-billeteras/graficos",
           "section": "cuentas-billeteras",
-          "sessions": 22,
-          "active_users": 15,
-          "page_views": 40
+          "sessions": 25,
+          "active_users": 17,
+          "page_views": 44
         },
         {
           "path": "/plazos-fijos/uva-pago-periodico",
           "section": "plazos-fijos",
-          "sessions": 19,
-          "active_users": 16,
-          "page_views": 41
-        },
-        {
-          "path": "/plazos-fijos/uva-precancelable",
-          "section": "plazos-fijos",
-          "sessions": 16,
-          "active_users": 16,
-          "page_views": 42
+          "sessions": 22,
+          "active_users": 19,
+          "page_views": 55
         },
         {
           "path": "/criptopesos",
           "section": "criptopesos",
           "sessions": 15,
           "active_users": 10,
-          "page_views": 80
+          "page_views": 83
+        },
+        {
+          "path": "/comisiones-cobro",
+          "section": "comisiones-cobro",
+          "sessions": 13,
+          "active_users": 10,
+          "page_views": 42
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261112",
-      "end_date": "20261211",
+      "start_date": "20261113",
+      "end_date": "20261212",
       "pages": [
         {
           "path": "/",
           "section": "cuentas-billeteras",
-          "sessions": 25937,
-          "active_users": 10790,
-          "page_views": 65438
+          "sessions": 25087,
+          "active_users": 10553,
+          "page_views": 63871
         },
         {
           "path": "/plazos-fijos",
           "section": "plazos-fijos",
-          "sessions": 2841,
-          "active_users": 1391,
-          "page_views": 5534
+          "sessions": 2774,
+          "active_users": 1362,
+          "page_views": 5446
         },
         {
           "path": "/lecaps",
           "section": "lecaps",
-          "sessions": 1909,
-          "active_users": 918,
-          "page_views": 6043
+          "sessions": 1851,
+          "active_users": 887,
+          "page_views": 5840
         },
         {
           "path": "/bonos-cer",
           "section": "bonos-cer",
-          "sessions": 765,
-          "active_users": 454,
-          "page_views": 1615
+          "sessions": 743,
+          "active_users": 440,
+          "page_views": 1573
         },
         {
           "path": "/usd",
           "section": "usd",
-          "sessions": 733,
-          "active_users": 421,
-          "page_views": 1786
+          "sessions": 723,
+          "active_users": 419,
+          "page_views": 1744
         },
         {
           "path": "/creditos-hipotecarios-uva",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 651,
-          "active_users": 424,
-          "page_views": 1228
+          "sessions": 635,
+          "active_users": 416,
+          "page_views": 1199
         },
         {
           "path": "/cauciones",
           "section": "cauciones",
-          "sessions": 625,
-          "active_users": 390,
-          "page_views": 1936
+          "sessions": 590,
+          "active_users": 370,
+          "page_views": 1848
         },
         {
           "path": "/fondos",
           "section": "fondos",
-          "sessions": 485,
-          "active_users": 252,
-          "page_views": 2041
+          "sessions": 482,
+          "active_users": 253,
+          "page_views": 2054
         },
         {
           "path": "/contado-cuotas",
           "section": "contado-cuotas",
-          "sessions": 480,
+          "sessions": 477,
           "active_users": 303,
-          "page_views": 2237
-        },
-        {
-          "path": "/prestamos-personales",
-          "section": "prestamos-personales",
-          "sessions": 346,
-          "active_users": 300,
-          "page_views": 1498
+          "page_views": 2259
         },
         {
           "path": "/criptomonedas",
           "section": "criptomonedas",
-          "sessions": 340,
+          "sessions": 335,
           "active_users": 149,
-          "page_views": 705
+          "page_views": 702
+        },
+        {
+          "path": "/prestamos-personales",
+          "section": "prestamos-personales",
+          "sessions": 332,
+          "active_users": 288,
+          "page_views": 1423
         },
         {
           "path": "/fondos/comparar",
           "section": "fondos",
-          "sessions": 216,
+          "sessions": 211,
           "active_users": 70,
           "page_views": 1226
         },
         {
           "path": "/creditos-hipotecarios-uva/simulador",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 149,
-          "active_users": 37,
-          "page_views": 198
+          "sessions": 142,
+          "active_users": 34,
+          "page_views": 180
         },
         {
           "path": "/creditos-hipotecarios-uva/uva-dolar",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 136,
-          "active_users": 79,
-          "page_views": 215
-        },
-        {
-          "path": "/comisiones-brokers",
-          "section": "comisiones-brokers",
-          "sessions": 97,
-          "active_users": 77,
-          "page_views": 291
+          "sessions": 132,
+          "active_users": 76,
+          "page_views": 209
         },
         {
           "path": "/plazos-fijos/uva-pago-periodico",
           "section": "plazos-fijos",
-          "sessions": 96,
-          "active_users": 68,
-          "page_views": 186
+          "sessions": 98,
+          "active_users": 70,
+          "page_views": 189
         },
         {
-          "path": "/fondos/mp-ahorro-clase-a",
-          "section": "fondos",
-          "sessions": 90,
-          "active_users": 15,
-          "page_views": 129
+          "path": "/comisiones-brokers",
+          "section": "comisiones-brokers",
+          "sessions": 95,
+          "active_users": 76,
+          "page_views": 290
         },
         {
           "path": "/entidades",
           "section": "entidades",
+          "sessions": 95,
+          "active_users": 63,
+          "page_views": 215
+        },
+        {
+          "path": "/fondos/mp-ahorro-clase-a",
+          "section": "fondos",
           "sessions": 88,
-          "active_users": 58,
-          "page_views": 194
+          "active_users": 15,
+          "page_views": 127
         },
         {
           "path": "/fal",
           "section": "fal",
-          "sessions": 77,
-          "active_users": 63,
-          "page_views": 117
+          "sessions": 76,
+          "active_users": 62,
+          "page_views": 110
         },
         {
           "path": "/cuentas-billeteras/graficos",
           "section": "cuentas-billeteras",
-          "sessions": 60,
-          "active_users": 40,
-          "page_views": 182
+          "sessions": 61,
+          "active_users": 41,
+          "page_views": 183
         }
       ]
     },
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260913",
-      "end_date": "20261211",
+      "start_date": "20260914",
+      "end_date": "20261212",
       "pages": [
         {
           "path": "/",
           "section": "cuentas-billeteras",
-          "sessions": 87107,
-          "active_users": 31310,
-          "page_views": 215069
+          "sessions": 86526,
+          "active_users": 31195,
+          "page_views": 214362
         },
         {
           "path": "/plazos-fijos",
           "section": "plazos-fijos",
-          "sessions": 9243,
-          "active_users": 4028,
-          "page_views": 18755
+          "sessions": 9233,
+          "active_users": 4021,
+          "page_views": 18732
         },
         {
           "path": "/lecaps",
           "section": "lecaps",
-          "sessions": 6128,
-          "active_users": 2553,
-          "page_views": 19103
+          "sessions": 6127,
+          "active_users": 2550,
+          "page_views": 19123
         },
         {
           "path": "/creditos-hipotecarios-uva",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 2699,
-          "active_users": 1554,
-          "page_views": 5098
+          "sessions": 2668,
+          "active_users": 1535,
+          "page_views": 5043
         },
         {
           "path": "/bonos-cer",
           "section": "bonos-cer",
-          "sessions": 2429,
-          "active_users": 1145,
-          "page_views": 5220
+          "sessions": 2425,
+          "active_users": 1143,
+          "page_views": 5217
         },
         {
           "path": "/usd",
           "section": "usd",
-          "sessions": 2401,
-          "active_users": 1204,
-          "page_views": 5800
+          "sessions": 2405,
+          "active_users": 1203,
+          "page_views": 5817
         },
         {
           "path": "/fondos",
           "section": "fondos",
-          "sessions": 1582,
-          "active_users": 784,
-          "page_views": 8065
+          "sessions": 1594,
+          "active_users": 789,
+          "page_views": 8133
         },
         {
           "path": "/contado-cuotas",
           "section": "contado-cuotas",
-          "sessions": 1421,
-          "active_users": 916,
-          "page_views": 6986
+          "sessions": 1423,
+          "active_users": 913,
+          "page_views": 7005
         },
         {
           "path": "/cauciones",
           "section": "cauciones",
-          "sessions": 1187,
-          "active_users": 718,
-          "page_views": 3738
+          "sessions": 1189,
+          "active_users": 720,
+          "page_views": 3763
         },
         {
           "path": "/criptomonedas",
           "section": "criptomonedas",
-          "sessions": 1089,
-          "active_users": 451,
-          "page_views": 2248
+          "sessions": 1086,
+          "active_users": 450,
+          "page_views": 2220
         },
         {
           "path": "/prestamos-personales",
           "section": "prestamos-personales",
-          "sessions": 898,
-          "active_users": 686,
-          "page_views": 3447
+          "sessions": 900,
+          "active_users": 687,
+          "page_views": 3455
         },
         {
           "path": "/creditos-hipotecarios-uva/simulador",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 542,
-          "active_users": 131,
-          "page_views": 696
+          "sessions": 535,
+          "active_users": 129,
+          "page_views": 690
         },
         {
           "path": "/comisiones-brokers",
           "section": "comisiones-brokers",
-          "sessions": 415,
-          "active_users": 353,
-          "page_views": 1782
+          "sessions": 417,
+          "active_users": 356,
+          "page_views": 1788
         },
         {
           "path": "/fondos/comparar",
           "section": "fondos",
-          "sessions": 398,
-          "active_users": 192,
-          "page_views": 2153
+          "sessions": 400,
+          "active_users": 193,
+          "page_views": 2162
         },
         {
           "path": "/comisiones-brokers/cedears",
           "section": "comisiones-brokers",
-          "sessions": 293,
-          "active_users": 200,
-          "page_views": 438
+          "sessions": 283,
+          "active_users": 194,
+          "page_views": 424
         },
         {
           "path": "/creditos-hipotecarios-uva/uva-dolar",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 257,
-          "active_users": 150,
-          "page_views": 546
+          "sessions": 256,
+          "active_users": 149,
+          "page_views": 544
         },
         {
           "path": "/fondos/mp-ahorro-clase-a",
           "section": "fondos",
-          "sessions": 256,
-          "active_users": 48,
-          "page_views": 391
+          "sessions": 251,
+          "active_users": 47,
+          "page_views": 385
         },
         {
           "path": "/criptopesos",
           "section": "criptopesos",
           "sessions": 249,
           "active_users": 94,
-          "page_views": 746
+          "page_views": 750
         },
         {
           "path": "/cuentas-billeteras/graficos",
           "section": "cuentas-billeteras",
-          "sessions": 247,
+          "sessions": 248,
           "active_users": 120,
-          "page_views": 734
+          "page_views": 733
         },
         {
           "path": "/plazos-fijos/uva-pago-periodico",
           "section": "plazos-fijos",
           "sessions": 238,
           "active_users": 177,
-          "page_views": 520
+          "page_views": 525
         }
       ]
     },
@@ -592,14 +592,14 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20241212",
-      "end_date": "20261211",
+      "end_date": "20261212",
       "pages": [
         {
           "path": "/",
           "section": "cuentas-billeteras",
           "sessions": 1204572,
-          "active_users": 357557,
-          "page_views": 3050996
+          "active_users": 357619,
+          "page_views": 3052161
         },
         {
           "path": "/cuentas-billeteras",
@@ -611,58 +611,58 @@
         {
           "path": "/plazos-fijos",
           "section": "plazos-fijos",
-          "sessions": 74384,
-          "active_users": 23669,
-          "page_views": 160148
+          "sessions": 74398,
+          "active_users": 23691,
+          "page_views": 160270
         },
         {
           "path": "/lecaps",
           "section": "lecaps",
-          "sessions": 16323,
-          "active_users": 6115,
-          "page_views": 39977
+          "sessions": 16328,
+          "active_users": 6120,
+          "page_views": 40082
         },
         {
           "path": "/usd",
           "section": "usd",
-          "sessions": 14741,
-          "active_users": 5580,
-          "page_views": 32012
+          "sessions": 14757,
+          "active_users": 5587,
+          "page_views": 32061
         },
         {
           "path": "/criptomonedas",
           "section": "criptomonedas",
-          "sessions": 11395,
-          "active_users": 4061,
-          "page_views": 24587
+          "sessions": 11411,
+          "active_users": 4064,
+          "page_views": 24601
         },
         {
           "path": "/creditos-hipotecarios-uva",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 11359,
-          "active_users": 6365,
-          "page_views": 19809
+          "sessions": 11364,
+          "active_users": 6372,
+          "page_views": 19820
         },
         {
           "path": "/bonos-cer",
           "section": "bonos-cer",
-          "sessions": 4836,
-          "active_users": 2230,
-          "page_views": 10690
+          "sessions": 4842,
+          "active_users": 2235,
+          "page_views": 10709
         },
         {
           "path": "/fondos",
           "section": "fondos",
-          "sessions": 3581,
-          "active_users": 1820,
-          "page_views": 14754
+          "sessions": 3594,
+          "active_users": 1825,
+          "page_views": 14826
         },
         {
           "path": "/contado-cuotas",
           "section": "contado-cuotas",
-          "sessions": 2789,
-          "active_users": 1826,
-          "page_views": 13409
+          "sessions": 2801,
+          "active_users": 1832,
+          "page_views": 13467
         },
         {
           "path": "/comisiones-brokers/cedears",
@@ -674,30 +674,30 @@
         {
           "path": "/criptopesos",
           "section": "criptopesos",
-          "sessions": 1710,
-          "active_users": 970,
-          "page_views": 4431
+          "sessions": 1711,
+          "active_users": 971,
+          "page_views": 4436
         },
         {
           "path": "/plazos-fijos/uva-pago-periodico",
           "section": "plazos-fijos",
-          "sessions": 1652,
-          "active_users": 1126,
-          "page_views": 3613
+          "sessions": 1655,
+          "active_users": 1128,
+          "page_views": 3627
         },
         {
           "path": "/cauciones",
           "section": "cauciones",
-          "sessions": 1418,
-          "active_users": 835,
-          "page_views": 4487
+          "sessions": 1422,
+          "active_users": 838,
+          "page_views": 4516
         },
         {
           "path": "/prestamos-personales",
           "section": "prestamos-personales",
-          "sessions": 1241,
-          "active_users": 910,
-          "page_views": 4551
+          "sessions": 1244,
+          "active_users": 912,
+          "page_views": 4560
         },
         {
           "path": "/cuentas-billeteras/carrefour-banco",
@@ -709,9 +709,9 @@
         {
           "path": "/cuentas-billeteras/graficos",
           "section": "cuentas-billeteras",
-          "sessions": 834,
-          "active_users": 344,
-          "page_views": 1997
+          "sessions": 837,
+          "active_users": 345,
+          "page_views": 2001
         },
         {
           "path": "/remesas",
@@ -730,9 +730,9 @@
         {
           "path": "/creditos-hipotecarios-uva/simulador",
           "section": "creditos-hipotecarios-uva",
-          "sessions": 618,
+          "sessions": 619,
           "active_users": 165,
-          "page_views": 796
+          "page_views": 798
         }
       ]
     }

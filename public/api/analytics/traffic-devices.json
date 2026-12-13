@@ -1,24 +1,24 @@
 {
-  "start_date": "20261112",
-  "end_date": "20261211",
+  "start_date": "20261113",
+  "end_date": "20261212",
   "rows": [
     {
       "key": "desktop",
-      "active_users": 7763,
-      "sessions": 20283,
-      "page_views": 50034
+      "active_users": 7587,
+      "sessions": 19514,
+      "page_views": 48730
     },
     {
       "key": "mobile",
-      "active_users": 8199,
-      "sessions": 19868,
-      "page_views": 47326
+      "active_users": 8024,
+      "sessions": 19340,
+      "page_views": 46540
     },
     {
       "key": "tablet",
-      "active_users": 58,
-      "sessions": 121,
-      "page_views": 384
+      "active_users": 55,
+      "sessions": 117,
+      "page_views": 375
     },
     {
       "key": "smart tv",
@@ -31,52 +31,52 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261205",
-      "end_date": "20261211",
+      "start_date": "20261206",
+      "end_date": "20261212",
       "rows": [
         {
-          "key": "mobile",
-          "active_users": 2166,
-          "sessions": 4024,
-          "page_views": 9748
+          "key": "desktop",
+          "active_users": 1879,
+          "sessions": 3865,
+          "page_views": 10014
         },
         {
-          "key": "desktop",
-          "active_users": 1895,
-          "sessions": 3961,
-          "page_views": 9916
+          "key": "mobile",
+          "active_users": 2081,
+          "sessions": 3858,
+          "page_views": 9651
         },
         {
           "key": "tablet",
-          "active_users": 16,
+          "active_users": 15,
           "sessions": 28,
-          "page_views": 143
+          "page_views": 138
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261112",
-      "end_date": "20261211",
+      "start_date": "20261113",
+      "end_date": "20261212",
       "rows": [
         {
           "key": "desktop",
-          "active_users": 7763,
-          "sessions": 20283,
-          "page_views": 50034
+          "active_users": 7587,
+          "sessions": 19514,
+          "page_views": 48730
         },
         {
           "key": "mobile",
-          "active_users": 8199,
-          "sessions": 19868,
-          "page_views": 47326
+          "active_users": 8024,
+          "sessions": 19340,
+          "page_views": 46540
         },
         {
           "key": "tablet",
-          "active_users": 58,
-          "sessions": 121,
-          "page_views": 384
+          "active_users": 55,
+          "sessions": 117,
+          "page_views": 375
         },
         {
           "key": "smart tv",
@@ -89,26 +89,26 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260913",
-      "end_date": "20261211",
+      "start_date": "20260914",
+      "end_date": "20261212",
       "rows": [
         {
           "key": "desktop",
-          "active_users": 21363,
-          "sessions": 66420,
-          "page_views": 162252
+          "active_users": 21334,
+          "sessions": 66308,
+          "page_views": 162123
         },
         {
           "key": "mobile",
-          "active_users": 23363,
-          "sessions": 64830,
-          "page_views": 152600
+          "active_users": 23310,
+          "sessions": 64418,
+          "page_views": 152235
         },
         {
           "key": "tablet",
-          "active_users": 188,
-          "sessions": 402,
-          "page_views": 1114
+          "active_users": 186,
+          "sessions": 401,
+          "page_views": 1110
         },
         {
           "key": "smart tv",
@@ -122,25 +122,25 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20241212",
-      "end_date": "20261211",
+      "end_date": "20261212",
       "rows": [
         {
           "key": "mobile",
-          "active_users": 224819,
-          "sessions": 900810,
-          "page_views": 2140809
+          "active_users": 224844,
+          "sessions": 901138,
+          "page_views": 2141926
         },
         {
           "key": "desktop",
-          "active_users": 184044,
+          "active_users": 184104,
           "sessions": 694700,
-          "page_views": 1505615
+          "page_views": 1506416
         },
         {
           "key": "tablet",
           "active_users": 1305,
-          "sessions": 3930,
-          "page_views": 10396
+          "sessions": 3932,
+          "page_views": 10399
         },
         {
           "key": "smart tv",
