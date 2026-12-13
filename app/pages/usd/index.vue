@@ -6,6 +6,10 @@ import {
   getInstitutionShortName,
   getInstitutionUrl,
 } from '~/lib/mappings/institutions'
+import {
+  mapRetiroUsdBancarioFlags,
+  USD_SIN_RETIRO_BANCARIO_ALERT,
+} from '~/lib/usd-retiro-bancario'
 import { formatTna, ogUpdatedAtDate } from '~/utils/og-data'
 
 definePageMeta({
@@ -121,6 +125,7 @@ const usdYields = computed(() =>
 
       return {
         entidad: entity.entidad,
+        retiroUsdBancario: entity.retiroUsdBancario,
         rendimientos: usdRendimientos,
       }
     })
@@ -181,6 +186,8 @@ const usdYieldsForFundsList = computed(() => {
           type: 'billeteraUsd',
           // Stablecoin yields are listed under criptomonedas on the entity page.
           entitySection: 'criptomonedas' as const,
+          // Hasta que la API publique el campo, las billeteras se tratan como sin retiro bancario.
+          ...mapRetiroUsdBancarioFlags(entity.retiroUsdBancario ?? false),
         }
       }),
     )
@@ -280,6 +287,14 @@ const fundsByRiskWithSimulation = computed(() => {
             Cuentas remuneradas y billeteras con rendimientos en dólares
           </p>
         </div>
+
+        <UAlert
+          color="warning"
+          variant="soft"
+          icon="i-lucide-badge-info"
+          class="mb-3"
+          :description="USD_SIN_RETIRO_BANCARIO_ALERT"
+        />
 
         <UAlert
           v-if="errorAccounts"
@@ -411,6 +426,11 @@ const fundsByRiskWithSimulation = computed(() => {
             <li>
               <strong>Cuentas Remuneradas:</strong> Ofrecen liquidez inmediata y una tasa baja pero
               segura sobre el saldo depositado.
+            </li>
+            <li>
+              <strong>Billeteras y apps:</strong> Pueden remunerar el saldo en dólares dentro de la
+              plataforma. Si figura «Sin retiro bancario USD», ese saldo no se puede transferir a
+              una cuenta bancaria en dólares.
             </li>
             <li>
               <strong>Fondos Money Market USD:</strong> Buscan preservar el capital con un riesgo

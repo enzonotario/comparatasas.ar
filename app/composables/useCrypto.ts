@@ -7,6 +7,8 @@ interface CryptoYield {
 
 interface CryptoEntity {
   entidad: string
+  /** false = el USD/dólares de la app no se retiran a cuenta bancaria USD. */
+  retiroUsdBancario?: boolean
   rendimientos: CryptoYield[]
 }
 
@@ -30,6 +32,7 @@ function getAllCryptos(cryptoYields: CryptoEntity[]): string[] {
 
 function normalizeEntities(entities: CryptoEntity[]): CryptoEntity[] {
   const grouped = new Map<string, Map<string, number>>()
+  const retiroByEntidad = new Map<string, boolean | undefined>()
 
   entities.forEach((entity) => {
     const byCrypto = grouped.get(entity.entidad) ?? new Map<string, number>()
@@ -42,11 +45,15 @@ function normalizeEntities(entities: CryptoEntity[]): CryptoEntity[] {
     })
 
     grouped.set(entity.entidad, byCrypto)
+    if (!retiroByEntidad.has(entity.entidad) || entity.retiroUsdBancario === false) {
+      retiroByEntidad.set(entity.entidad, entity.retiroUsdBancario)
+    }
   })
 
   return Array.from(grouped.entries())
     .map(([entidad, byCrypto]) => ({
       entidad,
+      retiroUsdBancario: retiroByEntidad.get(entidad),
       rendimientos: Array.from(byCrypto.entries())
         .map(([moneda, apy]) => ({ moneda, apy }))
         .sort((a, b) => a.moneda.localeCompare(b.moneda)),
@@ -77,6 +84,7 @@ function processFilteredEntities(
 
         return {
           entidad: entity.entidad,
+          retiroUsdBancario: entity.retiroUsdBancario,
           rendimientos: consolidated,
         }
       })

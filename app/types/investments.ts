@@ -21,6 +21,8 @@ export interface ProcessedFund {
   condicionesCorto?: string
   /** Producto con requisitos particulares; muestra la insignia «Condiciones especiales». */
   condicionesEspeciales?: boolean
+  /** Texto del badge de condiciones especiales; default «Condiciones especiales». */
+  condicionesEspecialesLabel?: string
   meta?: {
     showInFunds?: boolean
     showInAccounts?: boolean

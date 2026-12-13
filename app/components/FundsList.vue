@@ -214,7 +214,7 @@ function handleProviderClick(item: any) {
           icon="i-lucide-badge-info"
           class="absolute -top-2.5 left-3 z-10 pointer-events-none !bg-white dark:!bg-black !text-neutral-900 dark:!text-white !ring-warning"
         >
-          Condiciones especiales
+          {{ item.condicionesEspecialesLabel || 'Condiciones especiales' }}
         </UBadge>
         <UCard
           :ui="{ body: '!py-3', root: 'hover:ring-indigo-500 dark:hover:ring-indigo-400' }"
@@ -408,7 +408,7 @@ function handleProviderClick(item: any) {
           icon="i-lucide-badge-info"
           class="absolute -top-2.5 left-3 z-10 shadow-sm pointer-events-none !bg-white dark:!bg-black !text-neutral-900 dark:!text-white !ring-warning"
         >
-          Condiciones especiales
+          {{ item.condicionesEspecialesLabel || 'Condiciones especiales' }}
         </UBadge>
         <UCard
           :ui="{ body: '!py-3', root: 'hover:ring-indigo-500 dark:hover:ring-indigo-400' }"
