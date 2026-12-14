@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   findProveedorMcp,
   getMcpBadge,
+  getMcpSortValue,
   parseProveedoresMcp,
   type ProveedorMcp,
 } from './proveedores-mcp'
@@ -68,5 +69,13 @@ describe('getMcpBadge', () => {
 
   it('devuelve undefined si no hay MCP conocido', () => {
     expect(getMcpBadge('Lemon Cash', proveedores)).toBeUndefined()
+  })
+})
+
+describe('getMcpSortValue', () => {
+  it('ordena producción antes que beta y deja sin MCP como undefined', () => {
+    expect(getMcpSortValue('produccion')).toBe(2)
+    expect(getMcpSortValue('beta')).toBe(1)
+    expect(getMcpSortValue(undefined)).toBeUndefined()
   })
 })

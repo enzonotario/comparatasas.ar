@@ -82,3 +82,13 @@ export function getMcpBadge(
     title: beta ? `${MCP_BADGE_TITLE} (en beta cerrada)` : MCP_BADGE_TITLE,
   }
 }
+
+/**
+ * Valor para ordenar una columna de MCP: producción primero, después beta;
+ * sin MCP queda `undefined` para que la tabla lo mande al final.
+ */
+export function getMcpSortValue(estado: EstadoMcp | undefined): number | undefined {
+  if (estado === 'produccion') return 2
+  if (estado === 'beta') return 1
+  return undefined
+}

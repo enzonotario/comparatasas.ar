@@ -19,6 +19,7 @@ import {
   type EntityCategoryKey,
   type EntitySummary,
 } from '~/lib/entities-products'
+import { findProveedorMcp, getMcpSortValue, type EstadoMcp } from '~/lib/proveedores-mcp'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 
 definePageMeta({
@@ -36,10 +37,17 @@ const { data, status, error, refresh } = await useFetch<EntitiesResponse>('/api/
   key: 'entidades',
 })
 
+// MCP/API para agentes de IA (ArgentinaDatos). Fail-soft: sin datos no hay columna ni filtro.
+const { proveedores: proveedoresMcp } = useProveedoresMcp()
+
+const MCP_KEY = 'mcp'
+const MCP_LABEL = 'MCP/API para agentes de IA'
+
 interface EntityRow extends EntitySummary {
   logo?: string
   typeLabel: string
   best: Partial<Record<EntityCategoryKey, CategoryBest>>
+  mcp?: EstadoMcp
 }
 
 const searchQuery = useRouteQuery('q', '')
@@ -78,6 +86,10 @@ const typeOptions: Array<{ value: EntityType | 'all'; label: string }> = [
 const rows = computed<EntityRow[]>(() =>
   (data.value?.entities ?? []).map((entity) => {
     const registryEntity = getEntityBySlug(entity.slug)
+    const mcp = findProveedorMcp(
+      [entity.slug, entity.name, ...(registryEntity?.aliases ?? [])],
+      proveedoresMcp.value,
+    )
     return {
       ...entity,
       logo: registryEntity ? getEntityLogo(registryEntity) : undefined,
@@ -88,6 +100,7 @@ const rows = computed<EntityRow[]>(() =>
           return best ? [[category.key, best] as const] : []
         }),
       ),
+      mcp: mcp?.estado,
     }
   }),
 )
@@ -98,6 +111,7 @@ const filteredRows = computed(() => {
     if (typeFilter.value !== 'all' && row.type !== typeFilter.value) return false
     // Entities offering every checked product.
     if (!selectedCategoryKeys.value.every((key) => row.best[key])) return false
+    if (mcpSelected.value && !row.mcp) return false
     if (!query) return true
     const aliases = getEntityBySlug(row.slug)?.aliases ?? []
     return [row.name, ...aliases].some((name) => normalizeEntityName(name).includes(query))
@@ -116,17 +130,34 @@ const tableCategories = computed(() =>
   LISTED_CATEGORIES.filter((category) => rows.value.some((row) => row.best[category.key])),
 )
 
-const selectedCategoryKeys = computed(() => {
+// MCP column (inside Servicios) only when some listed entity has MCP.
+const showMcp = computed(() => rows.value.some((row) => row.mcp))
+
+const selectedProductKeys = computed(() => {
   const selected = new Set((productsQuery.value || '').split(',').filter(Boolean))
-  return LISTED_CATEGORIES.map((category) => category.key).filter((key) => selected.has(key))
+  return [...LISTED_CATEGORIES.map((category) => category.key), MCP_KEY].filter((key) =>
+    selected.has(key),
+  )
 })
 
-function setCategorySelected(key: EntityCategoryKey, selected: boolean) {
-  const keys = new Set(selectedCategoryKeys.value)
+const selectedCategoryKeys = computed(() =>
+  selectedProductKeys.value.filter((key): key is EntityCategoryKey => key !== MCP_KEY),
+)
+
+// Only applied while the MCP option is offered, so a failed MCP fetch never
+// hides every entity.
+const mcpSelected = computed(() => showMcp.value && selectedProductKeys.value.includes(MCP_KEY))
+
+const selectedProductsCount = computed(
+  () => selectedCategoryKeys.value.length + (mcpSelected.value ? 1 : 0),
+)
+
+function setProductSelected(key: EntityCategoryKey | typeof MCP_KEY, selected: boolean) {
+  const keys = new Set<string>(selectedProductKeys.value)
   if (selected) keys.add(key)
   else keys.delete(key)
-  productsQuery.value = LISTED_CATEGORIES.map((category) => category.key)
-    .filter((categoryKey) => keys.has(categoryKey))
+  productsQuery.value = [...LISTED_CATEGORIES.map((category) => category.key), MCP_KEY]
+    .filter((productKey) => keys.has(productKey))
     .join(',')
 }
 
@@ -134,7 +165,8 @@ const tableGroups = computed(() =>
   ENTITY_CATEGORY_GROUPS.map((group) => ({
     ...group,
     categories: tableCategories.value.filter((category) => category.group === group.key),
-  })).filter((group) => group.categories.length > 0),
+    mcp: group.key === 'servicios' && showMcp.value,
+  })).filter((group) => group.categories.length > 0 || group.mcp),
 )
 
 const valueCategories = LISTED_CATEGORIES.filter(
@@ -206,6 +238,20 @@ function renderAvailabilityCell(best: CategoryBest | undefined, label: string) {
   )
 }
 
+function renderMcpCell(estado: EstadoMcp | undefined) {
+  if (!estado) return h('span', { class: 'text-muted' }, '—')
+  const beta = estado === 'beta'
+  const title = beta ? `Tiene ${MCP_LABEL} (en beta cerrada)` : `Tiene ${MCP_LABEL}`
+  return h(
+    'span',
+    { class: 'inline-flex flex-col items-center text-success', title, 'aria-label': title },
+    [
+      h(UIcon, { name: 'i-lucide-check', class: 'size-5' }),
+      beta ? h('span', { class: 'text-[10px] leading-none text-muted' }, 'beta') : null,
+    ],
+  )
+}
+
 function renderValueCell(best: CategoryBest | undefined) {
   if (!best) return h('span', { class: 'text-muted' }, '—')
   const others = best.count - 1
@@ -248,37 +294,57 @@ const columns = computed<TableColumn<EntityRow>[]>(() => [
         th: `text-center text-xs uppercase tracking-wide text-muted border-b ${GROUP_BORDER}`,
       },
     },
-    columns: group.categories.map((category, index): TableColumn<EntityRow> => {
-      // The first column of each group starts with a left border, aligned with
-      // the group header, so it's clear which columns the group spans.
-      const border = index === 0 ? GROUP_BORDER : ''
-      return group.showValue
-        ? {
-            id: category.key,
-            accessorFn: (row) => row.best[category.key]?.value,
-            header: sortableHeader(
-              `${category.shortLabel} · ${category.metricLabel}`,
-              `${category.label} (${category.direction === 'higher' ? 'mayor' : 'menor'} es mejor)`,
-              category.direction === 'higher',
-            ),
-            sortingFn: 'basic',
-            // No product or no numeric value: always last, in both directions.
-            sortUndefined: 'last',
-            meta: { class: { th: border, td: border } },
-            cell: ({ row }) => renderValueCell(row.original.best[category.key]),
-          }
-        : {
-            id: category.key,
-            // Availability only: entities offering it first.
-            accessorFn: (row) => (row.best[category.key] ? 1 : undefined),
-            header: sortableHeader(category.shortLabel, category.label, true),
-            sortingFn: 'basic',
-            sortUndefined: 'last',
-            meta: { class: { th: `text-center ${border}`, td: `text-center ${border}` } },
-            cell: ({ row }) =>
-              renderAvailabilityCell(row.original.best[category.key], category.label),
-          }
-    }),
+    columns: [
+      ...group.categories.map((category, index): TableColumn<EntityRow> => {
+        // The first column of each group starts with a left border, aligned with
+        // the group header, so it's clear which columns the group spans.
+        const border = index === 0 ? GROUP_BORDER : ''
+        return group.showValue
+          ? {
+              id: category.key,
+              accessorFn: (row) => row.best[category.key]?.value,
+              header: sortableHeader(
+                `${category.shortLabel} · ${category.metricLabel}`,
+                `${category.label} (${category.direction === 'higher' ? 'mayor' : 'menor'} es mejor)`,
+                category.direction === 'higher',
+              ),
+              sortingFn: 'basic',
+              // No product or no numeric value: always last, in both directions.
+              sortUndefined: 'last',
+              meta: { class: { th: border, td: border } },
+              cell: ({ row }) => renderValueCell(row.original.best[category.key]),
+            }
+          : {
+              id: category.key,
+              // Availability only: entities offering it first.
+              accessorFn: (row) => (row.best[category.key] ? 1 : undefined),
+              header: sortableHeader(category.shortLabel, category.label, true),
+              sortingFn: 'basic',
+              sortUndefined: 'last',
+              meta: { class: { th: `text-center ${border}`, td: `text-center ${border}` } },
+              cell: ({ row }) =>
+                renderAvailabilityCell(row.original.best[category.key], category.label),
+            }
+      }),
+      ...(group.mcp
+        ? [
+            {
+              id: MCP_KEY,
+              accessorFn: (row: EntityRow) => getMcpSortValue(row.mcp),
+              header: sortableHeader('MCP', MCP_LABEL, true),
+              sortingFn: 'basic' as const,
+              sortUndefined: 'last' as const,
+              meta: {
+                class: {
+                  th: `text-center ${group.categories.length ? '' : GROUP_BORDER}`,
+                  td: `text-center ${group.categories.length ? '' : GROUP_BORDER}`,
+                },
+              },
+              cell: ({ row }: { row: { original: EntityRow } }) => renderMcpCell(row.original.mcp),
+            } satisfies TableColumn<EntityRow>,
+          ]
+        : []),
+    ],
   })),
 ])
 
@@ -368,8 +434,8 @@ useHead({
             icon="i-lucide-list-filter"
             :trailing-icon="productsFilterOpen ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
             :label="
-              selectedCategoryKeys.length
-                ? `Productos (${selectedCategoryKeys.length})`
+              selectedProductsCount
+                ? `Productos (${selectedProductsCount})`
                 : 'Filtrar por productos'
             "
           />
@@ -379,7 +445,7 @@ useHead({
               <div class="flex items-center justify-between gap-3">
                 <p class="text-xs text-muted">Mostrar entidades que ofrecen todos los tildados.</p>
                 <UButton
-                  v-if="selectedCategoryKeys.length"
+                  v-if="selectedProductsCount"
                   size="xs"
                   variant="link"
                   color="neutral"
@@ -402,7 +468,14 @@ useHead({
                   :model-value="selectedCategoryKeys.includes(category.key)"
                   :label="category.shortLabel"
                   :title="category.label"
-                  @update:model-value="setCategorySelected(category.key, $event === true)"
+                  @update:model-value="setProductSelected(category.key, $event === true)"
+                />
+                <UCheckbox
+                  v-if="group.mcp"
+                  :model-value="mcpSelected"
+                  label="MCP"
+                  :title="MCP_LABEL"
+                  @update:model-value="setProductSelected(MCP_KEY, $event === true)"
                 />
               </div>
             </div>
@@ -453,7 +526,10 @@ useHead({
                   :ui="{ image: 'object-contain' }"
                 />
                 <div class="min-w-0">
-                  <p class="font-medium text-highlighted">{{ row.name }}</p>
+                  <p class="flex flex-wrap items-center gap-1.5 font-medium text-highlighted">
+                    {{ row.name }}
+                    <ProviderMcpBadge :names="[row.slug, row.name]" />
+                  </p>
                   <p class="text-xs text-muted">{{ row.typeLabel }}</p>
                 </div>
               </div>
