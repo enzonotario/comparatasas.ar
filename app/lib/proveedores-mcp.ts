@@ -10,6 +10,8 @@ export interface ProveedorMcp {
   estado: EstadoMcp
   fuente?: string
   fechaFuente?: string
+  /** Aclaración opcional sobre el alcance del MCP (p. ej. solo desarrolladores). */
+  nota?: string
 }
 
 export interface McpBadge {
@@ -22,18 +24,25 @@ export const PROVEEDORES_MCP_API_URL = 'https://api.argentinadatos.com/v1/finanz
 
 const MCP_BADGE_TITLE = 'Tiene MCP/API para agentes de IA'
 
+function isProveedorMcp(row: unknown): row is ProveedorMcp {
+  if (!row || typeof row !== 'object') return false
+  const item = row as Record<string, unknown>
+  if (
+    typeof item.entidad !== 'string' ||
+    item.entidad.length === 0 ||
+    item.mcp !== true ||
+    (item.estado !== 'produccion' && item.estado !== 'beta')
+  ) {
+    return false
+  }
+  if (item.nota !== undefined && typeof item.nota !== 'string') return false
+  return true
+}
+
 /** Filtra la respuesta de la API: ignora filas mal formadas o sin MCP. */
 export function parseProveedoresMcp(raw: unknown): ProveedorMcp[] {
   if (!Array.isArray(raw)) return []
-  return raw.filter(
-    (row): row is ProveedorMcp =>
-      !!row &&
-      typeof row === 'object' &&
-      typeof row.entidad === 'string' &&
-      row.entidad.length > 0 &&
-      row.mcp === true &&
-      (row.estado === 'produccion' || row.estado === 'beta'),
-  )
+  return raw.filter(isProveedorMcp)
 }
 
 type NameCandidates = string | null | undefined | Array<string | null | undefined>
@@ -76,10 +85,12 @@ export function getMcpBadge(
   const proveedor = findProveedorMcp(names, proveedores)
   if (!proveedor) return undefined
   const beta = proveedor.estado === 'beta'
+  const base = beta ? `${MCP_BADGE_TITLE} (en beta cerrada)` : MCP_BADGE_TITLE
+  const title = proveedor.nota ? `${base}. ${proveedor.nota}` : base
   return {
     estado: proveedor.estado,
     label: beta ? 'MCP beta' : 'MCP',
-    title: beta ? `${MCP_BADGE_TITLE} (en beta cerrada)` : MCP_BADGE_TITLE,
+    title,
   }
 }
 

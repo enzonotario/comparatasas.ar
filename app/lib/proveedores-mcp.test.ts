@@ -33,6 +33,17 @@ describe('parseProveedoresMcp', () => {
       ]),
     ).toEqual([proveedores[0]])
   })
+
+  it('conserva la nota opcional y descarta notas inválidas', () => {
+    const conNota = {
+      entidad: 'mercado-pago',
+      nombre: 'Mercado Pago',
+      mcp: true,
+      estado: 'produccion' as const,
+      nota: 'MCP para desarrolladores/integradores; no opera la billetera del usuario',
+    }
+    expect(parseProveedoresMcp([conNota, { ...conNota, nota: 1 }])).toEqual([conNota])
+  })
 })
 
 describe('findProveedorMcp', () => {
@@ -65,6 +76,21 @@ describe('getMcpBadge', () => {
       title: 'Tiene MCP/API para agentes de IA',
     })
     expect(getMcpBadge('Belo', proveedores)).toMatchObject({ estado: 'beta', label: 'MCP beta' })
+  })
+
+  it('incluye la nota del proveedor en el tooltip del badge', () => {
+    const conNota: ProveedorMcp[] = [
+      {
+        entidad: 'mercado-pago',
+        nombre: 'Mercado Pago',
+        mcp: true,
+        estado: 'produccion',
+        nota: 'MCP para desarrolladores/integradores; no opera la billetera del usuario',
+      },
+    ]
+    expect(getMcpBadge('Mercado Pago', conNota)?.title).toBe(
+      'Tiene MCP/API para agentes de IA. MCP para desarrolladores/integradores; no opera la billetera del usuario',
+    )
   })
 
   it('devuelve undefined si no hay MCP conocido', () => {
