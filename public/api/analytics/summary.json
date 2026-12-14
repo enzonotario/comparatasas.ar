@@ -1,23 +1,23 @@
 {
-  "total_records": 39236,
-  "total_clicks": 69628,
-  "total_events": 117030,
-  "unique_providers": 126,
-  "days_tracked": 325,
+  "total_records": 39268,
+  "total_clicks": 69659,
+  "total_events": 117082,
+  "unique_providers": 127,
+  "days_tracked": 326,
   "first_date": "20260123",
-  "last_date": "20261213",
+  "last_date": "20261214",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 67884
+      "total_clicks": 67915
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 46419
+      "total_clicks": 46433
     },
     {
       "event_type": "sponsor_click",
-      "total_clicks": 2727
+      "total_clicks": 2734
     }
   ],
   "top_providers": [
@@ -47,5 +47,5 @@
       "days_active": 262
     }
   ],
-  "generated_at": "2026-12-13T09:18:54.877Z"
+  "generated_at": "2026-12-14T09:43:40.351Z"
 }
