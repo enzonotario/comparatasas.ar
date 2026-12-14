@@ -284,6 +284,7 @@ export const ENTITIES: Entity[] = [
     aliases: ['Montemar'],
   },
   { slug: 'cresium', name: 'Cresium', type: 'billetera', aliases: [] },
+  { slug: 'nuez', name: 'Nuez App', type: 'billetera', aliases: ['Nuez'] },
   { slug: 'talo', name: 'Talo Pay', type: 'billetera', aliases: ['Talo'] },
 
   // Brokers y sociedades de inversión

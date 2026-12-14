@@ -11,7 +11,7 @@ const proveedores: ProveedorMcp[] = [
   { entidad: 'ripio', nombre: 'Ripio', mcp: true, estado: 'produccion' },
   { entidad: 'wallbit', nombre: 'Wallbit', mcp: true, estado: 'produccion' },
   { entidad: 'iol', nombre: 'InvertirOnline', mcp: true, estado: 'produccion' },
-  { entidad: 'nuez', nombre: 'Nuez', mcp: true, estado: 'produccion' },
+  { entidad: 'nuez', nombre: 'Nuez App', mcp: true, estado: 'produccion' },
   { entidad: 'belo', nombre: 'Belo', mcp: true, estado: 'beta' },
   { entidad: 'uala', nombre: 'Ualá', mcp: true, estado: 'beta' },
 ]
@@ -54,6 +54,7 @@ describe('findProveedorMcp', () => {
     expect(findProveedorMcp('IOL', proveedores)?.entidad).toBe('iol')
     expect(findProveedorMcp('InvertirOnline', proveedores)?.entidad).toBe('iol')
     expect(findProveedorMcp('Nuez', proveedores)?.entidad).toBe('nuez')
+    expect(findProveedorMcp('Nuez App', proveedores)?.entidad).toBe('nuez')
   })
 
   it('prueba cada nombre candidato de la fila', () => {

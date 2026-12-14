@@ -255,14 +255,7 @@ export const institutions: Array<{
     url: 'https://www.fiwind.io/?ref=comparatasas',
   },
   {
-    names: [
-      'Letsbit',
-      'LETSBIT',
-      'letsbit',
-      'LB Finanzas',
-      'lbfinanzas',
-      'Lbfinanzas',
-    ],
+    names: ['Letsbit', 'LETSBIT', 'letsbit', 'LB Finanzas', 'lbfinanzas', 'Lbfinanzas'],
     logo: 'https://api.argentinadatos.com/static/logos/letsbit.png',
     shortName: 'LB Finanzas',
     url: 'https://lbfinanzas.com/?ref=comparatasas',
@@ -621,6 +614,18 @@ export const institutions: Array<{
     logo: 'https://api.argentinadatos.com/static/logos/cresium.jpg',
     shortName: 'Cresium',
     url: 'https://cresium.com/?ref=comparatasas',
+  },
+  {
+    names: ['Nuez App', 'Nuez', 'nuez'],
+    logo: 'https://api.argentinadatos.com/static/logos/nuez.svg',
+    shortName: 'Nuez App',
+    url: 'https://nuez.app/?ref=comparatasas',
+  },
+  {
+    names: ['Talo Pay', 'Talo', 'talo'],
+    logo: 'https://api.argentinadatos.com/static/logos/talo.png',
+    shortName: 'Talo Pay',
+    url: 'https://talo.com.ar/?ref=comparatasas',
   },
   {
     names: ['toronto'],

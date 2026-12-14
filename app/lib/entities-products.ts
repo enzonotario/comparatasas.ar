@@ -862,6 +862,40 @@ const MAPPERS: Record<EntitySourceKey, (raw: unknown) => EntityProductsResult> =
 }
 
 /**
+ * Adds registry entities that appear in the MCP catalog but have no other
+ * products yet, so they show up in /entidades (MCP column checked, others "—").
+ * Fail-soft: empty MCP list leaves `entities` unchanged.
+ */
+export function mergeMcpOnlyEntities(
+  entities: EntitySummary[],
+  proveedoresMcp: readonly { entidad: string }[],
+  registry: readonly Entity[] = ENTITIES,
+): EntitySummary[] {
+  if (!proveedoresMcp.length) return entities
+
+  const existing = new Set(entities.map((entity) => entity.slug))
+  const bySlug = new Map(registry.map((entity) => [entity.slug, entity]))
+  const extras: EntitySummary[] = []
+
+  for (const proveedor of proveedoresMcp) {
+    const slug = proveedor.entidad
+    if (!slug || existing.has(slug)) continue
+    const entity = bySlug.get(slug)
+    if (!entity) continue
+    existing.add(slug)
+    extras.push({
+      slug: entity.slug,
+      name: entity.name,
+      type: entity.type,
+      products: [],
+    })
+  }
+
+  if (!extras.length) return entities
+  return [...entities, ...extras].sort((a, b) => a.name.localeCompare(b.name, 'es'))
+}
+
+/**
  * Maps every available source response (missing keys = failed sources) and
  * groups products per registry entity. Only entities with products are kept.
  */

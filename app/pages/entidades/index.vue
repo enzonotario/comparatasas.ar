@@ -14,6 +14,7 @@ import {
   ENTITY_CATEGORY_GROUPS,
   formatCategoryBest,
   getCategoryBest,
+  mergeMcpOnlyEntities,
   type CategoryBest,
   type EntitiesResponse,
   type EntityCategoryKey,
@@ -83,8 +84,12 @@ const typeOptions: Array<{ value: EntityType | 'all'; label: string }> = [
   { value: 'otro', label: 'Otras' },
 ]
 
+const entities = computed(() =>
+  mergeMcpOnlyEntities(data.value?.entities ?? [], proveedoresMcp.value),
+)
+
 const rows = computed<EntityRow[]>(() =>
-  (data.value?.entities ?? []).map((entity) => {
+  entities.value.map((entity) => {
     const registryEntity = getEntityBySlug(entity.slug)
     const mcp = findProveedorMcp(
       [entity.slug, entity.name, ...(registryEntity?.aliases ?? [])],

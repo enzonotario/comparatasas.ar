@@ -12,9 +12,11 @@ import {
   mapPlazosFijosUsd,
   mapPlazosFijosUvaPagoPeriodico,
   mapRemesas,
+  mergeMcpOnlyEntities,
   parseRemesaCost,
   resolveEntityDetailSectionTo,
   type EntityProduct,
+  type EntitySummary,
 } from './entities-products'
 
 describe('mapCuentas', () => {
@@ -335,6 +337,34 @@ describe('mapComisionesBrokers', () => {
       },
     ])
     expect(unmatched).toEqual(['Broker Nuevo / nuevo'])
+  })
+})
+
+describe('mergeMcpOnlyEntities', () => {
+  const base: EntitySummary[] = [
+    { slug: 'uala', name: 'Ualá', type: 'billetera', products: [] },
+    { slug: 'ripio', name: 'Ripio', type: 'billetera', products: [] },
+  ]
+
+  it('agrega entidades del catálogo MCP que no tienen otros productos', () => {
+    const merged = mergeMcpOnlyEntities(base, [
+      { entidad: 'uala' },
+      { entidad: 'nuez' },
+      { entidad: 'talo' },
+    ])
+    expect(merged.map((entity) => entity.slug)).toEqual(['nuez', 'ripio', 'talo', 'uala'])
+    expect(merged.find((entity) => entity.slug === 'nuez')).toEqual({
+      slug: 'nuez',
+      name: 'Nuez App',
+      type: 'billetera',
+      products: [],
+    })
+    expect(merged.find((entity) => entity.slug === 'talo')?.products).toEqual([])
+  })
+
+  it('no cambia la lista si el catálogo MCP está vacío o el slug no está en el registro', () => {
+    expect(mergeMcpOnlyEntities(base, [])).toBe(base)
+    expect(mergeMcpOnlyEntities(base, [{ entidad: 'proveedor-inexistente' }])).toEqual(base)
   })
 })
 
