@@ -3,11 +3,16 @@ import { normalizeEntityName, resolveEntitySlug } from './entities'
 /** Estado publicado por `GET /v1/finanzas/mcp` de ArgentinaDatos. */
 export type EstadoMcp = 'produccion' | 'beta'
 
+/** Acceso de una beta: abierta al público o cerrada (lista de espera). */
+export type AccesoMcp = 'abierto' | 'cerrado'
+
 export interface ProveedorMcp {
   entidad: string
   nombre: string
   mcp: boolean
   estado: EstadoMcp
+  /** Solo cuando `estado` es `beta`. */
+  acceso?: AccesoMcp
   fuente?: string
   fechaFuente?: string
   /** Aclaración opcional sobre el alcance del MCP (p. ej. solo desarrolladores). */
@@ -24,6 +29,10 @@ export const PROVEEDORES_MCP_API_URL = 'https://api.argentinadatos.com/v1/finanz
 
 const MCP_BADGE_TITLE = 'Tiene MCP/API para agentes de IA'
 
+function isAccesoMcp(value: unknown): value is AccesoMcp {
+  return value === 'abierto' || value === 'cerrado'
+}
+
 function isProveedorMcp(row: unknown): row is ProveedorMcp {
   if (!row || typeof row !== 'object') return false
   const item = row as Record<string, unknown>
@@ -35,6 +44,7 @@ function isProveedorMcp(row: unknown): row is ProveedorMcp {
   ) {
     return false
   }
+  if (item.acceso !== undefined && !isAccesoMcp(item.acceso)) return false
   if (item.nota !== undefined && typeof item.nota !== 'string') return false
   return true
 }
@@ -77,7 +87,14 @@ export function findProveedorMcp(
   return undefined
 }
 
-/** Badge «MCP» / «MCP beta» para la fila, o undefined si no tiene MCP conocido. */
+/** Etiqueta corta de beta según acceso (`beta` si no viene el campo). */
+export function getMcpBetaHint(acceso?: AccesoMcp): string {
+  if (acceso === 'abierto') return 'Beta abierta'
+  if (acceso === 'cerrado') return 'Beta cerrada'
+  return 'beta'
+}
+
+/** Badge «MCP» / «MCP beta abierta|cerrada» para la fila, o undefined si no tiene MCP conocido. */
 export function getMcpBadge(
   names: NameCandidates,
   proveedores: readonly ProveedorMcp[],
@@ -85,11 +102,17 @@ export function getMcpBadge(
   const proveedor = findProveedorMcp(names, proveedores)
   if (!proveedor) return undefined
   const beta = proveedor.estado === 'beta'
-  const base = beta ? `${MCP_BADGE_TITLE} (en beta cerrada)` : MCP_BADGE_TITLE
+  const hint = beta ? getMcpBetaHint(proveedor.acceso) : undefined
+  const label = beta ? (hint === 'beta' ? 'MCP beta' : `MCP ${hint.toLowerCase()}`) : 'MCP'
+  const base = beta
+    ? hint === 'beta'
+      ? `${MCP_BADGE_TITLE} (en beta)`
+      : `${MCP_BADGE_TITLE} (en ${hint.toLowerCase()})`
+    : MCP_BADGE_TITLE
   const title = proveedor.nota ? `${base}. ${proveedor.nota}` : base
   return {
     estado: proveedor.estado,
-    label: beta ? 'MCP beta' : 'MCP',
+    label,
     title,
   }
 }

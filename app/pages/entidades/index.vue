@@ -20,7 +20,13 @@ import {
   type EntityCategoryKey,
   type EntitySummary,
 } from '~/lib/entities-products'
-import { findProveedorMcp, getMcpSortValue, type EstadoMcp } from '~/lib/proveedores-mcp'
+import {
+  findProveedorMcp,
+  getMcpBetaHint,
+  getMcpSortValue,
+  type AccesoMcp,
+  type EstadoMcp,
+} from '~/lib/proveedores-mcp'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 
 definePageMeta({
@@ -49,6 +55,7 @@ interface EntityRow extends EntitySummary {
   typeLabel: string
   best: Partial<Record<EntityCategoryKey, CategoryBest>>
   mcp?: EstadoMcp
+  mcpAcceso?: AccesoMcp
 }
 
 const searchQuery = useRouteQuery('q', '')
@@ -106,6 +113,7 @@ const rows = computed<EntityRow[]>(() =>
         }),
       ),
       mcp: mcp?.estado,
+      mcpAcceso: mcp?.acceso,
     }
   }),
 )
@@ -243,16 +251,21 @@ function renderAvailabilityCell(best: CategoryBest | undefined, label: string) {
   )
 }
 
-function renderMcpCell(estado: EstadoMcp | undefined) {
+function renderMcpCell(estado: EstadoMcp | undefined, acceso?: AccesoMcp) {
   if (!estado) return h('span', { class: 'text-muted' }, '—')
   const beta = estado === 'beta'
-  const title = beta ? `Tiene ${MCP_LABEL} (en beta cerrada)` : `Tiene ${MCP_LABEL}`
+  const hint = beta ? getMcpBetaHint(acceso) : undefined
+  const title = beta
+    ? hint === 'beta'
+      ? `Tiene ${MCP_LABEL} (en beta)`
+      : `Tiene ${MCP_LABEL} (en ${hint!.toLowerCase()})`
+    : `Tiene ${MCP_LABEL}`
   return h(
     'span',
     { class: 'inline-flex flex-col items-center text-success', title, 'aria-label': title },
     [
       h(UIcon, { name: 'i-lucide-check', class: 'size-5' }),
-      beta ? h('span', { class: 'text-[10px] leading-none text-muted' }, 'beta') : null,
+      beta ? h('span', { class: 'text-[10px] leading-none text-muted' }, hint) : null,
     ],
   )
 }
@@ -345,7 +358,8 @@ const columns = computed<TableColumn<EntityRow>[]>(() => [
                   td: `text-center ${group.categories.length ? '' : GROUP_BORDER}`,
                 },
               },
-              cell: ({ row }: { row: { original: EntityRow } }) => renderMcpCell(row.original.mcp),
+              cell: ({ row }: { row: { original: EntityRow } }) =>
+                renderMcpCell(row.original.mcp, row.original.mcpAcceso),
             } satisfies TableColumn<EntityRow>,
           ]
         : []),

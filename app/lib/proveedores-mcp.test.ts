@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   findProveedorMcp,
   getMcpBadge,
+  getMcpBetaHint,
   getMcpSortValue,
   parseProveedoresMcp,
   type ProveedorMcp,
@@ -11,8 +12,8 @@ const proveedores: ProveedorMcp[] = [
   { entidad: 'ripio', nombre: 'Ripio', mcp: true, estado: 'produccion' },
   { entidad: 'wallbit', nombre: 'Wallbit', mcp: true, estado: 'produccion' },
   { entidad: 'iol', nombre: 'InvertirOnline', mcp: true, estado: 'produccion' },
-  { entidad: 'nuez', nombre: 'Nuez App', mcp: true, estado: 'produccion' },
-  { entidad: 'belo', nombre: 'Belo', mcp: true, estado: 'beta' },
+  { entidad: 'nuez', nombre: 'Nuez App', mcp: true, estado: 'beta', acceso: 'abierto' },
+  { entidad: 'belo', nombre: 'Belo', mcp: true, estado: 'beta', acceso: 'cerrado' },
   { entidad: 'uala', nombre: 'Ualá', mcp: true, estado: 'beta' },
 ]
 
@@ -44,6 +45,17 @@ describe('parseProveedoresMcp', () => {
     }
     expect(parseProveedoresMcp([conNota, { ...conNota, nota: 1 }])).toEqual([conNota])
   })
+
+  it('conserva acceso opcional y descarta valores inválidos', () => {
+    const abierta = {
+      entidad: 'nuez',
+      nombre: 'Nuez App',
+      mcp: true,
+      estado: 'beta' as const,
+      acceso: 'abierto' as const,
+    }
+    expect(parseProveedoresMcp([abierta, { ...abierta, acceso: 'privado' }])).toEqual([abierta])
+  })
 })
 
 describe('findProveedorMcp', () => {
@@ -69,14 +81,36 @@ describe('findProveedorMcp', () => {
   })
 })
 
+describe('getMcpBetaHint', () => {
+  it('distingue beta abierta, cerrada y genérica', () => {
+    expect(getMcpBetaHint('abierto')).toBe('Beta abierta')
+    expect(getMcpBetaHint('cerrado')).toBe('Beta cerrada')
+    expect(getMcpBetaHint(undefined)).toBe('beta')
+  })
+})
+
 describe('getMcpBadge', () => {
-  it('rotula producción como «MCP» y beta como «MCP beta»', () => {
+  it('rotula producción y betas según acceso', () => {
     expect(getMcpBadge('Ripio', proveedores)).toEqual({
       estado: 'produccion',
       label: 'MCP',
       title: 'Tiene MCP/API para agentes de IA',
     })
-    expect(getMcpBadge('Belo', proveedores)).toMatchObject({ estado: 'beta', label: 'MCP beta' })
+    expect(getMcpBadge('Nuez App', proveedores)).toEqual({
+      estado: 'beta',
+      label: 'MCP beta abierta',
+      title: 'Tiene MCP/API para agentes de IA (en beta abierta)',
+    })
+    expect(getMcpBadge('Belo', proveedores)).toEqual({
+      estado: 'beta',
+      label: 'MCP beta cerrada',
+      title: 'Tiene MCP/API para agentes de IA (en beta cerrada)',
+    })
+    expect(getMcpBadge('Ualá', proveedores)).toEqual({
+      estado: 'beta',
+      label: 'MCP beta',
+      title: 'Tiene MCP/API para agentes de IA (en beta)',
+    })
   })
 
   it('incluye la nota del proveedor en el tooltip del badge', () => {
