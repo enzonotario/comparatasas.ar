@@ -174,6 +174,8 @@ const PROVIDER_CATEGORY_ALIASES = keyed({
     'SatoshiTango',
     'AstroPay',
     'Plus Pagos',
+    // uilo.com.ar: app to invest daily balances (FCI, plazo fijo).
+    'Uilo',
   ],
   [CATEGORY.plazoFijo]: [
     'Banco Galicia',
@@ -198,6 +200,10 @@ const PROVIDER_CATEGORY_ALIASES = keyed({
     'Banco Masventas',
     'Brubank',
     'Banco de Comercio',
+    // buhobank.com: listed in the Plazo Fijo table.
+    'Buhobank',
+    // grupost.com.ar: Grupo ST, the financial group of Banco de Comercio.
+    'Grupost',
     'Crédito Regional',
     'Banco BICA',
     'BTF',
@@ -223,6 +229,8 @@ const PROVIDER_CATEGORY_ALIASES = keyed({
     'Consultatio',
   ],
   [CATEGORY.brokers]: [
+    // Listed in the Brokers table.
+    'Fivesa',
     'PPI',
     'Allaria',
     'Eco Valores',

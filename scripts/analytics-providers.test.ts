@@ -122,3 +122,12 @@ describe('getProviderName: shared hosts and institution domains', () => {
     }
   })
 })
+
+describe('legacy categories for late providers', () => {
+  it('classifies Buhobank, Fivesa, Grupost and Uilo', () => {
+    expect(getCategoryForProvider('Buhobank')).toBe(CATEGORY.plazoFijo)
+    expect(getCategoryForProvider('Grupost')).toBe(CATEGORY.plazoFijo)
+    expect(getCategoryForProvider('Fivesa')).toBe(CATEGORY.brokers)
+    expect(getCategoryForProvider('Uilo')).toBe(CATEGORY.billetera)
+  })
+})
