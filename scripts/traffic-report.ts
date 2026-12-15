@@ -252,6 +252,26 @@ export interface BreakdownOptions {
   limit?: number
 }
 
+/**
+ * Rows with the same key summed, top by sessions. GA reports an unset dimension as `''` on
+ * fresh days and `(not set)` on processed ones; both map to `(not set)` and must be one row.
+ * Users are summed as an approximation (a user may appear in both raw rows).
+ */
+export function mergeBreakdownRows(rows: readonly BreakdownRow[]): BreakdownRow[] {
+  const merged = new Map<string, BreakdownRow>()
+  for (const row of rows) {
+    const current = merged.get(row.key)
+    if (!current) {
+      merged.set(row.key, { ...row })
+      continue
+    }
+    current.active_users += row.active_users
+    current.sessions += row.sessions
+    current.page_views += row.page_views
+  }
+  return [...merged.values()].sort((a, b) => b.sessions - a.sessions)
+}
+
 export async function fetchBreakdown(
   client: ReportClient,
   property: string,
@@ -268,12 +288,14 @@ export async function fetchBreakdown(
     limit: options.limit ?? 50,
     ...(options.dimensionFilter ? { dimensionFilter: options.dimensionFilter } : {}),
   })
-  return rows.map((row) => ({
-    key: row.dimensionValues?.[0]?.value || '(not set)',
-    active_users: Math.round(Number(row.metricValues?.[0]?.value) || 0),
-    sessions: Math.round(Number(row.metricValues?.[1]?.value) || 0),
-    page_views: Math.round(Number(row.metricValues?.[2]?.value) || 0),
-  }))
+  return mergeBreakdownRows(
+    rows.map((row) => ({
+      key: row.dimensionValues?.[0]?.value || '(not set)',
+      active_users: Math.round(Number(row.metricValues?.[0]?.value) || 0),
+      sessions: Math.round(Number(row.metricValues?.[1]?.value) || 0),
+      page_views: Math.round(Number(row.metricValues?.[2]?.value) || 0),
+    })),
+  )
 }
 
 /** Argentina's ISO code: provinces are GA `region` rows filtered by `countryId`. */

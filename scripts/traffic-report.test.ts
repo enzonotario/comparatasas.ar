@@ -13,6 +13,7 @@ import {
   previousTrafficWindows,
   trafficWindows,
   windowedPayload,
+  mergeBreakdownRows,
 } from './traffic-report'
 
 const PROPERTY = 'properties/123'
@@ -282,5 +283,21 @@ describe('windowedPayload', () => {
   it('falls back to the first window when 30d is missing', () => {
     const result = windowedPayload([{ window: windows[0]!, payload: { pages: [] } }])
     expect(result).toMatchObject({ start_date: '20261205', pages: [] })
+  })
+})
+
+describe('mergeBreakdownRows', () => {
+  it('sums duplicate keys and keeps the order by sessions', () => {
+    const rows = mergeBreakdownRows([
+      { key: 'returning', active_users: 10, sessions: 100, page_views: 200 },
+      { key: '(not set)', active_users: 0, sessions: 25, page_views: 23 },
+      { key: 'new', active_users: 18, sessions: 18, page_views: 41 },
+      { key: '(not set)', active_users: 0, sessions: 8, page_views: 7 },
+    ])
+    expect(rows.map((row) => [row.key, row.sessions, row.page_views])).toEqual([
+      ['returning', 100, 200],
+      ['(not set)', 33, 30],
+      ['new', 18, 41],
+    ])
   })
 })
