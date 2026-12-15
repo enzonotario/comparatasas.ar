@@ -3433,7 +3433,7 @@
         {
           "category": "Plazo Fijo",
           "section": "plazos-fijos",
-          "total_clicks": 2683,
+          "total_clicks": 2684,
           "provider_count": 36,
           "top_providers": [
             {
@@ -3935,18 +3935,6 @@
             {
               "provider": "Wise",
               "clicks": 2
-            }
-          ]
-        },
-        {
-          "category": "Sin clasificar (histórico)",
-          "section": "sin-clasificar",
-          "total_clicks": 1,
-          "provider_count": 1,
-          "top_providers": [
-            {
-              "provider": "Buhobank",
-              "clicks": 1
             }
           ]
         }
@@ -4983,13 +4971,6 @@
             "total_clicks": 1,
             "days_active": 1
           }
-        ],
-        "Sin clasificar (histórico)": [
-          {
-            "provider": "Buhobank",
-            "total_clicks": 1,
-            "days_active": 1
-          }
         ]
       },
       "provider_comparison": [
@@ -5545,7 +5526,7 @@
         {
           "category": "Plazo Fijo",
           "section": "plazos-fijos",
-          "total_clicks": 16319,
+          "total_clicks": 16320,
           "provider_count": 40,
           "top_providers": [
             {
@@ -5761,8 +5742,8 @@
         {
           "category": "Billetera",
           "section": "cuentas-billeteras",
-          "total_clicks": 2161,
-          "provider_count": 12,
+          "total_clicks": 2162,
+          "provider_count": 13,
           "top_providers": [
             {
               "provider": "Fiwind",
@@ -6110,22 +6091,6 @@
             },
             {
               "provider": "Banco Santander",
-              "clicks": 1
-            }
-          ]
-        },
-        {
-          "category": "Sin clasificar (histórico)",
-          "section": "sin-clasificar",
-          "total_clicks": 2,
-          "provider_count": 2,
-          "top_providers": [
-            {
-              "provider": "Uilo",
-              "clicks": 1
-            },
-            {
-              "provider": "Buhobank",
               "clicks": 1
             }
           ]
@@ -6621,6 +6586,11 @@
           },
           {
             "provider": "SatoshiTango",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Uilo",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -7416,18 +7386,6 @@
             "provider": "Cocos",
             "total_clicks": 613,
             "days_active": 114
-          }
-        ],
-        "Sin clasificar (histórico)": [
-          {
-            "provider": "Buhobank",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "Uilo",
-            "total_clicks": 1,
-            "days_active": 1
           }
         ],
         "Retorno Total": [
@@ -8556,7 +8514,7 @@
         "sponsor_click": 6
       },
       "categories": {
-        "Plazo Fijo": 60,
+        "Plazo Fijo": 61,
         "Billetera USD": 18,
         "Frascos": 11,
         "Criptopesos": 17,
@@ -8567,7 +8525,6 @@
         "Página Amiga": 20,
         "Criptomonedas": 10,
         "Money Market": 9,
-        "Sin clasificar (histórico)": 1,
         "Brokers": 2,
         "Billetera": 1
       },
@@ -10362,8 +10319,7 @@
         "Criptomonedas": 766,
         "Página Amiga": 835,
         "Criptopesos": 63,
-        "Billetera": 79,
-        "Sin clasificar (histórico)": 1
+        "Billetera": 80
       },
       "providers": 81
     },
@@ -10542,7 +10498,7 @@
         "Frascos": 262,
         "Billetera USD": 430,
         "Criptopesos": 336,
-        "Plazo Fijo": 1075,
+        "Plazo Fijo": 1076,
         "Cuenta Remunerada": 402,
         "Página Amiga": 424,
         "Sponsors y recursos externos": 353,
@@ -10557,8 +10513,7 @@
         "Fondos (FCI)": 8,
         "Remesas": 16,
         "Money Market": 91,
-        "FAL": 2,
-        "Sin clasificar (histórico)": 1
+        "FAL": 2
       },
       "providers": 93
     },
@@ -10626,5 +10581,5 @@
       "providers": 83
     }
   ],
-  "generated_at": "2026-12-15T13:12:01.102Z"
+  "generated_at": "2026-12-15T13:49:33.325Z"
 }
