@@ -19,6 +19,8 @@ import {
   providerLogoMap,
   useProviderLogos,
 } from '~/lib/charts/provider-logos'
+import { COMPACT_RANK_SLOT_HEIGHT, compactRankLayout } from '~/lib/charts/compact-layout'
+import { useCompactChart } from '~/composables/useCompactChart'
 
 const SECTION_GUARANTEED_NAMES = [
   'Rendimiento garantizado',
@@ -201,7 +203,26 @@ const rankModel = computed(() => {
   return { bars, domain, tickLabel, headerIds, maxValue, logos }
 })
 
-const { onRender: paintLogos } = useProviderLogos(() => rankModel.value.logos, 'after')
+const container = ref<HTMLElement | null>(null)
+const { isCompact } = useCompactChart(container)
+const compactLayout = computed(() => {
+  const layout = compactRankLayout(rankModel.value)
+  // El nombre completo no entra en angosto, y este grupo va siempre debajo del garantizado.
+  const labels = layout.labels.map((label) =>
+    label.header && label.text === SECTION_GUARANTEED_NAMES[1]
+      ? { ...label, text: 'Con condiciones especiales' }
+      : label,
+  )
+  return { ...layout, labels }
+})
+
+const { onRender: paintLogosAfter } = useProviderLogos(() => rankModel.value.logos, 'after')
+const { onRender: paintLogosBefore } = useProviderLogos(() => rankModel.value.logos, 'before')
+
+function paintLogos(context: { svg: SVGSVGElement }) {
+  if (isCompact.value) paintLogosBefore(context)
+  else paintLogosAfter(context)
+}
 
 const chartRootClass = computed(() => {
   if (props.section === 'all') return 'w-full max-w-xl'
@@ -211,12 +232,124 @@ const chartRootClass = computed(() => {
 const chartHeight = computed(() => {
   const count = rankModel.value.domain.length
   if (count === 0) return 280
+  if (isCompact.value) return 56 + compactLayout.value.domain.length * COMPACT_RANK_SLOT_HEIGHT
   return Math.max(280, 56 + count * 28)
 })
+
+const options = {
+  svgAnimation: false,
+  tooltip: {
+    use: tooltip,
+    content: (points: readonly { datum: RankBar }[]) => {
+      const bar = points[0]?.datum
+      if (!bar) return { rows: [] }
+      const rows = [
+        { label: 'Grupo', value: bar.group },
+        { label: 'TNA', value: bar.valueLabel },
+      ]
+      if (bar.rightLabel) rows.push({ label: 'Detalle', value: bar.rightLabel })
+      if (bar.condicionesCorto) rows.push({ label: 'Condiciones', value: bar.condicionesCorto })
+      return {
+        title: bar.name,
+        color: bar.color,
+        rows,
+      }
+    },
+  },
+}
 
 const definition = computed(() => {
   const { bars, domain, tickLabel, headerIds, maxValue, logos } = rankModel.value
   const muted = colorMode.value === 'dark' ? '#a3a3a3' : '#525252'
+
+  const theme = {
+    foreground: textColor.value,
+    muted,
+    grid: gridLineColor.value,
+    background: 'transparent',
+    palette: CHART_COLORS,
+  }
+
+  if (isCompact.value) {
+    const { domain: compactDomain, labels } = compactLayout.value
+
+    return defineChart(
+      {
+        marks: [
+          barX(bars, {
+            x: 'value',
+            y: 'id',
+            key: 'id',
+            fill: (bar) => bar.color,
+            fillOpacity: 0.9,
+            maxThickness: 14,
+            radius: 3,
+          }),
+          decorative(
+            text(bars, {
+              x: 'value',
+              y: 'id',
+              text: 'valueLabel',
+              key: 'id',
+              anchor: 'start',
+              dx: 6,
+              fontSize: 11,
+              fill: textColor.value,
+            }),
+          ),
+          decorative(
+            text(
+              labels.filter((label) => label.header),
+              {
+                x: () => 0,
+                y: 'id',
+                text: 'text',
+                key: 'id',
+                anchor: 'start',
+                fontSize: 12,
+                fontWeight: 600,
+                fill: textColor.value,
+              },
+            ),
+          ),
+          decorative(
+            text(
+              labels.filter((label) => !label.header),
+              {
+                x: () => 0,
+                y: 'id',
+                text: 'text',
+                key: 'id',
+                anchor: 'start',
+                dx: (label) => label.dx,
+                dy: 2,
+                fontSize: 11,
+                fill: muted,
+              },
+            ),
+          ),
+        ],
+        scales: {
+          x: {
+            scale: scaleLinear().domain([0, maxValue > 0 ? maxValue : 1]),
+            grid: { stroke: gridLineColor.value },
+            axis: {
+              label: 'TNA (%)',
+              ticks: { format: (value: number) => `${Number(value).toFixed(0)}%` },
+            },
+          },
+          y: {
+            scale: scaleBand<string>().domain(compactDomain).padding(0),
+            axis: false,
+          },
+        },
+        // El margen derecho reserva el lugar del valor de la barra más larga.
+        margin: { top: 4, right: 56, bottom: 48, left: 12 },
+        theme,
+      },
+      options,
+    )
+  }
 
   return defineChart(
     {
@@ -275,41 +408,15 @@ const definition = computed(() => {
           },
         },
       },
-      theme: {
-        foreground: textColor.value,
-        muted,
-        grid: gridLineColor.value,
-        background: 'transparent',
-        palette: CHART_COLORS,
-      },
+      theme,
     },
-    {
-      svgAnimation: false,
-      tooltip: {
-        use: tooltip,
-        content: (points) => {
-          const bar = points[0]?.datum
-          if (!bar) return { rows: [] }
-          const rows = [
-            { label: 'Grupo', value: bar.group },
-            { label: 'TNA', value: bar.valueLabel },
-          ]
-          if (bar.rightLabel) rows.push({ label: 'Detalle', value: bar.rightLabel })
-          if (bar.condicionesCorto) rows.push({ label: 'Condiciones', value: bar.condicionesCorto })
-          return {
-            title: bar.name,
-            color: bar.color,
-            rows,
-          }
-        },
-      },
-    },
+    options,
   )
 })
 </script>
 
 <template>
-  <div :class="chartRootClass">
+  <div ref="container" :class="chartRootClass">
     <Chart
       v-if="rankModel.bars.length"
       :definition="definition"

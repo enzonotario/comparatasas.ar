@@ -3,6 +3,7 @@ import { defineChart, dot, text } from '@tanstack/charts'
 import { decorative } from '@tanstack/charts/mark/decorative'
 import { Chart } from '@tanstack/charts/vue'
 import { scaleLinear } from '@tanstack/charts/scales/linear'
+import { scaleLog } from 'd3-scale'
 import { tooltip } from '@tanstack/charts/tooltip'
 import type { AccountItem } from '~/composables/useAccounts'
 import { CHART_COLORS, formatCurrency, useChartTheme } from '~/composables/useChartConfig'
@@ -12,6 +13,8 @@ import {
   useProviderLogos,
 } from '~/lib/charts/provider-logos'
 import { hideOverlappingYieldLabels } from '~/lib/charts/yield-label-collision'
+import { COMPACT_SCATTER_MARGIN, compactScatterLayout } from '~/lib/charts/compact-layout'
+import { useCompactChart } from '~/composables/useCompactChart'
 
 interface Props {
   accounts: AccountItem[]
@@ -25,11 +28,18 @@ const logos = computed(() =>
   providerLogoMap(props.accounts.map((account) => ({ name: account.fondo, logo: account.logo }))),
 )
 
-const { onRender: paintLogos } = useProviderLogos(logos, 'before')
+const container = ref<HTMLElement | null>(null)
+const { width, isCompact } = useCompactChart(container)
+
+const { onRender: paintLogos } = useProviderLogos(
+  // En angosto la etiqueta lleva nombre y tasa juntos: el logo se busca por ese texto.
+  () => (isCompact.value ? compactLayout.value.logos : logos.value),
+  'before',
+)
 
 function onRender(context: { svg: SVGSVGElement }) {
   paintLogos(context)
-  hideOverlappingYieldLabels(context.svg)
+  hideOverlappingYieldLabels(context.svg, { avoidDots: isCompact.value })
 }
 
 interface ScatterRow {
@@ -41,7 +51,7 @@ interface ScatterRow {
   color: string
 }
 
-const definition = computed(() => {
+const chartData = computed(() => {
   const accountsWithTope = props.accounts.filter(
     (account) => account.tope != null && account.tope > 0,
   )
@@ -78,10 +88,104 @@ const definition = computed(() => {
     })),
   ]
 
+  return { rows, maxTope, sinLimiteValue, hasUnlimited }
+})
+
+const compactLayout = computed(() =>
+  compactScatterLayout(chartData.value.rows, { width: width.value, logos: logos.value }),
+)
+
+const options = {
+  tooltip: {
+    use: tooltip,
+    content: (points: readonly { datum: ScatterRow }[]) => {
+      const row = points[0]?.datum
+      if (!row) return { rows: [] }
+      return {
+        title: row.name,
+        rows: [
+          { label: 'Tope', value: row.hasLimit ? formatCurrency(row.x) : 'Sin Límite' },
+          { label: 'TNA', value: `${row.y.toFixed(2)}%` },
+        ],
+      }
+    },
+  },
+}
+
+const definition = computed(() => {
+  const { rows, maxTope, sinLimiteValue, hasUnlimited } = chartData.value
+
   if (rows.length === 0) return null
 
   const outline = textColor.value === '#fff' ? '#000' : '#fff'
   const grid = { stroke: gridLineColor.value, strokeOpacity: 1 }
+  const color = {
+    domain: rows.map((row) => row.id),
+    range: rows.map((row) => row.color),
+  }
+  const theme = {
+    foreground: textColor.value,
+    muted: textColor.value,
+    grid: gridLineColor.value,
+    background: 'transparent',
+  }
+
+  if (isCompact.value) {
+    const { axis, points } = compactLayout.value
+
+    return defineChart(
+      {
+        marks: [
+          dot(points, {
+            x: 'plotX',
+            y: 'y',
+            r: 6,
+            color: 'id',
+            stroke: outline,
+            strokeWidth: 1.5,
+          }),
+          decorative(
+            text(points, {
+              x: 'plotX',
+              y: 'y',
+              text: 'label',
+              anchor: 'start',
+              dx: (point) => point.labelDx,
+              dy: -17,
+              fontSize: 11,
+              fontWeight: 600,
+              fill: textColor.value,
+            }),
+          ),
+        ],
+        scales: {
+          x: {
+            scale: scaleLog().domain(axis.domain),
+            grid: false,
+            axis: {
+              label: 'Tope (ARS) · escala logarítmica',
+              ticks: {
+                values: axis.ticks,
+                format: (value: number) =>
+                  value === axis.unlimitedValue ? 'Sin Límite' : formatCurrency(value),
+              },
+            },
+          },
+          y: {
+            scale: scaleLinear,
+            nice: true,
+            grid,
+            axis: { ticks: { format: (value: number) => `${value.toFixed(0)}%` } },
+          },
+        },
+        margin: COMPACT_SCATTER_MARGIN,
+        color,
+        theme,
+      },
+      options,
+    )
+  }
+
   const labelDx = (row: ScatterRow) => (logos.value.has(row.name) ? PROVIDER_LOGO_PAIR_DX : 0)
 
   function formatTopeTick(value: number): string {
@@ -167,39 +271,16 @@ const definition = computed(() => {
         },
       },
       margin: { top: 40 },
-      color: {
-        domain: rows.map((row) => row.id),
-        range: rows.map((row) => row.color),
-      },
-      theme: {
-        foreground: textColor.value,
-        muted: textColor.value,
-        grid: gridLineColor.value,
-        background: 'transparent',
-      },
+      color,
+      theme,
     },
-    {
-      tooltip: {
-        use: tooltip,
-        content: (points) => {
-          const row = points[0]?.datum
-          if (!row) return { rows: [] }
-          return {
-            title: row.name,
-            rows: [
-              { label: 'Tope', value: row.hasLimit ? formatCurrency(row.x) : 'Sin Límite' },
-              { label: 'TNA', value: `${row.y.toFixed(2)}%` },
-            ],
-          }
-        },
-      },
-    },
+    options,
   )
 })
 </script>
 
 <template>
-  <div class="w-full" style="height: 24rem; min-height: 384px">
+  <div ref="container" class="w-full" style="height: 24rem; min-height: 384px">
     <Chart
       v-if="definition"
       :definition="definition"

@@ -12,6 +12,8 @@ import {
   providerLogoMap,
   useProviderLogos,
 } from '~/lib/charts/provider-logos'
+import { COMPACT_RANK_SLOT_HEIGHT, compactRankLayout } from '~/lib/charts/compact-layout'
+import { useCompactChart } from '~/composables/useCompactChart'
 
 interface Props {
   funds: ProcessedFund[]
@@ -102,17 +104,137 @@ const rankModel = computed(() => {
   return { bars, domain, tickLabel, headerIds, maxValue, logos }
 })
 
-const { onRender: paintLogos } = useProviderLogos(() => rankModel.value.logos, 'after')
+const container = ref<HTMLElement | null>(null)
+const { isCompact } = useCompactChart(container)
+const compactLayout = computed(() => compactRankLayout(rankModel.value))
+
+const { onRender: paintLogosAfter } = useProviderLogos(() => rankModel.value.logos, 'after')
+const { onRender: paintLogosBefore } = useProviderLogos(() => rankModel.value.logos, 'before')
+
+function paintLogos(context: { svg: SVGSVGElement }) {
+  if (isCompact.value) paintLogosBefore(context)
+  else paintLogosAfter(context)
+}
 
 const chartHeight = computed(() => {
   const count = rankModel.value.domain.length
   if (count === 0) return 320
+  if (isCompact.value) return 56 + compactLayout.value.domain.length * COMPACT_RANK_SLOT_HEIGHT
   return Math.max(320, 56 + count * 28)
 })
+
+const options = {
+  svgAnimation: false,
+  tooltip: {
+    use: tooltip,
+    content: (points: readonly { datum: RankBar }[]) => {
+      const bar = points[0]?.datum
+      if (!bar) return { rows: [] }
+      return {
+        title: bar.name,
+        color: bar.color,
+        rows: [
+          { label: 'Grupo', value: bar.group },
+          { label: 'Patrimonio', value: bar.valueLabel },
+          { label: 'TNA', value: bar.tnaLabel },
+        ],
+      }
+    },
+  },
+}
 
 const definition = computed(() => {
   const { bars, domain, tickLabel, headerIds, maxValue, logos } = rankModel.value
   const muted = colorMode.value === 'dark' ? '#a3a3a3' : '#525252'
+
+  const theme = {
+    foreground: textColor.value,
+    muted,
+    grid: gridLineColor.value,
+    background: 'transparent',
+    palette: CHART_COLORS,
+  }
+
+  if (isCompact.value) {
+    const { domain: compactDomain, labels } = compactLayout.value
+
+    return defineChart(
+      {
+        marks: [
+          barX(bars, {
+            x: 'value',
+            y: 'id',
+            key: 'id',
+            fill: (bar) => bar.color,
+            fillOpacity: 1,
+            maxThickness: 14,
+            radius: 3,
+          }),
+          decorative(
+            text(bars, {
+              x: 'value',
+              y: 'id',
+              text: 'valueLabel',
+              key: 'id',
+              anchor: 'start',
+              dx: 6,
+              fontSize: 11,
+              fill: textColor.value,
+            }),
+          ),
+          decorative(
+            text(
+              labels.filter((label) => label.header),
+              {
+                x: () => 0,
+                y: 'id',
+                text: 'text',
+                key: 'id',
+                anchor: 'start',
+                fontSize: 12,
+                fontWeight: 600,
+                fill: textColor.value,
+              },
+            ),
+          ),
+          decorative(
+            text(
+              labels.filter((label) => !label.header),
+              {
+                x: () => 0,
+                y: 'id',
+                text: 'text',
+                key: 'id',
+                anchor: 'start',
+                dx: (label) => label.dx,
+                dy: 2,
+                fontSize: 11,
+                fill: muted,
+              },
+            ),
+          ),
+        ],
+        scales: {
+          x: {
+            scale: scaleLinear().domain([0, maxValue > 0 ? maxValue : 1]),
+            grid: { stroke: gridLineColor.value },
+            axis: {
+              label: 'Patrimonio',
+              ticks: { format: (value: number) => formatCurrency(Number(value)), count: 3 },
+            },
+          },
+          y: {
+            scale: scaleBand<string>().domain(compactDomain).padding(0),
+            axis: false,
+          },
+        },
+        // El margen derecho reserva el lugar del valor de la barra más larga.
+        margin: { top: 4, right: 72, bottom: 48, left: 12 },
+        theme,
+      },
+      options,
+    )
+  }
 
   return defineChart(
     {
@@ -171,39 +293,15 @@ const definition = computed(() => {
           },
         },
       },
-      theme: {
-        foreground: textColor.value,
-        muted,
-        grid: gridLineColor.value,
-        background: 'transparent',
-        palette: CHART_COLORS,
-      },
+      theme,
     },
-    {
-      svgAnimation: false,
-      tooltip: {
-        use: tooltip,
-        content: (points) => {
-          const bar = points[0]?.datum
-          if (!bar) return { rows: [] }
-          return {
-            title: bar.name,
-            color: bar.color,
-            rows: [
-              { label: 'Grupo', value: bar.group },
-              { label: 'Patrimonio', value: bar.valueLabel },
-              { label: 'TNA', value: bar.tnaLabel },
-            ],
-          }
-        },
-      },
-    },
+    options,
   )
 })
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl">
+  <div ref="container" class="mx-auto w-full max-w-5xl">
     <Chart
       v-if="rankModel.bars.length"
       :definition="definition"

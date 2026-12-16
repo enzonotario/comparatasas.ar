@@ -10,7 +10,11 @@ export interface YieldLabelBox {
 
 const LABEL_PADDING = 2
 
-function intersects(a: YieldLabelBox, b: YieldLabelBox, padding: number) {
+function intersects(
+  a: Omit<YieldLabelBox, 'id' | 'rank'>,
+  b: Omit<YieldLabelBox, 'id' | 'rank'>,
+  padding: number,
+) {
   return !(
     b.x >= a.x + a.width + padding ||
     b.x + b.width + padding <= a.x ||
@@ -88,8 +92,14 @@ function unionBox(
   }
 }
 
-/** Oculta ticker + tasa cuando se superponen, como el `allowOverlap: false` de Highcharts. */
-export function hideOverlappingYieldLabels(svg: SVGSVGElement) {
+/**
+ * Oculta ticker + tasa cuando se superponen, como el `allowOverlap: false` de Highcharts.
+ * Con `avoidDots` también oculta las etiquetas que tapan un punto.
+ */
+export function hideOverlappingYieldLabels(
+  svg: SVGSVGElement,
+  { avoidDots = false }: { avoidDots?: boolean } = {},
+) {
   const texts = [...svg.querySelectorAll<SVGTextElement>('text[data-ts-key^="text-"]')].filter(
     (text) => !text.closest('.ts-chart__legend'),
   )
@@ -148,7 +158,21 @@ export function hideOverlappingYieldLabels(svg: SVGSVGElement) {
     })
   })
 
-  const hidden = overlappingYieldLabelIds(groups.map((group) => group.box))
+  const dots = avoidDots
+    ? [...svg.querySelectorAll<SVGCircleElement>('circle')].flatMap((dot) => {
+        const box = visualBox(svg, dot)
+        return box ? [box] : []
+      })
+    : []
+  const covering = new Set(
+    groups
+      .filter((group) => dots.some((dot) => intersects(group.box, dot, 0)))
+      .map((group) => group.id),
+  )
+  const hidden = overlappingYieldLabelIds(
+    groups.filter((group) => !covering.has(group.id)).map((group) => group.box),
+  )
+  covering.forEach((id) => hidden.add(id))
   for (const group of groups) {
     if (!hidden.has(group.id)) continue
     for (const node of group.nodes) {
