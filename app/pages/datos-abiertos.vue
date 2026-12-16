@@ -761,7 +761,7 @@ function removeProvider(provider: string) {
                 <h2 class="text-base font-semibold">Tipos de evento</h2>
                 <p class="text-sm text-muted">
                   El clic saliente automático de Google Analytics se registra junto con los clics a
-                  proveedor (incluidos los sponsors), así que los eventos se superponen. Acá se
+                  proveedor, así que los eventos se superponen. Acá se
                   muestran sin deduplicar; el total del centro está deduplicado por día y proveedor.
                 </p>
               </div>
