@@ -13,7 +13,7 @@
         "start_date": "20261202",
         "end_date": "20261208",
         "total_clicks": 825,
-        "unique_providers": 73
+        "unique_providers": 72
       },
       "by_event_type": [
         {
@@ -22,11 +22,7 @@
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 280
-        },
-        {
-          "event_type": "sponsor_click",
-          "total_clicks": 60
+          "total_clicks": 340
         }
       ],
       "clicks_by_category": [
@@ -115,30 +111,14 @@
           ]
         },
         {
-          "category": "Sponsors y recursos externos",
-          "section": "sponsors",
-          "total_clicks": 79,
-          "provider_count": 7,
+          "category": "Remesas",
+          "section": "remesas",
+          "total_clicks": 60,
+          "provider_count": 1,
           "top_providers": [
             {
-              "provider": "Arqfinance",
+              "provider": "ARQ",
               "clicks": 60
-            },
-            {
-              "provider": "CAFCI",
-              "clicks": 9
-            },
-            {
-              "provider": "Docta Capital",
-              "clicks": 3
-            },
-            {
-              "provider": "X Salinas",
-              "clicks": 3
-            },
-            {
-              "provider": "Cafecito",
-              "clicks": 2
             }
           ]
         },
@@ -219,6 +199,34 @@
             {
               "provider": "Ualá",
               "clicks": 2
+            }
+          ]
+        },
+        {
+          "category": "Sponsors y recursos externos",
+          "section": "sponsors",
+          "total_clicks": 19,
+          "provider_count": 6,
+          "top_providers": [
+            {
+              "provider": "CAFCI",
+              "clicks": 9
+            },
+            {
+              "provider": "Docta Capital",
+              "clicks": 3
+            },
+            {
+              "provider": "X Salinas",
+              "clicks": 3
+            },
+            {
+              "provider": "Cafecito",
+              "clicks": 2
+            },
+            {
+              "provider": "GitHub",
+              "clicks": 1
             }
           ]
         },
@@ -446,7 +454,7 @@
           "days_active": 7
         },
         {
-          "provider": "Arqfinance",
+          "provider": "ARQ",
           "total_clicks": 60,
           "days_active": 7
         },
@@ -741,41 +749,11 @@
             "days_active": 3
           }
         ],
-        "Sponsors y recursos externos": [
+        "Remesas": [
           {
-            "provider": "Arqfinance",
+            "provider": "ARQ",
             "total_clicks": 60,
             "days_active": 7
-          },
-          {
-            "provider": "CAFCI",
-            "total_clicks": 9,
-            "days_active": 5
-          },
-          {
-            "provider": "Docta Capital",
-            "total_clicks": 3,
-            "days_active": 2
-          },
-          {
-            "provider": "X Salinas",
-            "total_clicks": 3,
-            "days_active": 2
-          },
-          {
-            "provider": "Cafecito",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "GitHub",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "X (Twitter)",
-            "total_clicks": 1,
-            "days_active": 1
           }
         ],
         "Página de entidad": [
@@ -1035,6 +1013,38 @@
             "days_active": 1
           }
         ],
+        "Sponsors y recursos externos": [
+          {
+            "provider": "CAFCI",
+            "total_clicks": 9,
+            "days_active": 5
+          },
+          {
+            "provider": "Docta Capital",
+            "total_clicks": 3,
+            "days_active": 2
+          },
+          {
+            "provider": "X Salinas",
+            "total_clicks": 3,
+            "days_active": 2
+          },
+          {
+            "provider": "Cafecito",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "GitHub",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "X (Twitter)",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
         "FAL": [
           {
             "provider": "BBVA",
@@ -1124,8 +1134,8 @@
           "avg_daily_clicks": 9.57
         },
         {
-          "provider": "Arqfinance",
-          "event_type": "sponsor_click",
+          "provider": "ARQ",
+          "event_type": "provider_click",
           "total_clicks": 60,
           "avg_daily_clicks": 8.57
         },
@@ -1534,13 +1544,13 @@
       "end_date": "20261215",
       "total_clicks": 3305,
       "total_events": 4960,
-      "unique_providers": 96,
+      "unique_providers": 95,
       "days_tracked": 30,
       "previous": {
         "start_date": "20261017",
         "end_date": "20261115",
         "total_clicks": 3484,
-        "unique_providers": 93
+        "unique_providers": 92
       },
       "by_event_type": [
         {
@@ -1549,11 +1559,7 @@
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 1662
-        },
-        {
-          "event_type": "sponsor_click",
-          "total_clicks": 184
+          "total_clicks": 1846
         }
       ],
       "clicks_by_category": [
@@ -1629,34 +1635,6 @@
             },
             {
               "provider": "LB Finanzas",
-              "clicks": 8
-            }
-          ]
-        },
-        {
-          "category": "Sponsors y recursos externos",
-          "section": "sponsors",
-          "total_clicks": 303,
-          "provider_count": 9,
-          "top_providers": [
-            {
-              "provider": "Arqfinance",
-              "clicks": 195
-            },
-            {
-              "provider": "CAFCI",
-              "clicks": 50
-            },
-            {
-              "provider": "X Salinas",
-              "clicks": 23
-            },
-            {
-              "provider": "Docta Capital",
-              "clicks": 8
-            },
-            {
-              "provider": "Cafecito",
               "clicks": 8
             }
           ]
@@ -1746,6 +1724,26 @@
           ]
         },
         {
+          "category": "Remesas",
+          "section": "remesas",
+          "total_clicks": 197,
+          "provider_count": 3,
+          "top_providers": [
+            {
+              "provider": "ARQ",
+              "clicks": 195
+            },
+            {
+              "provider": "Takenos",
+              "clicks": 1
+            },
+            {
+              "provider": "Wallbit",
+              "clicks": 1
+            }
+          ]
+        },
+        {
           "category": "Criptomonedas",
           "section": "criptomonedas",
           "total_clicks": 172,
@@ -1810,6 +1808,34 @@
             {
               "provider": "Naranja X",
               "clicks": 122
+            }
+          ]
+        },
+        {
+          "category": "Sponsors y recursos externos",
+          "section": "sponsors",
+          "total_clicks": 108,
+          "provider_count": 8,
+          "top_providers": [
+            {
+              "provider": "CAFCI",
+              "clicks": 50
+            },
+            {
+              "provider": "X Salinas",
+              "clicks": 23
+            },
+            {
+              "provider": "Docta Capital",
+              "clicks": 8
+            },
+            {
+              "provider": "Cafecito",
+              "clicks": 8
+            },
+            {
+              "provider": "X (Twitter)",
+              "clicks": 7
             }
           ]
         },
@@ -2024,22 +2050,6 @@
               "clicks": 1
             }
           ]
-        },
-        {
-          "category": "Remesas",
-          "section": "remesas",
-          "total_clicks": 2,
-          "provider_count": 2,
-          "top_providers": [
-            {
-              "provider": "Takenos",
-              "clicks": 1
-            },
-            {
-              "provider": "Wallbit",
-              "clicks": 1
-            }
-          ]
         }
       ],
       "top_providers": [
@@ -2054,8 +2064,8 @@
           "days_active": 27
         },
         {
-          "provider": "Arqfinance",
-          "total_clicks": 195,
+          "provider": "ARQ",
+          "total_clicks": 196,
           "days_active": 30
         },
         {
@@ -2392,49 +2402,19 @@
             "days_active": 6
           }
         ],
-        "Sponsors y recursos externos": [
+        "Remesas": [
           {
-            "provider": "Arqfinance",
+            "provider": "ARQ",
             "total_clicks": 195,
             "days_active": 30
           },
           {
-            "provider": "CAFCI",
-            "total_clicks": 50,
-            "days_active": 22
+            "provider": "Takenos",
+            "total_clicks": 1,
+            "days_active": 1
           },
           {
-            "provider": "X Salinas",
-            "total_clicks": 23,
-            "days_active": 14
-          },
-          {
-            "provider": "Cafecito",
-            "total_clicks": 8,
-            "days_active": 7
-          },
-          {
-            "provider": "Docta Capital",
-            "total_clicks": 8,
-            "days_active": 7
-          },
-          {
-            "provider": "GitHub",
-            "total_clicks": 7,
-            "days_active": 6
-          },
-          {
-            "provider": "X (Twitter)",
-            "total_clicks": 7,
-            "days_active": 3
-          },
-          {
-            "provider": "Docs.google",
-            "total_clicks": 4,
-            "days_active": 4
-          },
-          {
-            "provider": "Bcra.gob",
+            "provider": "Wallbit",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -2630,6 +2610,48 @@
           },
           {
             "provider": "Puente",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
+        "Sponsors y recursos externos": [
+          {
+            "provider": "CAFCI",
+            "total_clicks": 50,
+            "days_active": 22
+          },
+          {
+            "provider": "X Salinas",
+            "total_clicks": 23,
+            "days_active": 14
+          },
+          {
+            "provider": "Cafecito",
+            "total_clicks": 8,
+            "days_active": 7
+          },
+          {
+            "provider": "Docta Capital",
+            "total_clicks": 8,
+            "days_active": 7
+          },
+          {
+            "provider": "GitHub",
+            "total_clicks": 7,
+            "days_active": 6
+          },
+          {
+            "provider": "X (Twitter)",
+            "total_clicks": 7,
+            "days_active": 3
+          },
+          {
+            "provider": "Docs.google",
+            "total_clicks": 4,
+            "days_active": 4
+          },
+          {
+            "provider": "Bcra.gob",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -2957,18 +2979,6 @@
             "total_clicks": 1,
             "days_active": 1
           }
-        ],
-        "Remesas": [
-          {
-            "provider": "Takenos",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "Wallbit",
-            "total_clicks": 1,
-            "days_active": 1
-          }
         ]
       },
       "provider_comparison": [
@@ -2979,10 +2989,10 @@
           "avg_daily_clicks": 10.88
         },
         {
-          "provider": "Arqfinance",
-          "event_type": "sponsor_click",
-          "total_clicks": 184,
-          "avg_daily_clicks": 6.13
+          "provider": "ARQ",
+          "event_type": "provider_click",
+          "total_clicks": 185,
+          "avg_daily_clicks": 6.17
         },
         {
           "provider": "Naranja X",
@@ -3243,7 +3253,7 @@
           "avg_daily_clicks": 1.33
         },
         {
-          "provider": "Arqfinance",
+          "provider": "ARQ",
           "event_type": "click",
           "total_clicks": 11,
           "avg_daily_clicks": 1.57
@@ -3455,13 +3465,13 @@
       "end_date": "20261215",
       "total_clicks": 11135,
       "total_events": 16790,
-      "unique_providers": 109,
+      "unique_providers": 108,
       "days_tracked": 90,
       "previous": {
         "start_date": "20260619",
         "end_date": "20260916",
         "total_clicks": 17211,
-        "unique_providers": 108
+        "unique_providers": 107
       },
       "by_event_type": [
         {
@@ -3470,11 +3480,7 @@
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 5783
-        },
-        {
-          "event_type": "sponsor_click",
-          "total_clicks": 526
+          "total_clicks": 6309
         }
       ],
       "clicks_by_category": [
@@ -3583,34 +3589,6 @@
           ]
         },
         {
-          "category": "Sponsors y recursos externos",
-          "section": "sponsors",
-          "total_clicks": 974,
-          "provider_count": 10,
-          "top_providers": [
-            {
-              "provider": "Arqfinance",
-              "clicks": 570
-            },
-            {
-              "provider": "CAFCI",
-              "clicks": 160
-            },
-            {
-              "provider": "X Salinas",
-              "clicks": 87
-            },
-            {
-              "provider": "Docta Capital",
-              "clicks": 53
-            },
-            {
-              "provider": "GitHub",
-              "clicks": 27
-            }
-          ]
-        },
-        {
           "category": "Criptopesos",
           "section": "criptopesos",
           "total_clicks": 844,
@@ -3667,6 +3645,34 @@
           ]
         },
         {
+          "category": "Remesas",
+          "section": "remesas",
+          "total_clicks": 595,
+          "provider_count": 9,
+          "top_providers": [
+            {
+              "provider": "ARQ",
+              "clicks": 575
+            },
+            {
+              "provider": "Cocos",
+              "clicks": 5
+            },
+            {
+              "provider": "Takenos",
+              "clicks": 4
+            },
+            {
+              "provider": "Airtm",
+              "clicks": 3
+            },
+            {
+              "provider": "Wise",
+              "clicks": 2
+            }
+          ]
+        },
+        {
           "category": "Brokers",
           "section": "comisiones-brokers",
           "total_clicks": 590,
@@ -3703,6 +3709,34 @@
             {
               "provider": "Naranja X",
               "clicks": 570
+            }
+          ]
+        },
+        {
+          "category": "Sponsors y recursos externos",
+          "section": "sponsors",
+          "total_clicks": 404,
+          "provider_count": 9,
+          "top_providers": [
+            {
+              "provider": "CAFCI",
+              "clicks": 160
+            },
+            {
+              "provider": "X Salinas",
+              "clicks": 87
+            },
+            {
+              "provider": "Docta Capital",
+              "clicks": 53
+            },
+            {
+              "provider": "GitHub",
+              "clicks": 27
+            },
+            {
+              "provider": "Docs.google",
+              "clicks": 25
             }
           ]
         },
@@ -3957,34 +3991,6 @@
               "clicks": 2
             }
           ]
-        },
-        {
-          "category": "Remesas",
-          "section": "remesas",
-          "total_clicks": 25,
-          "provider_count": 9,
-          "top_providers": [
-            {
-              "provider": "Cocos",
-              "clicks": 5
-            },
-            {
-              "provider": "ARQ",
-              "clicks": 5
-            },
-            {
-              "provider": "Takenos",
-              "clicks": 4
-            },
-            {
-              "provider": "Airtm",
-              "clicks": 3
-            },
-            {
-              "provider": "Wise",
-              "clicks": 2
-            }
-          ]
         }
       ],
       "top_providers": [
@@ -4004,8 +4010,8 @@
           "days_active": 83
         },
         {
-          "provider": "Arqfinance",
-          "total_clicks": 570,
+          "provider": "ARQ",
+          "total_clicks": 576,
           "days_active": 90
         },
         {
@@ -4337,56 +4343,51 @@
             "days_active": 29
           }
         ],
-        "Sponsors y recursos externos": [
+        "Remesas": [
           {
-            "provider": "Arqfinance",
-            "total_clicks": 570,
+            "provider": "ARQ",
+            "total_clicks": 575,
             "days_active": 90
           },
           {
-            "provider": "CAFCI",
-            "total_clicks": 160,
-            "days_active": 71
-          },
-          {
-            "provider": "X Salinas",
-            "total_clicks": 87,
-            "days_active": 48
-          },
-          {
-            "provider": "Docta Capital",
-            "total_clicks": 53,
-            "days_active": 35
-          },
-          {
-            "provider": "GitHub",
-            "total_clicks": 27,
-            "days_active": 21
-          },
-          {
-            "provider": "Cafecito",
-            "total_clicks": 25,
-            "days_active": 22
-          },
-          {
-            "provider": "Docs.google",
-            "total_clicks": 25,
-            "days_active": 16
-          },
-          {
-            "provider": "X (Twitter)",
-            "total_clicks": 16,
-            "days_active": 11
-          },
-          {
-            "provider": "Bcra.gob",
-            "total_clicks": 7,
+            "provider": "Cocos",
+            "total_clicks": 5,
             "days_active": 5
           },
           {
-            "provider": "Cafecito Salinas",
+            "provider": "Takenos",
             "total_clicks": 4,
             "days_active": 4
+          },
+          {
+            "provider": "Airtm",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
+            "provider": "AstroPay",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Wallbit",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Wise",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Global66",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Ripio",
+            "total_clicks": 1,
+            "days_active": 1
           }
         ],
         "Billetera": [
@@ -4483,6 +4484,53 @@
             "provider": "Banco Patagonia",
             "total_clicks": 1,
             "days_active": 1
+          }
+        ],
+        "Sponsors y recursos externos": [
+          {
+            "provider": "CAFCI",
+            "total_clicks": 160,
+            "days_active": 71
+          },
+          {
+            "provider": "X Salinas",
+            "total_clicks": 87,
+            "days_active": 48
+          },
+          {
+            "provider": "Docta Capital",
+            "total_clicks": 53,
+            "days_active": 35
+          },
+          {
+            "provider": "GitHub",
+            "total_clicks": 27,
+            "days_active": 21
+          },
+          {
+            "provider": "Cafecito",
+            "total_clicks": 25,
+            "days_active": 22
+          },
+          {
+            "provider": "Docs.google",
+            "total_clicks": 25,
+            "days_active": 16
+          },
+          {
+            "provider": "X (Twitter)",
+            "total_clicks": 16,
+            "days_active": 11
+          },
+          {
+            "provider": "Bcra.gob",
+            "total_clicks": 7,
+            "days_active": 5
+          },
+          {
+            "provider": "Cafecito Salinas",
+            "total_clicks": 4,
+            "days_active": 4
           }
         ],
         "Criptomonedas": [
@@ -4767,53 +4815,6 @@
             "days_active": 1
           }
         ],
-        "Remesas": [
-          {
-            "provider": "ARQ",
-            "total_clicks": 5,
-            "days_active": 3
-          },
-          {
-            "provider": "Cocos",
-            "total_clicks": 5,
-            "days_active": 5
-          },
-          {
-            "provider": "Takenos",
-            "total_clicks": 4,
-            "days_active": 4
-          },
-          {
-            "provider": "Airtm",
-            "total_clicks": 3,
-            "days_active": 3
-          },
-          {
-            "provider": "AstroPay",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Wallbit",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Wise",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Global66",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "Ripio",
-            "total_clicks": 1,
-            "days_active": 1
-          }
-        ],
         "Money Market": [
           {
             "provider": "IOL",
@@ -5035,10 +5036,10 @@
           "avg_daily_clicks": 7
         },
         {
-          "provider": "Arqfinance",
-          "event_type": "sponsor_click",
-          "total_clicks": 526,
-          "avg_daily_clicks": 5.84
+          "provider": "ARQ",
+          "event_type": "provider_click",
+          "total_clicks": 531,
+          "avg_daily_clicks": 5.9
         },
         {
           "provider": "Banco Nación",
@@ -5269,10 +5270,10 @@
           "avg_daily_clicks": 5.11
         },
         {
-          "provider": "Arqfinance",
+          "provider": "ARQ",
           "event_type": "click",
-          "total_clicks": 44,
-          "avg_daily_clicks": 1.57
+          "total_clicks": 45,
+          "avg_daily_clicks": 1.61
         },
         {
           "provider": "Crédito Regional",
@@ -5559,7 +5560,7 @@
       "end_date": "20261215",
       "total_clicks": 69786,
       "total_events": 117290,
-      "unique_providers": 128,
+      "unique_providers": 126,
       "days_tracked": 327,
       "previous": null,
       "by_event_type": [
@@ -5569,11 +5570,7 @@
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 46499
-        },
-        {
-          "event_type": "sponsor_click",
-          "total_clicks": 2752
+          "total_clicks": 49251
         }
       ],
       "clicks_by_category": [
@@ -5718,34 +5715,6 @@
           ]
         },
         {
-          "category": "Sponsors y recursos externos",
-          "section": "sponsors",
-          "total_clicks": 5428,
-          "provider_count": 15,
-          "top_providers": [
-            {
-              "provider": "Arqfinance",
-              "clicks": 2333
-            },
-            {
-              "provider": "CAFCI",
-              "clicks": 692
-            },
-            {
-              "provider": "X Salinas",
-              "clicks": 633
-            },
-            {
-              "provider": "DolarApp",
-              "clicks": 568
-            },
-            {
-              "provider": "GitHub",
-              "clicks": 363
-            }
-          ]
-        },
-        {
           "category": "Billetera USD",
           "section": "usd",
           "total_clicks": 5110,
@@ -5790,6 +5759,62 @@
             {
               "provider": "Fiwind",
               "clicks": 184
+            }
+          ]
+        },
+        {
+          "category": "Remesas",
+          "section": "remesas",
+          "total_clicks": 3029,
+          "provider_count": 13,
+          "top_providers": [
+            {
+              "provider": "ARQ",
+              "clicks": 2914
+            },
+            {
+              "provider": "Global66",
+              "clicks": 36
+            },
+            {
+              "provider": "Cocos",
+              "clicks": 16
+            },
+            {
+              "provider": "Airtm",
+              "clicks": 13
+            },
+            {
+              "provider": "Takenos",
+              "clicks": 12
+            }
+          ]
+        },
+        {
+          "category": "Sponsors y recursos externos",
+          "section": "sponsors",
+          "total_clicks": 2527,
+          "provider_count": 13,
+          "top_providers": [
+            {
+              "provider": "CAFCI",
+              "clicks": 692
+            },
+            {
+              "provider": "X Salinas",
+              "clicks": 633
+            },
+            {
+              "provider": "GitHub",
+              "clicks": 363
+            },
+            {
+              "provider": "Docs.google",
+              "clicks": 223
+            },
+            {
+              "provider": "Cafecito",
+              "clicks": 165
             }
           ]
         },
@@ -6066,34 +6091,6 @@
           ]
         },
         {
-          "category": "Remesas",
-          "section": "remesas",
-          "total_clicks": 128,
-          "provider_count": 13,
-          "top_providers": [
-            {
-              "provider": "Global66",
-              "clicks": 36
-            },
-            {
-              "provider": "Cocos",
-              "clicks": 16
-            },
-            {
-              "provider": "Airtm",
-              "clicks": 13
-            },
-            {
-              "provider": "ARQ",
-              "clicks": 13
-            },
-            {
-              "provider": "Takenos",
-              "clicks": 12
-            }
-          ]
-        },
-        {
           "category": "Fondos (FCI)",
           "section": "fondos",
           "total_clicks": 28,
@@ -6167,6 +6164,11 @@
           "days_active": 216
         },
         {
+          "provider": "ARQ",
+          "total_clicks": 2915,
+          "days_active": 327
+        },
+        {
           "provider": "Banco Voii",
           "total_clicks": 2809,
           "days_active": 260
@@ -6180,11 +6182,6 @@
           "provider": "Ualá",
           "total_clicks": 2434,
           "days_active": 305
-        },
-        {
-          "provider": "Arqfinance",
-          "total_clicks": 2333,
-          "days_active": 289
         },
         {
           "provider": "Mercado Pago",
@@ -6505,79 +6502,69 @@
             "days_active": 75
           }
         ],
-        "Sponsors y recursos externos": [
+        "Remesas": [
           {
-            "provider": "Arqfinance",
-            "total_clicks": 2333,
-            "days_active": 289
+            "provider": "ARQ",
+            "total_clicks": 2914,
+            "days_active": 327
           },
           {
-            "provider": "CAFCI",
-            "total_clicks": 692,
-            "days_active": 239
-          },
-          {
-            "provider": "X Salinas",
-            "total_clicks": 633,
-            "days_active": 248
-          },
-          {
-            "provider": "DolarApp",
-            "total_clicks": 568,
-            "days_active": 39
-          },
-          {
-            "provider": "GitHub",
-            "total_clicks": 363,
-            "days_active": 192
-          },
-          {
-            "provider": "Docs.google",
-            "total_clicks": 223,
-            "days_active": 145
-          },
-          {
-            "provider": "Cafecito",
-            "total_clicks": 165,
-            "days_active": 127
-          },
-          {
-            "provider": "Docta Capital",
-            "total_clicks": 141,
-            "days_active": 89
-          },
-          {
-            "provider": "Meli.la",
-            "total_clicks": 103,
+            "provider": "Global66",
+            "total_clicks": 36,
             "days_active": 29
           },
           {
-            "provider": "Cafecito Salinas",
-            "total_clicks": 72,
-            "days_active": 53
+            "provider": "Cocos",
+            "total_clicks": 16,
+            "days_active": 14
           },
           {
-            "provider": "Data912.apidocs",
-            "total_clicks": 59,
-            "days_active": 41
+            "provider": "Airtm",
+            "total_clicks": 13,
+            "days_active": 12
           },
           {
-            "provider": "X (Twitter)",
-            "total_clicks": 50,
-            "days_active": 37
+            "provider": "Takenos",
+            "total_clicks": 12,
+            "days_active": 11
           },
           {
-            "provider": "Bcra.gob",
-            "total_clicks": 24,
-            "days_active": 20
+            "provider": "Wallbit",
+            "total_clicks": 12,
+            "days_active": 11
           },
           {
-            "provider": "Cnv.gov",
-            "total_clicks": 1,
-            "days_active": 1
+            "provider": "AstroPay",
+            "total_clicks": 11,
+            "days_active": 11
           },
           {
-            "provider": "Google",
+            "provider": "Wise",
+            "total_clicks": 5,
+            "days_active": 5
+          },
+          {
+            "provider": "Payoneer",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
+            "provider": "Belo",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Lemon",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Ripio",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "GrabrFi",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -6699,6 +6686,73 @@
           },
           {
             "provider": "Banco Patagonia",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
+        "Sponsors y recursos externos": [
+          {
+            "provider": "CAFCI",
+            "total_clicks": 692,
+            "days_active": 239
+          },
+          {
+            "provider": "X Salinas",
+            "total_clicks": 633,
+            "days_active": 248
+          },
+          {
+            "provider": "GitHub",
+            "total_clicks": 363,
+            "days_active": 192
+          },
+          {
+            "provider": "Docs.google",
+            "total_clicks": 223,
+            "days_active": 145
+          },
+          {
+            "provider": "Cafecito",
+            "total_clicks": 165,
+            "days_active": 127
+          },
+          {
+            "provider": "Docta Capital",
+            "total_clicks": 141,
+            "days_active": 89
+          },
+          {
+            "provider": "Meli.la",
+            "total_clicks": 103,
+            "days_active": 29
+          },
+          {
+            "provider": "Cafecito Salinas",
+            "total_clicks": 72,
+            "days_active": 53
+          },
+          {
+            "provider": "Data912.apidocs",
+            "total_clicks": 59,
+            "days_active": 41
+          },
+          {
+            "provider": "X (Twitter)",
+            "total_clicks": 50,
+            "days_active": 37
+          },
+          {
+            "provider": "Bcra.gob",
+            "total_clicks": 24,
+            "days_active": 20
+          },
+          {
+            "provider": "Cnv.gov",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Google",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -7026,73 +7080,6 @@
           },
           {
             "provider": "Supervielle",
-            "total_clicks": 1,
-            "days_active": 1
-          }
-        ],
-        "Remesas": [
-          {
-            "provider": "Global66",
-            "total_clicks": 36,
-            "days_active": 29
-          },
-          {
-            "provider": "Cocos",
-            "total_clicks": 16,
-            "days_active": 14
-          },
-          {
-            "provider": "Airtm",
-            "total_clicks": 13,
-            "days_active": 12
-          },
-          {
-            "provider": "ARQ",
-            "total_clicks": 13,
-            "days_active": 10
-          },
-          {
-            "provider": "Takenos",
-            "total_clicks": 12,
-            "days_active": 11
-          },
-          {
-            "provider": "Wallbit",
-            "total_clicks": 12,
-            "days_active": 11
-          },
-          {
-            "provider": "AstroPay",
-            "total_clicks": 11,
-            "days_active": 11
-          },
-          {
-            "provider": "Wise",
-            "total_clicks": 5,
-            "days_active": 5
-          },
-          {
-            "provider": "Payoneer",
-            "total_clicks": 3,
-            "days_active": 3
-          },
-          {
-            "provider": "Belo",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Lemon",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Ripio",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "GrabrFi",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -7475,6 +7462,12 @@
           "avg_daily_clicks": 27.21
         },
         {
+          "provider": "ARQ",
+          "event_type": "provider_click",
+          "total_clicks": 2765,
+          "avg_daily_clicks": 8.46
+        },
+        {
           "provider": "Banco Voii",
           "event_type": "provider_click",
           "total_clicks": 2725,
@@ -7497,12 +7490,6 @@
           "event_type": "provider_click",
           "total_clicks": 2323,
           "avg_daily_clicks": 7.49
-        },
-        {
-          "provider": "Arqfinance",
-          "event_type": "sponsor_click",
-          "total_clicks": 2208,
-          "avg_daily_clicks": 7.64
         },
         {
           "provider": "Nexo",
@@ -7647,12 +7634,6 @@
           "event_type": "provider_click",
           "total_clicks": 578,
           "avg_daily_clicks": 4.19
-        },
-        {
-          "provider": "DolarApp",
-          "event_type": "sponsor_click",
-          "total_clicks": 544,
-          "avg_daily_clicks": 13.95
         },
         {
           "provider": "Banco Santander",
@@ -7817,22 +7798,28 @@
           "avg_daily_clicks": 1.84
         },
         {
+          "provider": "Bull Market",
+          "event_type": "click",
+          "total_clicks": 154,
+          "avg_daily_clicks": 2.3
+        },
+        {
           "provider": "Banco de Comercio",
           "event_type": "provider_click",
           "total_clicks": 152,
           "avg_daily_clicks": 2.11
         },
         {
+          "provider": "ARQ",
+          "event_type": "click",
+          "total_clicks": 150,
+          "avg_daily_clicks": 1.69
+        },
+        {
           "provider": "BBVA",
           "event_type": "provider_click",
           "total_clicks": 143,
           "avg_daily_clicks": 1.38
-        },
-        {
-          "provider": "Arqfinance",
-          "event_type": "click",
-          "total_clicks": 125,
-          "avg_daily_clicks": 1.58
         },
         {
           "provider": "Banco Hipotecario",
@@ -7955,12 +7942,6 @@
           "avg_daily_clicks": 1.44
         },
         {
-          "provider": "DolarApp",
-          "event_type": "click",
-          "total_clicks": 24,
-          "avg_daily_clicks": 2.4
-        },
-        {
           "provider": "Adcap",
           "event_type": "click",
           "total_clicks": 21,
@@ -8040,20 +8021,20 @@
       "date": "20260917",
       "total": 178,
       "sources": {
-        "provider_click": 80,
-        "click": 90,
-        "sponsor_click": 8
+        "provider_click": 88,
+        "click": 90
       },
       "categories": {
         "Criptopesos": 25,
         "Billetera": 6,
         "Plazo Fijo": 62,
         "Billetera USD": 9,
-        "Sponsors y recursos externos": 17,
+        "Remesas": 9,
         "Página Amiga": 10,
         "PF UVA pago periódico": 3,
         "Cuenta Remunerada USD": 1,
         "Cuenta Remunerada": 18,
+        "Sponsors y recursos externos": 8,
         "Frascos": 5,
         "Criptomonedas": 10,
         "Comisiones de cobro": 5,
@@ -8066,12 +8047,11 @@
       "date": "20260918",
       "total": 139,
       "sources": {
-        "sponsor_click": 12,
-        "click": 61,
-        "provider_click": 66
+        "provider_click": 78,
+        "click": 61
       },
       "categories": {
-        "Sponsors y recursos externos": 23,
+        "Remesas": 12,
         "Cuenta Remunerada": 17,
         "Plazo Fijo": 29,
         "Frascos": 7,
@@ -8081,6 +8061,7 @@
         "Criptomonedas": 12,
         "Billetera USD": 9,
         "Money Market": 13,
+        "Sponsors y recursos externos": 11,
         "Brokers": 2
       },
       "providers": 39
@@ -8089,9 +8070,8 @@
       "date": "20260919",
       "total": 75,
       "sources": {
-        "provider_click": 45,
-        "click": 28,
-        "sponsor_click": 2
+        "provider_click": 47,
+        "click": 28
       },
       "categories": {
         "Billetera USD": 10,
@@ -8101,9 +8081,10 @@
         "Cuenta Remunerada": 8,
         "Criptopesos": 10,
         "Frascos": 3,
-        "Sponsors y recursos externos": 7,
+        "Remesas": 3,
         "Página Amiga": 6,
-        "Money Market": 3
+        "Money Market": 3,
+        "Sponsors y recursos externos": 4
       },
       "providers": 29
     },
@@ -8111,9 +8092,8 @@
       "date": "20260920",
       "total": 78,
       "sources": {
-        "provider_click": 38,
-        "click": 35,
-        "sponsor_click": 5
+        "provider_click": 43,
+        "click": 35
       },
       "categories": {
         "Billetera USD": 10,
@@ -8121,12 +8101,13 @@
         "Página Amiga": 4,
         "Criptopesos": 10,
         "Frascos": 3,
-        "Sponsors y recursos externos": 8,
+        "Remesas": 5,
         "Brokers": 5,
         "Plazo Fijo": 21,
         "Money Market": 6,
         "Cuenta Remunerada USD": 2,
         "Cuenta Remunerada": 4,
+        "Sponsors y recursos externos": 3,
         "Criptomonedas": 3
       },
       "providers": 33
@@ -8135,9 +8116,8 @@
       "date": "20260921",
       "total": 135,
       "sources": {
-        "provider_click": 79,
-        "click": 52,
-        "sponsor_click": 4
+        "provider_click": 83,
+        "click": 52
       },
       "categories": {
         "Criptopesos": 12,
@@ -8150,8 +8130,9 @@
         "Plazo Fijo": 35,
         "Money Market": 9,
         "Criptomonedas": 17,
-        "Sponsors y recursos externos": 11,
+        "Remesas": 5,
         "Billetera": 2,
+        "Sponsors y recursos externos": 6,
         "Cuenta Remunerada USD": 1
       },
       "providers": 37
@@ -8160,9 +8141,8 @@
       "date": "20260922",
       "total": 142,
       "sources": {
-        "provider_click": 78,
-        "click": 60,
-        "sponsor_click": 4
+        "provider_click": 82,
+        "click": 60
       },
       "categories": {
         "Billetera USD": 16,
@@ -8171,12 +8151,13 @@
         "Plazo Fijo": 37,
         "PF UVA pago periódico": 4,
         "Cuenta Remunerada": 16,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 5,
         "Criptomonedas": 16,
         "Billetera": 2,
         "Página Amiga": 11,
         "Brokers": 3,
         "Money Market": 6,
+        "Sponsors y recursos externos": 5,
         "Comisiones de cobro": 1
       },
       "providers": 48
@@ -8185,9 +8166,8 @@
       "date": "20260923",
       "total": 170,
       "sources": {
-        "provider_click": 79,
-        "click": 84,
-        "sponsor_click": 7
+        "provider_click": 86,
+        "click": 84
       },
       "categories": {
         "Billetera USD": 19,
@@ -8198,9 +8178,10 @@
         "PF UVA pago periódico": 1,
         "PF UVA precancelable": 1,
         "Criptopesos": 15,
-        "Sponsors y recursos externos": 17,
+        "Remesas": 7,
         "Página Amiga": 17,
         "Criptomonedas": 14,
+        "Sponsors y recursos externos": 10,
         "Frascos": 3,
         "Money Market": 3,
         "Brokers": 4
@@ -8211,13 +8192,12 @@
       "date": "20260924",
       "total": 122,
       "sources": {
-        "provider_click": 54,
-        "sponsor_click": 10,
+        "provider_click": 64,
         "click": 58
       },
       "categories": {
         "Billetera USD": 11,
-        "Sponsors y recursos externos": 15,
+        "Remesas": 11,
         "Criptopesos": 9,
         "Plazo Fijo": 32,
         "PF UVA precancelable": 2,
@@ -8227,9 +8207,9 @@
         "Página Amiga": 11,
         "Money Market": 8,
         "Frascos": 3,
+        "Sponsors y recursos externos": 5,
         "Brokers": 2,
-        "Criptomonedas": 8,
-        "Remesas": 1
+        "Criptomonedas": 8
       },
       "providers": 39
     },
@@ -8237,9 +8217,8 @@
       "date": "20260925",
       "total": 155,
       "sources": {
-        "provider_click": 85,
-        "click": 64,
-        "sponsor_click": 6
+        "provider_click": 91,
+        "click": 64
       },
       "categories": {
         "Criptopesos": 20,
@@ -8251,8 +8230,9 @@
         "PF UVA pago periódico": 2,
         "Criptomonedas": 13,
         "Frascos": 4,
-        "Sponsors y recursos externos": 9,
+        "Remesas": 6,
         "Brokers": 5,
+        "Sponsors y recursos externos": 3,
         "Money Market": 5,
         "Cuenta Remunerada USD": 1
       },
@@ -8262,9 +8242,8 @@
       "date": "20260926",
       "total": 96,
       "sources": {
-        "provider_click": 53,
-        "click": 40,
-        "sponsor_click": 3
+        "provider_click": 56,
+        "click": 40
       },
       "categories": {
         "Billetera USD": 17,
@@ -8277,7 +8256,8 @@
         "Criptomonedas": 10,
         "Frascos": 4,
         "Money Market": 4,
-        "Sponsors y recursos externos": 4,
+        "Remesas": 3,
+        "Sponsors y recursos externos": 1,
         "Brokers": 2
       },
       "providers": 36
@@ -8286,9 +8266,8 @@
       "date": "20260927",
       "total": 95,
       "sources": {
-        "provider_click": 50,
-        "click": 42,
-        "sponsor_click": 3
+        "provider_click": 53,
+        "click": 42
       },
       "categories": {
         "Criptopesos": 11,
@@ -8301,8 +8280,9 @@
         "Página Amiga": 11,
         "Criptomonedas": 4,
         "Money Market": 3,
-        "Sponsors y recursos externos": 7,
+        "Sponsors y recursos externos": 4,
         "Comisiones de cobro": 1,
+        "Remesas": 3,
         "PF UVA precancelable": 1
       },
       "providers": 36
@@ -8311,9 +8291,8 @@
       "date": "20260928",
       "total": 175,
       "sources": {
-        "provider_click": 90,
-        "click": 75,
-        "sponsor_click": 10
+        "provider_click": 100,
+        "click": 75
       },
       "categories": {
         "Plazo Fijo": 64,
@@ -8321,13 +8300,14 @@
         "Frascos": 7,
         "Criptopesos": 8,
         "Página Amiga": 19,
-        "Sponsors y recursos externos": 15,
+        "Remesas": 10,
         "Money Market": 10,
         "Cuenta Remunerada": 15,
         "PF UVA pago periódico": 2,
         "Brokers": 3,
         "Billetera": 2,
         "Criptomonedas": 8,
+        "Sponsors y recursos externos": 5,
         "Comisiones de cobro": 1
       },
       "providers": 46
@@ -8336,15 +8316,14 @@
       "date": "20260929",
       "total": 210,
       "sources": {
-        "provider_click": 108,
-        "click": 96,
-        "sponsor_click": 6
+        "provider_click": 114,
+        "click": 96
       },
       "categories": {
         "Billetera USD": 19,
         "Plazo Fijo": 66,
         "Comisiones de cobro": 8,
-        "Sponsors y recursos externos": 13,
+        "Remesas": 8,
         "PF UVA pago periódico": 4,
         "Cuenta Remunerada USD": 6,
         "Cuenta Remunerada": 28,
@@ -8354,7 +8333,8 @@
         "Página Amiga": 17,
         "Criptomonedas": 12,
         "Money Market": 10,
-        "Brokers": 4
+        "Brokers": 4,
+        "Sponsors y recursos externos": 5
       },
       "providers": 50
     },
@@ -8362,19 +8342,19 @@
       "date": "20260930",
       "total": 192,
       "sources": {
-        "provider_click": 114,
-        "click": 71,
-        "sponsor_click": 7
+        "provider_click": 121,
+        "click": 71
       },
       "categories": {
         "Billetera USD": 24,
         "Plazo Fijo": 64,
-        "Sponsors y recursos externos": 14,
+        "Remesas": 7,
         "Criptopesos": 18,
         "PF UVA pago periódico": 1,
         "Cuenta Remunerada": 14,
         "Página Amiga": 20,
         "Criptomonedas": 19,
+        "Sponsors y recursos externos": 7,
         "Money Market": 6,
         "Frascos": 3,
         "Cuenta Remunerada USD": 2,
@@ -8388,9 +8368,8 @@
       "date": "20261001",
       "total": 194,
       "sources": {
-        "provider_click": 119,
-        "click": 71,
-        "sponsor_click": 4
+        "provider_click": 123,
+        "click": 71
       },
       "categories": {
         "Billetera USD": 24,
@@ -8401,9 +8380,10 @@
         "Cuenta Remunerada USD": 2,
         "Cuenta Remunerada": 21,
         "Página Amiga": 15,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 4,
         "Criptomonedas": 8,
         "Billetera": 3,
+        "Sponsors y recursos externos": 6,
         "Money Market": 3,
         "Brokers": 3
       },
@@ -8413,14 +8393,13 @@
       "date": "20261002",
       "total": 171,
       "sources": {
-        "provider_click": 85,
-        "sponsor_click": 14,
+        "provider_click": 99,
         "click": 72
       },
       "categories": {
         "Billetera USD": 17,
         "Frascos": 12,
-        "Sponsors y recursos externos": 26,
+        "Remesas": 19,
         "Plazo Fijo": 51,
         "Página Amiga": 19,
         "Cuenta Remunerada": 20,
@@ -8428,6 +8407,7 @@
         "Cuenta Remunerada USD": 1,
         "Criptopesos": 7,
         "Criptomonedas": 7,
+        "Sponsors y recursos externos": 7,
         "Money Market": 7,
         "Brokers": 2
       },
@@ -8437,9 +8417,8 @@
       "date": "20261003",
       "total": 91,
       "sources": {
-        "provider_click": 45,
-        "click": 41,
-        "sponsor_click": 5
+        "provider_click": 50,
+        "click": 41
       },
       "categories": {
         "Billetera USD": 8,
@@ -8447,11 +8426,12 @@
         "Cuenta Remunerada": 14,
         "Criptopesos": 5,
         "Billetera": 1,
-        "Sponsors y recursos externos": 9,
+        "Remesas": 6,
         "Plazo Fijo": 22,
         "Cuenta Remunerada USD": 1,
         "Página Amiga": 10,
         "Money Market": 7,
+        "Sponsors y recursos externos": 3,
         "Criptomonedas": 3,
         "Brokers": 2
       },
@@ -8461,9 +8441,8 @@
       "date": "20261004",
       "total": 95,
       "sources": {
-        "provider_click": 61,
-        "click": 31,
-        "sponsor_click": 3
+        "provider_click": 64,
+        "click": 31
       },
       "categories": {
         "Billetera USD": 14,
@@ -8476,8 +8455,9 @@
         "Criptomonedas": 4,
         "Página Amiga": 1,
         "Money Market": 3,
-        "Sponsors y recursos externos": 5,
+        "Sponsors y recursos externos": 2,
         "Brokers": 1,
+        "Remesas": 3,
         "Billetera": 3,
         "Comisiones de cobro": 1
       },
@@ -8487,9 +8467,8 @@
       "date": "20261005",
       "total": 199,
       "sources": {
-        "provider_click": 113,
-        "click": 81,
-        "sponsor_click": 5
+        "provider_click": 118,
+        "click": 81
       },
       "categories": {
         "Billetera USD": 27,
@@ -8502,9 +8481,10 @@
         "Billetera": 4,
         "PF UVA precancelable": 4,
         "PF UVA pago periódico": 5,
-        "Sponsors y recursos externos": 9,
+        "Remesas": 6,
         "Página Amiga": 31,
-        "Brokers": 1
+        "Brokers": 1,
+        "Sponsors y recursos externos": 3
       },
       "providers": 46
     },
@@ -8512,9 +8492,8 @@
       "date": "20261006",
       "total": 147,
       "sources": {
-        "provider_click": 79,
-        "click": 62,
-        "sponsor_click": 6
+        "provider_click": 85,
+        "click": 62
       },
       "categories": {
         "Billetera USD": 20,
@@ -8528,9 +8507,9 @@
         "Money Market": 10,
         "Página Amiga": 11,
         "Criptomonedas": 13,
-        "Sponsors y recursos externos": 9,
-        "Remesas": 2,
-        "Brokers": 4
+        "Remesas": 8,
+        "Brokers": 4,
+        "Sponsors y recursos externos": 3
       },
       "providers": 41
     },
@@ -8538,19 +8517,19 @@
       "date": "20261007",
       "total": 182,
       "sources": {
-        "provider_click": 98,
-        "click": 78,
-        "sponsor_click": 6
+        "provider_click": 104,
+        "click": 78
       },
       "categories": {
         "Plazo Fijo": 61,
         "Billetera USD": 18,
         "Frascos": 11,
         "Criptopesos": 17,
-        "Sponsors y recursos externos": 16,
+        "Remesas": 7,
         "PF UVA pago periódico": 2,
         "Cuenta Remunerada USD": 1,
         "Cuenta Remunerada": 14,
+        "Sponsors y recursos externos": 9,
         "Página Amiga": 20,
         "Criptomonedas": 10,
         "Money Market": 9,
@@ -8563,9 +8542,8 @@
       "date": "20261008",
       "total": 212,
       "sources": {
-        "provider_click": 99,
-        "click": 107,
-        "sponsor_click": 6
+        "provider_click": 105,
+        "click": 107
       },
       "categories": {
         "Billetera USD": 21,
@@ -8578,9 +8556,9 @@
         "Plazo Fijo": 53,
         "Criptomonedas": 18,
         "Página Amiga": 16,
-        "Sponsors y recursos externos": 17,
+        "Remesas": 7,
         "Money Market": 15,
-        "Remesas": 1,
+        "Sponsors y recursos externos": 11,
         "Brokers": 10,
         "PF UVA precancelable": 1
       },
@@ -8590,9 +8568,8 @@
       "date": "20261009",
       "total": 165,
       "sources": {
-        "provider_click": 87,
-        "click": 74,
-        "sponsor_click": 4
+        "provider_click": 91,
+        "click": 74
       },
       "categories": {
         "Frascos": 18,
@@ -8602,8 +8579,9 @@
         "Plazo Fijo": 33,
         "PF UVA pago periódico": 2,
         "Página Amiga": 16,
-        "Sponsors y recursos externos": 16,
+        "Remesas": 4,
         "Criptomonedas": 9,
+        "Sponsors y recursos externos": 12,
         "Money Market": 7,
         "Brokers": 3,
         "PF UVA precancelable": 1,
@@ -8616,9 +8594,8 @@
       "date": "20261010",
       "total": 90,
       "sources": {
-        "provider_click": 49,
-        "click": 37,
-        "sponsor_click": 4
+        "provider_click": 53,
+        "click": 37
       },
       "categories": {
         "Billetera USD": 7,
@@ -8627,12 +8604,13 @@
         "Criptopesos": 7,
         "Frascos": 5,
         "Página Amiga": 9,
-        "Sponsors y recursos externos": 8,
+        "Remesas": 4,
         "Criptomonedas": 5,
         "PF UVA pago periódico": 1,
         "Money Market": 2,
         "Billetera": 1,
-        "Brokers": 1
+        "Brokers": 1,
+        "Sponsors y recursos externos": 4
       },
       "providers": 35
     },
@@ -8640,12 +8618,11 @@
       "date": "20261011",
       "total": 101,
       "sources": {
-        "sponsor_click": 9,
-        "provider_click": 61,
+        "provider_click": 70,
         "click": 31
       },
       "categories": {
-        "Sponsors y recursos externos": 11,
+        "Remesas": 9,
         "Frascos": 8,
         "Cuenta Remunerada": 12,
         "Cuenta Remunerada USD": 2,
@@ -8656,6 +8633,7 @@
         "Criptopesos": 10,
         "Página Amiga": 5,
         "Money Market": 4,
+        "Sponsors y recursos externos": 2,
         "Billetera": 1
       },
       "providers": 37
@@ -8664,9 +8642,8 @@
       "date": "20261012",
       "total": 129,
       "sources": {
-        "provider_click": 66,
-        "click": 60,
-        "sponsor_click": 3
+        "provider_click": 69,
+        "click": 60
       },
       "categories": {
         "Billetera USD": 16,
@@ -8677,10 +8654,10 @@
         "Página Amiga": 22,
         "Criptomonedas": 13,
         "Brokers": 6,
-        "Sponsors y recursos externos": 4,
+        "Remesas": 4,
+        "Sponsors y recursos externos": 1,
         "PF UVA pago periódico": 1,
-        "Comisiones de cobro": 3,
-        "Remesas": 1
+        "Comisiones de cobro": 3
       },
       "providers": 39
     },
@@ -8688,9 +8665,8 @@
       "date": "20261013",
       "total": 156,
       "sources": {
-        "provider_click": 91,
-        "click": 59,
-        "sponsor_click": 6
+        "provider_click": 97,
+        "click": 59
       },
       "categories": {
         "Frascos": 9,
@@ -8699,13 +8675,13 @@
         "Plazo Fijo": 37,
         "Página Amiga": 18,
         "PF UVA pago periódico": 5,
-        "Sponsors y recursos externos": 14,
+        "Remesas": 8,
         "Criptopesos": 11,
         "Criptomonedas": 21,
         "Préstamos Personales": 4,
         "Brokers": 4,
+        "Sponsors y recursos externos": 7,
         "Cuenta Remunerada USD": 1,
-        "Remesas": 1,
         "Comisiones de cobro": 2,
         "PF UVA precancelable": 1,
         "Fondos (FCI)": 1
@@ -8716,9 +8692,8 @@
       "date": "20261014",
       "total": 165,
       "sources": {
-        "provider_click": 86,
-        "click": 75,
-        "sponsor_click": 4
+        "provider_click": 90,
+        "click": 75
       },
       "categories": {
         "Billetera USD": 16,
@@ -8729,9 +8704,9 @@
         "Criptopesos": 14,
         "Préstamos Personales": 5,
         "Criptomonedas": 5,
-        "Sponsors y recursos externos": 12,
+        "Remesas": 6,
         "Brokers": 11,
-        "Remesas": 2,
+        "Sponsors y recursos externos": 8,
         "PF UVA pago periódico": 1,
         "Comisiones de cobro": 1
       },
@@ -8741,9 +8716,8 @@
       "date": "20261015",
       "total": 175,
       "sources": {
-        "provider_click": 105,
-        "click": 67,
-        "sponsor_click": 3
+        "provider_click": 108,
+        "click": 67
       },
       "categories": {
         "Frascos": 16,
@@ -8756,9 +8730,9 @@
         "PF UVA precancelable": 3,
         "Brokers": 16,
         "PF UVA pago periódico": 2,
-        "Sponsors y recursos externos": 7,
+        "Sponsors y recursos externos": 4,
         "Cuenta Remunerada USD": 1,
-        "Remesas": 2,
+        "Remesas": 5,
         "Préstamos Personales": 3,
         "Fondos (FCI)": 1
       },
@@ -8768,9 +8742,8 @@
       "date": "20261016",
       "total": 112,
       "sources": {
-        "provider_click": 55,
-        "click": 49,
-        "sponsor_click": 8
+        "provider_click": 63,
+        "click": 49
       },
       "categories": {
         "Billetera USD": 15,
@@ -8778,10 +8751,11 @@
         "Criptopesos": 8,
         "Página Amiga": 15,
         "Plazo Fijo": 19,
-        "Sponsors y recursos externos": 15,
+        "Remesas": 8,
         "Cuenta Remunerada": 9,
         "Brokers": 10,
         "Criptomonedas": 8,
+        "Sponsors y recursos externos": 7,
         "Préstamos Personales": 3,
         "Comisiones de cobro": 1,
         "Fondos (FCI)": 1
@@ -8792,15 +8766,15 @@
       "date": "20261017",
       "total": 63,
       "sources": {
-        "provider_click": 28,
-        "click": 28,
-        "sponsor_click": 7
+        "provider_click": 35,
+        "click": 28
       },
       "categories": {
         "Billetera USD": 10,
-        "Sponsors y recursos externos": 15,
+        "Sponsors y recursos externos": 8,
         "Cuenta Remunerada": 6,
         "Criptopesos": 6,
+        "Remesas": 7,
         "Plazo Fijo": 9,
         "Página Amiga": 7,
         "Criptomonedas": 7,
@@ -8813,18 +8787,18 @@
       "date": "20261018",
       "total": 66,
       "sources": {
-        "sponsor_click": 8,
-        "provider_click": 26,
+        "provider_click": 34,
         "click": 32
       },
       "categories": {
-        "Sponsors y recursos externos": 14,
+        "Remesas": 8,
         "Frascos": 6,
         "Criptopesos": 7,
         "Cuenta Remunerada": 5,
         "PF UVA pago periódico": 3,
         "Plazo Fijo": 9,
         "Página Amiga": 13,
+        "Sponsors y recursos externos": 6,
         "Criptomonedas": 4,
         "Billetera USD": 2,
         "Brokers": 3
@@ -8835,17 +8809,17 @@
       "date": "20261019",
       "total": 131,
       "sources": {
-        "provider_click": 67,
-        "sponsor_click": 10,
+        "provider_click": 77,
         "click": 54
       },
       "categories": {
         "Frascos": 10,
         "Plazo Fijo": 47,
-        "Sponsors y recursos externos": 18,
+        "Remesas": 11,
         "Billetera USD": 9,
         "Criptopesos": 10,
         "Cuenta Remunerada": 6,
+        "Sponsors y recursos externos": 7,
         "Préstamos Personales": 9,
         "Criptomonedas": 8,
         "Página Amiga": 8,
@@ -8858,9 +8832,8 @@
       "date": "20261020",
       "total": 131,
       "sources": {
-        "provider_click": 78,
-        "click": 50,
-        "sponsor_click": 3
+        "provider_click": 81,
+        "click": 50
       },
       "categories": {
         "Frascos": 20,
@@ -8870,20 +8843,19 @@
         "Cuenta Remunerada": 8,
         "Plazo Fijo": 29,
         "Criptomonedas": 14,
-        "Sponsors y recursos externos": 10,
+        "Sponsors y recursos externos": 7,
         "Préstamos Personales": 4,
         "Brokers": 12,
-        "Remesas": 1
+        "Remesas": 4
       },
-      "providers": 36
+      "providers": 35
     },
     {
       "date": "20261021",
       "total": 133,
       "sources": {
-        "provider_click": 79,
-        "click": 47,
-        "sponsor_click": 7
+        "provider_click": 86,
+        "click": 47
       },
       "categories": {
         "Plazo Fijo": 44,
@@ -8893,11 +8865,12 @@
         "Cuenta Remunerada": 11,
         "Criptopesos": 10,
         "Criptomonedas": 8,
-        "Sponsors y recursos externos": 12,
+        "Remesas": 8,
         "Préstamos Personales": 3,
         "PF UVA pago periódico": 1,
         "Brokers": 12,
         "Money Market": 1,
+        "Sponsors y recursos externos": 4,
         "Comisiones de cobro": 1
       },
       "providers": 33
@@ -8906,9 +8879,8 @@
       "date": "20261022",
       "total": 147,
       "sources": {
-        "provider_click": 78,
-        "click": 62,
-        "sponsor_click": 7
+        "provider_click": 85,
+        "click": 62
       },
       "categories": {
         "Criptopesos": 13,
@@ -8919,7 +8891,8 @@
         "Página Amiga": 19,
         "Cuenta Remunerada USD": 3,
         "PF UVA precancelable": 3,
-        "Sponsors y recursos externos": 16,
+        "Remesas": 10,
+        "Sponsors y recursos externos": 6,
         "Brokers": 15,
         "Criptomonedas": 7,
         "PF UVA pago periódico": 1,
@@ -8932,9 +8905,8 @@
       "date": "20261023",
       "total": 138,
       "sources": {
-        "provider_click": 69,
-        "click": 63,
-        "sponsor_click": 6
+        "provider_click": 75,
+        "click": 63
       },
       "categories": {
         "Billetera USD": 10,
@@ -8943,11 +8915,12 @@
         "Plazo Fijo": 34,
         "Cuenta Remunerada": 14,
         "Criptomonedas": 14,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 6,
         "Préstamos Personales": 3,
         "PF UVA pago periódico": 2,
         "Brokers": 11,
         "Comisiones de cobro": 4,
+        "Sponsors y recursos externos": 4,
         "Frascos": 1
       },
       "providers": 43
@@ -8956,9 +8929,8 @@
       "date": "20261024",
       "total": 87,
       "sources": {
-        "provider_click": 53,
-        "click": 33,
-        "sponsor_click": 1
+        "provider_click": 54,
+        "click": 33
       },
       "categories": {
         "Frascos": 7,
@@ -8969,8 +8941,9 @@
         "Plazo Fijo": 11,
         "Cuenta Remunerada USD": 2,
         "Brokers": 18,
-        "Sponsors y recursos externos": 3,
+        "Sponsors y recursos externos": 2,
         "Página Amiga": 7,
+        "Remesas": 1,
         "PF UVA precancelable": 1,
         "Préstamos Personales": 1
       },
@@ -8980,9 +8953,8 @@
       "date": "20261025",
       "total": 66,
       "sources": {
-        "provider_click": 31,
-        "click": 32,
-        "sponsor_click": 3
+        "provider_click": 34,
+        "click": 32
       },
       "categories": {
         "Frascos": 6,
@@ -8991,12 +8963,13 @@
         "Cuenta Remunerada": 6,
         "PF UVA pago periódico": 2,
         "Fondos (FCI)": 3,
-        "Sponsors y recursos externos": 5,
+        "Remesas": 3,
         "Préstamos Personales": 5,
         "Página Amiga": 2,
         "Criptopesos": 5,
         "Cuenta Remunerada USD": 1,
         "Brokers": 3,
+        "Sponsors y recursos externos": 2,
         "Criptomonedas": 4
       },
       "providers": 29
@@ -9005,9 +8978,8 @@
       "date": "20261026",
       "total": 183,
       "sources": {
-        "provider_click": 94,
-        "click": 83,
-        "sponsor_click": 6
+        "provider_click": 100,
+        "click": 83
       },
       "categories": {
         "Billetera USD": 16,
@@ -9020,8 +8992,9 @@
         "Página Amiga": 14,
         "Criptomonedas": 14,
         "Brokers": 21,
-        "Sponsors y recursos externos": 12,
+        "Sponsors y recursos externos": 6,
         "Cuenta Remunerada USD": 2,
+        "Remesas": 6,
         "Money Market": 1
       },
       "providers": 48
@@ -9030,9 +9003,8 @@
       "date": "20261027",
       "total": 132,
       "sources": {
-        "provider_click": 60,
-        "click": 65,
-        "sponsor_click": 7
+        "provider_click": 67,
+        "click": 65
       },
       "categories": {
         "Billetera USD": 17,
@@ -9044,7 +9016,8 @@
         "Préstamos Personales": 7,
         "Comisiones de cobro": 4,
         "Frascos": 3,
-        "Sponsors y recursos externos": 14,
+        "Remesas": 9,
+        "Sponsors y recursos externos": 5,
         "Criptomonedas": 13,
         "Brokers": 2,
         "FAL": 1,
@@ -9056,9 +9029,8 @@
       "date": "20261028",
       "total": 164,
       "sources": {
-        "provider_click": 87,
-        "click": 68,
-        "sponsor_click": 9
+        "provider_click": 96,
+        "click": 68
       },
       "categories": {
         "Billetera USD": 13,
@@ -9069,7 +9041,8 @@
         "Criptopesos": 10,
         "Página Amiga": 15,
         "Préstamos Personales": 6,
-        "Sponsors y recursos externos": 12,
+        "Remesas": 9,
+        "Sponsors y recursos externos": 3,
         "Criptomonedas": 12,
         "Brokers": 4,
         "PF UVA pago periódico": 1,
@@ -9081,9 +9054,8 @@
       "date": "20261029",
       "total": 146,
       "sources": {
-        "provider_click": 84,
-        "click": 56,
-        "sponsor_click": 6
+        "provider_click": 90,
+        "click": 56
       },
       "categories": {
         "Billetera USD": 16,
@@ -9097,8 +9069,8 @@
         "Criptomonedas": 7,
         "PF UVA precancelable": 2,
         "Cuenta Remunerada USD": 1,
-        "Remesas": 6,
-        "Sponsors y recursos externos": 9,
+        "Remesas": 13,
+        "Sponsors y recursos externos": 2,
         "Brokers": 5,
         "Money Market": 1
       },
@@ -9108,16 +9080,15 @@
       "date": "20261030",
       "total": 119,
       "sources": {
-        "provider_click": 70,
-        "click": 42,
-        "sponsor_click": 7
+        "provider_click": 77,
+        "click": 42
       },
       "categories": {
         "Billetera USD": 13,
         "Frascos": 10,
         "Criptopesos": 13,
         "Página Amiga": 20,
-        "Sponsors y recursos externos": 9,
+        "Remesas": 7,
         "Plazo Fijo": 24,
         "Brokers": 8,
         "Criptomonedas": 6,
@@ -9125,6 +9096,7 @@
         "Cuenta Remunerada": 5,
         "Money Market": 1,
         "Préstamos Personales": 2,
+        "Sponsors y recursos externos": 2,
         "Comisiones de cobro": 2,
         "FAL": 1
       },
@@ -9134,9 +9106,8 @@
       "date": "20261031",
       "total": 54,
       "sources": {
-        "provider_click": 40,
-        "click": 11,
-        "sponsor_click": 3
+        "provider_click": 43,
+        "click": 11
       },
       "categories": {
         "Frascos": 8,
@@ -9146,7 +9117,8 @@
         "Criptomonedas": 6,
         "Página Amiga": 3,
         "Cuenta Remunerada": 2,
-        "Sponsors y recursos externos": 6,
+        "Sponsors y recursos externos": 3,
+        "Remesas": 3,
         "Fondos (FCI)": 1
       },
       "providers": 24
@@ -9155,34 +9127,32 @@
       "date": "20261101",
       "total": 81,
       "sources": {
-        "provider_click": 36,
-        "sponsor_click": 4,
+        "provider_click": 40,
         "click": 41
       },
       "categories": {
         "Billetera USD": 11,
         "Frascos": 6,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 6,
         "Cuenta Remunerada": 5,
         "PF UVA pago periódico": 2,
         "Criptopesos": 6,
         "Billetera": 2,
         "Página Amiga": 25,
-        "Remesas": 1,
+        "Sponsors y recursos externos": 5,
         "Brokers": 2,
         "Plazo Fijo": 6,
         "Préstamos Personales": 2,
         "Criptomonedas": 2
       },
-      "providers": 35
+      "providers": 34
     },
     {
       "date": "20261102",
       "total": 181,
       "sources": {
-        "provider_click": 79,
-        "click": 93,
-        "sponsor_click": 9
+        "provider_click": 88,
+        "click": 93
       },
       "categories": {
         "Billetera USD": 15,
@@ -9190,10 +9160,11 @@
         "Frascos": 9,
         "Cuenta Remunerada": 11,
         "Plazo Fijo": 49,
-        "Sponsors y recursos externos": 16,
+        "Remesas": 9,
         "Criptopesos": 9,
         "Criptomonedas": 10,
         "Préstamos Personales": 9,
+        "Sponsors y recursos externos": 7,
         "Money Market": 1,
         "Brokers": 4,
         "Comisiones de cobro": 1
@@ -9204,9 +9175,8 @@
       "date": "20261103",
       "total": 170,
       "sources": {
-        "provider_click": 83,
-        "click": 81,
-        "sponsor_click": 6
+        "provider_click": 89,
+        "click": 81
       },
       "categories": {
         "Billetera USD": 17,
@@ -9220,8 +9190,9 @@
         "Criptomonedas": 12,
         "Money Market": 4,
         "Brokers": 15,
-        "Sponsors y recursos externos": 11,
+        "Sponsors y recursos externos": 5,
         "PF UVA pago periódico": 1,
+        "Remesas": 6,
         "PF UVA precancelable": 2
       },
       "providers": 45
@@ -9230,21 +9201,21 @@
       "date": "20261104",
       "total": 164,
       "sources": {
-        "provider_click": 74,
-        "click": 82,
-        "sponsor_click": 8
+        "provider_click": 82,
+        "click": 82
       },
       "categories": {
         "Billetera USD": 18,
         "Frascos": 9,
         "Página Amiga": 14,
         "Plazo Fijo": 31,
-        "Sponsors y recursos externos": 16,
+        "Remesas": 8,
         "Criptopesos": 10,
         "Comisiones de cobro": 6,
         "Cuenta Remunerada": 10,
         "Brokers": 29,
         "PF UVA pago periódico": 2,
+        "Sponsors y recursos externos": 8,
         "FAL": 2,
         "Préstamos Personales": 6,
         "Criptomonedas": 8,
@@ -9257,9 +9228,8 @@
       "date": "20261105",
       "total": 168,
       "sources": {
-        "provider_click": 86,
-        "click": 76,
-        "sponsor_click": 6
+        "provider_click": 92,
+        "click": 76
       },
       "categories": {
         "Billetera USD": 18,
@@ -9267,12 +9237,13 @@
         "Plazo Fijo": 39,
         "Cuenta Remunerada USD": 6,
         "Página Amiga": 28,
-        "Sponsors y recursos externos": 16,
+        "Remesas": 8,
         "Préstamos Personales": 7,
         "Cuenta Remunerada": 10,
         "Criptomonedas": 16,
         "Criptopesos": 5,
         "Brokers": 7,
+        "Sponsors y recursos externos": 8,
         "Fondos (FCI)": 1,
         "Comisiones de cobro": 1,
         "Money Market": 1,
@@ -9285,8 +9256,7 @@
       "total": 114,
       "sources": {
         "click": 50,
-        "provider_click": 57,
-        "sponsor_click": 7
+        "provider_click": 64
       },
       "categories": {
         "Página Amiga": 26,
@@ -9295,13 +9265,14 @@
         "Cuenta Remunerada": 8,
         "Billetera USD": 5,
         "Criptopesos": 10,
-        "Sponsors y recursos externos": 11,
+        "Remesas": 8,
         "PF UVA precancelable": 3,
         "Préstamos Personales": 5,
         "Criptomonedas": 8,
         "Brokers": 5,
         "PF UVA pago periódico": 1,
         "Cuenta Remunerada USD": 1,
+        "Sponsors y recursos externos": 3,
         "Comisiones de cobro": 1,
         "Money Market": 1
       },
@@ -9311,9 +9282,8 @@
       "date": "20261107",
       "total": 72,
       "sources": {
-        "provider_click": 38,
-        "click": 29,
-        "sponsor_click": 5
+        "provider_click": 43,
+        "click": 29
       },
       "categories": {
         "Billetera USD": 8,
@@ -9325,7 +9295,8 @@
         "Criptopesos": 5,
         "Préstamos Personales": 7,
         "Brokers": 7,
-        "Sponsors y recursos externos": 7,
+        "Remesas": 5,
+        "Sponsors y recursos externos": 2,
         "Criptomonedas": 1
       },
       "providers": 29
@@ -9334,9 +9305,8 @@
       "date": "20261108",
       "total": 69,
       "sources": {
-        "provider_click": 40,
-        "click": 26,
-        "sponsor_click": 3
+        "provider_click": 43,
+        "click": 26
       },
       "categories": {
         "Billetera USD": 8,
@@ -9346,8 +9316,9 @@
         "Criptopesos": 8,
         "Money Market": 5,
         "Página Amiga": 4,
-        "Sponsors y recursos externos": 5,
+        "Remesas": 3,
         "Frascos": 2,
+        "Sponsors y recursos externos": 2,
         "Brokers": 2,
         "Préstamos Personales": 1
       },
@@ -9358,8 +9329,7 @@
       "total": 68,
       "sources": {
         "click": 36,
-        "provider_click": 29,
-        "sponsor_click": 3
+        "provider_click": 32
       },
       "categories": {
         "Página Amiga": 16,
@@ -9368,12 +9338,12 @@
         "Criptopesos": 4,
         "PF UVA precancelable": 3,
         "Préstamos Personales": 7,
-        "Sponsors y recursos externos": 5,
+        "Remesas": 4,
+        "Sponsors y recursos externos": 2,
         "Plazo Fijo": 11,
         "Cuenta Remunerada": 6,
         "Brokers": 2,
         "Comisiones de cobro": 1,
-        "Remesas": 1,
         "Billetera USD": 1,
         "Billetera": 1,
         "Criptomonedas": 2
@@ -9384,9 +9354,8 @@
       "date": "20261110",
       "total": 113,
       "sources": {
-        "provider_click": 58,
-        "click": 49,
-        "sponsor_click": 6
+        "provider_click": 64,
+        "click": 49
       },
       "categories": {
         "Frascos": 8,
@@ -9396,9 +9365,10 @@
         "Cuenta Remunerada": 8,
         "Criptomonedas": 10,
         "PF UVA precancelable": 7,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 6,
         "Préstamos Personales": 6,
         "Criptopesos": 5,
+        "Sponsors y recursos externos": 4,
         "PF UVA pago periódico": 1,
         "Cuenta Remunerada USD": 1,
         "Brokers": 1
@@ -9409,9 +9379,8 @@
       "date": "20261111",
       "total": 135,
       "sources": {
-        "provider_click": 71,
-        "click": 63,
-        "sponsor_click": 1
+        "provider_click": 72,
+        "click": 63
       },
       "categories": {
         "Frascos": 10,
@@ -9420,8 +9389,9 @@
         "Criptopesos": 6,
         "Billetera USD": 5,
         "Cuenta Remunerada": 7,
-        "Sponsors y recursos externos": 15,
+        "Remesas": 4,
         "Préstamos Personales": 5,
+        "Sponsors y recursos externos": 11,
         "Brokers": 5,
         "Criptomonedas": 10,
         "Billetera": 2,
@@ -9437,9 +9407,8 @@
       "date": "20261112",
       "total": 111,
       "sources": {
-        "provider_click": 60,
-        "click": 46,
-        "sponsor_click": 5
+        "provider_click": 65,
+        "click": 46
       },
       "categories": {
         "Billetera USD": 15,
@@ -9448,10 +9417,11 @@
         "Plazo Fijo": 28,
         "Página Amiga": 13,
         "Cuenta Remunerada": 7,
-        "Sponsors y recursos externos": 8,
+        "Remesas": 5,
         "Préstamos Personales": 9,
         "PF UVA pago periódico": 2,
         "Cuenta Remunerada USD": 1,
+        "Sponsors y recursos externos": 3,
         "Brokers": 3,
         "Criptomonedas": 3,
         "PF UVA precancelable": 1,
@@ -9463,9 +9433,8 @@
       "date": "20261113",
       "total": 159,
       "sources": {
-        "provider_click": 82,
-        "click": 72,
-        "sponsor_click": 5
+        "provider_click": 87,
+        "click": 72
       },
       "categories": {
         "Frascos": 10,
@@ -9475,23 +9444,22 @@
         "Criptopesos": 11,
         "Cuenta Remunerada": 8,
         "PF UVA pago periódico": 4,
-        "Remesas": 4,
+        "Remesas": 10,
         "Brokers": 11,
         "Criptomonedas": 13,
-        "Sponsors y recursos externos": 9,
+        "Sponsors y recursos externos": 3,
         "Préstamos Personales": 2,
         "Cuenta Remunerada USD": 1,
         "PF UVA precancelable": 1
       },
-      "providers": 45
+      "providers": 44
     },
     {
       "date": "20261114",
       "total": 60,
       "sources": {
-        "provider_click": 32,
-        "click": 23,
-        "sponsor_click": 5
+        "provider_click": 37,
+        "click": 23
       },
       "categories": {
         "Frascos": 5,
@@ -9503,7 +9471,7 @@
         "Brokers": 5,
         "Página Amiga": 7,
         "Préstamos Personales": 3,
-        "Sponsors y recursos externos": 5,
+        "Remesas": 5,
         "Fondos (FCI)": 1
       },
       "providers": 28
@@ -9512,9 +9480,8 @@
       "date": "20261115",
       "total": 59,
       "sources": {
-        "provider_click": 34,
-        "click": 23,
-        "sponsor_click": 2
+        "provider_click": 36,
+        "click": 23
       },
       "categories": {
         "Billetera USD": 9,
@@ -9528,7 +9495,7 @@
         "Money Market": 4,
         "Criptomonedas": 3,
         "Fondos (FCI)": 1,
-        "Sponsors y recursos externos": 4,
+        "Remesas": 4,
         "Comisiones de cobro": 1
       },
       "providers": 25
@@ -9537,9 +9504,8 @@
       "date": "20261116",
       "total": 139,
       "sources": {
-        "provider_click": 80,
-        "click": 54,
-        "sponsor_click": 5
+        "provider_click": 85,
+        "click": 54
       },
       "categories": {
         "Billetera USD": 12,
@@ -9550,7 +9516,8 @@
         "Cuenta Remunerada": 13,
         "Brokers": 11,
         "Criptomonedas": 8,
-        "Sponsors y recursos externos": 11,
+        "Remesas": 5,
+        "Sponsors y recursos externos": 6,
         "FAL": 1,
         "Cuenta Remunerada USD": 1,
         "Money Market": 3,
@@ -9565,9 +9532,8 @@
       "date": "20261117",
       "total": 126,
       "sources": {
-        "provider_click": 63,
-        "click": 59,
-        "sponsor_click": 4
+        "provider_click": 67,
+        "click": 59
       },
       "categories": {
         "Criptopesos": 12,
@@ -9577,13 +9543,14 @@
         "Billetera USD": 6,
         "Frascos": 6,
         "Fondos (FCI)": 3,
-        "Sponsors y recursos externos": 12,
+        "Sponsors y recursos externos": 8,
         "Préstamos Personales": 3,
         "PF UVA pago periódico": 1,
         "Cuenta Remunerada USD": 1,
         "Money Market": 2,
         "Brokers": 6,
         "Criptomonedas": 7,
+        "Remesas": 4,
         "PF UVA precancelable": 1,
         "Billetera": 1
       },
@@ -9593,9 +9560,8 @@
       "date": "20261118",
       "total": 137,
       "sources": {
-        "provider_click": 75,
-        "click": 58,
-        "sponsor_click": 4
+        "provider_click": 79,
+        "click": 58
       },
       "categories": {
         "Billetera USD": 15,
@@ -9608,7 +9574,8 @@
         "Plazo Fijo": 21,
         "Criptomonedas": 10,
         "Brokers": 10,
-        "Sponsors y recursos externos": 7,
+        "Sponsors y recursos externos": 3,
+        "Remesas": 4,
         "Comisiones de cobro": 2,
         "Fondos (FCI)": 1
       },
@@ -9618,9 +9585,8 @@
       "date": "20261119",
       "total": 104,
       "sources": {
-        "provider_click": 49,
-        "click": 51,
-        "sponsor_click": 4
+        "provider_click": 53,
+        "click": 51
       },
       "categories": {
         "Billetera USD": 13,
@@ -9629,8 +9595,9 @@
         "PF UVA pago periódico": 5,
         "Préstamos Personales": 6,
         "Plazo Fijo": 14,
-        "Sponsors y recursos externos": 18,
+        "Sponsors y recursos externos": 14,
         "Cuenta Remunerada": 7,
+        "Remesas": 4,
         "Criptomonedas": 5,
         "Página de entidad": 1,
         "Criptopesos": 4,
@@ -9644,9 +9611,8 @@
       "date": "20261120",
       "total": 136,
       "sources": {
-        "provider_click": 45,
-        "click": 85,
-        "sponsor_click": 6
+        "provider_click": 51,
+        "click": 85
       },
       "categories": {
         "Billetera USD": 14,
@@ -9654,12 +9620,13 @@
         "Frascos": 4,
         "Préstamos Personales": 12,
         "Cuenta Remunerada": 13,
-        "Sponsors y recursos externos": 13,
+        "Remesas": 10,
         "Criptopesos": 2,
         "Plazo Fijo": 21,
         "Brokers": 5,
         "Billetera": 2,
         "PF UVA pago periódico": 1,
+        "Sponsors y recursos externos": 3,
         "Criptomonedas": 3,
         "PF UVA precancelable": 2,
         "FAL": 1,
@@ -9671,14 +9638,13 @@
       "date": "20261121",
       "total": 65,
       "sources": {
-        "provider_click": 37,
-        "click": 22,
-        "sponsor_click": 6
+        "provider_click": 43,
+        "click": 22
       },
       "categories": {
         "Billetera USD": 9,
         "Página Amiga": 14,
-        "Sponsors y recursos externos": 8,
+        "Remesas": 6,
         "Plazo Fijo": 15,
         "Billetera": 2,
         "Página de entidad": 2,
@@ -9686,6 +9652,7 @@
         "Criptomonedas": 6,
         "Cuenta Remunerada": 3,
         "Criptopesos": 1,
+        "Sponsors y recursos externos": 2,
         "Comisiones de cobro": 1,
         "PF UVA precancelable": 1,
         "Brokers": 1
@@ -9697,19 +9664,19 @@
       "total": 64,
       "sources": {
         "click": 21,
-        "provider_click": 36,
-        "sponsor_click": 7
+        "provider_click": 43
       },
       "categories": {
         "Página Amiga": 10,
         "Cuenta Remunerada": 8,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 7,
         "Plazo Fijo": 11,
         "Criptopesos": 7,
         "Frascos": 3,
         "Billetera USD": 5,
         "Criptomonedas": 3,
         "Billetera": 2,
+        "Sponsors y recursos externos": 3,
         "Brokers": 2,
         "PF UVA pago periódico": 1,
         "Préstamos Personales": 1,
@@ -9721,9 +9688,8 @@
       "date": "20261123",
       "total": 100,
       "sources": {
-        "provider_click": 48,
-        "click": 49,
-        "sponsor_click": 3
+        "provider_click": 51,
+        "click": 49
       },
       "categories": {
         "Billetera USD": 14,
@@ -9736,7 +9702,8 @@
         "Criptopesos": 3,
         "Préstamos Personales": 4,
         "Cuenta Remunerada": 4,
-        "Sponsors y recursos externos": 4
+        "Remesas": 3,
+        "Sponsors y recursos externos": 1
       },
       "providers": 37
     },
@@ -9744,9 +9711,8 @@
       "date": "20261124",
       "total": 162,
       "sources": {
-        "provider_click": 93,
-        "click": 66,
-        "sponsor_click": 3
+        "provider_click": 96,
+        "click": 66
       },
       "categories": {
         "Billetera USD": 34,
@@ -9760,13 +9726,13 @@
         "Cuenta Remunerada": 7,
         "FAL": 4,
         "PF UVA precancelable": 3,
-        "Sponsors y recursos externos": 5,
+        "Remesas": 5,
         "Página de entidad": 1,
         "Criptopesos": 2,
+        "Sponsors y recursos externos": 2,
         "Comisiones de cobro": 1,
         "Préstamos Personales": 2,
-        "Money Market": 1,
-        "Remesas": 2
+        "Money Market": 1
       },
       "providers": 45
     },
@@ -9774,15 +9740,14 @@
       "date": "20261125",
       "total": 146,
       "sources": {
-        "provider_click": 66,
-        "click": 69,
-        "sponsor_click": 11
+        "provider_click": 77,
+        "click": 69
       },
       "categories": {
         "Billetera USD": 17,
         "Página Amiga": 21,
         "Cuenta Remunerada": 14,
-        "Sponsors y recursos externos": 19,
+        "Remesas": 13,
         "Frascos": 6,
         "Brokers": 11,
         "Criptopesos": 4,
@@ -9794,6 +9759,7 @@
         "PF UVA precancelable": 2,
         "FAL": 3,
         "Página de entidad": 2,
+        "Sponsors y recursos externos": 6,
         "Fondos (FCI)": 1
       },
       "providers": 41
@@ -9803,8 +9769,7 @@
       "total": 153,
       "sources": {
         "click": 86,
-        "provider_click": 55,
-        "sponsor_click": 12
+        "provider_click": 67
       },
       "categories": {
         "Página Amiga": 32,
@@ -9814,8 +9779,9 @@
         "Plazo Fijo": 31,
         "Préstamos Personales": 8,
         "Cuenta Remunerada": 10,
-        "Sponsors y recursos externos": 20,
+        "Remesas": 13,
         "Brokers": 14,
+        "Sponsors y recursos externos": 7,
         "Criptomonedas": 8,
         "Fondos (FCI)": 1,
         "Comisiones de cobro": 2,
@@ -9829,9 +9795,8 @@
       "date": "20261127",
       "total": 116,
       "sources": {
-        "provider_click": 78,
-        "click": 36,
-        "sponsor_click": 2
+        "provider_click": 80,
+        "click": 36
       },
       "categories": {
         "Billetera USD": 20,
@@ -9845,7 +9810,8 @@
         "FAL": 2,
         "Brokers": 8,
         "Préstamos Personales": 1,
-        "Sponsors y recursos externos": 4,
+        "Sponsors y recursos externos": 2,
+        "Remesas": 2,
         "Página de entidad": 1,
         "Comisiones de cobro": 1,
         "Criptomonedas": 4
@@ -9857,8 +9823,7 @@
       "total": 58,
       "sources": {
         "click": 30,
-        "provider_click": 25,
-        "sponsor_click": 3
+        "provider_click": 28
       },
       "categories": {
         "Página Amiga": 9,
@@ -9868,8 +9833,9 @@
         "Frascos": 3,
         "Criptopesos": 3,
         "Plazo Fijo": 10,
-        "Sponsors y recursos externos": 4,
+        "Sponsors y recursos externos": 1,
         "Criptomonedas": 4,
+        "Remesas": 3,
         "Billetera": 1
       },
       "providers": 30
@@ -9878,9 +9844,8 @@
       "date": "20261129",
       "total": 67,
       "sources": {
-        "provider_click": 43,
-        "click": 20,
-        "sponsor_click": 4
+        "provider_click": 47,
+        "click": 20
       },
       "categories": {
         "Billetera USD": 9,
@@ -9891,11 +9856,12 @@
         "PF UVA pago periódico": 2,
         "Cuenta Remunerada USD": 2,
         "Criptomonedas": 8,
-        "Sponsors y recursos externos": 6,
+        "Remesas": 5,
         "Brokers": 10,
         "Página Amiga": 3,
         "PF UVA precancelable": 1,
-        "Money Market": 1
+        "Money Market": 1,
+        "Sponsors y recursos externos": 1
       },
       "providers": 25
     },
@@ -9904,8 +9870,7 @@
       "total": 154,
       "sources": {
         "click": 69,
-        "provider_click": 79,
-        "sponsor_click": 6
+        "provider_click": 85
       },
       "categories": {
         "Página Amiga": 31,
@@ -9916,9 +9881,10 @@
         "Criptopesos": 6,
         "Cuenta Remunerada USD": 3,
         "Comisiones de cobro": 3,
-        "Sponsors y recursos externos": 11,
+        "Remesas": 6,
         "Billetera": 2,
         "Préstamos Personales": 4,
+        "Sponsors y recursos externos": 5,
         "Criptomonedas": 9,
         "Brokers": 7,
         "PF UVA pago periódico": 1,
@@ -9932,9 +9898,8 @@
       "date": "20261201",
       "total": 180,
       "sources": {
-        "provider_click": 82,
-        "click": 91,
-        "sponsor_click": 7
+        "provider_click": 89,
+        "click": 91
       },
       "categories": {
         "Billetera USD": 18,
@@ -9947,9 +9912,10 @@
         "Cuenta Remunerada": 16,
         "Criptopesos": 3,
         "Criptomonedas": 11,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 7,
         "FAL": 4,
         "Página de entidad": 2,
+        "Sponsors y recursos externos": 3,
         "PF UVA pago periódico": 1,
         "Money Market": 2,
         "Comisiones de cobro": 2,
@@ -9961,9 +9927,8 @@
       "date": "20261202",
       "total": 150,
       "sources": {
-        "provider_click": 85,
-        "click": 58,
-        "sponsor_click": 7
+        "provider_click": 92,
+        "click": 58
       },
       "categories": {
         "Billetera USD": 16,
@@ -9974,9 +9939,10 @@
         "Criptopesos": 10,
         "Cuenta Remunerada": 9,
         "PF UVA pago periódico": 4,
-        "Sponsors y recursos externos": 8,
+        "Remesas": 7,
         "Brokers": 17,
         "Criptomonedas": 6,
+        "Sponsors y recursos externos": 1,
         "FAL": 1,
         "Página de entidad": 2,
         "Fondos (FCI)": 1
@@ -9987,9 +9953,8 @@
       "date": "20261203",
       "total": 154,
       "sources": {
-        "provider_click": 86,
-        "click": 62,
-        "sponsor_click": 6
+        "provider_click": 92,
+        "click": 62
       },
       "categories": {
         "Billetera USD": 26,
@@ -10000,10 +9965,11 @@
         "Frascos": 5,
         "Plazo Fijo": 21,
         "PF UVA precancelable": 4,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 6,
         "Préstamos Personales": 6,
         "PF UVA pago periódico": 2,
         "Criptomonedas": 8,
+        "Sponsors y recursos externos": 4,
         "FAL": 1,
         "Comisiones de cobro": 3,
         "Brokers": 1,
@@ -10015,9 +9981,8 @@
       "date": "20261204",
       "total": 159,
       "sources": {
-        "provider_click": 78,
-        "click": 76,
-        "sponsor_click": 5
+        "provider_click": 83,
+        "click": 76
       },
       "categories": {
         "Billetera USD": 16,
@@ -10027,23 +9992,23 @@
         "Frascos": 6,
         "Brokers": 24,
         "Billetera": 4,
-        "Sponsors y recursos externos": 13,
+        "Sponsors y recursos externos": 8,
         "Plazo Fijo": 15,
         "Money Market": 6,
+        "Remesas": 5,
         "Préstamos Personales": 7,
         "Criptomonedas": 4,
         "Página de entidad": 3,
         "Cuenta Remunerada USD": 2
       },
-      "providers": 48
+      "providers": 47
     },
     {
       "date": "20261205",
       "total": 82,
       "sources": {
-        "provider_click": 52,
-        "click": 26,
-        "sponsor_click": 4
+        "provider_click": 56,
+        "click": 26
       },
       "categories": {
         "Billetera USD": 11,
@@ -10053,13 +10018,14 @@
         "Billetera": 4,
         "Plazo Fijo": 13,
         "Página Amiga": 10,
-        "Sponsors y recursos externos": 7,
+        "Remesas": 4,
         "Préstamos Personales": 3,
         "Brokers": 3,
         "Cuenta Remunerada": 6,
         "Página de entidad": 3,
         "PF UVA pago periódico": 1,
         "PF UVA precancelable": 1,
+        "Sponsors y recursos externos": 3,
         "Comisiones de cobro": 1
       },
       "providers": 29
@@ -10069,8 +10035,7 @@
       "total": 98,
       "sources": {
         "click": 61,
-        "provider_click": 33,
-        "sponsor_click": 4
+        "provider_click": 37
       },
       "categories": {
         "Cuenta Remunerada": 12,
@@ -10080,7 +10045,7 @@
         "Página Amiga": 17,
         "Plazo Fijo": 13,
         "Brokers": 18,
-        "Sponsors y recursos externos": 5,
+        "Remesas": 5,
         "Préstamos Personales": 2,
         "Money Market": 2,
         "PF UVA pago periódico": 2,
@@ -10095,9 +10060,8 @@
       "date": "20261207",
       "total": 84,
       "sources": {
-        "provider_click": 44,
-        "click": 36,
-        "sponsor_click": 4
+        "provider_click": 48,
+        "click": 36
       },
       "categories": {
         "Criptopesos": 6,
@@ -10109,8 +10073,9 @@
         "Plazo Fijo": 12,
         "PF UVA precancelable": 3,
         "Brokers": 9,
-        "Sponsors y recursos externos": 9,
+        "Remesas": 5,
         "Préstamos Personales": 2,
+        "Sponsors y recursos externos": 4,
         "Billetera": 2,
         "Página de entidad": 1,
         "Cuenta Remunerada USD": 1,
@@ -10125,9 +10090,8 @@
       "date": "20261208",
       "total": 98,
       "sources": {
-        "provider_click": 50,
-        "click": 41,
-        "sponsor_click": 7
+        "provider_click": 57,
+        "click": 41
       },
       "categories": {
         "Criptopesos": 20,
@@ -10135,9 +10099,10 @@
         "Plazo Fijo": 23,
         "Cuenta Remunerada": 8,
         "PF UVA pago periódico": 4,
-        "Sponsors y recursos externos": 10,
+        "Remesas": 8,
         "Página Amiga": 12,
         "Préstamos Personales": 4,
+        "Sponsors y recursos externos": 2,
         "Criptomonedas": 2,
         "Billetera": 2,
         "PF UVA precancelable": 2,
@@ -10150,9 +10115,8 @@
       "date": "20261209",
       "total": 166,
       "sources": {
-        "provider_click": 91,
-        "click": 66,
-        "sponsor_click": 9
+        "provider_click": 100,
+        "click": 66
       },
       "categories": {
         "Criptopesos": 23,
@@ -10160,7 +10124,7 @@
         "Plazo Fijo": 52,
         "Billetera USD": 8,
         "PF UVA pago periódico": 5,
-        "Sponsors y recursos externos": 14,
+        "Remesas": 9,
         "Frascos": 4,
         "PF UVA precancelable": 7,
         "Página Amiga": 15,
@@ -10168,6 +10132,7 @@
         "Brokers": 11,
         "Préstamos Personales": 4,
         "Criptomonedas": 6,
+        "Sponsors y recursos externos": 5,
         "Money Market": 2,
         "Cuenta Remunerada USD": 1,
         "Página de entidad": 1
@@ -10178,9 +10143,8 @@
       "date": "20261210",
       "total": 137,
       "sources": {
-        "provider_click": 64,
-        "click": 67,
-        "sponsor_click": 6
+        "provider_click": 70,
+        "click": 67
       },
       "categories": {
         "Frascos": 11,
@@ -10190,11 +10154,12 @@
         "Página Amiga": 26,
         "Billetera USD": 4,
         "Brokers": 11,
-        "Sponsors y recursos externos": 8,
+        "Remesas": 6,
         "Criptomonedas": 7,
         "Préstamos Personales": 3,
         "PF UVA pago periódico": 1,
         "Cuenta Remunerada USD": 1,
+        "Sponsors y recursos externos": 2,
         "PF UVA precancelable": 1
       },
       "providers": 42
@@ -10204,16 +10169,16 @@
       "total": 83,
       "sources": {
         "click": 41,
-        "provider_click": 32,
-        "sponsor_click": 10
+        "provider_click": 42
       },
       "categories": {
         "Página Amiga": 13,
         "Página de entidad": 18,
         "Criptopesos": 4,
         "Cuenta Remunerada": 6,
-        "Sponsors y recursos externos": 16,
+        "Remesas": 10,
         "Brokers": 14,
+        "Sponsors y recursos externos": 6,
         "Plazo Fijo": 4,
         "FAL": 2,
         "PF UVA pago periódico": 1,
@@ -10228,13 +10193,12 @@
       "date": "20261212",
       "total": 24,
       "sources": {
-        "provider_click": 11,
-        "sponsor_click": 9,
+        "provider_click": 20,
         "click": 4
       },
       "categories": {
         "Página de entidad": 11,
-        "Sponsors y recursos externos": 9,
+        "Remesas": 9,
         "Fondos (FCI)": 2,
         "Página Amiga": 1,
         "Brokers": 1
@@ -10245,16 +10209,16 @@
       "date": "20261213",
       "total": 34,
       "sources": {
-        "provider_click": 15,
-        "click": 11,
-        "sponsor_click": 8
+        "provider_click": 23,
+        "click": 11
       },
       "categories": {
         "Página de entidad": 14,
         "Comisiones de cobro": 2,
-        "Sponsors y recursos externos": 11,
+        "Remesas": 8,
         "Página Amiga": 5,
-        "Brokers": 2
+        "Brokers": 2,
+        "Sponsors y recursos externos": 3
       },
       "providers": 22
     },
@@ -10262,16 +10226,16 @@
       "date": "20261214",
       "total": 67,
       "sources": {
-        "provider_click": 34,
-        "click": 23,
-        "sponsor_click": 10
+        "provider_click": 44,
+        "click": 23
       },
       "categories": {
         "Página de entidad": 32,
         "FAL": 1,
         "Página Amiga": 12,
-        "Sponsors y recursos externos": 12,
+        "Remesas": 10,
         "Brokers": 7,
+        "Sponsors y recursos externos": 2,
         "Fondos (FCI)": 2,
         "Comisiones de cobro": 1
       },
@@ -10281,18 +10245,18 @@
       "date": "20261215",
       "total": 62,
       "sources": {
-        "sponsor_click": 8,
-        "click": 21,
-        "provider_click": 33
+        "provider_click": 41,
+        "click": 21
       },
       "categories": {
-        "Sponsors y recursos externos": 9,
+        "Remesas": 8,
         "Brokers": 6,
         "Página de entidad": 30,
         "Página Amiga": 13,
         "Préstamos Personales": 1,
         "Fondos (FCI)": 2,
-        "Comisiones de cobro": 1
+        "Comisiones de cobro": 1,
+        "Sponsors y recursos externos": 1
       },
       "providers": 28
     }
@@ -10302,9 +10266,8 @@
       "month": "202601",
       "total": 3095,
       "sources": {
-        "provider_click": 2182,
-        "click": 799,
-        "sponsor_click": 114
+        "provider_click": 2296,
+        "click": 799
       },
       "categories": {
         "Cuenta Remunerada": 473,
@@ -10315,10 +10278,11 @@
         "Billetera": 197,
         "Criptomonedas": 136,
         "Renta Mixta": 52,
-        "Sponsors y recursos externos": 177,
+        "Remesas": 122,
         "Página Amiga": 245,
         "Cuenta Remunerada USD": 28,
-        "Criptopesos": 20
+        "Criptopesos": 20,
+        "Sponsors y recursos externos": 55
       },
       "providers": 70
     },
@@ -10326,14 +10290,13 @@
       "month": "202602",
       "total": 8895,
       "sources": {
-        "provider_click": 6962,
-        "click": 1537,
-        "sponsor_click": 396
+        "provider_click": 7358,
+        "click": 1537
       },
       "categories": {
         "Renta Fija": 1650,
         "Money Market": 1788,
-        "Sponsors y recursos externos": 558,
+        "Remesas": 412,
         "Plazo Fijo": 1518,
         "Billetera USD": 513,
         "Billetera": 253,
@@ -10342,6 +10305,7 @@
         "Cuenta Remunerada USD": 97,
         "Criptomonedas": 559,
         "Página Amiga": 803,
+        "Sponsors y recursos externos": 146,
         "Criptopesos": 73,
         "Brokers": 1
       },
@@ -10351,15 +10315,14 @@
       "month": "202603",
       "total": 10063,
       "sources": {
-        "provider_click": 7789,
-        "sponsor_click": 425,
+        "provider_click": 8214,
         "click": 1849
       },
       "categories": {
         "Renta Fija": 1278,
         "Cuenta Remunerada": 1248,
         "Plazo Fijo": 2820,
-        "Sponsors y recursos externos": 690,
+        "Remesas": 442,
         "Money Market": 1245,
         "Billetera USD": 637,
         "Cuenta Remunerada USD": 213,
@@ -10367,17 +10330,17 @@
         "Criptomonedas": 766,
         "Página Amiga": 835,
         "Criptopesos": 63,
-        "Billetera": 80
+        "Billetera": 80,
+        "Sponsors y recursos externos": 248
       },
-      "providers": 81
+      "providers": 80
     },
     {
       "month": "202604",
       "total": 8978,
       "sources": {
-        "provider_click": 7009,
-        "click": 1701,
-        "sponsor_click": 268
+        "provider_click": 7277,
+        "click": 1701
       },
       "categories": {
         "Billetera USD": 637,
@@ -10389,7 +10352,8 @@
         "Criptomonedas": 540,
         "Cuenta Remunerada USD": 85,
         "Página Amiga": 624,
-        "Sponsors y recursos externos": 534,
+        "Remesas": 277,
+        "Sponsors y recursos externos": 257,
         "PF UVA pago periódico": 764,
         "Billetera": 45,
         "PF UVA precancelable": 30,
@@ -10401,9 +10365,8 @@
       "month": "202605",
       "total": 7252,
       "sources": {
-        "provider_click": 5342,
-        "click": 1665,
-        "sponsor_click": 245
+        "provider_click": 5587,
+        "click": 1665
       },
       "categories": {
         "Renta Fija": 795,
@@ -10418,9 +10381,9 @@
         "Criptomonedas": 545,
         "Billetera USD": 504,
         "Billetera": 509,
-        "Sponsors y recursos externos": 575,
+        "Sponsors y recursos externos": 315,
         "Página Amiga": 573,
-        "Remesas": 3,
+        "Remesas": 263,
         "Criptopesos": 22
       },
       "providers": 86
@@ -10429,9 +10392,8 @@
       "month": "202606",
       "total": 5061,
       "sources": {
-        "provider_click": 3100,
-        "click": 1760,
-        "sponsor_click": 201
+        "provider_click": 3301,
+        "click": 1760
       },
       "categories": {
         "PF UVA pago periódico": 129,
@@ -10443,10 +10405,10 @@
         "Billetera USD": 429,
         "Criptomonedas": 424,
         "Criptopesos": 227,
-        "Sponsors y recursos externos": 531,
+        "Remesas": 228,
         "Página Amiga": 603,
+        "Sponsors y recursos externos": 316,
         "Renta Fija": 27,
-        "Remesas": 13,
         "Money Market": 41,
         "Retorno Total": 1
       },
@@ -10456,9 +10418,8 @@
       "month": "202607",
       "total": 6175,
       "sources": {
-        "provider_click": 3643,
-        "click": 2340,
-        "sponsor_click": 192
+        "provider_click": 3835,
+        "click": 2340
       },
       "categories": {
         "Cuenta Remunerada": 1319,
@@ -10469,50 +10430,48 @@
         "PF UVA pago periódico": 149,
         "PF UVA precancelable": 48,
         "Criptomonedas": 463,
-        "Sponsors y recursos externos": 517,
+        "Remesas": 251,
         "Billetera": 302,
         "Criptopesos": 207,
-        "Remesas": 47,
+        "Sponsors y recursos externos": 313,
         "Money Market": 50,
         "Cuenta Remunerada USD": 38
       },
-      "providers": 84
+      "providers": 83
     },
     {
       "month": "202608",
       "total": 5683,
       "sources": {
-        "provider_click": 3043,
-        "click": 2382,
-        "sponsor_click": 258
+        "provider_click": 3301,
+        "click": 2382
       },
       "categories": {
         "PF UVA precancelable": 22,
         "Cuenta Remunerada": 1079,
         "Criptomonedas": 339,
-        "Sponsors y recursos externos": 548,
+        "Remesas": 303,
         "Plazo Fijo": 1543,
         "Billetera USD": 450,
         "Página Amiga": 604,
         "Criptopesos": 255,
         "Frascos": 377,
         "Billetera": 163,
+        "Sponsors y recursos externos": 279,
         "Money Market": 74,
         "PF UVA pago periódico": 100,
         "Cuenta Remunerada USD": 26,
-        "Remesas": 34,
         "Comisiones de cobro": 50,
         "Brokers": 2
       },
-      "providers": 98
+      "providers": 97
     },
     {
       "month": "202609",
       "total": 5411,
       "sources": {
-        "provider_click": 2665,
-        "click": 2532,
-        "sponsor_click": 214
+        "provider_click": 2879,
+        "click": 2532
       },
       "categories": {
         "PF UVA pago periódico": 64,
@@ -10526,11 +10485,11 @@
         "Página Amiga": 391,
         "Criptomonedas": 356,
         "Criptopesos": 429,
-        "Sponsors y recursos externos": 494,
+        "Remesas": 230,
         "Money Market": 581,
+        "Sponsors y recursos externos": 271,
         "Brokers": 105,
-        "Comisiones de cobro": 42,
-        "Remesas": 7
+        "Comisiones de cobro": 42
       },
       "providers": 91
     },
@@ -10538,9 +10497,8 @@
       "month": "202610",
       "total": 4144,
       "sources": {
-        "provider_click": 2243,
-        "click": 1721,
-        "sponsor_click": 180
+        "provider_click": 2423,
+        "click": 1721
       },
       "categories": {
         "Frascos": 262,
@@ -10549,40 +10507,39 @@
         "Plazo Fijo": 1076,
         "Cuenta Remunerada": 402,
         "Página Amiga": 424,
-        "Sponsors y recursos externos": 353,
+        "Remesas": 213,
         "Billetera": 33,
         "PF UVA pago periódico": 42,
         "Préstamos Personales": 74,
+        "Sponsors y recursos externos": 156,
         "Criptomonedas": 292,
         "Brokers": 198,
         "PF UVA precancelable": 22,
         "Cuenta Remunerada USD": 21,
         "Comisiones de cobro": 20,
         "Fondos (FCI)": 8,
-        "Remesas": 16,
         "Money Market": 91,
         "FAL": 2
       },
-      "providers": 93
+      "providers": 92
     },
     {
       "month": "202611",
       "total": 3451,
       "sources": {
-        "provider_click": 1731,
-        "sponsor_click": 155,
+        "provider_click": 1886,
         "click": 1565
       },
       "categories": {
         "Billetera USD": 358,
         "Frascos": 189,
-        "Sponsors y recursos externos": 300,
+        "Remesas": 181,
         "Cuenta Remunerada": 254,
         "PF UVA pago periódico": 43,
         "Criptopesos": 195,
         "Billetera": 37,
         "Página Amiga": 577,
-        "Remesas": 8,
+        "Sponsors y recursos externos": 127,
         "Brokers": 213,
         "Plazo Fijo": 733,
         "Préstamos Personales": 145,
@@ -10595,15 +10552,14 @@
         "FAL": 16,
         "Página de entidad": 10
       },
-      "providers": 92
+      "providers": 91
     },
     {
       "month": "202612",
       "total": 1578,
       "sources": {
-        "provider_click": 790,
-        "click": 684,
-        "sponsor_click": 104
+        "provider_click": 894,
+        "click": 684
       },
       "categories": {
         "Billetera USD": 119,
@@ -10616,9 +10572,10 @@
         "Cuenta Remunerada": 116,
         "Criptopesos": 136,
         "Criptomonedas": 69,
-        "Sponsors y recursos externos": 151,
+        "Remesas": 107,
         "FAL": 10,
         "Página de entidad": 119,
+        "Sponsors y recursos externos": 44,
         "PF UVA pago periódico": 25,
         "Money Market": 13,
         "Comisiones de cobro": 12,
@@ -10626,8 +10583,8 @@
         "Fondos (FCI)": 10,
         "Cuenta Remunerada USD": 5
       },
-      "providers": 84
+      "providers": 83
     }
   ],
-  "generated_at": "2026-12-16T09:39:27.740Z"
+  "generated_at": "2026-12-16T13:06:10.919Z"
 }

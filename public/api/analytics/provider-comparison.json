@@ -18,6 +18,12 @@
     "avg_daily_clicks": 27.21
   },
   {
+    "provider": "ARQ",
+    "event_type": "provider_click",
+    "total_clicks": 2768,
+    "avg_daily_clicks": 8.44
+  },
+  {
     "provider": "Banco Voii",
     "event_type": "provider_click",
     "total_clicks": 2725,
@@ -46,12 +52,6 @@
     "event_type": "click",
     "total_clicks": 2277,
     "avg_daily_clicks": 7.21
-  },
-  {
-    "provider": "Arqfinance",
-    "event_type": "sponsor_click",
-    "total_clicks": 2211,
-    "avg_daily_clicks": 7.62
   },
   {
     "provider": "Nexo",
@@ -214,12 +214,6 @@
     "event_type": "provider_click",
     "total_clicks": 578,
     "avg_daily_clicks": 4.19
-  },
-  {
-    "provider": "DolarApp",
-    "event_type": "sponsor_click",
-    "total_clicks": 544,
-    "avg_daily_clicks": 13.95
   },
   {
     "provider": "Banco Santander",
@@ -426,6 +420,12 @@
     "avg_daily_clicks": 2.11
   },
   {
+    "provider": "ARQ",
+    "event_type": "click",
+    "total_clicks": 150,
+    "avg_daily_clicks": 1.69
+  },
+  {
     "provider": "BBVA",
     "event_type": "provider_click",
     "total_clicks": 143,
@@ -442,12 +442,6 @@
     "event_type": "provider_click",
     "total_clicks": 133,
     "avg_daily_clicks": 1.71
-  },
-  {
-    "provider": "Arqfinance",
-    "event_type": "click",
-    "total_clicks": 125,
-    "avg_daily_clicks": 1.58
   },
   {
     "provider": "Toronto",
@@ -774,12 +768,6 @@
     "avg_daily_clicks": 1
   },
   {
-    "provider": "DolarApp",
-    "event_type": "click",
-    "total_clicks": 24,
-    "avg_daily_clicks": 2.4
-  },
-  {
     "provider": "Banco Comafi",
     "event_type": "provider_click",
     "total_clicks": 22,
@@ -868,12 +856,6 @@
     "event_type": "click",
     "total_clicks": 14,
     "avg_daily_clicks": 2
-  },
-  {
-    "provider": "ARQ",
-    "event_type": "provider_click",
-    "total_clicks": 13,
-    "avg_daily_clicks": 1.18
   },
   {
     "provider": "Payway",
@@ -1086,6 +1068,12 @@
     "avg_daily_clicks": 1
   },
   {
+    "provider": "Chytapay",
+    "event_type": "click",
+    "total_clicks": 2,
+    "avg_daily_clicks": 1
+  },
+  {
     "provider": "CAFCI",
     "event_type": "provider_click",
     "total_clicks": 2,
@@ -1110,12 +1098,6 @@
     "avg_daily_clicks": 2
   },
   {
-    "provider": "ARQ",
-    "event_type": "click",
-    "total_clicks": 1,
-    "avg_daily_clicks": 1
-  },
-  {
     "provider": "Fivesa",
     "event_type": "click",
     "total_clicks": 1,
@@ -1135,12 +1117,6 @@
   },
   {
     "provider": "KPK · Arc",
-    "event_type": "click",
-    "total_clicks": 1,
-    "avg_daily_clicks": 1
-  },
-  {
-    "provider": "Chytapay",
     "event_type": "click",
     "total_clicks": 1,
     "avg_daily_clicks": 1

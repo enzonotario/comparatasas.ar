@@ -1,23 +1,19 @@
 {
-  "total_records": 39362,
-  "total_clicks": 69791,
-  "total_events": 117298,
-  "unique_providers": 128,
+  "total_records": 39363,
+  "total_clicks": 69792,
+  "total_events": 117299,
+  "unique_providers": 126,
   "days_tracked": 328,
   "first_date": "20260123",
   "last_date": "20261216",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 68044
+      "total_clicks": 68045
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 46499
-    },
-    {
-      "event_type": "sponsor_click",
-      "total_clicks": 2755
+      "total_clicks": 49254
     }
   ],
   "top_providers": [
@@ -37,15 +33,15 @@
       "days_active": 217
     },
     {
+      "provider": "ARQ",
+      "total_clicks": 2918,
+      "days_active": 328
+    },
+    {
       "provider": "Banco Voii",
       "total_clicks": 2809,
       "days_active": 260
-    },
-    {
-      "provider": "Carrefour Banco",
-      "total_clicks": 2659,
-      "days_active": 262
     }
   ],
-  "generated_at": "2026-12-16T09:39:27.619Z"
+  "generated_at": "2026-12-16T13:06:10.787Z"
 }
