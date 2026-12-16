@@ -17,7 +17,7 @@
  *   count (`collapseNotSetVariants`): both rows are the same events read at different times,
  *   the processed one being complete. This also repairs history GA no longer serves.
  */
-import type { EventRow } from './analytics-clicks'
+import { reportedEventName, type EventRow } from './analytics-clicks'
 
 export const NOT_SET = '(not set)'
 
@@ -98,7 +98,10 @@ export interface EventTypeStatsRow {
   days_tracked: number
 }
 
-/** Raw totals per event type and category presence (`event-type-stats.json`). */
+/**
+ * Raw totals per event type and category presence (`event-type-stats.json`).
+ * `sponsor_click` counts as `provider_click`.
+ */
 export function buildEventTypeStatsRows(rows: readonly StoredEventRow[]): EventTypeStatsRow[] {
   const groups = new Map<
     string,
@@ -106,12 +109,13 @@ export function buildEventTypeStatsRows(rows: readonly StoredEventRow[]): EventT
   >()
   for (const row of rows) {
     const hasCategory = row.contentType !== '' ? 'con_categoria' : 'sin_categoria'
-    const key = `${row.eventName}\u0000${hasCategory}`
+    const eventName = reportedEventName(row.eventName)
+    const key = `${eventName}\u0000${hasCategory}`
     let group = groups.get(key)
     if (!group) {
       group = {
         row: {
-          event_name: row.eventName,
+          event_name: eventName,
           has_category: hasCategory,
           total_clicks: 0,
           unique_providers: 0,

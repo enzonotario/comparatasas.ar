@@ -7,7 +7,9 @@
  *   event, and it was the only source before `provider_click` existed.
  * - `provider_click`: sent by the site for provider links, with a `content_type` category.
  * - `sponsor_click`: sent by the site for sponsor banners (plain `target="_blank"` anchors,
- *   so they also trigger the automatic `click`).
+ *   so they also trigger the automatic `click`). Sponsors are providers too, so every public
+ *   aggregation reports `sponsor_click` as `provider_click` (`reportedEventName`); the
+ *   distinction only survives in GA.
  *
  * Summing all events double counts every provider/sponsor click. Per (date, resolved provider,
  * page when known) the outbound clicks are:
@@ -43,7 +45,15 @@ export interface EventRow {
   clicks: number
 }
 
-export type ClickSource = 'provider_click' | 'sponsor_click' | 'click'
+export type ClickSource = 'provider_click' | 'click'
+
+/**
+ * Event name shown in the public data: `sponsor_click` counts as `provider_click` (a click to
+ * a sponsor is a click to a provider). Other names are unchanged.
+ */
+export function reportedEventName(eventName: string): string {
+  return eventName === 'sponsor_click' ? 'provider_click' : eventName
+}
 
 /** A slice of deduplicated outbound clicks. `source: 'click'` = automatic clicks not covered by an explicit event. */
 export interface OutboundClick {
@@ -125,7 +135,8 @@ export function dedupeOutboundClicks(
       providerName: provider ?? '',
       pagePath,
     })
-    const sliceKey = `${row.eventName}\u0000${category}`
+    const source = reportedEventName(row.eventName) as ClickSource
+    const sliceKey = `${source}\u0000${category}`
     const slice = group.explicit.get(sliceKey)
     if (slice) slice.clicks += clicks
     else {
@@ -133,7 +144,7 @@ export function dedupeOutboundClicks(
         date: row.date,
         provider,
         category,
-        source: row.eventName as ClickSource,
+        source,
         clicks,
       })
     }
@@ -284,8 +295,8 @@ export function buildProviderTrend(clicks: readonly OutboundClick[]) {
 }
 
 /**
- * Deduplicated clicks per provider and source: `provider_click` / `sponsor_click` are the
- * explicit events, `click` only the automatic clicks in excess of them. Sources add up to the
+ * Deduplicated clicks per provider and source: `provider_click` (including `sponsor_click`) is
+ * the explicit event, `click` only the automatic clicks in excess of them. Sources add up to the
  * provider total. `avg_daily_clicks` is per day with clicks from that source.
  */
 export function buildProviderComparison(clicks: readonly OutboundClick[]) {
@@ -345,10 +356,10 @@ export function buildTopProvidersByCategory(clicks: readonly OutboundClick[]) {
   )
 }
 
-/** Raw event counts per event type (overlapping; not a click total). */
+/** Raw event counts per event type (overlapping; not a click total). `sponsor_click` counts as `provider_click`. */
 export function buildEventTypeTotals(rows: readonly EventRow[]) {
   const totals = new Map<string, number>()
-  for (const row of rows) addTo(totals, row.eventName, Number(row.clicks) || 0)
+  for (const row of rows) addTo(totals, reportedEventName(row.eventName), Number(row.clicks) || 0)
   return [...totals.entries()]
     .map(([event_type, total_clicks]) => ({ event_type, total_clicks }))
     .sort((a, b) => b.total_clicks - a.total_clicks)

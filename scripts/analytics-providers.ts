@@ -41,11 +41,11 @@ for (const inst of institutions) {
 // URLs adicionales que no están en institutions.ts
 // (sitios externos, variantes de URLs, o providers específicos)
 const EXTRA_URL_TO_PROVIDER: Record<string, string> = {
-  // Variantes de DolarApp
+  // Variantes de DolarApp (hoy ARQ)
   'https://www.dolarapp.com/es-AR?utm_source=comparatasas&utm_medium=banner&utm_campaign=comparatasas_a':
-    'DolarApp',
+    'ARQ',
   'https://www.dolarapp.com/es-AR?utm_source=comparatasas&utm_medium=banner&utm_campaign=comparatasas_ad':
-    'DolarApp',
+    'ARQ',
   // Providers con URLs directos (no dub.link)
   'https://bancodecomercio.com.ar/plazo-fijo-web': 'Banco de Comercio',
   'https://www.creditoregional.com.ar/solplazofijoweb.html': 'Crédito Regional',
@@ -155,7 +155,9 @@ const HOSTNAME_TO_PROVIDER: Record<string, string> = {
   'dolarito.ar': 'dolarito.ar',
   'impuestito.org': 'impuestito.org',
   'argentinadatos.com': 'argentinadatos.com',
-  'dolarapp.com': 'DolarApp',
+  // ARQ se llamaba DolarApp: los clics históricos se unifican bajo ARQ.
+  'dolarapp.com': 'ARQ',
+  'arqfinance.com': 'ARQ',
   'bit.ly': 'Bit.ly (redirect)',
   'github.com': 'GitHub',
   'cafecito.app': 'Cafecito',
@@ -204,7 +206,39 @@ function hostCandidates(hostname: string): string[] {
   return candidates
 }
 
+/**
+ * Former or alternate names of a provider → current name, matched ignoring case, accents and
+ * punctuation. Applied to every resolved name, so historical rows stored in Turso are unified
+ * too. ARQ was called DolarApp (`dolarapp.com`) and its site is `arqfinance.com`.
+ */
+const PROVIDER_NAME_ALIASES: Record<string, readonly string[]> = {
+  ARQ: ['DolarApp', 'DolarApi', 'Arqfinance', 'Arq Finance'],
+}
+
+function aliasKey(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+}
+
+const CANONICAL_PROVIDER_NAME = new Map<string, string>()
+for (const [canonical, aliases] of Object.entries(PROVIDER_NAME_ALIASES)) {
+  for (const alias of [canonical, ...aliases])
+    CANONICAL_PROVIDER_NAME.set(aliasKey(alias), canonical)
+}
+
+/** Current name for a provider, unifying former names (e.g. DolarApp → ARQ). */
+export function canonicalProviderName(name: string): string {
+  return CANONICAL_PROVIDER_NAME.get(aliasKey(name)) ?? name
+}
+
 export function getProviderName(url: string): string {
+  return canonicalProviderName(resolveProviderName(url))
+}
+
+function resolveProviderName(url: string): string {
   const shortLinkProvider = resolveShortLink(url)
   if (shortLinkProvider) return shortLinkProvider
 

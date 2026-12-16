@@ -57,6 +57,7 @@ import {
   clickSourceLabel,
   EVENT_TYPE_ORDER,
   eventTypeLabel,
+  mergeEventTypeTotals,
   formatYmd,
   OPEN_DATA_ENDPOINTS,
   openDataEndpointPath,
@@ -449,9 +450,10 @@ const sectionItems = computed<OpenDataRankedItem[]>(() =>
 const eventTypeRows = computed(() => {
   const summary = clicksSummary.value
   if (!summary) return []
-  const total = summary.by_event_type.reduce((sum, row) => sum + row.total_clicks, 0)
+  const byEventType = mergeEventTypeTotals(summary.by_event_type)
+  const total = byEventType.reduce((sum, row) => sum + row.total_clicks, 0)
   const order = EVENT_TYPE_ORDER as readonly string[]
-  return [...summary.by_event_type]
+  return byEventType
     .sort((a, b) => order.indexOf(a.event_type) - order.indexOf(b.event_type))
     .map((row, index) => ({
       key: row.event_type,
@@ -759,8 +761,8 @@ function removeProvider(provider: string) {
                 <h2 class="text-base font-semibold">Tipos de evento</h2>
                 <p class="text-sm text-muted">
                   El clic saliente automático de Google Analytics se registra junto con los clics a
-                  proveedor y a sponsor, así que los eventos se superponen. Acá se muestran sin
-                  deduplicar; el total del centro está deduplicado por día y proveedor.
+                  proveedor (incluidos los sponsors), así que los eventos se superponen. Acá se
+                  muestran sin deduplicar; el total del centro está deduplicado por día y proveedor.
                 </p>
               </div>
             </template>
@@ -1025,12 +1027,11 @@ function removeProvider(provider: string) {
             </li>
             <li>
               <strong>Eventos y duplicados:</strong> Google Analytics registra automáticamente cada
-              clic saliente (<code>click</code>) y el sitio además envía su propio evento (<code
-                >provider_click</code
-              >
-              o <code>sponsor_click</code>), por lo que un mismo clic puede contarse dos veces. Los
-              totales toman, para cada día y proveedor (y página, cuando se conoce), el mayor entre
-              los clics automáticos y la suma de los eventos propios.
+              clic saliente (<code>click</code>) y el sitio además envía su propio evento
+              (<code>provider_click</code>; los clics a sponsors cuentan como clics a proveedor),
+              por lo que un mismo clic puede contarse dos veces. Los totales toman, para cada día y
+              proveedor (y página, cuando se conoce), el mayor entre los clics automáticos y la suma
+              de los eventos propios.
             </li>
             <li>
               <strong>Categorías:</strong> los eventos propios informan la categoría del producto.

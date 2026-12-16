@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CATEGORY, getCategoryForProvider } from './analytics-categories'
 import {
+  canonicalProviderName,
   getProviderName,
   resolveShortLink,
   UNRESOLVED_SHORT_LINK_PROVIDER,
@@ -119,6 +120,27 @@ describe('getProviderName: shared hosts and institution domains', () => {
     for (const [url, provider] of cases) {
       expect(getProviderName(url), url).toBe(provider)
       expect(getCategoryForProvider(provider), provider).not.toBe(CATEGORY.sinClasificar)
+    }
+  })
+})
+
+describe('ARQ (formerly DolarApp)', () => {
+  it('unifies the former names into ARQ, ignoring case', () => {
+    for (const name of ['DolarApp', 'dolarapp', 'DOLARAPP', 'DolarApi', 'dolarapi', 'Arqfinance']) {
+      expect(canonicalProviderName(name), name).toBe('ARQ')
+    }
+    expect(canonicalProviderName('Belo')).toBe('Belo')
+  })
+
+  it('resolves historical DolarApp and arqfinance URLs to ARQ', () => {
+    for (const url of [
+      'https://www.dolarapp.com/es-AR?utm_source=comparatasas&utm_medium=banner&utm_campaign=comparatasas_a',
+      'https://dolarapp.com',
+      'https://www.dolarapp.com/es-AR',
+      'https://www.arqfinance.com/referrals/arr?referralCode=x',
+      'https://arqfinance.com/?ref=comparatasas',
+    ]) {
+      expect(getProviderName(url), url).toBe('ARQ')
     }
   })
 })

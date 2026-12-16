@@ -108,10 +108,31 @@ describe('resolveCategory', () => {
     ).toBe(CATEGORY.cuentaRemunerada)
   })
 
-  it('groups sponsor clicks together', () => {
+  it('classifies sponsor clicks by the provider, ignoring the page of the banner', () => {
+    expect(
+      resolveCategory({
+        eventName: 'sponsor_click',
+        providerName: 'ARQ',
+        pagePath: '/plazos-fijos',
+      }),
+    ).toBe(CATEGORY.remesas)
     expect(resolveCategory({ eventName: 'sponsor_click', providerName: 'Arqfinance' })).toBe(
+      CATEGORY.remesas,
+    )
+  })
+
+  it('keeps unknown sponsor clicks in the sponsors bucket', () => {
+    expect(resolveCategory({ eventName: 'sponsor_click', providerName: 'Unknown Sponsor' })).toBe(
       CATEGORY.sponsors,
     )
+  })
+
+  it('keeps ARQ (formerly DolarApp) in Remesas under any of its names and pages', () => {
+    for (const name of ['ARQ', 'DolarApp', 'dolarapp', 'DolarApi', 'dolarapi', 'Arqfinance']) {
+      expect(getCategoryForProvider(name), name).toBe(CATEGORY.remesas)
+    }
+    expect(inferCategory('ARQ', '/fondos')).toBe(CATEGORY.remesas)
+    expect(inferCategory('ARQ', '/remesas')).toBe(CATEGORY.remesas)
   })
 
   it('falls back to the provider when provider_click has no content type', () => {

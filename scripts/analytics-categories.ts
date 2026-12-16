@@ -9,7 +9,8 @@
  *   the `button`/`link` defaults) plus a `section`.
  * - Legacy `click` and `sponsor_click` events have no category, so it is
  *   inferred from the provider name and, when synced (`analytics_events_v2`),
- *   the page where the click happened (`pagePath`).
+ *   the page where the click happened (`pagePath`). Sponsor banners are not
+ *   part of the page, so `sponsor_click` only uses the provider.
  */
 
 import { ANALYTICS_CATEGORY, sectionForCategory } from '../app/lib/analytics-categories'
@@ -263,7 +264,12 @@ const PROVIDER_CATEGORY_ALIASES = keyed({
     'Nave',
   ],
   [CATEGORY.remesas]: [
+    // ARQ was called DolarApp; its site is arqfinance.com. Also unified by name in
+    // `canonicalProviderName` (analytics-providers.ts).
     'ARQ',
+    'DolarApp',
+    'DolarApi',
+    'Arqfinance',
     'Global66',
     'Wallbit',
     'Airtm',
@@ -275,8 +281,6 @@ const PROVIDER_CATEGORY_ALIASES = keyed({
   [CATEGORY.paginaAmiga]: FRIENDLY_PAGES,
   // Banners, donations, social profiles and data sources linked from the site.
   [CATEGORY.sponsors]: [
-    'DolarApp',
-    'Arqfinance',
     'Cafecito',
     'Cafecito Salinas',
     'X Salinas',
@@ -352,6 +356,12 @@ export function categoryForPage(pagePath: string, providerCategory: string): str
 const NON_PRODUCT_CATEGORIES = new Set<string>([CATEGORY.paginaAmiga, CATEGORY.sponsors])
 
 /**
+ * Providers also linked from the site-wide sponsor banner: their automatic clicks come from
+ * any page, so the page does not tell their product (ARQ on a plazo fijo page is still Remesas).
+ */
+const PAGE_INDEPENDENT_PROVIDERS = new Set<string>(['ARQ'].map(categoryKey))
+
+/**
  * Category of a click without an explicit one: the page where it happened when known (the
  * GA4 `pagePath` synced into `analytics_events_v2`), else the provider inference. A click from
  * a known page without a product is "Otros enlaces" rather than "Sin clasificar".
@@ -359,7 +369,12 @@ const NON_PRODUCT_CATEGORIES = new Set<string>([CATEGORY.paginaAmiga, CATEGORY.s
 export function inferCategory(providerName: string, pagePath?: string | null): string {
   const providerCategory = getCategoryForProvider(providerName)
   const path = (pagePath ?? '').trim()
-  if (!path || path === '(not set)' || NON_PRODUCT_CATEGORIES.has(providerCategory)) {
+  if (
+    !path ||
+    path === '(not set)' ||
+    NON_PRODUCT_CATEGORIES.has(providerCategory) ||
+    PAGE_INDEPENDENT_PROVIDERS.has(categoryKey(providerName))
+  ) {
     return providerCategory
   }
   const pageCategory = categoryForPage(path, providerCategory)
@@ -378,7 +393,11 @@ export interface CategoryInput {
 
 /** Category for an analytics row: explicit content type first, then page/provider inference. */
 export function resolveCategory(row: CategoryInput): string {
-  if (row.eventName === 'sponsor_click') return CATEGORY.sponsors
+  if (row.eventName === 'sponsor_click') {
+    // Counted as a provider click: the provider's own category, else the sponsors bucket.
+    const category = getCategoryForProvider(row.providerName)
+    return category === CATEGORY.sinClasificar ? CATEGORY.sponsors : category
+  }
   if (row.eventName === 'provider_click') {
     const category = normalizeCategory(row.contentType ?? '', row.section ?? '')
     if (category) return category

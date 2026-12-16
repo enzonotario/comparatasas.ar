@@ -136,7 +136,7 @@ async function generateSummary(rows: EventRow[], clicks: OutboundClick[]) {
     total_records: Number(records.rows[0]?.total_records ?? 0),
     // Outbound clicks deduplicated per day and provider (see scripts/analytics-clicks.ts).
     total_clicks: totalClicks(clicks),
-    // Raw sum of all events; `click` overlaps provider_click / sponsor_click.
+    // Raw sum of all events; `click` overlaps provider_click (sponsor_click included).
     total_events: byEventType.reduce((sum, row) => sum + row.total_clicks, 0),
     unique_providers: new Set(clicks.map((click) => click.provider).filter(Boolean)).size,
     days_tracked: dates.length,
@@ -157,9 +157,8 @@ function generateEventTypeStats(stored: StoredEventRow[], clicks: OutboundClick[
   return {
     // `legacy` keeps its name for compatibility: it is GA's automatic outbound `click`.
     legacy: rows.filter((r) => r.event_name === 'click'),
-    new_events: rows.filter(
-      (r) => r.event_name === 'provider_click' || r.event_name === 'sponsor_click',
-    ),
+    // `sponsor_click` is already reported as `provider_click`.
+    new_events: rows.filter((r) => r.event_name === 'provider_click'),
     summary: {
       total_legacy: sum((r) => r.event_name === 'click'),
       total_new: sum((r) => r.event_name !== 'click'),

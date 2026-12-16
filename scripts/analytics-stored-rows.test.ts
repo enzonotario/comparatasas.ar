@@ -94,8 +94,10 @@ describe('buildEventTypeStatsRows', () => {
         stored({ section: '(not set)', contentType: '(not set)' }),
         stored({ date: '20261114', providerUrl: 'https://reba.com.ar', eventCount: 3 }),
         stored({ eventName: 'provider_click', contentType: 'Plazo Fijo', eventCount: 4 }),
+        stored({ eventName: 'sponsor_click', contentType: 'Plazo Fijo', eventCount: 1 }),
       ]),
     )
+    expect(rows.map((row) => row.event_name)).not.toContain('sponsor_click')
     expect(rows).toEqual([
       {
         event_name: 'click',
@@ -107,7 +109,7 @@ describe('buildEventTypeStatsRows', () => {
       {
         event_name: 'provider_click',
         has_category: 'con_categoria',
-        total_clicks: 4,
+        total_clicks: 5,
         unique_providers: 1,
         days_tracked: 1,
       },

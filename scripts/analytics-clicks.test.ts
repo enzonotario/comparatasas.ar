@@ -156,16 +156,44 @@ describe('dedupeOutboundClicks', () => {
     expect(clicks.find((click) => click.provider === null)?.clicks).toBe(1)
   })
 
-  it('counts sponsor_click on the explicit side, since sponsor anchors also fire click', () => {
+  it('counts sponsor_click as provider_click, since sponsor anchors also fire click', () => {
     const clicks = dedupeOutboundClicks([
-      autoClick(5, { providerUrl: DOLARAPP }),
-      row({ eventName: 'sponsor_click', providerUrl: DOLARAPP, clicks: 4 }),
+      autoClick(5, { providerUrl: DOLARAPP, pagePath: '/plazos-fijos' }),
+      row({
+        eventName: 'sponsor_click',
+        providerUrl: DOLARAPP,
+        pagePath: '/plazos-fijos',
+        clicks: 4,
+      }),
     ])
     expect(totalClicks(clicks)).toBe(5)
     expect(clicks).toContainEqual(
-      expect.objectContaining({ provider: 'DolarApp', source: 'sponsor_click', clicks: 4 }),
+      expect.objectContaining({ provider: 'ARQ', source: 'provider_click', clicks: 4 }),
     )
-    expect(clicks.every((click) => click.category === CATEGORY.sponsors)).toBe(true)
+    expect(clicks.some((click) => (click.source as string) === 'sponsor_click')).toBe(false)
+    expect(clicks.every((click) => click.category === CATEGORY.remesas)).toBe(true)
+  })
+
+  it('unifies historical DolarApp, arqfinance and ARQ clicks under ARQ', () => {
+    const clicks = dedupeOutboundClicks([
+      providerClick(2, {
+        providerUrl: 'https://arqfinance.com/?ref=comparatasas',
+        contentType: CATEGORY.remesas,
+      }),
+      autoClick(3, { providerUrl: DOLARAPP, date: '20250101' }),
+      row({
+        eventName: 'sponsor_click',
+        providerUrl: 'https://www.arqfinance.com/referrals/arr',
+        clicks: 1,
+        date: '20250102',
+      }),
+    ])
+    expect(buildTopProviders(clicks)).toEqual([
+      { provider: 'ARQ', total_clicks: 6, days_active: 3 },
+    ])
+    expect(buildClicksByCategory(clicks)).toEqual([
+      expect.objectContaining({ category: CATEGORY.remesas, total_clicks: 6, provider_count: 1 }),
+    ])
   })
 
   it('adds provider_click and sponsor_click before comparing with click', () => {
@@ -226,12 +254,19 @@ describe('endpoint builders', () => {
     })
   })
 
-  it('keeps raw overlapping counts in the event type breakdown', () => {
+  it('keeps raw overlapping counts in the event type breakdown, sponsors as provider clicks', () => {
     expect(buildEventTypeTotals(rows)).toEqual([
       { event_type: 'click', total_clicks: 18 },
-      { event_type: 'provider_click', total_clicks: 6 },
-      { event_type: 'sponsor_click', total_clicks: 5 },
+      { event_type: 'provider_click', total_clicks: 11 },
     ])
+  })
+
+  it('reports no sponsor_click source in the comparison or the daily trend', () => {
+    const sources = new Set([
+      ...buildProviderComparison(clicks).map((r) => r.event_type),
+      ...buildDailyTrend(clicks).map((r) => r.event_type),
+    ])
+    expect([...sources].sort()).toEqual(['click', 'provider_click'])
   })
 })
 

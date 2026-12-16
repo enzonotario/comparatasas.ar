@@ -31,7 +31,7 @@ export interface AnalyticsSummary {
   total_records: number
   /** Outbound clicks deduplicated per day and provider. */
   total_clicks: number
-  /** Raw sum of all events (`click` overlaps `provider_click` / `sponsor_click`). */
+  /** Raw sum of all events (`click` overlaps `provider_click`, which includes sponsor clicks). */
   total_events?: number
   unique_providers: number
   days_tracked: number
@@ -125,7 +125,7 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     file: 'daily-trend.json',
     title: 'Tendencia diaria por tipo de evento',
     description:
-      'Clics sin duplicar por día (últimos 30 días), separados según su origen: clic a proveedor, clic a sponsor o solo el clic automático de GA. Las partes suman el total diario.',
+      'Clics sin duplicar por día (últimos 30 días), separados según su origen: clic a proveedor (incluye sponsors) o solo el clic automático de GA. Las partes suman el total diario.',
   },
   {
     file: 'daily-trend-by-category.json',
@@ -175,7 +175,7 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     file: 'clicks-by-event-type.json',
     title: 'Eventos por tipo',
     description:
-      'Cantidad bruta de cada evento de GA. El clic automático (click) se superpone con provider_click y sponsor_click, así que no se deben sumar.',
+      'Cantidad bruta de cada evento de GA. El clic automático (click) se superpone con provider_click (que incluye los clics a sponsors), así que no se deben sumar.',
   },
   {
     file: 'clicks-by-provider.json',
@@ -192,7 +192,7 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     file: 'provider-comparison.json',
     title: 'Comparación de proveedores',
     description:
-      'Clics sin duplicar de cada proveedor según su origen (provider_click, sponsor_click o solo el clic automático de GA) y promedio por día con clics.',
+      'Clics sin duplicar de cada proveedor según su origen (provider_click, que incluye los clics a sponsors, o solo el clic automático de GA) y promedio por día con clics.',
   },
   {
     file: 'provider-trend.json',
@@ -311,7 +311,24 @@ export function openDataEndpointUrl(file: string): string {
 const EVENT_TYPE_LABELS: Record<string, string> = {
   click: 'Clic saliente (automático de GA)',
   provider_click: 'Clic a proveedor',
-  sponsor_click: 'Clic a sponsor',
+}
+
+/**
+ * Sponsors are providers: `sponsor_click` (in JSON generated before the merge) counts as
+ * `provider_click`. Other event types are unchanged.
+ */
+export function reportedEventType(eventType: string): string {
+  return eventType === 'sponsor_click' ? 'provider_click' : eventType
+}
+
+/** Sums rows of the same reported event type (`sponsor_click` into `provider_click`). */
+export function mergeEventTypeTotals(rows: readonly EventTypeTotal[]): EventTypeTotal[] {
+  const totals = new Map<string, number>()
+  for (const row of rows) {
+    const type = reportedEventType(row.event_type)
+    totals.set(type, (totals.get(type) ?? 0) + Number(row.total_clicks || 0))
+  }
+  return [...totals.entries()].map(([event_type, total_clicks]) => ({ event_type, total_clicks }))
 }
 
 /**
@@ -324,7 +341,7 @@ const CLICK_SOURCE_LABELS: Record<string, string> = {
 }
 
 /** Fixed order so each event type keeps its color across charts. */
-export const EVENT_TYPE_ORDER = ['click', 'provider_click', 'sponsor_click'] as const
+export const EVENT_TYPE_ORDER = ['click', 'provider_click'] as const
 
 /** Label for raw event counts. */
 export function eventTypeLabel(eventType: string): string {
@@ -377,11 +394,11 @@ export function buildDailyEventSeries(rows: DailyTrendRow[]): {
 } {
   const totals = new Map<string, number>()
   for (const row of rows) {
-    const key = `${row.date}|${row.event_type}`
+    const key = `${row.date}|${reportedEventType(row.event_type)}`
     totals.set(key, (totals.get(key) ?? 0) + Number(row.clicks || 0))
   }
 
-  const present = new Set(rows.map((row) => String(row.event_type)))
+  const present = new Set(rows.map((row) => reportedEventType(String(row.event_type))))
   const ordered = [
     ...EVENT_TYPE_ORDER.filter((type) => present.has(type)),
     ...[...present].filter((type) => !(EVENT_TYPE_ORDER as readonly string[]).includes(type)),
@@ -469,7 +486,8 @@ export function aggregateProviderComparison(
     }
     const clicks = Number(row.total_clicks || 0)
     entry.total += clicks
-    entry.byEventType[row.event_type] = (entry.byEventType[row.event_type] ?? 0) + clicks
+    const type = reportedEventType(row.event_type)
+    entry.byEventType[type] = (entry.byEventType[type] ?? 0) + clicks
     byProvider.set(row.provider, entry)
   }
   return [...byProvider.values()].sort((a, b) => b.total - a.total).slice(0, limit)
