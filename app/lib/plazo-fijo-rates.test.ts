@@ -1,20 +1,33 @@
 import { describe, expect, it } from 'vitest'
+import type { TasaPlazoFijo } from '../types/investments'
 import {
+  ARS_OPTIONAL_PLAZO_KEYS,
+  ARS_PLAZO_COLUMNS,
   buildPlazoColumns,
   buildTierLabel,
+  collapsePlazoFijoChartItems,
+  comparePlazoFijoTableRows,
   comparePlazoKeys,
   findMatchingTasa,
+  formatMontoCompact,
   getDisplayPlazoKey,
   getMaxTnaForPlazoKey,
   getPlazoColumnLabel,
   getPlazoKey,
   groupRatesByPlazoKey,
   isExcludedPlazoTasa,
+  mapPlazoFijoEntityToRows,
   mergeRootTnaFor30d,
+  plazoColumnsWithData,
+  plazoFijoCompararLabel,
   resolvePlazoFijoRateAtDays,
   resolvePlazoFijoRateForHorizon,
   resolvePlazoFijoRatesByStandardPlazo,
+  resolveSavedPlazoFijoOption,
   tasaMatchesDays,
+  USD_OPTIONAL_PLAZO_KEYS,
+  USD_PLAZO_COLUMNS,
+  type PlazoFijoEntitySource,
 } from './plazo-fijo-rates'
 
 describe('getPlazoKey', () => {
@@ -57,9 +70,20 @@ describe('getDisplayPlazoKey', () => {
     expect(getDisplayPlazoKey({ plazoMinDias: 180, plazoMaxDias: null })).toBe('180')
   })
 
-  it('drops tramos fuera de 30/60/90/180/365 días', () => {
-    expect(getDisplayPlazoKey({ plazoMinDias: 120, plazoMaxDias: 179 })).toBeNull()
-    expect(getDisplayPlazoKey({ plazoMinDias: 270, plazoMaxDias: 270 })).toBeNull()
+  it('maps 120, 150, 180 ampliado, 270 y 360', () => {
+    expect(getDisplayPlazoKey({ plazoMinDias: 120, plazoMaxDias: 120 })).toBe('120')
+    expect(getDisplayPlazoKey({ plazoMinDias: 120, plazoMaxDias: 179 })).toBe('120')
+    expect(getDisplayPlazoKey({ plazoMinDias: 150, plazoMaxDias: 150 })).toBe('150')
+    expect(getDisplayPlazoKey({ plazoMinDias: 180, plazoMaxDias: 270 })).toBe('180')
+    expect(getDisplayPlazoKey({ plazoMinDias: 180, plazoMaxDias: 364 })).toBe('180')
+    expect(getDisplayPlazoKey({ plazoMinDias: 270, plazoMaxDias: 270 })).toBe('270')
+    expect(getDisplayPlazoKey({ plazoMinDias: 360, plazoMaxDias: 360 })).toBe('365')
+  })
+
+  it('drops tramos that are not a column', () => {
+    expect(getDisplayPlazoKey({ plazoMinDias: 36, plazoMaxDias: 44 })).toBeNull()
+    expect(getDisplayPlazoKey({ plazoMinDias: 45, plazoMaxDias: 45 })).toBeNull()
+    expect(getDisplayPlazoKey({ plazoMinDias: 200, plazoMaxDias: 200 })).toBeNull()
   })
 })
 
@@ -512,5 +536,560 @@ describe('resolvePlazoFijoRateAtDays', () => {
 
     expect(resolvePlazoFijoRateAtDays(row, 30, 500_000)?.tna).toBe(22)
     expect(resolvePlazoFijoRateAtDays(row, 30, 1_000_000)?.tna).toBe(25)
+  })
+
+  it('a 365 días usa 360–360 solo si nadie cubre ese día', () => {
+    const year = tasa({ plazoMinDias: 360, plazoMaxDias: 360, tna: 0.23 })
+    const row = {
+      tasas: [
+        tasa({ plazoMinDias: 90, plazoMaxDias: 90, tna: 0.21 }),
+        tasa({ plazoMinDias: 180, plazoMaxDias: 180, tna: 0.22 }),
+        year,
+      ],
+    }
+
+    expect(resolvePlazoFijoRateAtDays(row, 365)).toEqual({ tna: 23, plazoKey: '365' })
+    expect(resolvePlazoFijoRateAtDays(row, 360)).toEqual({ tna: 23, plazoKey: '365' })
+    expect(resolvePlazoFijoRateAtDays(row, 180)).toEqual({ tna: 22, plazoKey: '180' })
+    expect(resolvePlazoFijoRateAtDays(row, 200)).toBeNull()
+    expect(resolvePlazoFijoRateAtDays(row, 90)?.plazoKey).toBe('90')
+    expect(resolvePlazoFijoRateForHorizon(row, 365)).toEqual({ tna: 23, plazoKey: '365' })
+    expect(resolvePlazoFijoRateForHorizon(row, 200)?.plazoKey).toBe('90')
+
+    const covered = {
+      tasas: [tasa({ plazoMinDias: 180, plazoMaxDias: null, tna: 0.24 }), year],
+    }
+    expect(resolvePlazoFijoRateAtDays(covered, 365)?.tna).toBe(24)
+
+    const exact = {
+      tasas: [year, tasa({ plazoMinDias: 365, plazoMaxDias: 365, tna: 0.3 })],
+    }
+    expect(resolvePlazoFijoRateAtDays(exact, 365)?.tna).toBe(30)
+  })
+})
+
+function tasa(
+  overrides: Partial<TasaPlazoFijo> & Pick<TasaPlazoFijo, 'plazoMinDias' | 'tna'>,
+): TasaPlazoFijo {
+  return {
+    montoMinimo: null,
+    montoMaximo: null,
+    plazoMaxDias: overrides.plazoMinDias,
+    ...overrides,
+  }
+}
+
+function source(
+  overrides: Partial<PlazoFijoEntitySource> & Pick<PlazoFijoEntitySource, 'entidad'>,
+): PlazoFijoEntitySource {
+  return {
+    institution: overrides.institution ?? overrides.entidad,
+    logo: '',
+    url: '#',
+    rootTnaDecimal: 0,
+    tasas: [],
+    ...overrides,
+  }
+}
+
+describe('formatMontoCompact', () => {
+  it('keeps ARS compact bounds and uses US$ for dollars', () => {
+    expect(formatMontoCompact(2_999_999)).toMatch(/3/)
+    expect(formatMontoCompact(2_999_999)).not.toMatch(/US\$/)
+    expect(formatMontoCompact(4_999_999.99)).toMatch(/5/)
+    expect(formatMontoCompact(19_999, 'USD')).toMatch(/US\$/)
+    expect(formatMontoCompact(100_000, 'USD')).toMatch(/US\$/)
+  })
+})
+
+describe('mapPlazoFijoEntityToRows', () => {
+  it('keeps a single-rate bank on one row and fills 30d from the root TNA', () => {
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'BANCO DE LA NACION ARGENTINA',
+        institution: 'Banco Nación',
+        condicionesCorto: 'Clientes',
+        rootTnaDecimal: 0.2025,
+        tasas: [
+          tasa({ plazoMinDias: 60, tna: 0.2 }),
+          tasa({ plazoMinDias: 90, tna: 0.2275 }),
+          tasa({ plazoMinDias: 365, tna: 0.25 }),
+        ],
+      }),
+    )
+
+    expect(rows).toHaveLength(1)
+    expect(rows[0]!.rowKey).toBe('BANCO DE LA NACION ARGENTINA')
+    expect(rows[0]!.entidad).toBe('BANCO DE LA NACION ARGENTINA')
+    expect(rows[0]!.condicionesCorto).toBe('Clientes')
+    expect(rows[0]!.rootTna).toBe(20.25)
+    expect(rows[0]!.ratesByPlazo['30']?.[0]?.tna).toBe(20.25)
+  })
+
+  it('keeps Voii on one row when amount tiers have no plazo', () => {
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'BANCO VOII S.A.',
+        institution: 'Voii',
+        condicionesCorto: 'Depósitos en pesos',
+        rootTnaDecimal: 0.23,
+        tasas: [
+          tasa({
+            montoMinimo: null,
+            montoMaximo: 999_999,
+            plazoMinDias: null as unknown as number,
+            plazoMaxDias: null,
+            tna: 0.23,
+          }),
+          tasa({
+            montoMinimo: 1_000_000,
+            montoMaximo: null,
+            plazoMinDias: null as unknown as number,
+            plazoMaxDias: null,
+            tna: 0.23,
+          }),
+          tasa({ plazoMinDias: 60, plazoMaxDias: 89, tna: 0.235 }),
+          tasa({ plazoMinDias: 120, plazoMaxDias: 179, tna: 0.24 }),
+          tasa({ plazoMinDias: 180, plazoMaxDias: null, tna: 0.2425 }),
+        ],
+      }),
+    )
+
+    expect(rows).toHaveLength(1)
+    expect(rows[0]!.rowKey).toBe('BANCO VOII S.A.')
+    expect(rows[0]!.condicionesCorto).toBe('Depósitos en pesos')
+    expect(rows[0]!.rootTna).toBe(23)
+    expect(rows[0]!.ratesByPlazo['30']?.[0]?.tna).toBe(23)
+    expect(rows[0]!.ratesByPlazo['120']?.[0]?.tna).toBe(24)
+    expect(rows[0]!.ratesByPlazo['180']?.[0]?.tna).toBe(24.25)
+  })
+
+  it('splits Masventas into Electrónico and Web', () => {
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'BANCO MASVENTAS S.A.',
+        institution: 'Masventas',
+        condicionesCorto: 'Web / Electrónico',
+        rootTnaDecimal: 0.21,
+        tasas: [30, 60, 90, 120, 180, 365].flatMap((days) => [
+          tasa({
+            plazoMinDias: days,
+            tna: 0.21,
+            etiqueta: 'Electrónico',
+            montoMaximo: 10_000_000,
+          }),
+          tasa({ plazoMinDias: days, tna: 0.19, etiqueta: 'Web' }),
+        ]),
+      }),
+    )
+
+    expect(rows).toHaveLength(2)
+    expect(rows.map((row) => row.rowKey)).toEqual([
+      'BANCO MASVENTAS S.A.|Electrónico||10000000',
+      'BANCO MASVENTAS S.A.|Web||',
+    ])
+    expect(rows[0]!.condicionesCorto).toMatch(/^Electrónico · Hasta/)
+    expect(rows[0]!.condicionesCorto).toMatch(/10/)
+    expect(rows[1]!.condicionesCorto).toBe('Web')
+    expect(rows[0]!.rootTna).toBe(rows[0]!.ratesByPlazo['30']?.[0]?.tna)
+    expect(rows[0]!.ratesByPlazo['30']?.[0]?.label).toBeUndefined()
+    expect(rows[0]!.ratesByPlazo['30']?.[0]?.tna).toBe(21)
+    expect(rows[1]!.ratesByPlazo['30']?.[0]?.tna).toBe(19)
+    expect(rows.every((row) => row.entidad === 'BANCO MASVENTAS S.A.')).toBe(true)
+  })
+
+  it('splits Brubank into three plans', () => {
+    const plans = [
+      ['Plan One', 0.19],
+      ['Plan Plus', 0.2],
+      ['Plan Ultra', 0.22],
+    ] as const
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Brubank',
+        institution: 'Brubank',
+        condicionesCorto: 'Planes One / Plus / Ultra',
+        rootTnaDecimal: 0.21,
+        tasas: plans.flatMap(([etiqueta, tna]) =>
+          [30, 60, 90, 180, 365].map((days) => tasa({ plazoMinDias: days, tna, etiqueta })),
+        ),
+      }),
+    )
+
+    expect(rows.map((row) => row.condicionesCorto)).toEqual(['Plan One', 'Plan Plus', 'Plan Ultra'])
+    expect(new Set(rows.map((row) => row.rowKey)).size).toBe(3)
+    expect(rows.every((row) => row.rowKey !== 'Brubank' && row.rootTna === row.sortTna30d)).toBe(
+      true,
+    )
+    expect(rows[0]!.ratesByPlazo['30']?.[0]?.label).toBeUndefined()
+  })
+
+  it('splits Macro into two amount tiers', () => {
+    const plazos: Array<[number, number | null]> = [
+      [30, 35],
+      [60, 89],
+      [90, 119],
+      [120, 179],
+      [180, 270],
+      [271, 365],
+    ]
+    const tiers = [
+      { montoMinimo: 1, montoMaximo: 4_999_999.99, tna: 0.21 },
+      { montoMinimo: 5_000_000, montoMaximo: null, tna: 0.22 },
+    ]
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'BANCO MACRO S.A.',
+        institution: 'Macro',
+        rootTnaDecimal: 0.21,
+        tasas: tiers.flatMap((tier) =>
+          plazos.map(([min, max]) =>
+            tasa({
+              montoMinimo: tier.montoMinimo,
+              montoMaximo: tier.montoMaximo,
+              plazoMinDias: min,
+              plazoMaxDias: max,
+              tna: tier.tna,
+            }),
+          ),
+        ),
+      }),
+    )
+
+    expect(rows).toHaveLength(2)
+    expect(rows[0]!.montoMinimo).toBe(1)
+    expect(rows[1]!.montoMinimo).toBe(5_000_000)
+    expect(rows[0]!.condicionesCorto).toMatch(/5/)
+    expect(rows[1]!.condicionesCorto).toMatch(/^Desde/)
+    expect(rows[0]!.ratesByPlazo['365']?.[0]?.tna).toBe(21)
+    expect(rows[0]!.ratesByPlazo['180']?.[0]?.tna).toBe(21)
+    expect(rows[0]!.ratesByPlazo['30']?.[0]?.label).toBeUndefined()
+    expect(resolvePlazoFijoRateAtDays(rows[0]!, 30, 6_000_000)).toBeNull()
+    expect(resolvePlazoFijoRateAtDays(rows[1]!, 30, 6_000_000)?.tna).toBe(22)
+    expect(resolvePlazoFijoRateAtDays(rows[0]!, 30, 100_000)?.tna).toBe(21)
+  })
+
+  it('splits BBVA into four ARS tiers and maps 360 to 1 año', () => {
+    const tiers = [
+      { montoMinimo: null, montoMaximo: 2_999_999, tna: 0.2 },
+      { montoMinimo: 3_000_000, montoMaximo: 9_999_999, tna: 0.21 },
+      { montoMinimo: 10_000_000, montoMaximo: 29_999_999, tna: 0.22 },
+      { montoMinimo: 30_000_000, montoMaximo: null, tna: 0.23 },
+    ]
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'BANCO BBVA ARGENTINA S.A.',
+        institution: 'BBVA',
+        rootTnaDecimal: 0.17,
+        tasas: tiers.flatMap((tier) =>
+          [30, 60, 90, 120, 150, 180, 270, 360].map((days) =>
+            tasa({
+              montoMinimo: tier.montoMinimo,
+              montoMaximo: tier.montoMaximo,
+              plazoMinDias: days,
+              tna: tier.tna,
+            }),
+          ),
+        ),
+      }),
+    )
+
+    expect(rows).toHaveLength(4)
+    expect(rows[0]!.condicionesCorto).toMatch(/^Hasta/)
+    expect(rows[0]!.condicionesCorto).not.toMatch(/US\$/)
+    expect(rows[3]!.condicionesCorto).toMatch(/^Desde/)
+    expect(rows[0]!.rootTna).toBe(rows[0]!.ratesByPlazo['30']?.[0]?.tna)
+    expect(rows[0]!.ratesByPlazo['365']?.[0]?.tna).toBe(20)
+    expect(rows[0]!.ratesByPlazo['150']?.[0]?.tna).toBe(20)
+    expect(resolvePlazoFijoRateAtDays(rows[0]!, 365, 1_000_000)?.tna).toBe(20)
+    expect(resolvePlazoFijoRateAtDays(rows[0]!, 365, 50_000_000)).toBeNull()
+    expect(resolvePlazoFijoRateAtDays(rows[3]!, 30, 50_000_000)?.tna).toBe(23)
+    expect(rows[0]!.tasas?.every((item) => item.montoMaximo === 2_999_999)).toBe(true)
+  })
+
+  it('splits BBVA USD into four tiers labeled in US$', () => {
+    const tiers = [
+      { montoMinimo: null, montoMaximo: 19_999, tna: 0.01 },
+      { montoMinimo: 20_000, montoMaximo: 49_999, tna: 0.015 },
+      { montoMinimo: 50_000, montoMaximo: 99_999, tna: 0.02 },
+      { montoMinimo: 100_000, montoMaximo: null, tna: 0.025 },
+    ]
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'BANCO BBVA ARGENTINA S.A.',
+        institution: 'BBVA',
+        currency: 'USD',
+        rootTnaDecimal: 0.01,
+        tasas: tiers.flatMap((tier) =>
+          [30, 60, 90, 120, 150, 180, 270, 360].map((days) =>
+            tasa({
+              montoMinimo: tier.montoMinimo,
+              montoMaximo: tier.montoMaximo,
+              plazoMinDias: days,
+              tna: tier.tna,
+            }),
+          ),
+        ),
+      }),
+    )
+
+    expect(rows).toHaveLength(4)
+    expect(rows.every((row) => row.condicionesCorto?.includes('US$'))).toBe(true)
+    expect(rows[0]!.condicionesCorto).toMatch(/^Hasta/)
+    expect(rows[3]!.condicionesCorto).toMatch(/^Desde/)
+    expect(rows[0]!.ratesByPlazo['30']?.[0]?.label).toBeUndefined()
+    expect(resolvePlazoFijoRateAtDays(rows[0]!, 365, 100_000)).toBeNull()
+    expect(resolvePlazoFijoRateAtDays(rows[3]!, 365, 100_000)?.tna).toBe(2.5)
+  })
+
+  it('copies generic tasas into each product for terms that product lacks', () => {
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Banco Mixto',
+        tasas: [
+          tasa({
+            etiqueta: 'Electrónico',
+            montoMaximo: 10_000_000,
+            plazoMinDias: 30,
+            tna: 0.21,
+          }),
+          tasa({
+            etiqueta: 'Electrónico',
+            montoMaximo: 10_000_000,
+            plazoMinDias: 90,
+            tna: 0.21,
+          }),
+          tasa({ etiqueta: 'Web', plazoMinDias: 30, tna: 0.19 }),
+          tasa({ plazoMinDias: 90, tna: 0.22 }),
+          tasa({ plazoMinDias: 60, tna: 0.2 }),
+        ],
+      }),
+    )
+
+    expect(rows).toHaveLength(2)
+    const electronico = rows.find((row) => row.condicionesCorto?.startsWith('Electrónico'))!
+    const web = rows.find((row) => row.condicionesCorto === 'Web')!
+    expect(electronico.ratesByPlazo['90']?.[0]?.tna).toBe(21)
+    expect(web.ratesByPlazo['90']?.[0]?.tna).toBe(22)
+    expect(electronico.ratesByPlazo['60']?.[0]?.tna).toBe(20)
+    expect(web.ratesByPlazo['60']?.[0]?.tna).toBe(20)
+    expect(electronico.ratesByPlazo['90']).toHaveLength(1)
+  })
+
+  it('shows root TNA on the first product only when nobody publishes 30d', () => {
+    const without30 = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Banco Planes',
+        institution: 'Planes',
+        rootTnaDecimal: 0.25,
+        tasas: [
+          tasa({ etiqueta: 'Plan Plus', plazoMinDias: 60, tna: 0.21 }),
+          tasa({ etiqueta: 'Plan One', plazoMinDias: 60, tna: 0.2 }),
+        ],
+      }),
+    )
+
+    expect(without30.map((row) => row.condicionesCorto)).toEqual(['Plan One', 'Plan Plus'])
+    expect(without30[0]!.ratesByPlazo['30']?.[0]?.tna).toBe(25)
+    expect(without30[1]!.ratesByPlazo['30']).toBeUndefined()
+    expect(without30.map((row) => row.rootTna)).toEqual([25, undefined])
+    expect(resolvePlazoFijoRateAtDays(without30[0]!, 30, 1_000)?.tna).toBe(25)
+
+    const with30 = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Banco Planes',
+        rootTnaDecimal: 0.25,
+        tasas: [
+          tasa({ etiqueta: 'Plan One', plazoMinDias: 30, tna: 0.19 }),
+          tasa({ etiqueta: 'Plan Plus', plazoMinDias: 30, tna: 0.2 }),
+        ],
+      }),
+    )
+    expect(with30.map((row) => row.ratesByPlazo['30']?.[0]?.tna)).toEqual([19, 20])
+    expect(with30.every((row) => row.rootTna === (row.sortTna30d || undefined))).toBe(true)
+  })
+})
+
+describe('comparePlazoFijoTableRows', () => {
+  it('breaks rate ties by entity and then by lower amount', () => {
+    const zzz = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'ZZZ',
+        tasas: [tasa({ plazoMinDias: 30, tna: 0.2 })],
+      }),
+    )
+    const aaa = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'AAA',
+        tasas: [tasa({ plazoMinDias: 30, tna: 0.2 })],
+      }),
+    )
+    const higher = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'ZZZ',
+        tasas: [tasa({ plazoMinDias: 30, tna: 0.3 })],
+      }),
+    )
+
+    expect([...zzz, ...aaa].sort(comparePlazoFijoTableRows)[0]!.entidad).toBe('AAA')
+    expect([...aaa, ...higher].sort(comparePlazoFijoTableRows)[0]!.entidad).toBe('ZZZ')
+
+    const tiers = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Macro',
+        tasas: [
+          tasa({ montoMinimo: 5_000_000, montoMaximo: null, plazoMinDias: 30, tna: 0.2 }),
+          tasa({ montoMinimo: 1, montoMaximo: 4_999_999.99, plazoMinDias: 30, tna: 0.2 }),
+        ],
+      }),
+    )
+    expect([...tiers].reverse().sort(comparePlazoFijoTableRows)[0]!.montoMinimo).toBe(1)
+  })
+})
+
+describe('plazoColumnsWithData', () => {
+  it('hides ARS 120/150/180/270 until some row has them', () => {
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Nación',
+        tasas: [tasa({ plazoMinDias: 60, tna: 0.2 }), tasa({ plazoMinDias: 365, tna: 0.25 })],
+        rootTnaDecimal: 0.2,
+      }),
+    )
+    expect(
+      plazoColumnsWithData(ARS_PLAZO_COLUMNS, rows, ARS_OPTIONAL_PLAZO_KEYS).map(
+        (column) => column.key,
+      ),
+    ).toEqual(['30', '60', '90', '365'])
+
+    const with120 = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Nación',
+        tasas: [tasa({ plazoMinDias: 120, plazoMaxDias: 179, tna: 0.22 })],
+        rootTnaDecimal: 0.2,
+      }),
+    )
+    const keys = plazoColumnsWithData(ARS_PLAZO_COLUMNS, with120, ARS_OPTIONAL_PLAZO_KEYS).map(
+      (column) => column.key,
+    )
+    expect(keys).toContain('120')
+    expect(keys).not.toContain('150')
+    expect(keys).toContain('30')
+  })
+
+  it('hides USD 120/150/270 and keeps 180', () => {
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Banco',
+        currency: 'USD',
+        tasas: [tasa({ plazoMinDias: 30, tna: 0.01 })],
+      }),
+    )
+    expect(
+      plazoColumnsWithData(USD_PLAZO_COLUMNS, rows, USD_OPTIONAL_PLAZO_KEYS).map(
+        (column) => column.key,
+      ),
+    ).toEqual(['30', '60', '90', '180', '365'])
+  })
+})
+
+describe('collapsePlazoFijoChartItems', () => {
+  it('keeps one bar per entity with the best TNA at the selected days', () => {
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Brubank',
+        institution: 'Brubank',
+        tasas: [
+          tasa({ etiqueta: 'Plan One', plazoMinDias: 30, tna: 0.19 }),
+          tasa({ etiqueta: 'Plan Plus', plazoMinDias: 30, tna: 0.2 }),
+          tasa({ etiqueta: 'Plan Ultra', plazoMinDias: 30, tna: 0.22 }),
+        ],
+      }),
+    )
+
+    const items = collapsePlazoFijoChartItems(rows, { days: 30, typeLabel: 'Plazo fijo · 30 días' })
+    expect(items).toEqual([
+      {
+        institution: 'Brubank',
+        tna: 22,
+        logo: '',
+        typeLabel: 'Plazo fijo · 30 días',
+      },
+    ])
+
+    const overall = collapsePlazoFijoChartItems(rows, { typeLabel: 'Plazo fijo tradicional' })
+    expect(overall).toHaveLength(1)
+    expect(overall[0]!.tna).toBe(22)
+  })
+})
+
+describe('productos entre 31 y 44 días', () => {
+  const rows = mapPlazoFijoEntityToRows(
+    source({
+      entidad: 'BANCO MASVENTAS S.A.',
+      institution: 'Banco Masventas',
+      rootTnaDecimal: 0.21,
+      tasas: [
+        tasa({ etiqueta: 'Electrónico', montoMaximo: 10_000_000, plazoMinDias: 30, tna: 0.21 }),
+        tasa({ etiqueta: 'Web', plazoMinDias: 30, tna: 0.19 }),
+      ],
+    }),
+  )
+  const byProduct = (label: string) => rows.find((row) => row.condicionesCorto?.startsWith(label))!
+
+  it('usa la TNA de 30 días de cada producto, no la de la entidad', () => {
+    expect(resolvePlazoFijoRateAtDays(byProduct('Electrónico'), 35, 1_000_000)?.tna).toBe(21)
+    expect(resolvePlazoFijoRateAtDays(byProduct('Web'), 35, 1_000_000)?.tna).toBe(19)
+  })
+
+  it('respeta el tramo de monto del producto', () => {
+    expect(resolvePlazoFijoRateAtDays(byProduct('Electrónico'), 35, 20_000_000)).toBeNull()
+    expect(resolvePlazoFijoRateAtDays(byProduct('Electrónico'), 30, 20_000_000)).toBeNull()
+    expect(resolvePlazoFijoRateAtDays(byProduct('Web'), 35, 20_000_000)?.tna).toBe(19)
+  })
+
+  it('mantiene la barra de la entidad en el gráfico', () => {
+    const items = collapsePlazoFijoChartItems(rows, { days: 40, typeLabel: 'x' })
+    expect(items.map((item) => item.tna)).toEqual([21])
+  })
+})
+
+describe('plazo fijo comparar selection', () => {
+  it('labels each product and resolves a saved entity query to its first valid option', () => {
+    const rows = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'Brubank',
+        institution: 'Brubank',
+        tasas: [
+          tasa({ etiqueta: 'Plan One', plazoMinDias: 30, tna: 0.19 }),
+          tasa({ etiqueta: 'Plan Plus', plazoMinDias: 30, tna: 0.2 }),
+          tasa({ etiqueta: 'Plan Ultra', plazoMinDias: 30, tna: 0.22 }),
+        ],
+      }),
+    )
+    const options = [...rows]
+      .sort(comparePlazoFijoTableRows)
+      .map((row) => ({ value: row.rowKey, label: plazoFijoCompararLabel(row, rows) }))
+
+    expect(options.map((option) => option.label)).toEqual([
+      'Brubank · Plan Ultra',
+      'Brubank · Plan Plus',
+      'Brubank · Plan One',
+    ])
+    expect(resolveSavedPlazoFijoOption('Brubank', options, rows)?.value).toBe(options[0]!.value)
+    expect(resolveSavedPlazoFijoOption(options[2]!.value, options, rows)?.value).toBe(
+      options[2]!.value,
+    )
+    expect(resolveSavedPlazoFijoOption('Otra', options, rows)).toBeUndefined()
+
+    const single = mapPlazoFijoEntityToRows(
+      source({
+        entidad: 'BANCO DE LA NACION ARGENTINA',
+        institution: 'Banco Nación',
+        condicionesCorto: 'Clientes',
+        tasas: [tasa({ plazoMinDias: 30, tna: 0.2 })],
+      }),
+    )
+    expect(plazoFijoCompararLabel(single[0]!, single)).toBe('Banco Nación')
   })
 })

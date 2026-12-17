@@ -9,7 +9,11 @@ import PlazoFijoCompararSelect, {
 } from '~/components/PlazoFijoCompararSelect.vue'
 import { useCaucionesBrokerSelection } from '~/composables/useCaucionesBrokerSelection'
 import { resolvePlazoFijoRatesByStandardPlazo, usePlazosFijos } from '~/composables/usePlazosFijos'
-import { STANDARD_PLAZO_COLUMNS } from '~/lib/plazo-fijo-rates'
+import {
+  plazoFijoCompararLabel,
+  resolveSavedPlazoFijoOption,
+  STANDARD_PLAZO_COLUMNS,
+} from '~/lib/plazo-fijo-rates'
 import type { LetrasPayload } from '~/composables/useLecaps'
 import ComisionesBrokersCta from '~/components/ComisionesBrokersCta.vue'
 import { ogUpdatedAtDate } from '~/utils/og-data'
@@ -122,7 +126,7 @@ const plazoFijoOptions = computed<PlazoFijoCompararOption[]>(() => {
       if (!hasAnyRate) return null
       return {
         value: row.rowKey,
-        label: row.institution,
+        label: plazoFijoCompararLabel(row, plazosFijosTableRows.value),
         ratesByPlazo,
         description: formatPlazoFijoOptionDescription(ratesByPlazo),
       }
@@ -132,11 +136,13 @@ const plazoFijoOptions = computed<PlazoFijoCompararOption[]>(() => {
 
 const selectedPlazoFijo = computed({
   get: () => {
-    const current = pfQuery.value
-    if (current && plazoFijoOptions.value.some((option) => option.value === current)) {
-      return current
-    }
-    return plazoFijoOptions.value[0]?.value ?? ''
+    const current = String(pfQuery.value ?? '')
+    return (
+      resolveSavedPlazoFijoOption(current, plazoFijoOptions.value, plazosFijosTableRows.value)
+        ?.value ??
+      plazoFijoOptions.value[0]?.value ??
+      ''
+    )
   },
   set: (value: string) => {
     pfQuery.value = value
@@ -164,9 +170,14 @@ watch(plazoFijoOptions, (options) => {
     pfQuery.value = ''
     return
   }
-  if (!options.some((option) => option.value === pfQuery.value)) {
+  const query = String(pfQuery.value ?? '')
+  if (!query) {
     pickBestPlazoFijo()
+    return
   }
+  if (options.some((option) => option.value === query)) return
+  if (resolveSavedPlazoFijoOption(query, options, plazosFijosTableRows.value)) return
+  pickBestPlazoFijo()
 })
 
 const curvaMode = computed<LecapYieldMode>({

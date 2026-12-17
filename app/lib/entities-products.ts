@@ -407,9 +407,11 @@ function plazoFijoProductName(plazoKey: string): string {
 }
 
 /**
- * One product per published term (30/60/90/365…), same rates the
- * /plazos-fijos table shows. Root `tnaClientes` fills the 30-day column when
- * the entity does not publish an explicit 30-day tier.
+ * One product per published term (30/60/90/120/150/180/270/365…).
+ * 360 días se muestra como 1 año. Root `tnaClientes` fills the 30-day column
+ * when the entity does not publish an explicit 30-day tier. Several products
+ * or amount tiers of the same term stay aggregated: the best TNA, with "hasta"
+ * when they differ.
  */
 export function mapPlazosFijos(raw: unknown): EntityProductsResult {
   const products: EntityProduct[] = []
@@ -464,7 +466,7 @@ interface PlazoFijoUsdRow {
   tasas?: TasaPlazoFijo[] | null
 }
 
-/** One product per published USD term (30/60/90/180/365…). */
+/** One product per published USD term (30/60/90/120/150/180/270/365…). */
 export function mapPlazosFijosUsd(raw: unknown): EntityProductsResult {
   const products: EntityProduct[] = []
   const unmatched: string[] = []
@@ -477,7 +479,7 @@ export function mapPlazosFijosUsd(raw: unknown): EntityProductsResult {
     }
 
     const tasas = row.tasas ?? []
-    const ratesByPlazo = groupRatesByPlazoKey(tasas)
+    const ratesByPlazo = groupRatesByPlazoKey(tasas, { currency: 'USD' })
     if (isPositive(row.tna) && !ratesByPlazo['30']?.length) {
       ratesByPlazo['30'] = [{ tna: (row.tna as number) * 100 }]
     }

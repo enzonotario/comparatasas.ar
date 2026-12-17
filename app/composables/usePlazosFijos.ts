@@ -1,12 +1,14 @@
 import {
-  getMaxTnaForPlazoKey,
+  ARS_OPTIONAL_PLAZO_KEYS,
+  ARS_PLAZO_COLUMNS,
+  collapsePlazoFijoChartItems,
+  comparePlazoFijoTableRows,
   getRootTnaDecimal,
-  groupRatesByPlazoKey,
-  mergeRootTnaFor30d,
+  mapPlazoFijoEntityToRows,
+  plazoColumnsWithData,
   resolvePlazoFijoRateAtDays,
   resolvePlazoFijoRateForHorizon,
   resolvePlazoFijoRatesByStandardPlazo,
-  STANDARD_PLAZO_COLUMNS,
 } from '../lib/plazo-fijo-rates'
 import {
   getPlazoFijoShortName,
@@ -22,37 +24,16 @@ export {
   resolvePlazoFijoRatesByStandardPlazo,
 }
 
-function mapEntityToTableRow(plazoFijo: PlazoFijo): PlazoFijoTableRow | null {
-  if (typeof plazoFijo?.entidad !== 'string' || plazoFijo.entidad.trim() === '') return null
+function mapEntityToTableRows(plazoFijo: PlazoFijo): PlazoFijoTableRow[] {
+  if (typeof plazoFijo?.entidad !== 'string' || plazoFijo.entidad.trim() === '') return []
 
-  const institution = getPlazoFijoShortName(plazoFijo.entidad)
   const rootTnaDecimal = getRootTnaDecimal(plazoFijo)
   const hasTieredRates = (plazoFijo.tasas?.length ?? 0) > 0
+  if (!hasTieredRates && rootTnaDecimal <= 0) return []
 
-  if (!hasTieredRates && rootTnaDecimal <= 0) return null
-
-  const ratesByPlazo = mergeRootTnaFor30d(
-    hasTieredRates ? groupRatesByPlazoKey(plazoFijo.tasas!) : {},
-    rootTnaDecimal,
-  )
-
-  if (Object.keys(ratesByPlazo).length === 0) return null
-
-  const sortTnaByPlazo = Object.fromEntries(
-    STANDARD_PLAZO_COLUMNS.map((column) => [
-      column.key,
-      getMaxTnaForPlazoKey(ratesByPlazo, column.key),
-    ]),
-  )
-
-  const sortTna = Math.max(
-    ...Object.values(ratesByPlazo).flatMap((cells) => cells.map((cell) => cell.tna)),
-    0,
-  )
-
-  return {
-    rowKey: plazoFijo.entidad,
-    institution,
+  return mapPlazoFijoEntityToRows({
+    entidad: plazoFijo.entidad,
+    institution: getPlazoFijoShortName(plazoFijo.entidad),
     logo: getPlazoFijoLogo(plazoFijo.entidad) || plazoFijo.logo || '',
     url: withOutboundUtm(
       plazoFijo.enlace || getPlazoFijoUrl(plazoFijo.entidad) || '#',
@@ -65,12 +46,9 @@ function mapEntityToTableRow(plazoFijo: PlazoFijo): PlazoFijoTableRow | null {
         ? plazoFijo.condicionesCorto
         : undefined,
     tasas: plazoFijo.tasas,
-    rootTna: rootTnaDecimal > 0 ? rootTnaDecimal * 100 : undefined,
-    ratesByPlazo,
-    sortTna,
-    sortTnaByPlazo,
-    sortTna30d: sortTnaByPlazo['30'] ?? 0,
-  }
+    rootTnaDecimal,
+    currency: 'ARS',
+  })
 }
 
 export function usePlazosFijos() {
@@ -84,37 +62,24 @@ export function usePlazosFijos() {
   )
 
   const plazosFijosTableRows = computed((): PlazoFijoTableRow[] => {
-    return (plazosFijos.value ?? [])
-      .map(mapEntityToTableRow)
-      .filter((row): row is PlazoFijoTableRow => row != null)
-      .sort((a, b) => b.sortTna30d - a.sortTna30d || b.sortTna - a.sortTna)
+    return (plazosFijos.value ?? []).flatMap(mapEntityToTableRows).sort(comparePlazoFijoTableRows)
   })
 
-  const plazosFijosPlazoColumns = computed(() => STANDARD_PLAZO_COLUMNS)
+  const plazosFijosPlazoColumns = computed(() =>
+    plazoColumnsWithData(ARS_PLAZO_COLUMNS, plazosFijosTableRows.value, ARS_OPTIONAL_PLAZO_KEYS),
+  )
 
   const plazosFijosChartItems = computed(() =>
-    plazosFijosTableRows.value.map((item) => ({
-      institution: item.institution,
-      tna: item.sortTna,
-      logo: item.logo,
+    collapsePlazoFijoChartItems(plazosFijosTableRows.value, {
       typeLabel: 'Plazo fijo tradicional',
-    })),
+    }),
   )
 
   function chartItemsForDays(days: number) {
-    return plazosFijosTableRows.value
-      .map((row) => {
-        const match = resolvePlazoFijoRateAtDays(row, days)
-        if (!match) return null
-        return {
-          institution: row.institution,
-          tna: match.tna,
-          logo: row.logo,
-          typeLabel: `Plazo fijo · ${days} días`,
-        }
-      })
-      .filter((item): item is NonNullable<typeof item> => item != null)
-      .sort((a, b) => b.tna - a.tna)
+    return collapsePlazoFijoChartItems(plazosFijosTableRows.value, {
+      days,
+      typeLabel: `Plazo fijo · ${days} días`,
+    })
   }
 
   return {

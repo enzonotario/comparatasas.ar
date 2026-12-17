@@ -1,7 +1,9 @@
 import {
-  getMaxTnaForPlazoKey,
-  groupRatesByPlazoKey,
-  resolvePlazoFijoRateAtDays,
+  collapsePlazoFijoChartItems,
+  comparePlazoFijoTableRows,
+  mapPlazoFijoEntityToRows,
+  plazoColumnsWithData,
+  USD_OPTIONAL_PLAZO_KEYS,
   USD_PLAZO_COLUMNS,
 } from '../lib/plazo-fijo-rates'
 import {
@@ -12,30 +14,15 @@ import {
 import type { PlazoFijoTableRow, PlazoFijoUsd } from '../types/investments'
 import { withOutboundUtm } from '~/lib/outbound-url'
 
-function mapEntityToTableRow(item: PlazoFijoUsd): PlazoFijoTableRow | null {
-  if (typeof item?.entidad !== 'string' || item.entidad.trim() === '') return null
+function mapEntityToTableRows(item: PlazoFijoUsd): PlazoFijoTableRow[] {
+  if (typeof item?.entidad !== 'string' || item.entidad.trim() === '') return []
 
   const tasas = item.tasas ?? []
-  if (!tasas.length && !(item.tna && item.tna > 0)) return null
+  const rootTnaDecimal = item.tna && item.tna > 0 ? item.tna : 0
+  if (!tasas.length && !(rootTnaDecimal > 0)) return []
 
-  const ratesByPlazo = groupRatesByPlazoKey(tasas)
-  if (item.tna && item.tna > 0 && !ratesByPlazo['30']?.length) {
-    ratesByPlazo['30'] = [{ tna: item.tna * 100 }]
-  }
-
-  if (Object.keys(ratesByPlazo).length === 0) return null
-
-  const sortTnaByPlazo = Object.fromEntries(
-    USD_PLAZO_COLUMNS.map((column) => [column.key, getMaxTnaForPlazoKey(ratesByPlazo, column.key)]),
-  )
-
-  const sortTna = Math.max(
-    ...Object.values(ratesByPlazo).flatMap((cells) => cells.map((cell) => cell.tna)),
-    0,
-  )
-
-  return {
-    rowKey: item.entidad,
+  return mapPlazoFijoEntityToRows({
+    entidad: item.entidad,
     institution: getPlazoFijoShortName(item.entidad),
     logo: getPlazoFijoLogo(item.entidad) || item.logo || '',
     url: withOutboundUtm(
@@ -45,12 +32,9 @@ function mapEntityToTableRow(item: PlazoFijoUsd): PlazoFijoTableRow | null {
     condicionesCorto:
       item.condicionesCorto && item.condicionesCorto !== 'null' ? item.condicionesCorto : undefined,
     tasas,
-    rootTna: item.tna && item.tna > 0 ? item.tna * 100 : undefined,
-    ratesByPlazo,
-    sortTna,
-    sortTnaByPlazo,
-    sortTna30d: sortTnaByPlazo['30'] ?? 0,
-  }
+    rootTnaDecimal,
+    currency: 'USD',
+  })
 }
 
 export function usePlazosFijosUsd() {
@@ -65,27 +49,19 @@ export function usePlazosFijosUsd() {
 
   const plazosFijosUsdTableRows = computed((): PlazoFijoTableRow[] => {
     return (plazosFijosUsd.value ?? [])
-      .map(mapEntityToTableRow)
-      .filter((row): row is PlazoFijoTableRow => row != null)
-      .sort((a, b) => b.sortTna30d - a.sortTna30d || b.sortTna - a.sortTna)
+      .flatMap(mapEntityToTableRows)
+      .sort(comparePlazoFijoTableRows)
   })
 
-  const plazosFijosUsdPlazoColumns = computed(() => USD_PLAZO_COLUMNS)
+  const plazosFijosUsdPlazoColumns = computed(() =>
+    plazoColumnsWithData(USD_PLAZO_COLUMNS, plazosFijosUsdTableRows.value, USD_OPTIONAL_PLAZO_KEYS),
+  )
 
   function chartItemsForDays(days: number) {
-    return plazosFijosUsdTableRows.value
-      .map((row) => {
-        const match = resolvePlazoFijoRateAtDays(row, days)
-        if (!match) return null
-        return {
-          institution: row.institution,
-          tna: match.tna,
-          logo: row.logo,
-          typeLabel: `Plazo fijo USD · ${days} días`,
-        }
-      })
-      .filter((item): item is NonNullable<typeof item> => item != null)
-      .sort((a, b) => b.tna - a.tna)
+    return collapsePlazoFijoChartItems(plazosFijosUsdTableRows.value, {
+      days,
+      typeLabel: `Plazo fijo USD · ${days} días`,
+    })
   }
 
   return {

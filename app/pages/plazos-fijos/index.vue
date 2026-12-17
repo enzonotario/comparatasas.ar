@@ -86,8 +86,8 @@ const plazosFijosChartItems = computed(() => chartItemsForDays(days.value))
         class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6 max-w-3xl mx-auto sm:px-6 lg:px-8"
       >
         <p class="text-sm text-neutral-600 dark:text-neutral-400">
-          Tasas nominales anuales (TNA) por plazo informadas por cada entidad. Algunas entidades
-          publican tramos por monto o rango de días distintos dentro de la misma columna.
+          Tasas nominales anuales (TNA) por plazo informadas por cada entidad. Si una entidad
+          publica varios productos o tramos por monto, cada uno aparece en su propia fila.
         </p>
         <PlazosFijosSource medium="plazos-fijos" />
       </div>

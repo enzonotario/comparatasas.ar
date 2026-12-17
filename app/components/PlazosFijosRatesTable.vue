@@ -304,10 +304,10 @@ const tableColumns = computed<TableColumn<any>[]>(() => {
   return [institutionColumn, ...plazoColumns, ...simulationColumns]
 })
 
-/** Entity page of the row; `rowKey` holds the upstream entity name. */
+/** Entity page of the row. `entidad` is the upstream name; `rowKey` may name a product. */
 function getEntityPath(row: PlazoFijoTableRow): string | undefined {
   if (!props.entitySection) return undefined
-  return getEntityDetailPath([row.rowKey, row.institution], props.entitySection)
+  return getEntityDetailPath([row.entidad, row.institution], props.entitySection)
 }
 
 /** Internal entity page first; the provider site only when the entity is unknown. */
@@ -435,53 +435,49 @@ function handleProviderClick(row: PlazoFijoTableRow) {
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-              <div
-                v-for="column in columns"
-                :key="`${row.rowKey}-${column.key}`"
-                class="rounded-lg border px-3 py-2"
-                :class="
-                  isActivePlazoColumn(column)
-                    ? 'border-primary-300 bg-primary-50/70 dark:border-primary-700 dark:bg-primary-950/30'
-                    : 'border-neutral-200 dark:border-neutral-800'
-                "
-              >
-                <div class="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  {{ column.label }}
-                </div>
+              <template v-for="column in columns" :key="`${row.rowKey}-${column.key}`">
                 <div
                   v-if="getCellsForColumn(row, column.key).length"
-                  class="space-y-1"
-                  :title="cellTitle(getCellsForColumn(row, column.key))"
+                  class="rounded-lg border px-3 py-2"
+                  :class="
+                    isActivePlazoColumn(column)
+                      ? 'border-primary-300 bg-primary-50/70 dark:border-primary-700 dark:bg-primary-950/30'
+                      : 'border-neutral-200 dark:border-neutral-800'
+                  "
                 >
-                  <div
-                    v-for="(cell, cellIndex) in getCellsForColumn(row, column.key)"
-                    :key="`${row.rowKey}-${column.key}-${cellIndex}`"
-                    class="leading-tight"
-                  >
+                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400">
+                    {{ column.label }}
+                  </div>
+                  <div class="space-y-1" :title="cellTitle(getCellsForColumn(row, column.key))">
                     <div
-                      class="font-semibold tabular-nums"
-                      :class="[
-                        row.activePlazoKey === column.key &&
-                        showSimulation &&
-                        isActiveRateCell(cell, row.activeTna)
-                          ? 'text-primary-600 dark:text-primary-400 underline decoration-2 underline-offset-2'
-                          : isActivePlazoColumn(column)
-                            ? 'text-primary-600 dark:text-primary-400'
-                            : 'text-neutral-900 dark:text-white',
-                      ]"
+                      v-for="(cell, cellIndex) in getCellsForColumn(row, column.key)"
+                      :key="`${row.rowKey}-${column.key}-${cellIndex}`"
+                      class="leading-tight"
                     >
-                      {{ formatTna(cell.tna) }}
-                    </div>
-                    <div
-                      v-if="cell.label"
-                      class="text-[10px] text-neutral-500 dark:text-neutral-400"
-                    >
-                      {{ cell.label }}
+                      <div
+                        class="font-semibold tabular-nums"
+                        :class="[
+                          row.activePlazoKey === column.key &&
+                          showSimulation &&
+                          isActiveRateCell(cell, row.activeTna)
+                            ? 'text-primary-600 dark:text-primary-400 underline decoration-2 underline-offset-2'
+                            : isActivePlazoColumn(column)
+                              ? 'text-primary-600 dark:text-primary-400'
+                              : 'text-neutral-900 dark:text-white',
+                        ]"
+                      >
+                        {{ formatTna(cell.tna) }}
+                      </div>
+                      <div
+                        v-if="cell.label"
+                        class="text-[10px] text-neutral-500 dark:text-neutral-400"
+                      >
+                        {{ cell.label }}
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div v-else class="text-neutral-400">—</div>
-              </div>
+              </template>
             </div>
 
             <div

@@ -78,7 +78,10 @@ export interface PlazoFijoItem {
 }
 
 export interface PlazoFijoTableRow {
+  /** Identidad de la fila. Una sola fila por entidad conserva el nombre upstream. */
   rowKey: string
+  /** Nombre upstream de la entidad, también cuando `rowKey` identifica un producto. */
+  entidad: string
   institution: string
   logo: string
   url: string
@@ -87,10 +90,13 @@ export interface PlazoFijoTableRow {
   fechaAnterior?: string
   tasas?: TasaPlazoFijo[]
   rootTna?: number
+  /** Presentes cuando la fila es un tramo de monto, para desempatar el orden. */
+  montoMinimo?: number | null
+  montoMaximo?: number | null
   ratesByPlazo: Record<string, Array<{ tna: number; label?: string }>>
   /** Mejor TNA publicada entre todos los plazos. */
   sortTna: number
-  /** Máxima TNA por columna estándar; usada para ordenar la tabla. */
+  /** Máxima TNA por columna de la tabla; usada para ordenar. */
   sortTnaByPlazo: Record<string, number>
   /** TNA aplicable a 30 días; define el orden por defecto de la tabla. */
   sortTna30d: number

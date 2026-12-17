@@ -137,6 +137,61 @@ describe('mapPlazosFijos', () => {
   })
 })
 
+describe('mapPlazosFijos terms', () => {
+  it('aggregates amount tiers per term and names 120, 270 and 360 as 1 año', () => {
+    const { products } = mapPlazosFijos([
+      {
+        entidad: 'BANCO BBVA ARGENTINA S.A.',
+        tnaClientes: 0.17,
+        tasas: [
+          {
+            montoMinimo: null,
+            montoMaximo: 2_999_999,
+            plazoMinDias: 30,
+            plazoMaxDias: 30,
+            tna: 0.2,
+          },
+          {
+            montoMinimo: 3_000_000,
+            montoMaximo: 9_999_999,
+            plazoMinDias: 30,
+            plazoMaxDias: 30,
+            tna: 0.22,
+          },
+          {
+            montoMinimo: null,
+            montoMaximo: 2_999_999,
+            plazoMinDias: 120,
+            plazoMaxDias: 120,
+            tna: 0.21,
+          },
+          {
+            montoMinimo: null,
+            montoMaximo: 2_999_999,
+            plazoMinDias: 270,
+            plazoMaxDias: 270,
+            tna: 0.23,
+          },
+          {
+            montoMinimo: null,
+            montoMaximo: 2_999_999,
+            plazoMinDias: 360,
+            plazoMaxDias: 360,
+            tna: 0.24,
+          },
+        ],
+      },
+    ])
+
+    expect(products.map(({ product, metric, value }) => ({ product, metric, value }))).toEqual([
+      { product: 'Plazo fijo · 30 días', metric: 'TNA hasta 22%', value: 0.22 },
+      { product: 'Plazo fijo · 120 días', metric: 'TNA 21%', value: 0.21 },
+      { product: 'Plazo fijo · 270 días', metric: 'TNA 23%', value: 0.23 },
+      { product: 'Plazo fijo · 1 año', metric: 'TNA 24%', value: 0.24 },
+    ])
+  })
+})
+
 describe('mapPlazosFijosUsd', () => {
   it('emits one USD product per published term', () => {
     const { products } = mapPlazosFijosUsd([
@@ -178,6 +233,67 @@ describe('mapPlazosFijosUsd', () => {
         value: 0.03,
         to: '/usd/plazos-fijos',
       },
+    ])
+  })
+
+  it('names USD 120, 150, 270 and 360, keeping one product per term', () => {
+    const { products } = mapPlazosFijosUsd([
+      {
+        entidad: 'BANCO BBVA ARGENTINA S.A.',
+        tna: 0.01,
+        tasas: [
+          {
+            montoMinimo: null,
+            montoMaximo: 19_999,
+            plazoMinDias: 30,
+            plazoMaxDias: 30,
+            tna: 0.01,
+          },
+          {
+            montoMinimo: 20_000,
+            montoMaximo: 49_999,
+            plazoMinDias: 30,
+            plazoMaxDias: 30,
+            tna: 0.015,
+          },
+          {
+            montoMinimo: null,
+            montoMaximo: 19_999,
+            plazoMinDias: 120,
+            plazoMaxDias: 120,
+            tna: 0.02,
+          },
+          {
+            montoMinimo: null,
+            montoMaximo: 19_999,
+            plazoMinDias: 150,
+            plazoMaxDias: 150,
+            tna: 0.021,
+          },
+          {
+            montoMinimo: null,
+            montoMaximo: 19_999,
+            plazoMinDias: 270,
+            plazoMaxDias: 270,
+            tna: 0.025,
+          },
+          {
+            montoMinimo: null,
+            montoMaximo: 19_999,
+            plazoMinDias: 360,
+            plazoMaxDias: 360,
+            tna: 0.03,
+          },
+        ],
+      },
+    ])
+
+    expect(products.map(({ product, value }) => ({ product, value }))).toEqual([
+      { product: 'Plazo fijo USD · 30 días', value: 0.015 },
+      { product: 'Plazo fijo USD · 120 días', value: 0.02 },
+      { product: 'Plazo fijo USD · 150 días', value: 0.021 },
+      { product: 'Plazo fijo USD · 270 días', value: 0.025 },
+      { product: 'Plazo fijo USD · 1 año', value: 0.03 },
     ])
   })
 })
