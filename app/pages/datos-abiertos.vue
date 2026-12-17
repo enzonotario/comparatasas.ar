@@ -1066,7 +1066,7 @@ function removeProvider(provider: string) {
         </div>
       </UCard>
 
-      <OpinaPageFeedback />
+      <OpinaPageFeedback class="mx-auto w-full max-w-xl" />
     </div>
   </UDashboardPanel>
 </template>
