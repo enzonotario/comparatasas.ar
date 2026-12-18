@@ -440,7 +440,7 @@ const hasActiveFilters = computed(
 </script>
 
 <template>
-  <UContainer class="mx-auto w-full max-w-7xl space-y-6 px-0">
+  <UContainer class="mx-auto w-full max-w-none space-y-6 px-0">
     <UAlert
       v-if="error"
       color="error"

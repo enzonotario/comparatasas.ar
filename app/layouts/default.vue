@@ -29,6 +29,7 @@ const isWideLayout = computed(() => {
   // Solo el ranking tradicional usa contenedor ancho; UVA pago periódico /
   // precancelable siguen en max-w-3xl como antes.
   if (p === '/plazos-fijos') return true
+  if (p === '/usd/plazos-fijos') return true
   if (p === '/creditos-hipotecarios-uva' || p.startsWith('/creditos-hipotecarios-uva/')) return true
   if (p === '/prestamos-personales' || p.startsWith('/prestamos-personales/')) return true
   if (p === '/metodologia' || p.startsWith('/metodologia/')) return true

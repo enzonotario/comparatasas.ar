@@ -93,7 +93,7 @@ const chartItems = computed(() => chartItemsForDays(days.value))
 </script>
 
 <template>
-  <UContainer class="w-full mx-auto space-y-6 max-w-6xl px-0">
+  <UContainer class="w-full mx-auto space-y-6 max-w-none px-0">
     <InvestmentSimulator
       :default-days="30"
       :preset-days="[
