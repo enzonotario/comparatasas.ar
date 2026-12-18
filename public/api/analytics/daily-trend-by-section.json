@@ -1,17 +1,31 @@
 [
   {
-    "date": "20261216",
+    "date": "20261217",
     "sections": {
-      "remesas": 10,
-      "fal": 1,
-      "comisiones-brokers": 8,
-      "comisiones-cobro": 3,
-      "entidades": 18,
-      "paginas-amigas": 10,
-      "sponsors": 4,
-      "prestamos-personales": 2
+      "entidades": 11,
+      "criptopesos": 4,
+      "paginas-amigas": 16,
+      "remesas": 9,
+      "comisiones-cobro": 7,
+      "prestamos-personales": 1,
+      "comisiones-brokers": 6,
+      "fal": 2
     },
     "total": 56
+  },
+  {
+    "date": "20261216",
+    "sections": {
+      "remesas": 15,
+      "fal": 2,
+      "comisiones-brokers": 9,
+      "comisiones-cobro": 7,
+      "entidades": 22,
+      "paginas-amigas": 11,
+      "sponsors": 5,
+      "prestamos-personales": 4
+    },
+    "total": 75
   },
   {
     "date": "20261215",
@@ -492,22 +506,5 @@
       "fondos": 1
     },
     "total": 136
-  },
-  {
-    "date": "20261117",
-    "sections": {
-      "criptopesos": 12,
-      "plazos-fijos": 37,
-      "cuentas-billeteras": 20,
-      "paginas-amigas": 16,
-      "usd": 7,
-      "fondos": 5,
-      "sponsors": 8,
-      "prestamos-personales": 3,
-      "comisiones-brokers": 6,
-      "criptomonedas": 7,
-      "remesas": 4
-    },
-    "total": 125
   }
 ]
