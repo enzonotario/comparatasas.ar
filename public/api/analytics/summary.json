@@ -1,25 +1,25 @@
 {
-  "total_records": 39441,
-  "total_clicks": 69917,
-  "total_events": 117487,
-  "unique_providers": 126,
-  "days_tracked": 329,
+  "total_records": 39482,
+  "total_clicks": 69995,
+  "total_events": 117605,
+  "unique_providers": 127,
+  "days_tracked": 330,
   "first_date": "20260123",
-  "last_date": "20261217",
+  "last_date": "20261218",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 68167
+      "total_clicks": 68239
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 49320
+      "total_clicks": 49366
     }
   ],
   "top_providers": [
     {
       "provider": "Banco Nación",
-      "total_clicks": 6094,
+      "total_clicks": 6095,
       "days_active": 325
     },
     {
@@ -29,19 +29,19 @@
     },
     {
       "provider": "IOL",
-      "total_clicks": 3391,
-      "days_active": 218
+      "total_clicks": 3393,
+      "days_active": 219
     },
     {
       "provider": "ARQ",
-      "total_clicks": 2939,
-      "days_active": 329
+      "total_clicks": 2953,
+      "days_active": 330
     },
     {
       "provider": "Banco Voii",
-      "total_clicks": 2809,
-      "days_active": 260
+      "total_clicks": 2810,
+      "days_active": 261
     }
   ],
-  "generated_at": "2026-12-18T01:02:43.816Z"
+  "generated_at": "2026-12-19T00:56:20.275Z"
 }
