@@ -11,6 +11,7 @@ export const AGENT_NEGOTIATED_ROUTES = [
   '/about',
   '/contact',
   '/privacy',
+  '/uso',
   '/metodologia',
   '/sumarse',
 ] as const

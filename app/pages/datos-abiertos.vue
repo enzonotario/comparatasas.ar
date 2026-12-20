@@ -33,7 +33,12 @@ import {
   type ClicksByWindow,
 } from '~/lib/open-data-periods'
 import type { OpenDataRankedItem } from '~/components/OpenDataRankedList.vue'
-import { jsonLdScript, sitePublisher } from '~/lib/json-ld'
+import {
+  jsonLdScript,
+  OPEN_DATA_DESCRIPTION,
+  OPEN_DATA_PAGE_URL,
+  openDataDatasetJsonLd,
+} from '~/lib/json-ld'
 import { buildOpenDataOgSnapshot } from '~/utils/og-data'
 import {
   OPEN_DATA_ALL_CATEGORIES_ICON_FILE,
@@ -64,9 +69,8 @@ import {
   openDataEndpointUrl,
 } from '~/lib/open-data-analytics'
 
-const PAGE_URL = 'https://comparatasas.ar/datos-abiertos'
-const PAGE_DESCRIPTION =
-  'Estadísticas públicas de Compara Tasas: visitas al sitio y clics hacia bancos, billeteras, brokers y otros proveedores, por día, sección y proveedor. Se actualizan todos los días.'
+const PAGE_URL = OPEN_DATA_PAGE_URL
+const PAGE_DESCRIPTION = OPEN_DATA_DESCRIPTION
 
 definePageMeta({
   layout: 'datos-abiertos',
@@ -88,22 +92,7 @@ useHead({
     { rel: 'alternate', hreflang: 'x-default', href: PAGE_URL },
   ],
   script: [
-    jsonLdScript({
-      '@context': 'https://schema.org',
-      '@type': 'Dataset',
-      name: 'Estadísticas públicas de Compara Tasas: visitas y clics salientes',
-      description: PAGE_DESCRIPTION,
-      url: PAGE_URL,
-      isAccessibleForFree: true,
-      inLanguage: 'es-AR',
-      publisher: sitePublisher,
-      distribution: OPEN_DATA_ENDPOINTS.map((endpoint) => ({
-        '@type': 'DataDownload',
-        name: endpoint.title,
-        encodingFormat: 'application/json',
-        contentUrl: openDataEndpointUrl(endpoint.file),
-      })),
-    }),
+    jsonLdScript(openDataDatasetJsonLd(OPEN_DATA_ENDPOINTS, openDataEndpointUrl)),
   ],
 })
 
@@ -1007,8 +996,9 @@ function removeProvider(provider: string) {
             <h2 class="text-base font-semibold">Archivos JSON</h2>
             <p class="text-sm text-muted">
               Todos los datos de esta página están disponibles como JSON público, sin autenticación.
-              Las fechas usan el formato <code>AAAAMMDD</code>. Se regeneran una vez por día; si los
-              usás, citá a ComparaTasas.ar como fuente.
+              Las fechas usan el formato <code>AAAAMMDD</code>. Se regeneran una vez por día. Las
+              condiciones de uso y la cita están en
+              <NuxtLink to="/uso" class="underline">Uso de los datos</NuxtLink>.
             </p>
           </div>
         </template>

@@ -58,11 +58,11 @@ Las reglas viven en Cloudflare y no están versionadas en este repositorio.
 
 ## Caché y `Accept`
 
-Las rutas `/`, `/about`, `/contact`, `/privacy`, `/metodologia` y `/sumarse` pueden
+Las rutas `/`, `/about`, `/contact`, `/privacy`, `/uso`, `/metodologia` y `/sumarse` pueden
 responder HTML o Markdown. La respuesta incluye `Vary: Accept`, pero una regla de caché
 de Cloudflare debe respetar esa variación.
 
-La opción más segura es excluir esas seis rutas de **Cache Rules**. Si se habilita caché,
+La opción más segura es excluir esas siete rutas de **Cache Rules**. Si se habilita caché,
 configurar una clave que incluya el encabezado `Accept` y verificar por separado:
 
 ```bash

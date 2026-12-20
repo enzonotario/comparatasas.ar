@@ -58,9 +58,10 @@ useHead({
       El proyecto es de código abierto y se mantiene con aportes de la comunidad. Si querés sumar tu
       app o entidad al ranking, el flujo de integración está documentado en
       <NuxtLink to="/sumarse">Sumarse</NuxtLink>. Para entender cómo se calculan o muestran las
-      cifras, visitá la <NuxtLink to="/metodologia">metodología</NuxtLink>. Contacto y privacidad
-      están en <NuxtLink to="/contact">Contacto</NuxtLink> y
-      <NuxtLink to="/privacy">Privacidad</NuxtLink>.
+      cifras, visitá la <NuxtLink to="/metodologia">metodología</NuxtLink>. Contacto, privacidad y
+      uso de los datos abiertos están en <NuxtLink to="/contact">Contacto</NuxtLink>,
+      <NuxtLink to="/privacy">Privacidad</NuxtLink> y
+      <NuxtLink to="/uso">Uso de los datos</NuxtLink>.
     </p>
   </div>
 </template>

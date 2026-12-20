@@ -32,6 +32,7 @@ Compará tasas de interés y rendimientos en Argentina: cuentas remuneradas, pla
 - [Fondos (FCI)](https://comparatasas.ar/fondos)
 - [Metodología](https://comparatasas.ar/metodologia)
 - [Datos abiertos](https://comparatasas.ar/datos-abiertos) — estadísticas públicas del sitio: visitas y clics hacia bancos, billeteras y brokers
+- [Uso de los datos](https://comparatasas.ar/uso) — condiciones y cita de los datos abiertos
 - [Acerca de](https://comparatasas.ar/about)
 - [Contacto](https://comparatasas.ar/contact)
 - [Privacidad](https://comparatasas.ar/privacy)
@@ -71,6 +72,29 @@ For integration requests, corrections, or general questions about comparatasas.a
 - X/Twitter: https://x.com/comparatasas
 
 Please include the product section (plazos fijos, FCI, cuentas, etc.), the entity name, and a link to the official rate source when reporting data issues. We do not provide personalized investment advice or account support for third-party banks or wallets.
+`
+
+const USO_MARKDOWN = `# Uso de los datos — Compara Tasas
+
+Las estadísticas públicas de comparatasas.ar se pueden consultar, descargar y reutilizar. Cubren visitas al sitio y clics salientes hacia bancos, billeteras, brokers y otros proveedores, agregados por día, sección y proveedor.
+
+## Qué se publica
+
+- Archivos JSON en https://comparatasas.ar/datos-abiertos, sin autenticación.
+- Totales, tendencias diarias y rankings de proveedores.
+- Datos agregados: no hay detalle de una sesión ni datos personales de quien navega.
+
+## Condiciones
+
+- Se puede conservar una copia local y publicar un trabajo basado en estos datos.
+- Una publicación que use estos datos tiene que citar el sitio: Compara Tasas https://comparatasas.ar
+- Las cifras no son una medición oficial de un banco, una billetera ni un organismo público.
+- Los archivos se regeneran una vez por día; el último día puede figurar incompleto.
+- Estas condiciones pueden actualizarse. Vale la versión publicada en https://comparatasas.ar/uso
+
+## Contacto
+
+Consultas: https://comparatasas.ar/contact — hi@enzonotario.me
 `
 
 const PRIVACY_MARKDOWN = `# Privacidad — Compara Tasas
@@ -150,6 +174,7 @@ That path does not exist on comparatasas.ar.
 - [Acerca de](https://comparatasas.ar/about)
 - [Contacto](https://comparatasas.ar/contact)
 - [Privacidad](https://comparatasas.ar/privacy)
+- [Uso de los datos](https://comparatasas.ar/uso)
 - [Metodología](https://comparatasas.ar/metodologia)
 `
 
@@ -158,6 +183,7 @@ const MARKDOWN_BY_PATH: Record<string, string> = {
   '/about': ABOUT_MARKDOWN,
   '/contact': CONTACT_MARKDOWN,
   '/privacy': PRIVACY_MARKDOWN,
+  '/uso': USO_MARKDOWN,
   '/metodologia': METODOLOGIA_MARKDOWN,
   '/sumarse': SUMARSE_MARKDOWN,
 }

@@ -35,13 +35,13 @@ export const TRAFFIC_SECTIONS = {
   metodologia: { label: 'Metodología', icon: 'libro.png' },
   'datos-abiertos': { label: 'Datos abiertos', icon: 'graficos.png' },
   sumarse: { label: 'Sumarse' },
-  institucional: { label: 'Acerca de, contacto y privacidad' },
+  institucional: { label: 'Acerca de, contacto, privacidad y uso de datos' },
   otras: { label: 'Otras páginas' },
 } as const satisfies Record<string, TrafficSection>
 
 export type TrafficSectionKey = keyof typeof TRAFFIC_SECTIONS
 
-const INSTITUTIONAL = new Set(['about', 'contact', 'privacy'])
+const INSTITUTIONAL = new Set(['about', 'contact', 'privacy', 'uso'])
 
 /**
  * `/plazos-fijos/uva-precancelable/` → `plazos-fijos`; `/` → `cuentas-billeteras`

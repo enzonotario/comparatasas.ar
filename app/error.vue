@@ -56,6 +56,8 @@ useSeoMeta({
         <NuxtLink class="underline" to="/contact">Contacto</NuxtLink>
         ·
         <NuxtLink class="underline" to="/privacy">Privacidad</NuxtLink>
+        ·
+        <NuxtLink class="underline" to="/uso">Uso de los datos</NuxtLink>
       </li>
       <li>
         <NuxtLink class="underline" to="/metodologia">Metodología</NuxtLink>
