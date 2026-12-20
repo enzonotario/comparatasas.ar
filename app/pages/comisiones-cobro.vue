@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { trackedClickProps } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
@@ -369,7 +370,7 @@ useHead({
   ],
 })
 
-function sortableHeader(label: string, fullLabel?: string) {
+function sortableHeader(label: string, fullLabel?: string, firstDesc = false) {
   return ({
     column,
   }: {
@@ -386,7 +387,7 @@ function sortableHeader(label: string, fullLabel?: string) {
           : 'i-lucide-arrow-down-wide-narrow'
         : 'i-lucide-arrow-up-down',
       class: '-mx-2.5 font-semibold',
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted(), firstDesc)),
     })
     return withHeaderTooltip(button, fullLabel)
   }
@@ -585,7 +586,7 @@ const columns = computed<TableColumn<ComisionRowSimulada>[]>(() => {
       },
       {
         accessorKey: 'netoSort',
-        header: sortableHeader('Neto', 'Monto neto a recibir'),
+        header: sortableHeader('Neto', 'Monto neto a recibir', true),
         cell: ({ row }) => renderNetoCell(row.original),
       },
     )

@@ -8,6 +8,7 @@ import {
   diasAlVencimientoCer,
   durationYearsCerAprox,
 } from '~/composables/useBonosCer'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { ogUpdatedAtDate } from '~/utils/og-data'
 import type { TableColumn } from '@nuxt/ui'
@@ -109,7 +110,12 @@ function formatDateShort(value: string): string {
   }).format(date)
 }
 
-function createSortableHeader(label: string, accessorKey: string, fullLabel?: string) {
+function createSortableHeader(
+  label: string,
+  accessorKey: string,
+  fullLabel?: string,
+  firstDesc = false,
+) {
   return ({ column }: { column: any }) => {
     const isSorted = column.getIsSorted()
     const button = h(UButton, {
@@ -122,7 +128,7 @@ function createSortableHeader(label: string, accessorKey: string, fullLabel?: st
           : 'i-lucide-arrow-down-wide-narrow'
         : 'i-lucide-arrow-up-down',
       class: '-mx-2.5 font-bold',
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted(), firstDesc)),
     })
     return withHeaderTooltip(button, fullLabel)
   }
@@ -147,7 +153,7 @@ const columns: TableColumn<CerBondRow>[] = [
   },
   {
     accessorKey: 'tirPorcentaje',
-    header: createSortableHeader('TIR (%)', 'tirPorcentaje', 'Tasa interna de retorno'),
+    header: createSortableHeader('TIR (%)', 'tirPorcentaje', 'Tasa interna de retorno', true),
     cell: ({ row }) => {
       const v = row.getValue('tirPorcentaje') as number
       const cls = v >= 0 ? 'text-green-800 dark:text-green-200' : 'text-red-800 dark:text-red-200'
@@ -156,7 +162,7 @@ const columns: TableColumn<CerBondRow>[] = [
   },
   {
     accessorKey: 'temPorcentaje',
-    header: createSortableHeader('TEM (%)', 'temPorcentaje', 'Tasa efectiva mensual'),
+    header: createSortableHeader('TEM (%)', 'temPorcentaje', 'Tasa efectiva mensual', true),
     cell: ({ row }) => {
       const v = (row.getValue('temPorcentaje') as number) ?? 0
       return h('div', { class: 'font-bold text-sky-600 dark:text-sky-400' }, formatPctRaw(v))

@@ -27,6 +27,7 @@ import {
   type AccesoMcp,
   type EstadoMcp,
 } from '~/lib/proveedores-mcp'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 
 definePageMeta({
@@ -211,7 +212,7 @@ function sortableHeader(label: string, fullLabel?: string, bestFirstDesc = false
         : 'i-lucide-arrow-up-down',
       class: '-mx-2.5 h-auto min-w-0 items-start whitespace-normal text-left font-semibold',
       ui: { label: 'min-w-0 !whitespace-normal !overflow-visible !text-clip' },
-      onClick: () => column.toggleSorting(isSorted ? isSorted === 'asc' : bestFirstDesc),
+      onClick: () => column.toggleSorting(nextTableSortDesc(isSorted, bestFirstDesc)),
     })
     return withHeaderTooltip(button, fullLabel)
   }

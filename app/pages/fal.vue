@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { trackedClickProps } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
@@ -240,7 +241,7 @@ function sortableHeader(label: string, fullLabel?: string) {
         : 'i-lucide-arrow-up-down',
       class: '-mx-2.5 h-auto min-w-0 items-start whitespace-normal text-left font-semibold',
       ui: { label: 'min-w-0 !whitespace-normal !overflow-visible !text-clip' },
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted())),
     })
     return withHeaderTooltip(button, fullLabel)
   }

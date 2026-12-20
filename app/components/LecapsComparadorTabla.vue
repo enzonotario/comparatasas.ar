@@ -4,6 +4,7 @@ import type { TableColumn } from '@nuxt/ui'
 import type { LecapItem } from '~/composables/useLecaps'
 import { costoCompraLetrasPct, type ComisionBrokerApi } from '~/lib/finance/comision-caucion-broker'
 import { calcularFilaLecap, type LecapCalculoResultado } from '~/lib/finance/lecap-calculos'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { resolvePlazoFijoRateForHorizon } from '~/composables/usePlazosFijos'
 import { STANDARD_PLAZO_COLUMNS } from '~/lib/plazo-fijo-rates'
@@ -156,7 +157,13 @@ type ColumnHelpKey =
   | 'plazoFijo'
   | 'vsPlazoFijo'
 
-type ColumnHelp = { label: string; fullLabel?: string; description: string }
+type ColumnHelp = {
+  label: string
+  fullLabel?: string
+  description: string
+  /** First click sorts highest first. */
+  firstDesc?: boolean
+}
 
 /** Explicación breve de cada columna: se usa en los tooltips y en "¿Cómo leer esta tabla?". */
 const COLUMN_HELP: Record<ColumnHelpKey, ColumnHelp> = {
@@ -183,6 +190,7 @@ const COLUMN_HELP: Record<ColumnHelpKey, ColumnHelp> = {
     label: 'Var.',
     fullLabel: 'Variación diaria',
     description: 'Cuánto subió o bajó el precio respecto del cierre anterior.',
+    firstDesc: true,
   },
   precioConComision: {
     label: 'P. c/com.',
@@ -194,51 +202,60 @@ const COLUMN_HELP: Record<ColumnHelpKey, ColumnHelp> = {
     label: 'A recibir',
     fullLabel: 'A recibir al vencimiento por 1 VN',
     description: 'Pesos que paga cada 1 VN al vencimiento, implícitos en el precio y la TNA.',
+    firstDesc: true,
   },
   vnARecibir: {
     label: 'VN',
     fullLabel: 'Valor nominal',
     description: 'Cantidad de VN que comprás con el monto ingresado (monto ÷ precio con comisión).',
+    firstDesc: true,
   },
   totalARecibir: {
     label: 'Total',
     fullLabel: 'Total a recibir al vencimiento',
     description: 'Pesos que cobrás al vencimiento por todos tus VN (VN × a recibir por 1 VN).',
+    firstDesc: true,
   },
   gananciaDirecta: {
     label: 'Gan.',
     fullLabel: 'Ganancia directa',
     description:
       'Rendimiento total hasta el vencimiento, ya descontada la comisión. No está anualizado.',
+    firstDesc: true,
   },
   tna: {
     label: 'TNA',
     fullLabel: 'Tasa nominal anual de mercado',
     description: 'Tasa anual que paga la letra al precio de mercado, sin comisión del broker.',
+    firstDesc: true,
   },
   tnaNeta: {
     label: 'TNA Neta',
     fullLabel: 'TNA neta de comisión',
     description:
       'La ganancia directa llevada a un año (× 365 ÷ días): lo que rinde en términos anuales después de la comisión.',
+    firstDesc: true,
   },
   tem: {
     label: 'TEM',
     fullLabel: 'Tasa efectiva mensual',
     description:
       'Rendimiento mensual equivalente (base 30 días, con capitalización), neto de comisión.',
+    firstDesc: true,
   },
   plazoFijo: {
     label: 'PF',
     fullLabel: 'Plazo fijo equivalente',
     description:
       'Lo que tendrías al vencimiento si pusieras el mismo monto en un plazo fijo del banco elegido (tasa del tramo más largo que entra en esos días). Requiere 30 días o más.',
+    firstDesc: true,
   },
   vsPlazoFijo: {
     label: 'vs PF',
     fullLabel: 'Diferencia contra plazo fijo',
     description:
       'Total de la letra menos el monto del plazo fijo, en pesos y en % del monto invertido. Positivo = rinde más la letra.',
+    firstDesc: true,
   },
 }
 
@@ -248,10 +265,15 @@ const helpOpen = ref(false)
 
 function helpHeader(key: ColumnHelpKey) {
   const help = COLUMN_HELP[key]
-  return createSortableHeader(help.label, help.fullLabel, help.description)
+  return createSortableHeader(help.label, help.fullLabel, help.description, help.firstDesc)
 }
 
-function createSortableHeader(label: string, fullLabel?: string, description?: string) {
+function createSortableHeader(
+  label: string,
+  fullLabel?: string,
+  description?: string,
+  firstDesc = false,
+) {
   return ({ column }: { column: any }) => {
     const isSorted = column.getIsSorted()
     const button = h(UButton, {
@@ -265,7 +287,7 @@ function createSortableHeader(label: string, fullLabel?: string, description?: s
           : 'i-lucide-arrow-down-wide-narrow'
         : 'i-lucide-arrow-up-down',
       class: '-mx-1.5 px-1 font-semibold',
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted(), firstDesc)),
     })
     return withHeaderTooltip(button, fullLabel, description)
   }

@@ -8,6 +8,7 @@ import { useAnalytics } from '~/composables/useAnalytics'
 import type { EntityDetailSectionKey } from '~/lib/entities-products'
 import { getEntityDetailPath } from '~/lib/entity-links'
 import { getPlazoColumnSortId, type PlazoFijoPlazoColumn } from '~/lib/plazo-fijo-rates'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import type { PlazoFijoTableRow } from '~/types/investments'
 
@@ -200,11 +201,11 @@ const rowsWithSimulation = computed((): PlazoFijoTableRowWithSimulation[] => {
   })
 })
 
-function createSortableHeader(label: string, fullLabel?: string) {
+function createSortableHeader(label: string, fullLabel?: string, firstDesc = false) {
   return ({
     column,
   }: {
-    column: { getIsSorted: () => false | 'asc' | 'desc'; toggleSorting: (asc?: boolean) => void }
+    column: { getIsSorted: () => false | 'asc' | 'desc'; toggleSorting: (desc?: boolean) => void }
   }) => {
     const isSorted = column.getIsSorted()
     const button = h(UButton, {
@@ -217,7 +218,7 @@ function createSortableHeader(label: string, fullLabel?: string) {
           : 'i-lucide-arrow-down-wide-narrow'
         : 'i-lucide-arrow-up-down',
       class: '-mx-2.5 font-bold whitespace-nowrap',
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted(), firstDesc)),
     })
     return withHeaderTooltip(button, fullLabel)
   }
@@ -245,7 +246,7 @@ const tableColumns = computed<TableColumn<any>[]>(() => {
             isActivePlazoColumn(column) ? 'text-primary-600 dark:text-primary-400' : '',
           ],
         },
-        createSortableHeader(column.label, fullLabel)({ column: tableColumn }),
+        createSortableHeader(column.label, fullLabel, true)({ column: tableColumn }),
       )
     },
     cell: ({ row }) => {
@@ -278,7 +279,7 @@ const tableColumns = computed<TableColumn<any>[]>(() => {
     ? [
         {
           accessorKey: 'simulation.earned',
-          header: createSortableHeader('Ganancia'),
+          header: createSortableHeader('Ganancia', undefined, true),
           cell: ({ row }) => {
             const item = row.original as PlazoFijoTableRow & {
               simulationDisabled?: boolean

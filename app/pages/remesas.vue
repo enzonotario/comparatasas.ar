@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { trackedClickListeners, trackedClickProps } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
@@ -637,13 +638,13 @@ const sortedFilteredRows = computed(() => {
 })
 
 const sortableColumns = [
-  { id: 'retiroArsSort', label: 'Retiro ARS' },
-  { id: 'fxSpreadSort', label: 'Spread FX' },
-  { id: 'costoRecibirPagosSort', label: 'Recibir pagos' },
-  { id: 'costoMantenimientoTarjetaSort', label: 'Mant. tarjeta' },
-  { id: 'costoTarjetaSort', label: 'Uso tarjeta' },
-  { id: 'averageRating', label: 'Rating' },
-  { id: 'displayName', label: 'Nombre' },
+  { id: 'retiroArsSort', label: 'Retiro ARS', firstDesc: false },
+  { id: 'fxSpreadSort', label: 'Spread FX', firstDesc: false },
+  { id: 'costoRecibirPagosSort', label: 'Recibir pagos', firstDesc: false },
+  { id: 'costoMantenimientoTarjetaSort', label: 'Mant. tarjeta', firstDesc: false },
+  { id: 'costoTarjetaSort', label: 'Uso tarjeta', firstDesc: false },
+  { id: 'averageRating', label: 'Rating', firstDesc: true },
+  { id: 'displayName', label: 'Nombre', firstDesc: false },
 ]
 
 const activeSortColumn = ref(
@@ -653,7 +654,10 @@ const activeSortColumn = ref(
 const activeSortDesc = ref(sorting.value[0]?.desc ?? false)
 
 watch(activeSortColumn, (col) => {
-  sorting.value = [{ id: col.id, desc: activeSortDesc.value }]
+  if (sorting.value[0]?.id === col.id) return
+  const desc = col.firstDesc ?? false
+  activeSortDesc.value = desc
+  sorting.value = [{ id: col.id, desc }]
 })
 
 watch(activeSortDesc, (desc) => {
@@ -703,7 +707,7 @@ const filteredRows = computed(() => {
 
 const formattedUpdatedAt = computed(() => formatUpdatedAt(fechaActualizacion.value))
 
-function createSortableHeader(label: string, fullLabel?: string) {
+function createSortableHeader(label: string, fullLabel?: string, firstDesc = false) {
   return ({ column }: { column: any }) => {
     const isSorted = column.getIsSorted()
 
@@ -717,7 +721,7 @@ function createSortableHeader(label: string, fullLabel?: string) {
           : 'i-lucide-arrow-down-wide-narrow'
         : 'i-lucide-arrow-up-down',
       class: '-mx-2.5 font-semibold',
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted(), firstDesc)),
     })
     return withHeaderTooltip(button, fullLabel)
   }
@@ -835,7 +839,7 @@ const columns: TableColumn<RemesaRow>[] = [
   },
   {
     accessorKey: 'cuentaPropia',
-    header: createSortableHeader('Cuenta propia'),
+    header: createSortableHeader('Cuenta propia', undefined, true),
     cell: ({ row }) =>
       renderBooleanCell(
         row.original.cuentaPropia,
@@ -844,13 +848,13 @@ const columns: TableColumn<RemesaRow>[] = [
   },
   {
     accessorKey: 'inversiones',
-    header: createSortableHeader('Inversiones'),
+    header: createSortableHeader('Inversiones', undefined, true),
     cell: ({ row }) =>
       renderBooleanCell(row.original.inversiones, getDetail(row.original.detalles, 'inversiones')),
   },
   {
     accessorKey: 'tarjetaUsa',
-    header: createSortableHeader('Tarjeta EEUU'),
+    header: createSortableHeader('Tarjeta EEUU', undefined, true),
     cell: ({ row }) =>
       renderBooleanCell(row.original.tarjetaUsa, getDetail(row.original.detalles, 'tarjetaUsa')),
   },
@@ -923,7 +927,7 @@ const columns: TableColumn<RemesaRow>[] = [
   },
   {
     accessorKey: 'averageRating',
-    header: createSortableHeader('Rating promedio'),
+    header: createSortableHeader('Rating promedio', undefined, true),
     cell: ({ row }) => row.original.averageRatingLabel,
   },
 ]

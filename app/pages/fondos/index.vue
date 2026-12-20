@@ -6,6 +6,7 @@ import type { TableColumn, TabsItem } from '@nuxt/ui'
 import { ogUpdatedAtDate, top3Funds } from '~/utils/og-data'
 import ComisionesBrokersCta from '~/components/ComisionesBrokersCta.vue'
 import { getFundDetailPath } from '~/lib/funds-detail'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { getVariableFundRiskLevel } from '~/lib/variable-fund-risk'
 import { FUND_ACTIVE_REPORT_MAX_AGE_DAYS } from '~/lib/fci-fund-active'
@@ -421,6 +422,7 @@ function getSortableHeader(
   label: string,
   align: 'left' | 'right' | 'center' = 'left',
   fullLabel?: string,
+  firstDesc = false,
 ) {
   return ({ column }: { column: any }) => {
     const isSorted = column.getIsSorted()
@@ -440,7 +442,7 @@ function getSortableHeader(
         label: 'font-medium',
         leadingIcon: 'size-3.5 opacity-70',
       },
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted(), firstDesc)),
     })
 
     const content = withHeaderTooltip(button, fullLabel)
@@ -538,7 +540,7 @@ const entityColumns: TableColumn<FundEntitySummary>[] = [
   {
     id: 'fondos',
     accessorFn: (row) => (isFundEntitySummary(row) ? row.fondos : undefined),
-    header: getSortableHeader('Fondos', 'right'),
+    header: getSortableHeader('Fondos', 'right', undefined, true),
     cell: ({ row }) => {
       const original = row.original as FundEntitySummary | FundCatalogGroupRow
       if (!isFundEntitySummary(original)) return mutedDash()
@@ -550,7 +552,7 @@ const entityColumns: TableColumn<FundEntitySummary>[] = [
   {
     id: 'clases',
     accessorFn: (row) => (isFundEntitySummary(row) ? row.clases : row.isGroup ? row.classCount : 1),
-    header: getSortableHeader('Clases', 'right'),
+    header: getSortableHeader('Clases', 'right', undefined, true),
     cell: ({ row }) => {
       const original = row.original as FundEntitySummary | FundCatalogGroupRow
       const value = isFundEntitySummary(original)
@@ -582,7 +584,7 @@ const entityColumns: TableColumn<FundEntitySummary>[] = [
       finiteOrUndefined(
         isFundEntitySummary(row) ? row.patrimonio : catalogRowPatrimonioSortValue(row),
       ),
-    header: getSortableHeader('Patrimonio', 'right'),
+    header: getSortableHeader('Patrimonio', 'right', undefined, true),
     cell: ({ row }) => {
       const original = row.original as FundEntitySummary | FundCatalogGroupRow
       if (isFundEntitySummary(original)) {
@@ -687,7 +689,7 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
   {
     id: 'retorno1d',
     accessorFn: (row) => finiteOrUndefined(row.retorno1d),
-    header: getSortableHeader('1d', 'right', 'Retorno últimos 7 días'),
+    header: getSortableHeader('1d', 'right', 'Retorno últimos 7 días', true),
     cell: ({ row }) => {
       const value = row.original.retorno1d
       const formatted = formatPercentAuto(value)
@@ -700,7 +702,7 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
   {
     id: 'retorno30d',
     accessorFn: (row) => finiteOrUndefined(row.retorno30d),
-    header: getSortableHeader('30d', 'right', 'Retorno últimos 30 días'),
+    header: getSortableHeader('30d', 'right', 'Retorno últimos 30 días', true),
     cell: ({ row }) => {
       const value = row.original.retorno30d
       const formatted = formatPercentAuto(value)
@@ -713,7 +715,7 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
   {
     id: 'tna',
     accessorFn: (row) => finiteOrUndefined(row.tna),
-    header: getSortableHeader('TNA est.', 'right', 'TNA estimada anual'),
+    header: getSortableHeader('TNA est.', 'right', 'TNA estimada anual', true),
     cell: ({ row }) => {
       const formatted = formatRatePercent(row.original.tna)
       if (!formatted) return mutedDash()
@@ -731,7 +733,7 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
   {
     id: 'retornoYtd',
     accessorFn: (row) => finiteOrUndefined(row.retornoYtd),
-    header: getSortableHeader('YTD', 'right', 'Retorno acumulado en el año (YTD)'),
+    header: getSortableHeader('YTD', 'right', 'Retorno acumulado en el año (YTD)', true),
     cell: ({ row }) => {
       const value = row.original.retornoYtd
       const formatted = formatPercentAuto(value)
@@ -756,7 +758,7 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
   {
     id: 'patrimonio',
     accessorFn: (row) => catalogRowPatrimonioSortValue(row),
-    header: getSortableHeader('Patrimonio', 'right'),
+    header: getSortableHeader('Patrimonio', 'right', undefined, true),
     cell: ({ row }) =>
       renderPatrimonioCell(catalogRowPatrimonioValue(row.original), {
         currency: catalogRowCurrency(row.original),
@@ -768,7 +770,7 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
   },
   {
     accessorKey: 'fecha',
-    header: getSortableHeader('Último reporte'),
+    header: getSortableHeader('Último reporte', 'left', undefined, true),
     cell: ({ row }) => {
       const formatted = formatDate(row.original.fecha)
       if (formatted === '—') return mutedDash()

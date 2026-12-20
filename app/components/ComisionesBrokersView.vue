@@ -34,6 +34,7 @@ import {
   type ProviderLinkProps,
 } from '~/lib/entity-links'
 import { withOutboundUtm } from '~/lib/outbound-url'
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { headerLabelWithTooltip, withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { ogUpdatedAtDate } from '~/utils/og-data'
 
@@ -368,7 +369,7 @@ function sortableHeader(label: string, fullLabel?: string) {
           : 'i-lucide-arrow-down-wide-narrow'
         : 'i-lucide-arrow-up-down',
       class: '-mx-2.5 font-semibold',
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted())),
     })
     return withHeaderTooltip(button, fullLabel)
   }

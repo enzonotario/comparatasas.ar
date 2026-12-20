@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { nextTableSortDesc } from '~/lib/table-sort'
 import { withHeaderTooltip } from '~/lib/table-header-tooltip'
 import { h } from 'vue'
 import { UButton } from '#components'
@@ -223,7 +224,7 @@ function formatTasaRango(min: number, max: number): string {
   return `${formatPercentAuto(min)} – ${formatPercentAuto(max)}`
 }
 
-function createSortableHeader(label: string, fullLabel?: string) {
+function createSortableHeader(label: string, fullLabel?: string, firstDesc = false) {
   return ({ column }: { column: any }) => {
     const isSorted = column.getIsSorted()
     const button = h(UButton, {
@@ -236,7 +237,7 @@ function createSortableHeader(label: string, fullLabel?: string) {
           : 'i-lucide-arrow-down-wide-narrow'
         : 'i-lucide-arrow-up-down',
       class: '-mx-2.5 font-bold',
-      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      onClick: () => column.toggleSorting(nextTableSortDesc(column.getIsSorted(), firstDesc)),
     })
     return withHeaderTooltip(button, fullLabel)
   }
@@ -256,7 +257,7 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     },
     {
       accessorKey: 'tasaActual',
-      header: createSortableHeader('Tasa actual'),
+      header: createSortableHeader('Tasa actual', undefined, true),
       cell: ({ row }) =>
         h(
           'div',
@@ -266,7 +267,7 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     },
     {
       accessorKey: 'tasaNeta',
-      header: createSortableHeader('Tasa neta', 'Tasa neta de comisión'),
+      header: createSortableHeader('Tasa neta', 'Tasa neta de comisión', true),
       cell: ({ row }) => {
         const neta = row.original.tasaNeta
         if (neta == null) {
@@ -281,7 +282,7 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     },
     {
       accessorKey: 'tasaMinDia',
-      header: createSortableHeader('Tasa min. día', 'Tasa mínima del día'),
+      header: createSortableHeader('Tasa min. día', 'Tasa mínima del día', true),
       cell: ({ row }) =>
         h(
           'div',
@@ -291,7 +292,7 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     },
     {
       accessorKey: 'tasaMaxDia',
-      header: createSortableHeader('Tasa max. día', 'Tasa máxima del día'),
+      header: createSortableHeader('Tasa max. día', 'Tasa máxima del día', true),
       cell: ({ row }) =>
         h(
           'div',
@@ -301,7 +302,7 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     },
     {
       accessorKey: 'montoContado',
-      header: createSortableHeader('Monto contado', 'Monto en pesos a invertir'),
+      header: createSortableHeader('Monto contado', 'Monto en pesos a invertir', true),
       cell: ({ row }) =>
         h(
           'div',
@@ -311,7 +312,7 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     },
     {
       accessorKey: 'fechaOperacionDate',
-      header: createSortableHeader('Operación'),
+      header: createSortableHeader('Operación', undefined, true),
       cell: ({ row }) => h('div', {}, formatDate(row.getValue('fechaOperacionDate') as string)),
     },
     {
