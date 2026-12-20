@@ -1,15 +1,25 @@
 [
   {
+    "date": "20261219",
+    "sections": {
+      "entidades": 10,
+      "comisiones-brokers": 10,
+      "sponsors": 3,
+      "remesas": 4
+    },
+    "total": 27
+  },
+  {
     "date": "20261218",
     "sections": {
       "entidades": 23,
-      "paginas-amigas": 12,
+      "paginas-amigas": 13,
       "comisiones-brokers": 12,
       "remesas": 12,
       "prestamos-personales": 3,
       "sponsors": 1
     },
-    "total": 63
+    "total": 64
   },
   {
     "date": "20261217",
@@ -483,23 +493,5 @@
       "comisiones-cobro": 1
     },
     "total": 136
-  },
-  {
-    "date": "20261119",
-    "sections": {
-      "usd": 13,
-      "paginas-amigas": 19,
-      "cuentas-billeteras": 15,
-      "plazos-fijos": 19,
-      "prestamos-personales": 6,
-      "sponsors": 14,
-      "remesas": 4,
-      "criptomonedas": 5,
-      "entidades": 1,
-      "criptopesos": 4,
-      "comisiones-brokers": 2,
-      "comisiones-cobro": 2
-    },
-    "total": 104
   }
 ]

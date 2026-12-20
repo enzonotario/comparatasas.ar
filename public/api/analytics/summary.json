@@ -1,19 +1,19 @@
 {
-  "total_records": 39482,
-  "total_clicks": 69995,
-  "total_events": 117605,
+  "total_records": 39504,
+  "total_clicks": 70023,
+  "total_events": 117649,
   "unique_providers": 127,
-  "days_tracked": 330,
+  "days_tracked": 331,
   "first_date": "20260123",
-  "last_date": "20261218",
+  "last_date": "20261219",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 68239
+      "total_clicks": 68267
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 49366
+      "total_clicks": 49382
     }
   ],
   "top_providers": [
@@ -29,13 +29,13 @@
     },
     {
       "provider": "IOL",
-      "total_clicks": 3393,
-      "days_active": 219
+      "total_clicks": 3396,
+      "days_active": 220
     },
     {
       "provider": "ARQ",
-      "total_clicks": 2953,
-      "days_active": 330
+      "total_clicks": 2957,
+      "days_active": 331
     },
     {
       "provider": "Banco Voii",
@@ -43,5 +43,5 @@
       "days_active": 261
     }
   ],
-  "generated_at": "2026-12-19T00:56:20.275Z"
+  "generated_at": "2026-12-20T00:11:45.082Z"
 }
