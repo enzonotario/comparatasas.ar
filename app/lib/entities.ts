@@ -347,6 +347,7 @@ export const ENTITIES: Entity[] = [
 
   // Procesadores de cobro
   { slug: 'getnet', name: 'Getnet', type: 'otro', aliases: [] },
+  { slug: 'nave', name: 'Nave', type: 'otro', aliases: ['nave', 'NAVE'] },
   { slug: 'payway', name: 'Payway', type: 'otro', aliases: [] },
   { slug: 'sipago', name: 'Sipago', type: 'otro', aliases: [] },
   { slug: 'viumi', name: 'Viumi', type: 'otro', aliases: ['Argenpay'] },
