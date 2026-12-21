@@ -4,7 +4,6 @@ import OpenDataDailyBarChart from '~/components/charts/OpenDataDailyBarChart.vue
 import OpenDataMultiLineChart from '~/components/charts/OpenDataMultiLineChart.vue'
 import OpenDataTrafficSection from '~/components/OpenDataTrafficSection.vue'
 import OpenDataPeriodSelector from '~/components/OpenDataPeriodSelector.vue'
-import FciMarketDonutChart from '~/components/funds/market/FciMarketDonutChart.vue'
 import {
   useOpenDataAnalytics,
   useOpenDataPeriodQuery,
@@ -49,9 +48,8 @@ import {
 import { categoryIconUrl } from '~/lib/category-icon-url'
 import { analyticsSectionIcon } from '~/lib/analytics-categories'
 import {
-  aggregateProviderComparison,
   buildDailyCategorySeries,
-  buildDailyEventSeries,
+  buildDailyTotalSeries,
   buildSectionTotals,
   mergeSectionProviders,
   toDailySectionRows,
@@ -59,10 +57,6 @@ import {
   buildProviderTrendComparison,
   defaultComparisonProviders,
   PROVIDER_COMPARISON_MAX,
-  clickSourceLabel,
-  EVENT_TYPE_ORDER,
-  eventTypeLabel,
-  mergeEventTypeTotals,
   formatYmd,
   OPEN_DATA_ENDPOINTS,
   openDataEndpointPath,
@@ -91,9 +85,7 @@ useHead({
     { rel: 'alternate', hreflang: 'es-AR', href: PAGE_URL },
     { rel: 'alternate', hreflang: 'x-default', href: PAGE_URL },
   ],
-  script: [
-    jsonLdScript(openDataDatasetJsonLd(OPEN_DATA_ENDPOINTS, openDataEndpointUrl)),
-  ],
+  script: [jsonLdScript(openDataDatasetJsonLd(OPEN_DATA_ENDPOINTS, openDataEndpointUrl))],
 })
 
 /**
@@ -149,7 +141,6 @@ function formatNumber(value: number | null | undefined) {
   return value == null || !Number.isFinite(value) ? '—' : numberFormat.format(value)
 }
 
-const EVENT_TYPE_COLORS = ['#3b82f6', '#f59e0b', '#10b981']
 const CATEGORY_COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#ef4444']
 const REST_COLOR = '#a3a3a3'
 
@@ -188,7 +179,6 @@ const clicksSummary = computed(() => {
       days_tracked: window.days_tracked,
       first_date: window.start_date,
       last_date: window.end_date,
-      by_event_type: window.by_event_type,
     }
   }
   return data.value?.summary ?? null
@@ -219,16 +209,6 @@ const kpis = computed<OpenDataKpi[]>(() => {
       color: KPI_COLORS.clicks,
     },
   ]
-  const events = clicksView.value?.window.total_events
-  if (events != null) {
-    items.push({
-      label: 'Eventos registrados',
-      value: formatNumber(events),
-      hint: 'Antes de quitar duplicados',
-      icon: 'i-lucide-list',
-      color: KPI_COLORS.clicks,
-    })
-  }
   items.push({
     label: 'Días con datos',
     value: formatNumber(summary.days_tracked),
@@ -368,15 +348,15 @@ const overviewKpis = computed<OpenDataKpi[]>(() => {
 })
 
 // Daily trend
-type TrendMode = 'evento' | 'seccion' | 'categoria'
-const trendMode = ref<TrendMode>('evento')
+type TrendMode = 'total' | 'seccion' | 'categoria'
+const trendMode = ref<TrendMode>('total')
 const trendTabs: TabsItem[] = [
-  { label: 'Por origen', value: 'evento' },
+  { label: 'Total', value: 'total' },
   { label: 'Por sección', value: 'seccion' },
   { label: 'Por categoría', value: 'categoria' },
 ]
 
-const eventSeries = computed(() => buildDailyEventSeries(dailyTrendRows.value))
+const totalSeries = computed(() => buildDailyTotalSeries(dailyTrendRows.value))
 const categorySeries = computed(() =>
   buildDailyCategorySeries(dailyCategoryRows.value, CATEGORY_COLORS.length),
 )
@@ -386,7 +366,7 @@ const sectionSeries = computed(() =>
 )
 
 const trendChart = computed(() => {
-  if (trendMode.value !== 'evento') {
+  if (trendMode.value !== 'total') {
     const { points, series } =
       trendMode.value === 'seccion' ? sectionSeries.value : categorySeries.value
     return {
@@ -395,12 +375,8 @@ const trendChart = computed(() => {
       colors: series.map((_, index) => CATEGORY_COLORS[index] ?? REST_COLOR),
     }
   }
-  const { points, series } = eventSeries.value
-  return {
-    points,
-    series,
-    colors: series.map((_, index) => EVENT_TYPE_COLORS[index] ?? REST_COLOR),
-  }
+  const { points, series } = totalSeries.value
+  return { points, series, colors: [KPI_COLORS.clicks] }
 })
 
 // Categories: section PNGs, hash-versioned like the navigation icons.
@@ -434,37 +410,6 @@ const sectionItems = computed<OpenDataRankedItem[]>(() =>
     })),
   })),
 )
-
-// Event types
-const eventTypeRows = computed(() => {
-  const summary = clicksSummary.value
-  if (!summary) return []
-  const byEventType = mergeEventTypeTotals(summary.by_event_type)
-  const total = byEventType.reduce((sum, row) => sum + row.total_clicks, 0)
-  const order = EVENT_TYPE_ORDER as readonly string[]
-  return byEventType
-    .sort((a, b) => order.indexOf(a.event_type) - order.indexOf(b.event_type))
-    .map((row, index) => ({
-      key: row.event_type,
-      label: eventTypeLabel(row.event_type),
-      clicks: row.total_clicks,
-      share: total > 0 ? row.total_clicks / total : 0,
-      color: EVENT_TYPE_COLORS[index] ?? REST_COLOR,
-    }))
-})
-
-// Providers and active days per event type exist only for all time.
-const eventTypeDetails = computed(() => {
-  const stats = data.value?.eventTypeStats
-  if (!stats || (clicksView.value && period.value !== 'all'))
-    return new Map<string, { providers: number; days: number }>()
-  return new Map(
-    [...stats.legacy, ...stats.new_events].map((row) => [
-      String(row.event_name),
-      { providers: row.unique_providers, days: row.days_tracked },
-    ]),
-  )
-})
 
 // Top providers
 const ALL_CATEGORIES = '__all__'
@@ -530,14 +475,6 @@ const topProviderItems = computed<OpenDataRankedItem[]>(() =>
     avatar: openDataProviderAvatar(row.provider),
     hint: `${formatNumber(row.days_active)} días`,
   })),
-)
-
-// Provider comparison
-const comparisonRows = computed(() =>
-  aggregateProviderComparison(
-    clicksView.value?.window.provider_comparison ?? data.value?.providerComparison ?? [],
-    15,
-  ),
 )
 
 // Provider trend comparison (lazy)
@@ -692,7 +629,7 @@ function removeProvider(provider: string) {
       />
 
       <div v-else-if="data" class="space-y-4">
-        <div class="grid grid-cols-2 gap-2 lg:grid-cols-3">
+        <div class="grid grid-cols-2 gap-2">
           <OpenDataKpiCard v-for="kpi in kpis" :key="kpi.label" :kpi="kpi" />
         </div>
 
@@ -725,70 +662,23 @@ function removeProvider(provider: string) {
                 ? 'Clics por día y sección'
                 : trendMode === 'categoria'
                   ? 'Clics por día y categoría'
-                  : 'Clics por día según su origen'
+                  : 'Clics por día'
             "
           />
         </UCard>
 
-        <div class="grid gap-4 xl:grid-cols-2">
-          <UCard id="clics-por-seccion" :class="ANCHOR">
-            <template #header>
-              <div>
-                <h2 class="text-base font-semibold">Clics por sección</h2>
-                <p class="text-sm text-muted">
-                  Agrupados como en el menú del sitio, sin duplicar eventos. Abrí una sección para
-                  ver sus categorías.
-                </p>
-              </div>
-            </template>
-            <OpenDataRankedList :items="sectionItems" label="Clics por sección" />
-          </UCard>
-
-          <UCard id="clics-eventos" :class="ANCHOR">
-            <template #header>
-              <div>
-                <h2 class="text-base font-semibold">Tipos de evento</h2>
-                <p class="text-sm text-muted">
-                  El clic saliente automático de Google Analytics se registra junto con los clics a
-                  proveedor, así que los eventos se superponen. Acá se
-                  muestran sin deduplicar; el total del centro está deduplicado por día y proveedor.
-                </p>
-              </div>
-            </template>
-            <div class="grid gap-4 items-center md:grid-cols-[minmax(0,14rem)_1fr] xl:grid-cols-1">
-              <FciMarketDonutChart
-                :labels="eventTypeRows.map((row) => row.label)"
-                :values="eventTypeRows.map((row) => row.clicks)"
-                :colors="eventTypeRows.map((row) => row.color)"
-                :center-label="formatNumber(clicksSummary?.total_clicks)"
-                center-hint="clics sin duplicar"
-                height-class="h-56 w-full"
-                class="max-md:mx-auto"
-              />
-              <ul class="space-y-3 min-w-0">
-                <li v-for="row in eventTypeRows" :key="row.key" class="min-w-0">
-                  <div class="flex items-center justify-between gap-3 text-sm">
-                    <span class="flex items-center gap-2 min-w-0">
-                      <span
-                        class="size-2 rounded-full shrink-0"
-                        :style="{ background: row.color }"
-                      />
-                      <span class="truncate">{{ row.label }}</span>
-                    </span>
-                    <span class="tabular-nums shrink-0">
-                      {{ formatNumber(row.clicks) }}
-                      <span class="text-muted">· {{ percentFormat.format(row.share) }}</span>
-                    </span>
-                  </div>
-                  <p v-if="eventTypeDetails.get(row.key)" class="mt-0.5 pl-4 text-xs text-muted">
-                    {{ formatNumber(eventTypeDetails.get(row.key)!.providers) }} proveedores ·
-                    {{ formatNumber(eventTypeDetails.get(row.key)!.days) }} días con datos
-                  </p>
-                </li>
-              </ul>
+        <UCard id="clics-por-seccion" :class="ANCHOR">
+          <template #header>
+            <div>
+              <h2 class="text-base font-semibold">Clics por sección</h2>
+              <p class="text-sm text-muted">
+                Agrupados como en el menú del sitio, sin duplicar eventos. Abrí una sección para ver
+                sus categorías.
+              </p>
             </div>
-          </UCard>
-        </div>
+          </template>
+          <OpenDataRankedList :items="sectionItems" label="Clics por sección" />
+        </UCard>
 
         <UCard id="clics-proveedores" :class="ANCHOR">
           <template #header>
@@ -816,64 +706,6 @@ function removeProvider(provider: string) {
             label="Proveedores con más clics"
           />
           <p v-else class="py-12 text-center text-sm text-muted">Sin datos para esta categoría.</p>
-        </UCard>
-
-        <UCard id="clics-comparacion" :class="ANCHOR">
-          <template #header>
-            <div>
-              <h2 class="text-base font-semibold">Comparación por tipo de evento</h2>
-              <p class="text-sm text-muted">
-                Los 15 proveedores con más clics, sin duplicar. «Solo automático de GA» son los
-                clics que Google Analytics registró sin un evento propio del sitio (por ejemplo,
-                desde versiones anteriores de la app).
-              </p>
-            </div>
-          </template>
-          <div class="-mx-4 overflow-x-auto sm:mx-0">
-            <table class="w-full min-w-[36rem] text-sm">
-              <thead>
-                <tr class="border-b border-default text-left text-xs uppercase text-muted">
-                  <th scope="col" class="px-4 py-2 font-medium sm:pl-0">Proveedor</th>
-                  <th
-                    v-for="type in EVENT_TYPE_ORDER"
-                    :key="type"
-                    scope="col"
-                    class="px-2 py-2 text-right font-medium"
-                  >
-                    {{ clickSourceLabel(type) }}
-                  </th>
-                  <th scope="col" class="px-4 py-2 text-right font-medium sm:pr-0">Total</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-default">
-                <tr v-for="row in comparisonRows" :key="row.provider">
-                  <th scope="row" class="px-4 py-2 text-left font-medium sm:pl-0">
-                    <span class="flex items-center gap-2 min-w-0">
-                      <UAvatar
-                        v-bind="openDataProviderAvatar(row.provider)"
-                        size="xs"
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                        :ui="{ image: 'object-contain bg-white' }"
-                        class="size-6 shrink-0"
-                      />
-                      <span class="truncate">{{ row.provider }}</span>
-                    </span>
-                  </th>
-                  <td
-                    v-for="type in EVENT_TYPE_ORDER"
-                    :key="type"
-                    class="px-2 py-2 text-right tabular-nums text-muted"
-                  >
-                    {{ formatNumber(row.byEventType[type] ?? 0) }}
-                  </td>
-                  <td class="px-4 py-2 text-right font-semibold tabular-nums sm:pr-0">
-                    {{ formatNumber(row.total) }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </UCard>
 
         <div id="clics-evolucion" ref="providerTrendCard" :class="ANCHOR">
@@ -1016,12 +848,11 @@ function removeProvider(provider: string) {
               sitio de un proveedor. No mide aperturas de cuenta ni inversiones.
             </li>
             <li>
-              <strong>Eventos y duplicados:</strong> Google Analytics registra automáticamente cada
-              clic saliente (<code>click</code>) y el sitio además envía su propio evento
-              (<code>provider_click</code>; los clics a sponsors cuentan como clics a proveedor),
-              por lo que un mismo clic puede contarse dos veces. Los totales toman, para cada día y
-              proveedor (y página, cuando se conoce), el mayor entre los clics automáticos y la suma
-              de los eventos propios.
+              <strong>Un solo conteo de clics:</strong> cada clic saliente lo registra Google
+              Analytics de forma automática y también el evento propio del sitio, así que se
+              deduplican: para cada día y proveedor (y página, cuando se conoce) se cuenta el mayor
+              de los dos. Todos los clics de esta página son ese total unificado; el desglose por
+              origen está en los archivos JSON descargables.
             </li>
             <li>
               <strong>Categorías:</strong> los eventos propios informan la categoría del producto.

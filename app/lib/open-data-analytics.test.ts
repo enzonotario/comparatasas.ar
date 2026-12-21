@@ -2,22 +2,17 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
-  aggregateProviderComparison,
   assignSeriesColors,
   buildProviderTrendComparison,
   defaultComparisonProviders,
   PROVIDER_COMPARISON_COLORS,
   buildDailyCategorySeries,
-  buildDailyEventSeries,
+  buildDailyTotalSeries,
+  DAILY_TOTAL_SERIES,
   buildProviderTrend,
   buildSectionTotals,
   mergeSectionProviders,
   toDailySectionRows,
-  eventTypeLabel,
-  clickSourceLabel,
-  EVENT_TYPE_ORDER,
-  mergeEventTypeTotals,
-  reportedEventType,
   formatIsoDayMonth,
   formatYmd,
   OPEN_DATA_ENDPOINTS,
@@ -56,27 +51,22 @@ describe('endpoint catalog', () => {
   })
 })
 
-describe('buildDailyEventSeries', () => {
-  it('sorts by date and keeps a fixed event-type order', () => {
-    const { points, series } = buildDailyEventSeries([
+describe('buildDailyTotalSeries', () => {
+  it('sums every click source per day into one sorted series', () => {
+    const { points, series } = buildDailyTotalSeries([
       { date: '20261211', event_type: 'sponsor_click', clicks: 2 },
       { date: '20261211', event_type: 'click', clicks: 5 },
       { date: '20261210', event_type: 'provider_click', clicks: 3 },
     ])
-    expect(series).toEqual(['Solo automático de GA', 'Clic a proveedor'])
-    expect(points.map((p) => [p.date, p.series, p.value])).toEqual([
-      ['2026-12-10', 'Clic a proveedor', 3],
-      ['2026-12-11', 'Solo automático de GA', 5],
-      ['2026-12-11', 'Clic a proveedor', 2],
+    expect(series).toEqual([DAILY_TOTAL_SERIES])
+    expect(points).toEqual([
+      { date: '2026-12-10', series: DAILY_TOTAL_SERIES, value: 3 },
+      { date: '2026-12-11', series: DAILY_TOTAL_SERIES, value: 7 },
     ])
   })
 
-  it('falls back to the raw name for unknown event types', () => {
-    expect(eventTypeLabel('custom_event')).toBe('custom_event')
-  })
-
-  it('labels the raw click event as GA automatic, not legacy', () => {
-    expect(eventTypeLabel('click')).toBe('Clic saliente (automático de GA)')
+  it('returns no series without rows', () => {
+    expect(buildDailyTotalSeries([])).toEqual({ points: [], series: [] })
   })
 })
 
@@ -96,50 +86,6 @@ describe('buildDailyCategorySeries', () => {
       { date: '2026-12-11', series: 'A', value: 10 },
       { date: '2026-12-11', series: 'B', value: 5 },
       { date: '2026-12-11', series: OTHER_CATEGORIES_LABEL, value: 1 },
-    ])
-  })
-})
-
-describe('sponsor clicks', () => {
-  it('has no separate sponsor column or label', () => {
-    expect(EVENT_TYPE_ORDER).toEqual(['click', 'provider_click'])
-    expect(clickSourceLabel('click')).toBe('Solo automático de GA')
-    expect(reportedEventType('sponsor_click')).toBe('provider_click')
-  })
-
-  it('merges sponsor_click into provider_click in raw totals and the comparison', () => {
-    expect(
-      mergeEventTypeTotals([
-        { event_type: 'click', total_clicks: 10 },
-        { event_type: 'provider_click', total_clicks: 4 },
-        { event_type: 'sponsor_click', total_clicks: 2 },
-      ]),
-    ).toEqual([
-      { event_type: 'click', total_clicks: 10 },
-      { event_type: 'provider_click', total_clicks: 6 },
-    ])
-    expect(
-      aggregateProviderComparison([
-        { provider: 'ARQ', event_type: 'provider_click', total_clicks: 3, avg_daily_clicks: 1 },
-        { provider: 'ARQ', event_type: 'sponsor_click', total_clicks: 2, avg_daily_clicks: 1 },
-      ]),
-    ).toEqual([{ provider: 'ARQ', total: 5, byEventType: { provider_click: 5 } }])
-  })
-})
-
-describe('aggregateProviderComparison', () => {
-  it('merges duplicate provider rows and ranks by total', () => {
-    const result = aggregateProviderComparison(
-      [
-        { provider: 'X', event_type: 'click', total_clicks: 3, avg_daily_clicks: 1 },
-        { provider: 'Y', event_type: 'click', total_clicks: 5, avg_daily_clicks: 1 },
-        { provider: 'X', event_type: 'click', total_clicks: 2, avg_daily_clicks: 1 },
-        { provider: 'X', event_type: 'provider_click', total_clicks: 4, avg_daily_clicks: 1 },
-      ],
-      1,
-    )
-    expect(result).toEqual([
-      { provider: 'X', total: 9, byEventType: { click: 5, provider_click: 4 } },
     ])
   })
 })

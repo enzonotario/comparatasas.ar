@@ -35,9 +35,7 @@ export const OPEN_DATA_NAV: readonly OpenDataNavGroup[] = [
     items: [
       { id: 'clics-por-dia', label: 'Por día', icon: 'i-lucide-chart-column' },
       { id: 'clics-por-seccion', label: 'Por sección', icon: 'i-lucide-layout-list' },
-      { id: 'clics-eventos', label: 'Tipos de evento', icon: 'i-lucide-mouse-pointer-click' },
       { id: 'clics-proveedores', label: 'Proveedores', icon: 'i-lucide-building-2' },
-      { id: 'clics-comparacion', label: 'Comparación', icon: 'i-lucide-columns-3' },
       { id: 'clics-evolucion', label: 'Evolución por proveedor', icon: 'i-lucide-chart-spline' },
     ],
   },
