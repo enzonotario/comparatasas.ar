@@ -196,8 +196,33 @@ describe('kpiTrend', () => {
       String,
     )
     expect(trend?.caption).toBe('Usuarios por día')
-    expect(trend?.describe({ key: '20261211', value: 2 })).toBe('11/12/2026: 2')
+    expect(trend?.tooltip({ key: '20261211', value: 2 })).toEqual({
+      title: '11/12/2026',
+      label: 'Usuarios',
+      value: '2',
+    })
     expect(kpiTrend({ granularity: 'month', points: [] }, 'Usuarios', String)).toBeNull()
+  })
+
+  it('formats tooltip values with the KPI formatter and labels months', () => {
+    const percent = new Intl.NumberFormat('es-AR', { style: 'percent', maximumFractionDigits: 1 })
+    const trend = kpiTrend(
+      {
+        granularity: 'month',
+        points: [
+          { key: '202610', value: 0.5 },
+          { key: '202611', value: 0.551 },
+        ],
+      },
+      'Interacción',
+      (value) => percent.format(value),
+    )
+    expect(trend?.caption).toBe('Interacción por mes')
+    expect(trend?.tooltip({ key: '202611', value: 0.551 })).toEqual({
+      title: 'nov 2026',
+      label: 'Interacción',
+      value: '55,1%',
+    })
   })
 
   it('labels the previous period', () => {

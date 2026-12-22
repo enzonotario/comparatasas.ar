@@ -236,10 +236,20 @@ export function sparkPointLabel(key: string): string {
   return formatYmd(key)
 }
 
+/** Hover tooltip content of a sparkline point, laid out like the chart tooltips. */
+export interface SparkTooltip {
+  /** Date of the point: `11/12/2026` or `nov 2026`. */
+  title: string
+  /** What the value counts, e.g. "Sesiones". */
+  label: string
+  /** Value formatted like the KPI. */
+  value: string
+}
+
 export interface KpiTrend {
   points: SparkPoint[]
   caption: string
-  describe: (point: SparkPoint) => string
+  tooltip: (point: SparkPoint) => SparkTooltip
 }
 
 /**
@@ -255,7 +265,11 @@ export function kpiTrend(
   return {
     points: series.points,
     caption: `${noun} por ${series.granularity === 'day' ? 'día' : 'mes'}`,
-    describe: (point) => `${sparkPointLabel(point.key)}: ${format(point.value)}`,
+    tooltip: (point) => ({
+      title: sparkPointLabel(point.key),
+      label: noun,
+      value: format(point.value),
+    }),
   }
 }
 

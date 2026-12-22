@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import OpenDataSparkline from '~/components/open-data/OpenDataSparkline.vue'
-import type { SparkPoint } from '~/lib/open-data-kpi-trends'
+import type { SparkPoint, SparkTooltip } from '~/lib/open-data-kpi-trends'
 
 export interface OpenDataKpi {
   label: string
@@ -13,7 +13,8 @@ export interface OpenDataKpi {
     points: readonly SparkPoint[]
     /** What the line shows, e.g. "Usuarios por día" (not always the KPI itself). */
     caption: string
-    describe: (point: SparkPoint) => string
+    /** Hover tooltip of a point (date and formatted value). */
+    tooltip: (point: SparkPoint) => SparkTooltip
   } | null
   /** Relative change vs the previous period (`0.12` = +12%); hidden when null. */
   delta?: number | null
@@ -53,7 +54,7 @@ const deltaClass = computed(() => {
         :points="kpi.trend.points"
         :color="kpi.color"
         :label="kpi.trend.caption"
-        :describe="kpi.trend.describe"
+        :tooltip="kpi.trend.tooltip"
       />
       <p class="mt-0.5 truncate text-[10px] text-dimmed">{{ kpi.trend.caption }}</p>
     </div>
