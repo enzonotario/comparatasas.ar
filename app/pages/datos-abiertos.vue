@@ -556,7 +556,7 @@ function removeProvider(provider: string) {
     id="datos-abiertos"
     class="max-lg:h-auto max-lg:min-h-0 lg:h-full lg:min-h-0"
     :ui="{
-      root: 'max-lg:!min-h-0 max-lg:h-auto lg:h-full lg:max-h-full lg:!min-h-0 lg:!overflow-hidden lg:!shrink',
+      root: 'max-lg:!min-h-0 max-lg:h-auto lg:h-full lg:max-h-full lg:!min-h-0 lg:!overflow-clip lg:!shrink',
     }"
   >
     <UDashboardNavbar
