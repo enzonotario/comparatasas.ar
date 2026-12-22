@@ -189,6 +189,7 @@ watch(() => props.points, hide)
   font: var(--ts-chart-tooltip-font, 500 0.75rem/1.3 system-ui, sans-serif);
   pointer-events: none;
   white-space: nowrap;
+  width: max-content;
 }
 
 .sparkline-tooltip__title {
@@ -198,7 +199,7 @@ watch(() => props.points, hide)
 
 .sparkline-tooltip__row {
   display: grid;
-  grid-template-columns: 0.55rem minmax(0, 1fr) auto;
+  grid-template-columns: 0.55rem auto auto;
   align-items: center;
   column-gap: 0.4rem;
 }
