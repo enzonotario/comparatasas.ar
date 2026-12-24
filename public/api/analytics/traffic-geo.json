@@ -1,84 +1,90 @@
 {
-  "start_date": "20261123",
-  "end_date": "20261222",
+  "start_date": "20261124",
+  "end_date": "20261223",
   "countries": [
     {
       "key": "AR",
-      "active_users": 15822,
-      "sessions": 39256,
-      "page_views": 102050
+      "active_users": 16033,
+      "sessions": 39974,
+      "page_views": 104147
     },
     {
       "key": "US",
-      "active_users": 422,
-      "sessions": 489,
-      "page_views": 902
+      "active_users": 436,
+      "sessions": 503,
+      "page_views": 922
     },
     {
       "key": "BR",
-      "active_users": 136,
-      "sessions": 247,
-      "page_views": 520
+      "active_users": 138,
+      "sessions": 251,
+      "page_views": 534
     },
     {
       "key": "CN",
-      "active_users": 169,
-      "sessions": 170,
-      "page_views": 246
+      "active_users": 192,
+      "sessions": 194,
+      "page_views": 278
     },
     {
       "key": "ES",
-      "active_users": 43,
-      "sessions": 115,
-      "page_views": 215
+      "active_users": 42,
+      "sessions": 113,
+      "page_views": 205
     },
     {
       "key": "GB",
-      "active_users": 55,
-      "sessions": 60,
-      "page_views": 77
+      "active_users": 53,
+      "sessions": 57,
+      "page_views": 75
     },
     {
       "key": "SG",
-      "active_users": 55,
-      "sessions": 56,
-      "page_views": 57
+      "active_users": 54,
+      "sessions": 55,
+      "page_views": 56
     },
     {
       "key": "NL",
-      "active_users": 22,
+      "active_users": 24,
       "sessions": 48,
-      "page_views": 59
+      "page_views": 56
     },
     {
       "key": "IT",
-      "active_users": 18,
+      "active_users": 19,
       "sessions": 48,
-      "page_views": 98
+      "page_views": 99
     },
     {
       "key": "IN",
-      "active_users": 40,
-      "sessions": 40,
-      "page_views": 43
+      "active_users": 38,
+      "sessions": 38,
+      "page_views": 41
     },
     {
       "key": "CL",
-      "active_users": 25,
-      "sessions": 37,
-      "page_views": 82
+      "active_users": 22,
+      "sessions": 33,
+      "page_views": 77
     },
     {
       "key": "DE",
-      "active_users": 31,
-      "sessions": 33,
+      "active_users": 30,
+      "sessions": 32,
       "page_views": 36
     },
     {
       "key": "PT",
       "active_users": 12,
-      "sessions": 32,
-      "page_views": 32
+      "sessions": 29,
+      "page_views": 29
+    },
+    {
+      "key": "UY",
+      "active_users": 17,
+      "sessions": 27,
+      "page_views": 79
     },
     {
       "key": "JP",
@@ -88,39 +94,33 @@
     },
     {
       "key": "VE",
-      "active_users": 13,
+      "active_users": 12,
       "sessions": 26,
-      "page_views": 57
-    },
-    {
-      "key": "UY",
-      "active_users": 16,
-      "sessions": 25,
-      "page_views": 74
+      "page_views": 58
     },
     {
       "key": "DO",
       "active_users": 5,
-      "sessions": 23,
-      "page_views": 54
+      "sessions": 24,
+      "page_views": 56
     },
     {
       "key": "(not set)",
-      "active_users": 22,
-      "sessions": 22,
-      "page_views": 22
+      "active_users": 21,
+      "sessions": 21,
+      "page_views": 21
     },
     {
       "key": "FR",
-      "active_users": 20,
+      "active_users": 19,
       "sessions": 20,
-      "page_views": 35
+      "page_views": 33
     },
     {
       "key": "PA",
       "active_users": 4,
       "sessions": 19,
-      "page_views": 29
+      "page_views": 31
     },
     {
       "key": "MX",
@@ -129,10 +129,22 @@
       "page_views": 24
     },
     {
+      "key": "IE",
+      "active_users": 14,
+      "sessions": 14,
+      "page_views": 15
+    },
+    {
       "key": "PL",
-      "active_users": 13,
-      "sessions": 13,
-      "page_views": 12
+      "active_users": 14,
+      "sessions": 14,
+      "page_views": 13
+    },
+    {
+      "key": "BE",
+      "active_users": 5,
+      "sessions": 14,
+      "page_views": 26
     },
     {
       "key": "CA",
@@ -147,28 +159,16 @@
       "page_views": 25
     },
     {
-      "key": "BE",
-      "active_users": 4,
-      "sessions": 13,
-      "page_views": 25
-    },
-    {
-      "key": "IE",
-      "active_users": 12,
-      "sessions": 12,
-      "page_views": 13
-    },
-    {
-      "key": "CO",
-      "active_users": 6,
-      "sessions": 9,
-      "page_views": 13
-    },
-    {
       "key": "PY",
       "active_users": 6,
       "sessions": 9,
       "page_views": 25
+    },
+    {
+      "key": "CO",
+      "active_users": 7,
+      "sessions": 8,
+      "page_views": 13
     },
     {
       "key": "AU",
@@ -186,251 +186,233 @@
   "regions": [
     {
       "key": "Buenos Aires Province",
-      "active_users": 4761,
-      "sessions": 11582,
-      "page_views": 30233
+      "active_users": 4838,
+      "sessions": 11819,
+      "page_views": 30942
     },
     {
       "key": "Buenos Aires",
-      "active_users": 5022,
-      "sessions": 10983,
-      "page_views": 27657
+      "active_users": 5094,
+      "sessions": 11168,
+      "page_views": 28326
     },
     {
       "key": "Cordoba Province",
-      "active_users": 1526,
-      "sessions": 3573,
-      "page_views": 9065
+      "active_users": 1565,
+      "sessions": 3660,
+      "page_views": 9272
     },
     {
       "key": "Santa Fe Province",
-      "active_users": 1465,
-      "sessions": 3471,
-      "page_views": 8946
+      "active_users": 1475,
+      "sessions": 3527,
+      "page_views": 9037
     },
     {
       "key": "Mendoza Province",
-      "active_users": 544,
-      "sessions": 1251,
-      "page_views": 3723
+      "active_users": 552,
+      "sessions": 1283,
+      "page_views": 3849
     },
     {
       "key": "Tucuman Province",
-      "active_users": 565,
-      "sessions": 1084,
-      "page_views": 2478
+      "active_users": 575,
+      "sessions": 1106,
+      "page_views": 2519
     },
     {
       "key": "Salta Province",
-      "active_users": 532,
-      "sessions": 1082,
-      "page_views": 3287
+      "active_users": 533,
+      "sessions": 1089,
+      "page_views": 3291
     },
     {
       "key": "Corrientes Province",
-      "active_users": 347,
-      "sessions": 753,
-      "page_views": 1850
+      "active_users": 353,
+      "sessions": 760,
+      "page_views": 1858
     },
     {
       "key": "Entre Rios Province",
-      "active_users": 272,
-      "sessions": 719,
-      "page_views": 2017
+      "active_users": 277,
+      "sessions": 730,
+      "page_views": 2062
     },
     {
       "key": "Neuquen Province",
-      "active_users": 310,
-      "sessions": 631,
-      "page_views": 1589
+      "active_users": 311,
+      "sessions": 637,
+      "page_views": 1633
     },
     {
       "key": "Chaco Province",
       "active_users": 210,
-      "sessions": 554,
-      "page_views": 1382
+      "sessions": 559,
+      "page_views": 1415
     },
     {
       "key": "Jujuy Province",
-      "active_users": 200,
-      "sessions": 471,
-      "page_views": 1601
+      "active_users": 202,
+      "sessions": 470,
+      "page_views": 1574
     },
     {
       "key": "Misiones Province",
-      "active_users": 200,
-      "sessions": 447,
-      "page_views": 1209
+      "active_users": 196,
+      "sessions": 446,
+      "page_views": 1225
     },
     {
       "key": "Rio Negro Province",
-      "active_users": 161,
-      "sessions": 396,
-      "page_views": 986
+      "active_users": 163,
+      "sessions": 399,
+      "page_views": 994
     },
     {
       "key": "San Juan Province",
-      "active_users": 150,
-      "sessions": 337,
-      "page_views": 890
+      "active_users": 154,
+      "sessions": 342,
+      "page_views": 908
     },
     {
       "key": "Chubut Province",
-      "active_users": 163,
-      "sessions": 326,
-      "page_views": 816
+      "active_users": 164,
+      "sessions": 325,
+      "page_views": 814
     },
     {
       "key": "La Pampa Province",
-      "active_users": 86,
-      "sessions": 300,
-      "page_views": 836
+      "active_users": 89,
+      "sessions": 310,
+      "page_views": 868
     },
     {
       "key": "San Luis Province",
-      "active_users": 119,
-      "sessions": 245,
-      "page_views": 538
+      "active_users": 117,
+      "sessions": 247,
+      "page_views": 542
     },
     {
       "key": "Formosa Province",
-      "active_users": 84,
-      "sessions": 221,
-      "page_views": 508
+      "active_users": 85,
+      "sessions": 229,
+      "page_views": 523
     },
     {
       "key": "La Rioja Province",
-      "active_users": 74,
-      "sessions": 220,
-      "page_views": 562
+      "active_users": 76,
+      "sessions": 226,
+      "page_views": 570
     },
     {
       "key": "Tierra del Fuego Province",
-      "active_users": 65,
-      "sessions": 214,
-      "page_views": 393
+      "active_users": 67,
+      "sessions": 213,
+      "page_views": 397
     },
     {
       "key": "Catamarca Province",
-      "active_users": 88,
-      "sessions": 192,
-      "page_views": 506
+      "active_users": 94,
+      "sessions": 203,
+      "page_views": 533
     },
     {
       "key": "Santa Cruz Province",
-      "active_users": 91,
-      "sessions": 187,
-      "page_views": 518
+      "active_users": 93,
+      "sessions": 196,
+      "page_views": 531
     },
     {
       "key": "Santiago del Estero Province",
       "active_users": 96,
-      "sessions": 185,
-      "page_views": 454
+      "sessions": 187,
+      "page_views": 457
     },
     {
       "key": "(not set)",
-      "active_users": 4,
-      "sessions": 7,
-      "page_views": 6
+      "active_users": 5,
+      "sessions": 8,
+      "page_views": 7
     }
   ],
   "windows": {
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261216",
-      "end_date": "20261222",
+      "start_date": "20261217",
+      "end_date": "20261223",
       "countries": [
         {
           "key": "AR",
-          "active_users": 4950,
-          "sessions": 9172,
-          "page_views": 27484
+          "active_users": 4819,
+          "sessions": 9166,
+          "page_views": 26475
         },
         {
           "key": "US",
-          "active_users": 173,
-          "sessions": 190,
-          "page_views": 263
+          "active_users": 172,
+          "sessions": 189,
+          "page_views": 246
         },
         {
           "key": "CN",
-          "active_users": 141,
-          "sessions": 141,
-          "page_views": 217
+          "active_users": 163,
+          "sessions": 164,
+          "page_views": 248
         },
         {
           "key": "BR",
-          "active_users": 44,
-          "sessions": 73,
-          "page_views": 158
+          "active_users": 42,
+          "sessions": 68,
+          "page_views": 154
         },
         {
           "key": "GB",
-          "active_users": 25,
-          "sessions": 25,
-          "page_views": 35
-        },
-        {
-          "key": "DE",
-          "active_users": 15,
-          "sessions": 16,
-          "page_views": 20
+          "active_users": 17,
+          "sessions": 17,
+          "page_views": 27
         },
         {
           "key": "ES",
-          "active_users": 8,
-          "sessions": 15,
-          "page_views": 22
-        },
-        {
-          "key": "NL",
-          "active_users": 12,
-          "sessions": 13,
-          "page_views": 15
-        },
-        {
-          "key": "IN",
-          "active_users": 12,
-          "sessions": 12,
-          "page_views": 14
-        },
-        {
-          "key": "SG",
-          "active_users": 12,
-          "sessions": 12,
-          "page_views": 12
-        },
-        {
-          "key": "JP",
           "active_users": 7,
-          "sessions": 10,
-          "page_views": 37
-        },
-        {
-          "key": "IT",
-          "active_users": 6,
-          "sessions": 10,
+          "sessions": 14,
           "page_views": 17
         },
         {
-          "key": "FR",
+          "key": "DE",
+          "active_users": 12,
+          "sessions": 13,
+          "page_views": 13
+        },
+        {
+          "key": "NL",
+          "active_users": 11,
+          "sessions": 12,
+          "page_views": 13
+        },
+        {
+          "key": "IT",
+          "active_users": 7,
+          "sessions": 11,
+          "page_views": 18
+        },
+        {
+          "key": "SG",
           "active_users": 9,
+          "sessions": 9,
+          "page_views": 9
+        },
+        {
+          "key": "FR",
+          "active_users": 8,
           "sessions": 9,
           "page_views": 15
         },
         {
-          "key": "CL",
-          "active_users": 7,
+          "key": "PL",
+          "active_users": 8,
           "sessions": 8,
-          "page_views": 32
-        },
-        {
-          "key": "MX",
-          "active_users": 6,
-          "sessions": 8,
-          "page_views": 12
+          "page_views": 7
         },
         {
           "key": "VE",
@@ -439,28 +421,28 @@
           "page_views": 20
         },
         {
-          "key": "PL",
-          "active_users": 7,
+          "key": "CL",
+          "active_users": 6,
           "sessions": 7,
-          "page_views": 6
+          "page_views": 30
         },
         {
-          "key": "(not set)",
+          "key": "PA",
+          "active_users": 1,
+          "sessions": 7,
+          "page_views": 12
+        },
+        {
+          "key": "IN",
           "active_users": 6,
           "sessions": 6,
-          "page_views": 6
+          "page_views": 8
         },
         {
           "key": "UY",
           "active_users": 4,
           "sessions": 6,
-          "page_views": 41
-        },
-        {
-          "key": "PA",
-          "active_users": 1,
-          "sessions": 6,
-          "page_views": 7
+          "page_views": 38
         },
         {
           "key": "TR",
@@ -469,22 +451,40 @@
           "page_views": 73
         },
         {
+          "key": "JP",
+          "active_users": 4,
+          "sessions": 5,
+          "page_views": 6
+        },
+        {
+          "key": "MX",
+          "active_users": 4,
+          "sessions": 5,
+          "page_views": 7
+        },
+        {
           "key": "PY",
           "active_users": 4,
           "sessions": 5,
           "page_views": 14
         },
         {
-          "key": "PE",
+          "key": "BE",
           "active_users": 2,
           "sessions": 5,
-          "page_views": 10
+          "page_views": 9
         },
         {
-          "key": "BE",
-          "active_users": 1,
-          "sessions": 5,
-          "page_views": 12
+          "key": "IE",
+          "active_users": 4,
+          "sessions": 4,
+          "page_views": 4
+        },
+        {
+          "key": "(not set)",
+          "active_users": 3,
+          "sessions": 3,
+          "page_views": 3
         },
         {
           "key": "AW",
@@ -493,31 +493,31 @@
           "page_views": 6
         },
         {
-          "key": "PT",
+          "key": "IR",
           "active_users": 2,
           "sessions": 3,
-          "page_views": 3
+          "page_views": 6
+        },
+        {
+          "key": "DO",
+          "active_users": 1,
+          "sessions": 3,
+          "page_views": 4
         },
         {
           "key": "NO",
           "active_users": 1,
           "sessions": 3,
-          "page_views": 20
+          "page_views": 17
+        },
+        {
+          "key": "PE",
+          "active_users": 1,
+          "sessions": 3,
+          "page_views": 2
         },
         {
           "key": "FI",
-          "active_users": 2,
-          "sessions": 2,
-          "page_views": 2
-        },
-        {
-          "key": "HK",
-          "active_users": 2,
-          "sessions": 2,
-          "page_views": 2
-        },
-        {
-          "key": "IE",
           "active_users": 2,
           "sessions": 2,
           "page_views": 2
@@ -526,239 +526,245 @@
       "regions": [
         {
           "key": "Buenos Aires Province",
-          "active_users": 1499,
-          "sessions": 2781,
-          "page_views": 8306
+          "active_users": 1491,
+          "sessions": 2775,
+          "page_views": 8085
         },
         {
           "key": "Buenos Aires",
-          "active_users": 1471,
-          "sessions": 2569,
-          "page_views": 7677
+          "active_users": 1458,
+          "sessions": 2502,
+          "page_views": 7444
         },
         {
           "key": "Cordoba Province",
-          "active_users": 429,
-          "sessions": 805,
-          "page_views": 2091
+          "active_users": 432,
+          "sessions": 798,
+          "page_views": 2113
         },
         {
           "key": "Santa Fe Province",
-          "active_users": 456,
-          "sessions": 796,
-          "page_views": 2319
-        },
-        {
-          "key": "Salta Province",
-          "active_users": 252,
-          "sessions": 363,
-          "page_views": 1146
+          "active_users": 445,
+          "sessions": 781,
+          "page_views": 2147
         },
         {
           "key": "Mendoza Province",
-          "active_users": 177,
-          "sessions": 318,
-          "page_views": 1045
+          "active_users": 173,
+          "sessions": 317,
+          "page_views": 1032
+        },
+        {
+          "key": "Salta Province",
+          "active_users": 182,
+          "sessions": 288,
+          "page_views": 861
         },
         {
           "key": "Tucuman Province",
-          "active_users": 168,
-          "sessions": 259,
-          "page_views": 571
+          "active_users": 154,
+          "sessions": 256,
+          "page_views": 547
         },
         {
           "key": "Corrientes Province",
-          "active_users": 89,
-          "sessions": 158,
-          "page_views": 481
+          "active_users": 87,
+          "sessions": 151,
+          "page_views": 422
         },
         {
           "key": "Neuquen Province",
-          "active_users": 83,
-          "sessions": 148,
-          "page_views": 431
+          "active_users": 85,
+          "sessions": 149,
+          "page_views": 437
         },
         {
           "key": "Entre Rios Province",
-          "active_users": 72,
-          "sessions": 131,
-          "page_views": 477
+          "active_users": 83,
+          "sessions": 148,
+          "page_views": 526
         },
         {
           "key": "Chaco Province",
-          "active_users": 53,
-          "sessions": 120,
-          "page_views": 327
+          "active_users": 54,
+          "sessions": 122,
+          "page_views": 344
         },
         {
           "key": "Misiones Province",
           "active_users": 63,
-          "sessions": 119,
-          "page_views": 358
-        },
-        {
-          "key": "Jujuy Province",
-          "active_users": 69,
-          "sessions": 116,
-          "page_views": 364
+          "sessions": 113,
+          "page_views": 376
         },
         {
           "key": "Rio Negro Province",
-          "active_users": 50,
-          "sessions": 104,
-          "page_views": 310
+          "active_users": 53,
+          "sessions": 101,
+          "page_views": 305
         },
         {
-          "key": "La Pampa Province",
-          "active_users": 29,
-          "sessions": 89,
-          "page_views": 244
+          "key": "Jujuy Province",
+          "active_users": 58,
+          "sessions": 100,
+          "page_views": 319
         },
         {
           "key": "San Juan Province",
-          "active_users": 52,
-          "sessions": 81,
-          "page_views": 169
+          "active_users": 56,
+          "sessions": 88,
+          "page_views": 203
+        },
+        {
+          "key": "La Pampa Province",
+          "active_users": 33,
+          "sessions": 87,
+          "page_views": 251
         },
         {
           "key": "Chubut Province",
-          "active_users": 53,
-          "sessions": 78,
-          "page_views": 239
+          "active_users": 46,
+          "sessions": 71,
+          "page_views": 201
         },
         {
           "key": "Santa Cruz Province",
-          "active_users": 33,
-          "sessions": 56,
-          "page_views": 162
+          "active_users": 34,
+          "sessions": 61,
+          "page_views": 164
         },
         {
           "key": "Catamarca Province",
           "active_users": 36,
-          "sessions": 52,
-          "page_views": 157
+          "sessions": 56,
+          "page_views": 144
         },
         {
           "key": "Formosa Province",
-          "active_users": 29,
-          "sessions": 50,
+          "active_users": 27,
+          "sessions": 53,
           "page_views": 174
         },
         {
           "key": "San Luis Province",
-          "active_users": 33,
+          "active_users": 28,
           "sessions": 49,
-          "page_views": 108
+          "page_views": 107
         },
         {
           "key": "La Rioja Province",
-          "active_users": 25,
-          "sessions": 47,
-          "page_views": 128
+          "active_users": 26,
+          "sessions": 48,
+          "page_views": 110
         },
         {
           "key": "Tierra del Fuego Province",
-          "active_users": 22,
-          "sessions": 44,
-          "page_views": 88
+          "active_users": 18,
+          "sessions": 40,
+          "page_views": 67
         },
         {
           "key": "Santiago del Estero Province",
-          "active_users": 25,
-          "sessions": 38,
-          "page_views": 109
+          "active_users": 21,
+          "sessions": 33,
+          "page_views": 94
         },
         {
           "key": "(not set)",
-          "active_users": 3,
-          "sessions": 3,
-          "page_views": 3
+          "active_users": 2,
+          "sessions": 2,
+          "page_views": 2
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261123",
-      "end_date": "20261222",
+      "start_date": "20261124",
+      "end_date": "20261223",
       "countries": [
         {
           "key": "AR",
-          "active_users": 15822,
-          "sessions": 39256,
-          "page_views": 102050
+          "active_users": 16033,
+          "sessions": 39974,
+          "page_views": 104147
         },
         {
           "key": "US",
-          "active_users": 422,
-          "sessions": 489,
-          "page_views": 902
+          "active_users": 436,
+          "sessions": 503,
+          "page_views": 922
         },
         {
           "key": "BR",
-          "active_users": 136,
-          "sessions": 247,
-          "page_views": 520
+          "active_users": 138,
+          "sessions": 251,
+          "page_views": 534
         },
         {
           "key": "CN",
-          "active_users": 169,
-          "sessions": 170,
-          "page_views": 246
+          "active_users": 192,
+          "sessions": 194,
+          "page_views": 278
         },
         {
           "key": "ES",
-          "active_users": 43,
-          "sessions": 115,
-          "page_views": 215
+          "active_users": 42,
+          "sessions": 113,
+          "page_views": 205
         },
         {
           "key": "GB",
-          "active_users": 55,
-          "sessions": 60,
-          "page_views": 77
+          "active_users": 53,
+          "sessions": 57,
+          "page_views": 75
         },
         {
           "key": "SG",
-          "active_users": 55,
-          "sessions": 56,
-          "page_views": 57
+          "active_users": 54,
+          "sessions": 55,
+          "page_views": 56
         },
         {
           "key": "NL",
-          "active_users": 22,
+          "active_users": 24,
           "sessions": 48,
-          "page_views": 59
+          "page_views": 56
         },
         {
           "key": "IT",
-          "active_users": 18,
+          "active_users": 19,
           "sessions": 48,
-          "page_views": 98
+          "page_views": 99
         },
         {
           "key": "IN",
-          "active_users": 40,
-          "sessions": 40,
-          "page_views": 43
+          "active_users": 38,
+          "sessions": 38,
+          "page_views": 41
         },
         {
           "key": "CL",
-          "active_users": 25,
-          "sessions": 37,
-          "page_views": 82
+          "active_users": 22,
+          "sessions": 33,
+          "page_views": 77
         },
         {
           "key": "DE",
-          "active_users": 31,
-          "sessions": 33,
+          "active_users": 30,
+          "sessions": 32,
           "page_views": 36
         },
         {
           "key": "PT",
           "active_users": 12,
-          "sessions": 32,
-          "page_views": 32
+          "sessions": 29,
+          "page_views": 29
+        },
+        {
+          "key": "UY",
+          "active_users": 17,
+          "sessions": 27,
+          "page_views": 79
         },
         {
           "key": "JP",
@@ -768,39 +774,33 @@
         },
         {
           "key": "VE",
-          "active_users": 13,
+          "active_users": 12,
           "sessions": 26,
-          "page_views": 57
-        },
-        {
-          "key": "UY",
-          "active_users": 16,
-          "sessions": 25,
-          "page_views": 74
+          "page_views": 58
         },
         {
           "key": "DO",
           "active_users": 5,
-          "sessions": 23,
-          "page_views": 54
+          "sessions": 24,
+          "page_views": 56
         },
         {
           "key": "(not set)",
-          "active_users": 22,
-          "sessions": 22,
-          "page_views": 22
+          "active_users": 21,
+          "sessions": 21,
+          "page_views": 21
         },
         {
           "key": "FR",
-          "active_users": 20,
+          "active_users": 19,
           "sessions": 20,
-          "page_views": 35
+          "page_views": 33
         },
         {
           "key": "PA",
           "active_users": 4,
           "sessions": 19,
-          "page_views": 29
+          "page_views": 31
         },
         {
           "key": "MX",
@@ -809,10 +809,22 @@
           "page_views": 24
         },
         {
+          "key": "IE",
+          "active_users": 14,
+          "sessions": 14,
+          "page_views": 15
+        },
+        {
           "key": "PL",
-          "active_users": 13,
-          "sessions": 13,
-          "page_views": 12
+          "active_users": 14,
+          "sessions": 14,
+          "page_views": 13
+        },
+        {
+          "key": "BE",
+          "active_users": 5,
+          "sessions": 14,
+          "page_views": 26
         },
         {
           "key": "CA",
@@ -827,28 +839,16 @@
           "page_views": 25
         },
         {
-          "key": "BE",
-          "active_users": 4,
-          "sessions": 13,
-          "page_views": 25
-        },
-        {
-          "key": "IE",
-          "active_users": 12,
-          "sessions": 12,
-          "page_views": 13
-        },
-        {
-          "key": "CO",
-          "active_users": 6,
-          "sessions": 9,
-          "page_views": 13
-        },
-        {
           "key": "PY",
           "active_users": 6,
           "sessions": 9,
           "page_views": 25
+        },
+        {
+          "key": "CO",
+          "active_users": 7,
+          "sessions": 8,
+          "page_views": 13
         },
         {
           "key": "AU",
@@ -866,227 +866,227 @@
       "regions": [
         {
           "key": "Buenos Aires Province",
-          "active_users": 4761,
-          "sessions": 11582,
-          "page_views": 30233
+          "active_users": 4838,
+          "sessions": 11819,
+          "page_views": 30942
         },
         {
           "key": "Buenos Aires",
-          "active_users": 5022,
-          "sessions": 10983,
-          "page_views": 27657
+          "active_users": 5094,
+          "sessions": 11168,
+          "page_views": 28326
         },
         {
           "key": "Cordoba Province",
-          "active_users": 1526,
-          "sessions": 3573,
-          "page_views": 9065
+          "active_users": 1565,
+          "sessions": 3660,
+          "page_views": 9272
         },
         {
           "key": "Santa Fe Province",
-          "active_users": 1465,
-          "sessions": 3471,
-          "page_views": 8946
+          "active_users": 1475,
+          "sessions": 3527,
+          "page_views": 9037
         },
         {
           "key": "Mendoza Province",
-          "active_users": 544,
-          "sessions": 1251,
-          "page_views": 3723
+          "active_users": 552,
+          "sessions": 1283,
+          "page_views": 3849
         },
         {
           "key": "Tucuman Province",
-          "active_users": 565,
-          "sessions": 1084,
-          "page_views": 2478
+          "active_users": 575,
+          "sessions": 1106,
+          "page_views": 2519
         },
         {
           "key": "Salta Province",
-          "active_users": 532,
-          "sessions": 1082,
-          "page_views": 3287
+          "active_users": 533,
+          "sessions": 1089,
+          "page_views": 3291
         },
         {
           "key": "Corrientes Province",
-          "active_users": 347,
-          "sessions": 753,
-          "page_views": 1850
+          "active_users": 353,
+          "sessions": 760,
+          "page_views": 1858
         },
         {
           "key": "Entre Rios Province",
-          "active_users": 272,
-          "sessions": 719,
-          "page_views": 2017
+          "active_users": 277,
+          "sessions": 730,
+          "page_views": 2062
         },
         {
           "key": "Neuquen Province",
-          "active_users": 310,
-          "sessions": 631,
-          "page_views": 1589
+          "active_users": 311,
+          "sessions": 637,
+          "page_views": 1633
         },
         {
           "key": "Chaco Province",
           "active_users": 210,
-          "sessions": 554,
-          "page_views": 1382
+          "sessions": 559,
+          "page_views": 1415
         },
         {
           "key": "Jujuy Province",
-          "active_users": 200,
-          "sessions": 471,
-          "page_views": 1601
+          "active_users": 202,
+          "sessions": 470,
+          "page_views": 1574
         },
         {
           "key": "Misiones Province",
-          "active_users": 200,
-          "sessions": 447,
-          "page_views": 1209
+          "active_users": 196,
+          "sessions": 446,
+          "page_views": 1225
         },
         {
           "key": "Rio Negro Province",
-          "active_users": 161,
-          "sessions": 396,
-          "page_views": 986
+          "active_users": 163,
+          "sessions": 399,
+          "page_views": 994
         },
         {
           "key": "San Juan Province",
-          "active_users": 150,
-          "sessions": 337,
-          "page_views": 890
+          "active_users": 154,
+          "sessions": 342,
+          "page_views": 908
         },
         {
           "key": "Chubut Province",
-          "active_users": 163,
-          "sessions": 326,
-          "page_views": 816
+          "active_users": 164,
+          "sessions": 325,
+          "page_views": 814
         },
         {
           "key": "La Pampa Province",
-          "active_users": 86,
-          "sessions": 300,
-          "page_views": 836
+          "active_users": 89,
+          "sessions": 310,
+          "page_views": 868
         },
         {
           "key": "San Luis Province",
-          "active_users": 119,
-          "sessions": 245,
-          "page_views": 538
+          "active_users": 117,
+          "sessions": 247,
+          "page_views": 542
         },
         {
           "key": "Formosa Province",
-          "active_users": 84,
-          "sessions": 221,
-          "page_views": 508
+          "active_users": 85,
+          "sessions": 229,
+          "page_views": 523
         },
         {
           "key": "La Rioja Province",
-          "active_users": 74,
-          "sessions": 220,
-          "page_views": 562
+          "active_users": 76,
+          "sessions": 226,
+          "page_views": 570
         },
         {
           "key": "Tierra del Fuego Province",
-          "active_users": 65,
-          "sessions": 214,
-          "page_views": 393
+          "active_users": 67,
+          "sessions": 213,
+          "page_views": 397
         },
         {
           "key": "Catamarca Province",
-          "active_users": 88,
-          "sessions": 192,
-          "page_views": 506
+          "active_users": 94,
+          "sessions": 203,
+          "page_views": 533
         },
         {
           "key": "Santa Cruz Province",
-          "active_users": 91,
-          "sessions": 187,
-          "page_views": 518
+          "active_users": 93,
+          "sessions": 196,
+          "page_views": 531
         },
         {
           "key": "Santiago del Estero Province",
           "active_users": 96,
-          "sessions": 185,
-          "page_views": 454
+          "sessions": 187,
+          "page_views": 457
         },
         {
           "key": "(not set)",
-          "active_users": 4,
-          "sessions": 7,
-          "page_views": 6
+          "active_users": 5,
+          "sessions": 8,
+          "page_views": 7
         }
       ]
     },
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260924",
-      "end_date": "20261222",
+      "start_date": "20260925",
+      "end_date": "20261223",
       "countries": [
         {
           "key": "AR",
-          "active_users": 41415,
-          "sessions": 122362,
-          "page_views": 304931
+          "active_users": 41414,
+          "sessions": 122524,
+          "page_views": 305097
         },
         {
           "key": "US",
-          "active_users": 1091,
-          "sessions": 1302,
-          "page_views": 2193
+          "active_users": 1108,
+          "sessions": 1319,
+          "page_views": 2219
         },
         {
           "key": "CN",
-          "active_users": 667,
-          "sessions": 668,
-          "page_views": 746
+          "active_users": 689,
+          "sessions": 691,
+          "page_views": 777
         },
         {
           "key": "BR",
-          "active_users": 293,
-          "sessions": 622,
-          "page_views": 1307
+          "active_users": 292,
+          "sessions": 620,
+          "page_views": 1305
         },
         {
           "key": "ES",
-          "active_users": 126,
-          "sessions": 350,
-          "page_views": 712
+          "active_users": 128,
+          "sessions": 351,
+          "page_views": 713
         },
         {
           "key": "SG",
-          "active_users": 174,
-          "sessions": 176,
-          "page_views": 180
+          "active_users": 149,
+          "sessions": 151,
+          "page_views": 155
         },
         {
           "key": "IT",
           "active_users": 39,
-          "sessions": 129,
-          "page_views": 281
+          "sessions": 127,
+          "page_views": 278
         },
         {
           "key": "CL",
           "active_users": 67,
-          "sessions": 120,
-          "page_views": 226
+          "sessions": 119,
+          "page_views": 225
+        },
+        {
+          "key": "IN",
+          "active_users": 114,
+          "sessions": 115,
+          "page_views": 120
+        },
+        {
+          "key": "NL",
+          "active_users": 59,
+          "sessions": 115,
+          "page_views": 148
         },
         {
           "key": "PT",
           "active_users": 47,
-          "sessions": 116,
-          "page_views": 149
-        },
-        {
-          "key": "IN",
-          "active_users": 113,
-          "sessions": 114,
-          "page_views": 119
-        },
-        {
-          "key": "NL",
-          "active_users": 56,
-          "sessions": 112,
-          "page_views": 145
+          "sessions": 115,
+          "page_views": 148
         },
         {
           "key": "GB",
@@ -1095,16 +1095,16 @@
           "page_views": 117
         },
         {
-          "key": "EC",
-          "active_users": 9,
-          "sessions": 81,
-          "page_views": 102
-        },
-        {
           "key": "PA",
           "active_users": 6,
-          "sessions": 81,
-          "page_views": 207
+          "sessions": 82,
+          "page_views": 212
+        },
+        {
+          "key": "EC",
+          "active_users": 9,
+          "sessions": 78,
+          "page_views": 95
         },
         {
           "key": "DE",
@@ -1114,27 +1114,27 @@
         },
         {
           "key": "(not set)",
-          "active_users": 67,
-          "sessions": 71,
-          "page_views": 73
+          "active_users": 66,
+          "sessions": 70,
+          "page_views": 72
         },
         {
           "key": "NO",
           "active_users": 5,
-          "sessions": 67,
-          "page_views": 137
+          "sessions": 68,
+          "page_views": 143
         },
         {
           "key": "VE",
-          "active_users": 33,
-          "sessions": 59,
+          "active_users": 31,
+          "sessions": 58,
           "page_views": 116
         },
         {
           "key": "UY",
-          "active_users": 37,
-          "sessions": 53,
-          "page_views": 112
+          "active_users": 38,
+          "sessions": 55,
+          "page_views": 117
         },
         {
           "key": "CA",
@@ -1143,22 +1143,22 @@
           "page_views": 84
         },
         {
+          "key": "PH",
+          "active_users": 41,
+          "sessions": 44,
+          "page_views": 52
+        },
+        {
           "key": "JP",
           "active_users": 17,
           "sessions": 43,
           "page_views": 156
         },
         {
-          "key": "PH",
-          "active_users": 39,
-          "sessions": 42,
-          "page_views": 44
-        },
-        {
           "key": "FR",
           "active_users": 30,
-          "sessions": 41,
-          "page_views": 63
+          "sessions": 42,
+          "page_views": 64
         },
         {
           "key": "MX",
@@ -1173,186 +1173,186 @@
           "page_views": 64
         },
         {
+          "key": "IE",
+          "active_users": 32,
+          "sessions": 33,
+          "page_views": 35
+        },
+        {
+          "key": "CO",
+          "active_users": 22,
+          "sessions": 33,
+          "page_views": 73
+        },
+        {
           "key": "AU",
           "active_users": 13,
           "sessions": 33,
           "page_views": 78
         },
         {
-          "key": "IE",
-          "active_users": 30,
-          "sessions": 31,
-          "page_views": 33
-        },
-        {
-          "key": "CO",
-          "active_users": 21,
-          "sessions": 31,
-          "page_views": 69
-        },
-        {
           "key": "DO",
           "active_users": 10,
-          "sessions": 31,
-          "page_views": 61
+          "sessions": 32,
+          "page_views": 63
         },
         {
           "key": "BE",
-          "active_users": 5,
-          "sessions": 30,
-          "page_views": 53
+          "active_users": 6,
+          "sessions": 31,
+          "page_views": 54
         }
       ],
       "regions": [
         {
           "key": "Buenos Aires Province",
-          "active_users": 12745,
-          "sessions": 36020,
-          "page_views": 92607
+          "active_users": 12779,
+          "sessions": 36438,
+          "page_views": 92546
         },
         {
           "key": "Buenos Aires",
-          "active_users": 13517,
-          "sessions": 33483,
-          "page_views": 80858
+          "active_users": 13500,
+          "sessions": 33395,
+          "page_views": 80873
         },
         {
           "key": "Cordoba Province",
-          "active_users": 4039,
-          "sessions": 11457,
-          "page_views": 27904
+          "active_users": 4052,
+          "sessions": 11477,
+          "page_views": 27994
         },
         {
           "key": "Santa Fe Province",
-          "active_users": 3814,
-          "sessions": 10168,
-          "page_views": 25330
+          "active_users": 3822,
+          "sessions": 10289,
+          "page_views": 25359
         },
         {
           "key": "Mendoza Province",
-          "active_users": 1381,
-          "sessions": 3780,
-          "page_views": 10642
+          "active_users": 1383,
+          "sessions": 3763,
+          "page_views": 10663
         },
         {
           "key": "Tucuman Province",
-          "active_users": 1521,
-          "sessions": 3595,
-          "page_views": 8428
+          "active_users": 1524,
+          "sessions": 3594,
+          "page_views": 8454
         },
         {
           "key": "Salta Province",
-          "active_users": 1305,
-          "sessions": 3332,
-          "page_views": 8951
+          "active_users": 1300,
+          "sessions": 3311,
+          "page_views": 8909
         },
         {
           "key": "Corrientes Province",
-          "active_users": 984,
-          "sessions": 2355,
-          "page_views": 5285
+          "active_users": 985,
+          "sessions": 2354,
+          "page_views": 5310
         },
         {
           "key": "Neuquen Province",
-          "active_users": 1018,
-          "sessions": 2248,
-          "page_views": 5386
+          "active_users": 1023,
+          "sessions": 2251,
+          "page_views": 5381
         },
         {
           "key": "Entre Rios Province",
-          "active_users": 802,
-          "sessions": 2169,
+          "active_users": 800,
+          "sessions": 2167,
           "page_views": 5684
         },
         {
           "key": "Chaco Province",
-          "active_users": 560,
-          "sessions": 1772,
-          "page_views": 4386
+          "active_users": 558,
+          "sessions": 1773,
+          "page_views": 4414
         },
         {
           "key": "Jujuy Province",
-          "active_users": 482,
-          "sessions": 1480,
-          "page_views": 4571
+          "active_users": 480,
+          "sessions": 1470,
+          "page_views": 4519
         },
         {
           "key": "Misiones Province",
-          "active_users": 542,
-          "sessions": 1419,
+          "active_users": 540,
+          "sessions": 1414,
           "page_views": 3778
         },
         {
           "key": "Rio Negro Province",
-          "active_users": 408,
-          "sessions": 1129,
-          "page_views": 2880
+          "active_users": 405,
+          "sessions": 1124,
+          "page_views": 2865
         },
         {
           "key": "Chubut Province",
-          "active_users": 381,
-          "sessions": 1036,
-          "page_views": 2770
+          "active_users": 382,
+          "sessions": 1038,
+          "page_views": 2783
         },
         {
           "key": "San Juan Province",
-          "active_users": 384,
-          "sessions": 1005,
-          "page_views": 2373
+          "active_users": 389,
+          "sessions": 1012,
+          "page_views": 2392
         },
         {
           "key": "San Luis Province",
-          "active_users": 314,
-          "sessions": 829,
-          "page_views": 1847
+          "active_users": 313,
+          "sessions": 835,
+          "page_views": 1865
         },
         {
           "key": "La Pampa Province",
-          "active_users": 223,
-          "sessions": 743,
-          "page_views": 2076
+          "active_users": 226,
+          "sessions": 750,
+          "page_views": 2100
         },
         {
           "key": "La Rioja Province",
-          "active_users": 191,
-          "sessions": 737,
-          "page_views": 2034
+          "active_users": 196,
+          "sessions": 743,
+          "page_views": 2040
         },
         {
           "key": "Catamarca Province",
-          "active_users": 234,
-          "sessions": 682,
-          "page_views": 1716
+          "active_users": 237,
+          "sessions": 684,
+          "page_views": 1732
         },
         {
           "key": "Santa Cruz Province",
-          "active_users": 280,
-          "sessions": 676,
-          "page_views": 1587
+          "active_users": 279,
+          "sessions": 680,
+          "page_views": 1595
         },
         {
           "key": "Santiago del Estero Province",
           "active_users": 249,
-          "sessions": 610,
-          "page_views": 1415
+          "sessions": 606,
+          "page_views": 1413
         },
         {
           "key": "Formosa Province",
-          "active_users": 197,
-          "sessions": 578,
-          "page_views": 1316
+          "active_users": 198,
+          "sessions": 585,
+          "page_views": 1325
         },
         {
           "key": "Tierra del Fuego Province",
-          "active_users": 162,
-          "sessions": 554,
-          "page_views": 1053
+          "active_users": 161,
+          "sessions": 555,
+          "page_views": 1048
         },
         {
           "key": "(not set)",
-          "active_users": 14,
-          "sessions": 27,
-          "page_views": 54
+          "active_users": 15,
+          "sessions": 28,
+          "page_views": 55
         }
       ]
     },
@@ -1360,37 +1360,37 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20241212",
-      "end_date": "20261222",
+      "end_date": "20261223",
       "countries": [
         {
           "key": "AR",
-          "active_users": 390083,
-          "sessions": 1535572,
-          "page_views": 3591157
+          "active_users": 390778,
+          "sessions": 1538146,
+          "page_views": 3595220
         },
         {
           "key": "US",
-          "active_users": 14349,
-          "sessions": 17755,
-          "page_views": 26857
+          "active_users": 14374,
+          "sessions": 17847,
+          "page_views": 26890
         },
         {
           "key": "BR",
-          "active_users": 3513,
-          "sessions": 9652,
-          "page_views": 20220
+          "active_users": 3517,
+          "sessions": 9659,
+          "page_views": 20242
         },
         {
           "key": "ES",
-          "active_users": 1324,
-          "sessions": 3930,
-          "page_views": 8217
+          "active_users": 1326,
+          "sessions": 3939,
+          "page_views": 8220
         },
         {
           "key": "DE",
-          "active_users": 841,
-          "sessions": 2753,
-          "page_views": 5910
+          "active_users": 842,
+          "sessions": 2754,
+          "page_views": 5911
         },
         {
           "key": "ID",
@@ -1407,32 +1407,32 @@
         {
           "key": "FR",
           "active_users": 496,
-          "sessions": 1610,
-          "page_views": 3453
+          "sessions": 1611,
+          "page_views": 3454
         },
         {
           "key": "NL",
-          "active_users": 581,
-          "sessions": 1565,
-          "page_views": 3362
+          "active_users": 584,
+          "sessions": 1568,
+          "page_views": 3365
         },
         {
           "key": "CN",
-          "active_users": 1523,
-          "sessions": 1526,
-          "page_views": 1586
+          "active_users": 1546,
+          "sessions": 1550,
+          "page_views": 1618
         },
         {
           "key": "IT",
-          "active_users": 387,
-          "sessions": 1195,
-          "page_views": 2992
+          "active_users": 388,
+          "sessions": 1196,
+          "page_views": 2993
         },
         {
           "key": "UY",
-          "active_users": 531,
-          "sessions": 1075,
-          "page_views": 2193
+          "active_users": 532,
+          "sessions": 1077,
+          "page_views": 2198
         },
         {
           "key": "MX",
@@ -1466,9 +1466,9 @@
         },
         {
           "key": "SG",
-          "active_users": 470,
-          "sessions": 508,
-          "page_views": 330
+          "active_users": 471,
+          "sessions": 509,
+          "page_views": 331
         },
         {
           "key": "SC",
@@ -1478,9 +1478,9 @@
         },
         {
           "key": "CO",
-          "active_users": 244,
-          "sessions": 488,
-          "page_views": 882
+          "active_users": 245,
+          "sessions": 490,
+          "page_views": 886
         },
         {
           "key": "HU",
@@ -1503,8 +1503,8 @@
         {
           "key": "DO",
           "active_users": 173,
-          "sessions": 377,
-          "page_views": 863
+          "sessions": 378,
+          "page_views": 865
         },
         {
           "key": "PT",
@@ -1515,14 +1515,14 @@
         {
           "key": "VE",
           "active_users": 126,
-          "sessions": 260,
-          "page_views": 466
+          "sessions": 261,
+          "page_views": 468
         },
         {
           "key": "IN",
-          "active_users": 242,
-          "sessions": 249,
-          "page_views": 334
+          "active_users": 243,
+          "sessions": 250,
+          "page_views": 335
         },
         {
           "key": "HK",
@@ -1532,9 +1532,9 @@
         },
         {
           "key": "IE",
-          "active_users": 148,
-          "sessions": 233,
-          "page_views": 359
+          "active_users": 149,
+          "sessions": 235,
+          "page_views": 361
         },
         {
           "key": "EC",
@@ -1546,153 +1546,153 @@
       "regions": [
         {
           "key": "Buenos Aires Province",
-          "active_users": 136649,
-          "sessions": 469230,
-          "page_views": 1080717
+          "active_users": 136799,
+          "sessions": 469292,
+          "page_views": 1081976
         },
         {
           "key": "Buenos Aires",
-          "active_users": 124840,
-          "sessions": 417182,
-          "page_views": 943473
+          "active_users": 125034,
+          "sessions": 417421,
+          "page_views": 944627
         },
         {
           "key": "Cordoba Province",
-          "active_users": 38955,
-          "sessions": 154405,
-          "page_views": 343126
+          "active_users": 39002,
+          "sessions": 154541,
+          "page_views": 343519
         },
         {
           "key": "Santa Fe Province",
-          "active_users": 32438,
-          "sessions": 122270,
-          "page_views": 276018
+          "active_users": 32460,
+          "sessions": 122667,
+          "page_views": 276287
         },
         {
           "key": "Mendoza Province",
-          "active_users": 13116,
-          "sessions": 51085,
-          "page_views": 125264
+          "active_users": 13129,
+          "sessions": 51038,
+          "page_views": 125454
         },
         {
           "key": "Tucuman Province",
-          "active_users": 14032,
-          "sessions": 46011,
-          "page_views": 101577
+          "active_users": 14055,
+          "sessions": 46057,
+          "page_views": 101663
         },
         {
           "key": "Salta Province",
-          "active_users": 10862,
-          "sessions": 38440,
-          "page_views": 84871
+          "active_users": 10872,
+          "sessions": 38477,
+          "page_views": 84942
         },
         {
           "key": "Corrientes Province",
-          "active_users": 10313,
-          "sessions": 34288,
-          "page_views": 71516
+          "active_users": 10326,
+          "sessions": 34300,
+          "page_views": 71583
         },
         {
           "key": "Neuquen Province",
-          "active_users": 10926,
-          "sessions": 30283,
-          "page_views": 67937
+          "active_users": 10938,
+          "sessions": 30319,
+          "page_views": 68011
         },
         {
           "key": "Entre Rios Province",
-          "active_users": 6830,
-          "sessions": 27589,
-          "page_views": 68415
+          "active_users": 6837,
+          "sessions": 27604,
+          "page_views": 68502
         },
         {
           "key": "Chaco Province",
-          "active_users": 6030,
-          "sessions": 27010,
-          "page_views": 60423
+          "active_users": 6033,
+          "sessions": 27029,
+          "page_views": 60488
         },
         {
           "key": "Jujuy Province",
-          "active_users": 4090,
-          "sessions": 21050,
-          "page_views": 50510
+          "active_users": 4091,
+          "sessions": 21043,
+          "page_views": 50531
         },
         {
           "key": "Misiones Province",
-          "active_users": 5004,
-          "sessions": 19123,
-          "page_views": 47694
+          "active_users": 5006,
+          "sessions": 19145,
+          "page_views": 47748
         },
         {
           "key": "San Juan Province",
-          "active_users": 4548,
-          "sessions": 15129,
-          "page_views": 35268
+          "active_users": 4555,
+          "sessions": 15167,
+          "page_views": 35315
         },
         {
           "key": "Chubut Province",
-          "active_users": 3387,
-          "sessions": 14504,
-          "page_views": 36132
+          "active_users": 3391,
+          "sessions": 14523,
+          "page_views": 36163
         },
         {
           "key": "Rio Negro Province",
-          "active_users": 3844,
-          "sessions": 14170,
-          "page_views": 32401
+          "active_users": 3849,
+          "sessions": 14172,
+          "page_views": 32424
         },
         {
           "key": "Santiago del Estero Province",
           "active_users": 2690,
-          "sessions": 10925,
-          "page_views": 24885
+          "sessions": 10938,
+          "page_views": 24890
         },
         {
           "key": "San Luis Province",
-          "active_users": 2458,
-          "sessions": 10025,
-          "page_views": 23344
+          "active_users": 2460,
+          "sessions": 10033,
+          "page_views": 23369
         },
         {
           "key": "Catamarca Province",
-          "active_users": 1714,
-          "sessions": 9997,
-          "page_views": 24917
+          "active_users": 1720,
+          "sessions": 10022,
+          "page_views": 24952
         },
         {
           "key": "Santa Cruz Province",
-          "active_users": 2237,
-          "sessions": 9722,
-          "page_views": 21697
+          "active_users": 2240,
+          "sessions": 9743,
+          "page_views": 21716
         },
         {
           "key": "La Rioja Province",
-          "active_users": 1565,
-          "sessions": 9635,
-          "page_views": 19748
+          "active_users": 1570,
+          "sessions": 9644,
+          "page_views": 19762
         },
         {
           "key": "La Pampa Province",
-          "active_users": 1941,
-          "sessions": 9522,
-          "page_views": 23433
+          "active_users": 1944,
+          "sessions": 9531,
+          "page_views": 23469
         },
         {
           "key": "Tierra del Fuego Province",
-          "active_users": 1694,
-          "sessions": 6197,
-          "page_views": 14237
+          "active_users": 1695,
+          "sessions": 6214,
+          "page_views": 14250
         },
         {
           "key": "Formosa Province",
-          "active_users": 1534,
-          "sessions": 5783,
-          "page_views": 12924
+          "active_users": 1536,
+          "sessions": 5796,
+          "page_views": 12948
         },
         {
           "key": "(not set)",
-          "active_users": 180,
-          "sessions": 296,
-          "page_views": 630
+          "active_users": 181,
+          "sessions": 297,
+          "page_views": 631
         }
       ]
     }

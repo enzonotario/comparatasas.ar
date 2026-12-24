@@ -86,7 +86,7 @@
   {
     "section": "fondos",
     "label": "Fondos (FCI)",
-    "total_clicks": 12748,
+    "total_clicks": 12749,
     "provider_count": 26,
     "categories": [
       {
@@ -107,7 +107,7 @@
       },
       {
         "category": "Fondos (FCI)",
-        "total_clicks": 29
+        "total_clicks": 30
       }
     ],
     "top_providers": [
@@ -136,22 +136,22 @@
   {
     "section": "paginas-amigas",
     "label": "Páginas amigas",
-    "total_clicks": 6617,
+    "total_clicks": 6637,
     "provider_count": 10,
     "categories": [
       {
         "category": "Página Amiga",
-        "total_clicks": 6617
+        "total_clicks": 6637
       }
     ],
     "top_providers": [
       {
         "provider": "comparadolar.ar",
-        "clicks": 2291
+        "clicks": 2296
       },
       {
         "provider": "dolarito.ar",
-        "clicks": 1325
+        "clicks": 1333
       },
       {
         "provider": "enqueinvierto.ar",
@@ -159,11 +159,11 @@
       },
       {
         "provider": "argentinadatos.com",
-        "clicks": 587
+        "clicks": 588
       },
       {
         "provider": "comparapix.ar",
-        "clicks": 411
+        "clicks": 414
       }
     ]
   },
@@ -242,18 +242,18 @@
   {
     "section": "remesas",
     "label": "Remesas",
-    "total_clicks": 3104,
+    "total_clicks": 3115,
     "provider_count": 14,
     "categories": [
       {
         "category": "Remesas",
-        "total_clicks": 3104
+        "total_clicks": 3115
       }
     ],
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 2987
+        "clicks": 2998
       },
       {
         "provider": "Global66",
@@ -276,18 +276,18 @@
   {
     "section": "sponsors",
     "label": "Sponsors y recursos externos",
-    "total_clicks": 2544,
+    "total_clicks": 2547,
     "provider_count": 13,
     "categories": [
       {
         "category": "Sponsors y recursos externos",
-        "total_clicks": 2544
+        "total_clicks": 2547
       }
     ],
     "top_providers": [
       {
         "provider": "CAFCI",
-        "clicks": 699
+        "clicks": 701
       },
       {
         "provider": "X Salinas",
@@ -303,7 +303,7 @@
       },
       {
         "provider": "Cafecito",
-        "clicks": 166
+        "clicks": 167
       }
     ]
   },
@@ -344,12 +344,12 @@
   {
     "section": "comisiones-brokers",
     "label": "Comisiones de brokers",
-    "total_clicks": 706,
+    "total_clicks": 710,
     "provider_count": 17,
     "categories": [
       {
         "category": "Brokers",
-        "total_clicks": 706
+        "total_clicks": 710
       }
     ],
     "top_providers": [
@@ -359,19 +359,53 @@
       },
       {
         "provider": "IOL",
-        "clicks": 105
+        "clicks": 106
       },
       {
         "provider": "IEB+",
-        "clicks": 79
+        "clicks": 80
       },
       {
         "provider": "Balanz",
-        "clicks": 77
+        "clicks": 78
       },
       {
         "provider": "Cocos",
         "clicks": 76
+      }
+    ]
+  },
+  {
+    "section": "entidades",
+    "label": "Entidades",
+    "total_clicks": 277,
+    "provider_count": 40,
+    "categories": [
+      {
+        "category": "Página de entidad",
+        "total_clicks": 277
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "ARGt Prime · Arbitrum",
+        "clicks": 66
+      },
+      {
+        "provider": "Fiwind",
+        "clicks": 42
+      },
+      {
+        "provider": "Lune.fi",
+        "clicks": 22
+      },
+      {
+        "provider": "Banco BICA",
+        "clicks": 19
+      },
+      {
+        "provider": "Ualá",
+        "clicks": 14
       }
     ]
   },
@@ -406,40 +440,6 @@
       {
         "provider": "Banco Santander",
         "clicks": 9
-      }
-    ]
-  },
-  {
-    "section": "entidades",
-    "label": "Entidades",
-    "total_clicks": 258,
-    "provider_count": 39,
-    "categories": [
-      {
-        "category": "Página de entidad",
-        "total_clicks": 258
-      }
-    ],
-    "top_providers": [
-      {
-        "provider": "ARGt Prime · Arbitrum",
-        "clicks": 64
-      },
-      {
-        "provider": "Fiwind",
-        "clicks": 41
-      },
-      {
-        "provider": "Lune.fi",
-        "clicks": 21
-      },
-      {
-        "provider": "Ualá",
-        "clicks": 14
-      },
-      {
-        "provider": "Banco BICA",
-        "clicks": 14
       }
     ]
   },
