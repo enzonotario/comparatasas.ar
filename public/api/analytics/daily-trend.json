@@ -1,13 +1,23 @@
 [
   {
+    "date": "20261224",
+    "event_type": "click",
+    "clicks": 8
+  },
+  {
+    "date": "20261224",
+    "event_type": "provider_click",
+    "clicks": 26
+  },
+  {
     "date": "20261223",
     "event_type": "click",
-    "clicks": 24
+    "clicks": 27
   },
   {
     "date": "20261223",
     "event_type": "provider_click",
-    "clicks": 28
+    "clicks": 32
   },
   {
     "date": "20261222",
@@ -288,15 +298,5 @@
     "date": "20261125",
     "event_type": "provider_click",
     "clicks": 77
-  },
-  {
-    "date": "20261124",
-    "event_type": "click",
-    "clicks": 66
-  },
-  {
-    "date": "20261124",
-    "event_type": "provider_click",
-    "clicks": 96
   }
 ]
