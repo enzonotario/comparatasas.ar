@@ -1,26 +1,26 @@
 {
-  "total_records": 39705,
-  "total_clicks": 70290,
-  "total_events": 118074,
+  "total_records": 39744,
+  "total_clicks": 70327,
+  "total_events": 118135,
   "unique_providers": 128,
-  "days_tracked": 337,
+  "days_tracked": 338,
   "first_date": "20260123",
-  "last_date": "20261225",
+  "last_date": "20261226",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 68525
+      "total_clicks": 68561
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 49549
+      "total_clicks": 49574
     }
   ],
   "top_providers": [
     {
       "provider": "Banco Nación",
-      "total_clicks": 6100,
-      "days_active": 327
+      "total_clicks": 6105,
+      "days_active": 328
     },
     {
       "provider": "AstroPay",
@@ -34,14 +34,14 @@
     },
     {
       "provider": "ARQ",
-      "total_clicks": 3019,
-      "days_active": 337
+      "total_clicks": 3020,
+      "days_active": 338
     },
     {
       "provider": "Banco Voii",
-      "total_clicks": 2814,
-      "days_active": 263
+      "total_clicks": 2815,
+      "days_active": 264
     }
   ],
-  "generated_at": "2026-12-26T01:52:40.219Z"
+  "generated_at": "2026-12-27T01:03:31.838Z"
 }
