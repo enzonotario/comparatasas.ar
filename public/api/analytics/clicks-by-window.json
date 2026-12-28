@@ -3,66 +3,66 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261220",
-      "end_date": "20261226",
-      "total_clicks": 298,
-      "total_events": 475,
-      "unique_providers": 56,
+      "start_date": "20261221",
+      "end_date": "20261227",
+      "total_clicks": 302,
+      "total_events": 472,
+      "unique_providers": 60,
       "days_tracked": 7,
       "previous": {
-        "start_date": "20261213",
-        "end_date": "20261219",
-        "total_clicks": 406,
-        "unique_providers": 65
+        "start_date": "20261214",
+        "end_date": "20261220",
+        "total_clicks": 413,
+        "unique_providers": 62
       },
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 288
+          "total_clicks": 290
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 187
+          "total_clicks": 182
         }
       ],
       "clicks_by_category": [
         {
           "category": "Página de entidad",
           "section": "entidades",
-          "total_clicks": 120,
-          "provider_count": 32,
+          "total_clicks": 116,
+          "provider_count": 33,
           "top_providers": [
             {
               "provider": "ARGt Prime · Arbitrum",
-              "clicks": 18
+              "clicks": 20
             },
             {
               "provider": "Fiwind",
-              "clicks": 11
+              "clicks": 12
             },
             {
               "provider": "Banco Nación",
-              "clicks": 10
+              "clicks": 11
             },
             {
               "provider": "Banco BICA",
               "clicks": 9
             },
             {
-              "provider": "Brubank",
-              "clicks": 8
+              "provider": "Lune.fi",
+              "clicks": 7
             }
           ]
         },
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 67,
+          "total_clicks": 69,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "comparadolar.ar",
-              "clicks": 20
+              "clicks": 19
             },
             {
               "provider": "dolarito.ar",
@@ -73,40 +73,44 @@
               "clicks": 8
             },
             {
-              "provider": "impuestito.org",
-              "clicks": 5
+              "provider": "argentinadatos.com",
+              "clicks": 6
             },
             {
-              "provider": "comparatiendas.com.ar",
-              "clicks": 4
+              "provider": "impuestito.org",
+              "clicks": 6
             }
           ]
         },
         {
           "category": "Remesas",
           "section": "remesas",
-          "total_clicks": 61,
+          "total_clicks": 63,
           "provider_count": 1,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 61
+              "clicks": 63
             }
           ]
         },
         {
           "category": "Brokers",
           "section": "comisiones-brokers",
-          "total_clicks": 21,
-          "provider_count": 7,
+          "total_clicks": 27,
+          "provider_count": 9,
           "top_providers": [
             {
-              "provider": "Cocos",
+              "provider": "Balanz",
               "clicks": 5
             },
             {
               "provider": "IOL",
-              "clicks": 4
+              "clicks": 5
+            },
+            {
+              "provider": "Cocos",
+              "clicks": 5
             },
             {
               "provider": "IEB+",
@@ -115,58 +119,30 @@
             {
               "provider": "Bull Market",
               "clicks": 3
-            },
-            {
-              "provider": "Balanz",
-              "clicks": 2
-            }
-          ]
-        },
-        {
-          "category": "Sponsors y recursos externos",
-          "section": "sponsors",
-          "total_clicks": 12,
-          "provider_count": 4,
-          "top_providers": [
-            {
-              "provider": "CAFCI",
-              "clicks": 5
-            },
-            {
-              "provider": "Docta Capital",
-              "clicks": 4
-            },
-            {
-              "provider": "Cafecito",
-              "clicks": 2
-            },
-            {
-              "provider": "X Salinas",
-              "clicks": 1
             }
           ]
         },
         {
           "category": "Comisiones de cobro",
           "section": "comisiones-cobro",
-          "total_clicks": 12,
-          "provider_count": 5,
+          "total_clicks": 15,
+          "provider_count": 7,
           "top_providers": [
             {
               "provider": "Mercado Pago",
-              "clicks": 4
-            },
-            {
-              "provider": "Viumi",
-              "clicks": 3
+              "clicks": 5
             },
             {
               "provider": "Banco Provincia",
               "clicks": 3
             },
             {
-              "provider": "Chytapay",
-              "clicks": 1
+              "provider": "Viumi",
+              "clicks": 2
+            },
+            {
+              "provider": "Payway",
+              "clicks": 2
             },
             {
               "provider": "Getnet",
@@ -175,18 +151,38 @@
           ]
         },
         {
+          "category": "Sponsors y recursos externos",
+          "section": "sponsors",
+          "total_clicks": 8,
+          "provider_count": 4,
+          "top_providers": [
+            {
+              "provider": "CAFCI",
+              "clicks": 4
+            },
+            {
+              "provider": "Docta Capital",
+              "clicks": 2
+            },
+            {
+              "provider": "X Salinas",
+              "clicks": 1
+            },
+            {
+              "provider": "Cafecito",
+              "clicks": 1
+            }
+          ]
+        },
+        {
           "category": "Fondos (FCI)",
           "section": "fondos",
-          "total_clicks": 4,
-          "provider_count": 3,
+          "total_clicks": 3,
+          "provider_count": 2,
           "top_providers": [
             {
               "provider": "Mercado Pago",
               "clicks": 2
-            },
-            {
-              "provider": "Supervielle",
-              "clicks": 1
             },
             {
               "provider": "ICBC",
@@ -210,32 +206,27 @@
       "top_providers": [
         {
           "provider": "ARQ",
-          "total_clicks": 61,
+          "total_clicks": 63,
           "days_active": 7
         },
         {
           "provider": "ARGt Prime · Arbitrum",
-          "total_clicks": 18,
-          "days_active": 6
+          "total_clicks": 20,
+          "days_active": 7
         },
         {
           "provider": "Fiwind",
-          "total_clicks": 13,
+          "total_clicks": 14,
           "days_active": 6
         },
         {
           "provider": "Banco Nación",
-          "total_clicks": 10,
-          "days_active": 3
+          "total_clicks": 11,
+          "days_active": 4
         },
         {
           "provider": "Banco BICA",
           "total_clicks": 9,
-          "days_active": 4
-        },
-        {
-          "provider": "Brubank",
-          "total_clicks": 8,
           "days_active": 4
         },
         {
@@ -244,37 +235,42 @@
           "days_active": 5
         },
         {
-          "provider": "Ualá",
+          "provider": "Lune.fi",
           "total_clicks": 7,
-          "days_active": 2
-        },
-        {
-          "provider": "Carrefour Banco",
-          "total_clicks": 6,
           "days_active": 5
         },
         {
-          "provider": "Lune.fi",
-          "total_clicks": 6,
-          "days_active": 4
+          "provider": "Mercado Pago",
+          "total_clicks": 7,
+          "days_active": 3
+        },
+        {
+          "provider": "Balanz",
+          "total_clicks": 5,
+          "days_active": 3
+        },
+        {
+          "provider": "Banco Meridian",
+          "total_clicks": 5,
+          "days_active": 3
         }
       ],
       "top_providers_by_category": {
         "Página de entidad": [
           {
             "provider": "ARGt Prime · Arbitrum",
-            "total_clicks": 18,
-            "days_active": 6
+            "total_clicks": 20,
+            "days_active": 7
           },
           {
             "provider": "Fiwind",
-            "total_clicks": 11,
+            "total_clicks": 12,
             "days_active": 6
           },
           {
             "provider": "Banco Nación",
-            "total_clicks": 10,
-            "days_active": 3
+            "total_clicks": 11,
+            "days_active": 4
           },
           {
             "provider": "Banco BICA",
@@ -282,24 +278,9 @@
             "days_active": 4
           },
           {
-            "provider": "Brubank",
-            "total_clicks": 8,
-            "days_active": 4
-          },
-          {
-            "provider": "Ualá",
-            "total_clicks": 7,
-            "days_active": 2
-          },
-          {
-            "provider": "Carrefour Banco",
-            "total_clicks": 6,
-            "days_active": 5
-          },
-          {
             "provider": "Lune.fi",
-            "total_clicks": 6,
-            "days_active": 4
+            "total_clicks": 7,
+            "days_active": 5
           },
           {
             "provider": "Banco Meridian",
@@ -307,18 +288,23 @@
             "days_active": 3
           },
           {
-            "provider": "Banco Voii",
+            "provider": "Brubank",
             "total_clicks": 5,
             "days_active": 3
           },
           {
-            "provider": "Reba",
+            "provider": "Carrefour Banco",
             "total_clicks": 5,
             "days_active": 4
           },
           {
-            "provider": "Banco Ciudad",
-            "total_clicks": 3,
+            "provider": "Ualá",
+            "total_clicks": 5,
+            "days_active": 2
+          },
+          {
+            "provider": "Reba",
+            "total_clicks": 4,
             "days_active": 3
           },
           {
@@ -332,7 +318,17 @@
             "days_active": 2
           },
           {
+            "provider": "Banco Ciudad",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
             "provider": "Banco CMF",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Banco Voii",
             "total_clicks": 2,
             "days_active": 2
           },
@@ -342,7 +338,12 @@
             "days_active": 2
           },
           {
-            "provider": "Nuez App",
+            "provider": "Belo",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Ripio",
             "total_clicks": 2,
             "days_active": 2
           },
@@ -367,11 +368,6 @@
             "days_active": 1
           },
           {
-            "provider": "Belo",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
             "provider": "Bibank",
             "total_clicks": 1,
             "days_active": 1
@@ -387,18 +383,11 @@
             "days_active": 1
           }
         ],
-        "Remesas": [
-          {
-            "provider": "ARQ",
-            "total_clicks": 61,
-            "days_active": 7
-          }
-        ],
         "Página Amiga": [
           {
             "provider": "comparadolar.ar",
-            "total_clicks": 20,
-            "days_active": 6
+            "total_clicks": 19,
+            "days_active": 5
           },
           {
             "provider": "dolarito.ar",
@@ -411,32 +400,32 @@
             "days_active": 5
           },
           {
-            "provider": "impuestito.org",
-            "total_clicks": 5,
-            "days_active": 3
-          },
-          {
             "provider": "argentinadatos.com",
-            "total_clicks": 4,
-            "days_active": 3
-          },
-          {
-            "provider": "comparatiendas.com.ar",
-            "total_clicks": 4,
+            "total_clicks": 6,
             "days_active": 4
           },
           {
-            "provider": "enqueinvierto.ar",
-            "total_clicks": 4,
+            "provider": "impuestito.org",
+            "total_clicks": 6,
             "days_active": 3
           },
           {
-            "provider": "dolarya.info",
-            "total_clicks": 2,
-            "days_active": 1
+            "provider": "enqueinvierto.ar",
+            "total_clicks": 5,
+            "days_active": 4
+          },
+          {
+            "provider": "comparatiendas.com.ar",
+            "total_clicks": 3,
+            "days_active": 3
           },
           {
             "provider": "betece.app",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "dolarya.info",
             "total_clicks": 1,
             "days_active": 1
           },
@@ -446,32 +435,17 @@
             "days_active": 1
           }
         ],
-        "Sponsors y recursos externos": [
+        "Remesas": [
           {
-            "provider": "CAFCI",
-            "total_clicks": 5,
-            "days_active": 5
-          },
-          {
-            "provider": "Docta Capital",
-            "total_clicks": 4,
-            "days_active": 3
-          },
-          {
-            "provider": "Cafecito",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "X Salinas",
-            "total_clicks": 1,
-            "days_active": 1
+            "provider": "ARQ",
+            "total_clicks": 63,
+            "days_active": 7
           }
         ],
         "Comisiones de cobro": [
           {
             "provider": "Mercado Pago",
-            "total_clicks": 4,
+            "total_clicks": 5,
             "days_active": 2
           },
           {
@@ -480,34 +454,71 @@
             "days_active": 2
           },
           {
-            "provider": "Viumi",
-            "total_clicks": 3,
-            "days_active": 2
+            "provider": "Payway",
+            "total_clicks": 2,
+            "days_active": 1
           },
           {
-            "provider": "Chytapay",
-            "total_clicks": 1,
+            "provider": "Viumi",
+            "total_clicks": 2,
             "days_active": 1
           },
           {
             "provider": "Getnet",
             "total_clicks": 1,
             "days_active": 1
+          },
+          {
+            "provider": "Nave",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Ualá Bis",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
+        "Sponsors y recursos externos": [
+          {
+            "provider": "CAFCI",
+            "total_clicks": 4,
+            "days_active": 4
+          },
+          {
+            "provider": "Docta Capital",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Cafecito",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "X Salinas",
+            "total_clicks": 1,
+            "days_active": 1
           }
         ],
         "Brokers": [
+          {
+            "provider": "Balanz",
+            "total_clicks": 5,
+            "days_active": 3
+          },
           {
             "provider": "Cocos",
             "total_clicks": 5,
             "days_active": 3
           },
           {
-            "provider": "IEB+",
-            "total_clicks": 4,
+            "provider": "IOL",
+            "total_clicks": 5,
             "days_active": 4
           },
           {
-            "provider": "IOL",
+            "provider": "IEB+",
             "total_clicks": 4,
             "days_active": 4
           },
@@ -517,17 +528,29 @@
             "days_active": 3
           },
           {
-            "provider": "Balanz",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
             "provider": "Fiwind",
             "total_clicks": 2,
             "days_active": 2
           },
           {
+            "provider": "Adcap",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
             "provider": "PPI",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Rava",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
+        "Préstamos Personales": [
+          {
+            "provider": "Banco Galicia",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -542,18 +565,6 @@
             "provider": "ICBC",
             "total_clicks": 1,
             "days_active": 1
-          },
-          {
-            "provider": "Supervielle",
-            "total_clicks": 1,
-            "days_active": 1
-          }
-        ],
-        "Préstamos Personales": [
-          {
-            "provider": "Banco Galicia",
-            "total_clicks": 1,
-            "days_active": 1
           }
         ]
       },
@@ -561,26 +572,26 @@
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 57,
-          "avg_daily_clicks": 8.14
+          "total_clicks": 58,
+          "avg_daily_clicks": 8.29
         },
         {
           "provider": "ARGt Prime · Arbitrum",
           "event_type": "provider_click",
-          "total_clicks": 18,
-          "avg_daily_clicks": 3
+          "total_clicks": 20,
+          "avg_daily_clicks": 2.86
         },
         {
           "provider": "Fiwind",
           "event_type": "provider_click",
-          "total_clicks": 11,
-          "avg_daily_clicks": 1.83
+          "total_clicks": 12,
+          "avg_daily_clicks": 2
         },
         {
           "provider": "Banco Nación",
           "event_type": "provider_click",
-          "total_clicks": 10,
-          "avg_daily_clicks": 3.33
+          "total_clicks": 11,
+          "avg_daily_clicks": 2.75
         },
         {
           "provider": "Banco BICA",
@@ -589,43 +600,37 @@
           "avg_daily_clicks": 2.25
         },
         {
-          "provider": "Brubank",
-          "event_type": "provider_click",
-          "total_clicks": 8,
-          "avg_daily_clicks": 2
-        },
-        {
-          "provider": "Ualá",
-          "event_type": "provider_click",
-          "total_clicks": 7,
-          "avg_daily_clicks": 3.5
-        },
-        {
           "provider": "Lune.fi",
           "event_type": "provider_click",
-          "total_clicks": 6,
-          "avg_daily_clicks": 1.5
+          "total_clicks": 7,
+          "avg_daily_clicks": 1.4
         },
         {
-          "provider": "Carrefour Banco",
-          "event_type": "provider_click",
-          "total_clicks": 6,
-          "avg_daily_clicks": 1.2
+          "provider": "Mercado Pago",
+          "event_type": "click",
+          "total_clicks": 5,
+          "avg_daily_clicks": 2.5
         },
         {
-          "provider": "Banco Voii",
+          "provider": "Balanz",
+          "event_type": "click",
+          "total_clicks": 5,
+          "avg_daily_clicks": 1.67
+        },
+        {
+          "provider": "ARQ",
+          "event_type": "click",
+          "total_clicks": 5,
+          "avg_daily_clicks": 1.25
+        },
+        {
+          "provider": "Brubank",
           "event_type": "provider_click",
           "total_clicks": 5,
           "avg_daily_clicks": 1.67
         },
         {
-          "provider": "CAFCI",
-          "event_type": "provider_click",
-          "total_clicks": 5,
-          "avg_daily_clicks": 1
-        },
-        {
-          "provider": "Reba",
+          "provider": "Carrefour Banco",
           "event_type": "provider_click",
           "total_clicks": 5,
           "avg_daily_clicks": 1.25
@@ -637,34 +642,28 @@
           "avg_daily_clicks": 1.67
         },
         {
+          "provider": "IOL",
+          "event_type": "click",
+          "total_clicks": 5,
+          "avg_daily_clicks": 1.25
+        },
+        {
           "provider": "Cocos",
           "event_type": "click",
           "total_clicks": 5,
           "avg_daily_clicks": 1.67
         },
         {
-          "provider": "Docta Capital",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 1.33
+          "provider": "Ualá",
+          "event_type": "provider_click",
+          "total_clicks": 5,
+          "avg_daily_clicks": 2.5
         },
         {
-          "provider": "IOL",
-          "event_type": "click",
+          "provider": "CAFCI",
+          "event_type": "provider_click",
           "total_clicks": 4,
           "avg_daily_clicks": 1
-        },
-        {
-          "provider": "Mercado Pago",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 2
-        },
-        {
-          "provider": "ARQ",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 1.33
         },
         {
           "provider": "IEB+",
@@ -673,22 +672,10 @@
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Banco Ciudad",
+          "provider": "Reba",
           "event_type": "provider_click",
-          "total_clicks": 3,
-          "avg_daily_clicks": 1
-        },
-        {
-          "provider": "Bull Market",
-          "event_type": "click",
-          "total_clicks": 3,
-          "avg_daily_clicks": 1
-        },
-        {
-          "provider": "Viumi",
-          "event_type": "click",
-          "total_clicks": 3,
-          "avg_daily_clicks": 1.5
+          "total_clicks": 4,
+          "avg_daily_clicks": 1.33
         },
         {
           "provider": "Nexo",
@@ -709,26 +696,38 @@
           "avg_daily_clicks": 1.5
         },
         {
-          "provider": "Cafecito",
+          "provider": "Bull Market",
+          "event_type": "click",
+          "total_clicks": 3,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Viumi",
+          "event_type": "click",
+          "total_clicks": 2,
+          "avg_daily_clicks": 2
+        },
+        {
+          "provider": "Docta Capital",
           "event_type": "click",
           "total_clicks": 2,
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Supervielle",
+          "provider": "Banco Ciudad",
           "event_type": "provider_click",
           "total_clicks": 2,
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Nuez App",
+          "provider": "Banco Voii",
           "event_type": "provider_click",
           "total_clicks": 2,
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Balanz",
-          "event_type": "click",
+          "provider": "Belo",
+          "event_type": "provider_click",
           "total_clicks": 2,
           "avg_daily_clicks": 1
         },
@@ -763,10 +762,16 @@
           "avg_daily_clicks": 2
         },
         {
-          "provider": "Chytapay",
-          "event_type": "click",
-          "total_clicks": 1,
+          "provider": "Ripio",
+          "event_type": "provider_click",
+          "total_clicks": 2,
           "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Payway",
+          "event_type": "click",
+          "total_clicks": 2,
+          "avg_daily_clicks": 2
         },
         {
           "provider": "KPK · Ethereum",
@@ -805,12 +810,6 @@
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Belo",
-          "event_type": "provider_click",
-          "total_clicks": 1,
-          "avg_daily_clicks": 1
-        },
-        {
           "provider": "Banco Provincia",
           "event_type": "provider_click",
           "total_clicks": 1,
@@ -835,6 +834,12 @@
           "avg_daily_clicks": 1
         },
         {
+          "provider": "Cafecito",
+          "event_type": "click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
           "provider": "Banco Mariva",
           "event_type": "provider_click",
           "total_clicks": 1,
@@ -842,6 +847,12 @@
         },
         {
           "provider": "Cresium",
+          "event_type": "provider_click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Nuez App",
           "event_type": "provider_click",
           "total_clicks": 1,
           "avg_daily_clicks": 1
@@ -865,8 +876,38 @@
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Ripio",
+          "provider": "Supervielle",
           "event_type": "provider_click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Adcap",
+          "event_type": "click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Nave",
+          "event_type": "click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Rava",
+          "event_type": "click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "SatoshiTango",
+          "event_type": "provider_click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Ualá Bis",
+          "event_type": "click",
           "total_clicks": 1,
           "avg_daily_clicks": 1
         }
@@ -875,46 +916,46 @@
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261127",
-      "end_date": "20261226",
-      "total_clicks": 2514,
-      "total_events": 3834,
-      "unique_providers": 94,
+      "start_date": "20261128",
+      "end_date": "20261227",
+      "total_clicks": 2443,
+      "total_events": 3707,
+      "unique_providers": 93,
       "days_tracked": 30,
       "previous": {
-        "start_date": "20261028",
-        "end_date": "20261126",
-        "total_clicks": 3539,
-        "unique_providers": 94
+        "start_date": "20261029",
+        "end_date": "20261127",
+        "total_clicks": 3491,
+        "unique_providers": 93
       },
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 2377
+          "total_clicks": 2310
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 1457
+          "total_clicks": 1397
         }
       ],
       "clicks_by_category": [
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 410,
+          "total_clicks": 406,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "comparadolar.ar",
-              "clicks": 131
+              "clicks": 129
             },
             {
               "provider": "dolarito.ar",
-              "clicks": 115
+              "clicks": 109
             },
             {
               "provider": "argentinadatos.com",
-              "clicks": 37
+              "clicks": 38
             },
             {
               "provider": "enqueinvierto.ar",
@@ -922,55 +963,27 @@
             },
             {
               "provider": "comparapix.ar",
-              "clicks": 23
-            }
-          ]
-        },
-        {
-          "category": "Plazo Fijo",
-          "section": "plazos-fijos",
-          "total_clicks": 345,
-          "provider_count": 27,
-          "top_providers": [
-            {
-              "provider": "Cocos",
-              "clicks": 49
-            },
-            {
-              "provider": "Banco Ciudad",
-              "clicks": 41
-            },
-            {
-              "provider": "ICBC",
-              "clicks": 33
-            },
-            {
-              "provider": "Tuplazofijo",
-              "clicks": 31
-            },
-            {
-              "provider": "Banco BICA",
-              "clicks": 27
+              "clicks": 24
             }
           ]
         },
         {
           "category": "Página de entidad",
           "section": "entidades",
-          "total_clicks": 315,
+          "total_clicks": 327,
           "provider_count": 43,
           "top_providers": [
             {
               "provider": "ARGt Prime · Arbitrum",
-              "clicks": 73
+              "clicks": 75
             },
             {
               "provider": "Fiwind",
-              "clicks": 41
+              "clicks": 44
             },
             {
               "provider": "Lune.fi",
-              "clicks": 22
+              "clicks": 24
             },
             {
               "provider": "Banco BICA",
@@ -978,19 +991,47 @@
             },
             {
               "provider": "Ualá",
-              "clicks": 17
+              "clicks": 19
+            }
+          ]
+        },
+        {
+          "category": "Plazo Fijo",
+          "section": "plazos-fijos",
+          "total_clicks": 309,
+          "provider_count": 26,
+          "top_providers": [
+            {
+              "provider": "Cocos",
+              "clicks": 45
+            },
+            {
+              "provider": "Banco Ciudad",
+              "clicks": 39
+            },
+            {
+              "provider": "ICBC",
+              "clicks": 33
+            },
+            {
+              "provider": "Banco BICA",
+              "clicks": 24
+            },
+            {
+              "provider": "Tuplazofijo",
+              "clicks": 20
             }
           ]
         },
         {
           "category": "Remesas",
           "section": "remesas",
-          "total_clicks": 230,
+          "total_clicks": 236,
           "provider_count": 2,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 228
+              "clicks": 234
             },
             {
               "provider": "Peanut",
@@ -1014,11 +1055,11 @@
             },
             {
               "provider": "Balanz",
-              "clicks": 39
+              "clicks": 40
             },
             {
               "provider": "Cocos",
-              "clicks": 28
+              "clicks": 27
             },
             {
               "provider": "IEB+",
@@ -1027,29 +1068,9 @@
           ]
         },
         {
-          "category": "Billetera USD",
-          "section": "usd",
-          "total_clicks": 172,
-          "provider_count": 3,
-          "top_providers": [
-            {
-              "provider": "AstroPay",
-              "clicks": 143
-            },
-            {
-              "provider": "Prex",
-              "clicks": 24
-            },
-            {
-              "provider": "LB Finanzas",
-              "clicks": 5
-            }
-          ]
-        },
-        {
           "category": "Criptopesos",
           "section": "criptopesos",
-          "total_clicks": 163,
+          "total_clicks": 154,
           "provider_count": 6,
           "top_providers": [
             {
@@ -1062,7 +1083,7 @@
             },
             {
               "provider": "CapyFi",
-              "clicks": 29
+              "clicks": 23
             },
             {
               "provider": "KPK · Ethereum",
@@ -1070,23 +1091,43 @@
             },
             {
               "provider": "Ripio",
-              "clicks": 11
+              "clicks": 9
+            }
+          ]
+        },
+        {
+          "category": "Billetera USD",
+          "section": "usd",
+          "total_clicks": 152,
+          "provider_count": 3,
+          "top_providers": [
+            {
+              "provider": "AstroPay",
+              "clicks": 125
+            },
+            {
+              "provider": "Prex",
+              "clicks": 22
+            },
+            {
+              "provider": "LB Finanzas",
+              "clicks": 5
             }
           ]
         },
         {
           "category": "Cuenta Remunerada",
           "section": "cuentas-billeteras",
-          "total_clicks": 139,
+          "total_clicks": 134,
           "provider_count": 11,
           "top_providers": [
             {
               "provider": "Banco Nación",
-              "clicks": 54
+              "clicks": 52
             },
             {
               "provider": "Brubank",
-              "clicks": 24
+              "clicks": 23
             },
             {
               "provider": "Ualá",
@@ -1105,12 +1146,12 @@
         {
           "category": "Criptomonedas",
           "section": "criptomonedas",
-          "total_clicks": 94,
-          "provider_count": 8,
+          "total_clicks": 90,
+          "provider_count": 7,
           "top_providers": [
             {
               "provider": "Lune.fi",
-              "clicks": 35
+              "clicks": 33
             },
             {
               "provider": "Nexo",
@@ -1126,23 +1167,23 @@
             },
             {
               "provider": "Fiwind",
-              "clicks": 3
+              "clicks": 2
             }
           ]
         },
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 75,
+          "total_clicks": 73,
           "provider_count": 8,
           "top_providers": [
             {
               "provider": "CAFCI",
-              "clicks": 30
+              "clicks": 29
             },
             {
               "provider": "X Salinas",
-              "clicks": 16
+              "clicks": 15
             },
             {
               "provider": "Docta Capital",
@@ -1161,7 +1202,7 @@
         {
           "category": "Préstamos Personales",
           "section": "prestamos-personales",
-          "total_clicks": 66,
+          "total_clicks": 65,
           "provider_count": 6,
           "top_providers": [
             {
@@ -1170,7 +1211,7 @@
             },
             {
               "provider": "Banco Nación",
-              "clicks": 17
+              "clicks": 16
             },
             {
               "provider": "Banco Macro",
@@ -1189,48 +1230,32 @@
         {
           "category": "Frascos",
           "section": "cuentas-billeteras",
-          "total_clicks": 64,
+          "total_clicks": 60,
           "provider_count": 1,
           "top_providers": [
             {
               "provider": "Naranja X",
-              "clicks": 64
-            }
-          ]
-        },
-        {
-          "category": "Billetera",
-          "section": "cuentas-billeteras",
-          "total_clicks": 44,
-          "provider_count": 3,
-          "top_providers": [
-            {
-              "provider": "Fiwind",
-              "clicks": 41
-            },
-            {
-              "provider": "CapyFi",
-              "clicks": 2
-            },
-            {
-              "provider": "Ripio",
-              "clicks": 1
+              "clicks": 60
             }
           ]
         },
         {
           "category": "Comisiones de cobro",
           "section": "comisiones-cobro",
-          "total_clicks": 42,
-          "provider_count": 7,
+          "total_clicks": 47,
+          "provider_count": 8,
           "top_providers": [
             {
               "provider": "Mercado Pago",
-              "clicks": 16
+              "clicks": 17
             },
             {
               "provider": "Viumi",
               "clicks": 9
+            },
+            {
+              "provider": "Payway",
+              "clicks": 5
             },
             {
               "provider": "Getnet",
@@ -1239,10 +1264,26 @@
             {
               "provider": "Banco Provincia",
               "clicks": 5
+            }
+          ]
+        },
+        {
+          "category": "Billetera",
+          "section": "cuentas-billeteras",
+          "total_clicks": 40,
+          "provider_count": 3,
+          "top_providers": [
+            {
+              "provider": "Fiwind",
+              "clicks": 38
             },
             {
-              "provider": "Payway",
-              "clicks": 3
+              "provider": "CapyFi",
+              "clicks": 1
+            },
+            {
+              "provider": "Ripio",
+              "clicks": 1
             }
           ]
         },
@@ -1261,12 +1302,12 @@
         {
           "category": "PF UVA precancelable",
           "section": "plazos-fijos",
-          "total_clicks": 26,
+          "total_clicks": 23,
           "provider_count": 3,
           "top_providers": [
             {
               "provider": "Banco Nación",
-              "clicks": 16
+              "clicks": 13
             },
             {
               "provider": "Banco Provincia",
@@ -1281,12 +1322,12 @@
         {
           "category": "FAL",
           "section": "fal",
-          "total_clicks": 17,
+          "total_clicks": 15,
           "provider_count": 4,
           "top_providers": [
             {
               "provider": "BBVA",
-              "clicks": 11
+              "clicks": 9
             },
             {
               "provider": "Ualá Fondos",
@@ -1382,43 +1423,43 @@
       "top_providers": [
         {
           "provider": "ARQ",
-          "total_clicks": 229,
+          "total_clicks": 235,
           "days_active": 30
         },
         {
-          "provider": "AstroPay",
-          "total_clicks": 144,
-          "days_active": 14
+          "provider": "ARGt Prime · Arbitrum",
+          "total_clicks": 138,
+          "days_active": 22
         },
         {
           "provider": "Banco Nación",
-          "total_clicks": 139,
+          "total_clicks": 134,
           "days_active": 20
         },
         {
-          "provider": "ARGt Prime · Arbitrum",
-          "total_clicks": 136,
-          "days_active": 21
+          "provider": "AstroPay",
+          "total_clicks": 126,
+          "days_active": 13
         },
         {
           "provider": "Fiwind",
-          "total_clicks": 99,
+          "total_clicks": 98,
           "days_active": 28
         },
         {
           "provider": "Cocos",
-          "total_clicks": 90,
-          "days_active": 24
+          "total_clicks": 85,
+          "days_active": 23
         },
         {
           "provider": "Naranja X",
-          "total_clicks": 66,
-          "days_active": 15
+          "total_clicks": 62,
+          "days_active": 14
         },
         {
           "provider": "Lune.fi",
           "total_clicks": 57,
-          "days_active": 23
+          "days_active": 24
         },
         {
           "provider": "Banco Galicia",
@@ -1426,22 +1467,22 @@
           "days_active": 15
         },
         {
-          "provider": "Banco BICA",
-          "total_clicks": 48,
-          "days_active": 21
+          "provider": "KPK · Arc",
+          "total_clicks": 47,
+          "days_active": 9
         }
       ],
       "top_providers_by_category": {
         "Billetera USD": [
           {
             "provider": "AstroPay",
-            "total_clicks": 143,
-            "days_active": 13
+            "total_clicks": 125,
+            "days_active": 12
           },
           {
             "provider": "Prex",
-            "total_clicks": 24,
-            "days_active": 10
+            "total_clicks": 22,
+            "days_active": 9
           },
           {
             "provider": "LB Finanzas",
@@ -1452,17 +1493,17 @@
         "Página Amiga": [
           {
             "provider": "comparadolar.ar",
-            "total_clicks": 131,
-            "days_active": 27
+            "total_clicks": 129,
+            "days_active": 26
           },
           {
             "provider": "dolarito.ar",
-            "total_clicks": 115,
+            "total_clicks": 109,
             "days_active": 22
           },
           {
             "provider": "argentinadatos.com",
-            "total_clicks": 37,
+            "total_clicks": 38,
             "days_active": 21
           },
           {
@@ -1472,18 +1513,18 @@
           },
           {
             "provider": "comparapix.ar",
-            "total_clicks": 23,
-            "days_active": 15
+            "total_clicks": 24,
+            "days_active": 16
           },
           {
             "provider": "comparatiendas.com.ar",
-            "total_clicks": 21,
-            "days_active": 15
+            "total_clicks": 20,
+            "days_active": 14
           },
           {
             "provider": "impuestito.org",
-            "total_clicks": 18,
-            "days_active": 12
+            "total_clicks": 20,
+            "days_active": 13
           },
           {
             "provider": "dolarya.info",
@@ -1497,20 +1538,20 @@
           },
           {
             "provider": "icons.com.ar",
-            "total_clicks": 8,
-            "days_active": 7
+            "total_clicks": 9,
+            "days_active": 8
           }
         ],
         "Plazo Fijo": [
           {
             "provider": "Cocos",
-            "total_clicks": 49,
-            "days_active": 14
+            "total_clicks": 45,
+            "days_active": 13
           },
           {
             "provider": "Banco Ciudad",
-            "total_clicks": 41,
-            "days_active": 11
+            "total_clicks": 39,
+            "days_active": 10
           },
           {
             "provider": "ICBC",
@@ -1518,39 +1559,39 @@
             "days_active": 12
           },
           {
-            "provider": "Tuplazofijo",
-            "total_clicks": 31,
-            "days_active": 6
-          },
-          {
             "provider": "Banco BICA",
-            "total_clicks": 27,
-            "days_active": 11
+            "total_clicks": 24,
+            "days_active": 10
           },
           {
-            "provider": "Banco CMF",
-            "total_clicks": 19,
-            "days_active": 7
-          },
-          {
-            "provider": "Banco Voii",
-            "total_clicks": 19,
-            "days_active": 9
+            "provider": "Tuplazofijo",
+            "total_clicks": 20,
+            "days_active": 5
           },
           {
             "provider": "BBVA",
-            "total_clicks": 19,
-            "days_active": 11
+            "total_clicks": 18,
+            "days_active": 10
           },
           {
-            "provider": "Reba",
-            "total_clicks": 15,
-            "days_active": 11
+            "provider": "Banco CMF",
+            "total_clicks": 16,
+            "days_active": 6
           },
           {
             "provider": "Banco Hipotecario",
             "total_clicks": 14,
             "days_active": 9
+          },
+          {
+            "provider": "Banco Voii",
+            "total_clicks": 14,
+            "days_active": 8
+          },
+          {
+            "provider": "Reba",
+            "total_clicks": 14,
+            "days_active": 10
           },
           {
             "provider": "Banco Galicia",
@@ -1563,24 +1604,24 @@
             "days_active": 8
           },
           {
-            "provider": "Banco Meridian",
-            "total_clicks": 8,
-            "days_active": 5
-          },
-          {
-            "provider": "Banco de Comercio",
-            "total_clicks": 7,
-            "days_active": 5
-          },
-          {
             "provider": "Banco Macro",
             "total_clicks": 7,
             "days_active": 7
           },
           {
+            "provider": "Banco Meridian",
+            "total_clicks": 6,
+            "days_active": 4
+          },
+          {
             "provider": "Brubank",
             "total_clicks": 6,
             "days_active": 2
+          },
+          {
+            "provider": "Banco de Comercio",
+            "total_clicks": 5,
+            "days_active": 4
           },
           {
             "provider": "Banco Mariva",
@@ -1598,12 +1639,12 @@
             "days_active": 3
           },
           {
-            "provider": "Ualá",
-            "total_clicks": 4,
-            "days_active": 4
+            "provider": "Banco Nación",
+            "total_clicks": 3,
+            "days_active": 3
           },
           {
-            "provider": "Banco Nación",
+            "provider": "Ualá",
             "total_clicks": 3,
             "days_active": 3
           },
@@ -1631,20 +1672,20 @@
         "Frascos": [
           {
             "provider": "Naranja X",
-            "total_clicks": 64,
-            "days_active": 13
+            "total_clicks": 60,
+            "days_active": 12
           }
         ],
         "Billetera": [
           {
             "provider": "Fiwind",
-            "total_clicks": 41,
-            "days_active": 12
+            "total_clicks": 38,
+            "days_active": 11
           },
           {
             "provider": "CapyFi",
-            "total_clicks": 2,
-            "days_active": 2
+            "total_clicks": 1,
+            "days_active": 1
           },
           {
             "provider": "Ripio",
@@ -1660,8 +1701,8 @@
           },
           {
             "provider": "Banco Nación",
-            "total_clicks": 17,
-            "days_active": 10
+            "total_clicks": 16,
+            "days_active": 9
           },
           {
             "provider": "Banco Macro",
@@ -1687,13 +1728,13 @@
         "Cuenta Remunerada": [
           {
             "provider": "Banco Nación",
-            "total_clicks": 54,
-            "days_active": 11
+            "total_clicks": 52,
+            "days_active": 10
           },
           {
             "provider": "Brubank",
-            "total_clicks": 24,
-            "days_active": 12
+            "total_clicks": 23,
+            "days_active": 11
           },
           {
             "provider": "Ualá",
@@ -1716,12 +1757,12 @@
             "days_active": 5
           },
           {
-            "provider": "Cresium",
-            "total_clicks": 4,
-            "days_active": 3
+            "provider": "ARGt Prime · Arbitrum",
+            "total_clicks": 2,
+            "days_active": 2
           },
           {
-            "provider": "ARGt Prime · Arbitrum",
+            "provider": "Cresium",
             "total_clicks": 2,
             "days_active": 2
           },
@@ -1754,13 +1795,13 @@
           },
           {
             "provider": "Balanz",
-            "total_clicks": 39,
+            "total_clicks": 40,
             "days_active": 18
           },
           {
             "provider": "Cocos",
-            "total_clicks": 28,
-            "days_active": 17
+            "total_clicks": 27,
+            "days_active": 16
           },
           {
             "provider": "IEB+",
@@ -1774,17 +1815,22 @@
           },
           {
             "provider": "PPI",
-            "total_clicks": 11,
-            "days_active": 8
+            "total_clicks": 10,
+            "days_active": 7
           },
           {
             "provider": "Eco Valores",
-            "total_clicks": 8,
-            "days_active": 7
+            "total_clicks": 7,
+            "days_active": 6
           },
           {
             "provider": "Allaria",
             "total_clicks": 5,
+            "days_active": 3
+          },
+          {
+            "provider": "Adcap",
+            "total_clicks": 3,
             "days_active": 3
           },
           {
@@ -1793,17 +1839,12 @@
             "days_active": 3
           },
           {
-            "provider": "Adcap",
-            "total_clicks": 2,
-            "days_active": 2
+            "provider": "Rava",
+            "total_clicks": 3,
+            "days_active": 3
           },
           {
             "provider": "Gruposbs",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Rava",
             "total_clicks": 2,
             "days_active": 2
           },
@@ -1826,8 +1867,8 @@
           },
           {
             "provider": "CapyFi",
-            "total_clicks": 29,
-            "days_active": 10
+            "total_clicks": 23,
+            "days_active": 9
           },
           {
             "provider": "KPK · Ethereum",
@@ -1836,30 +1877,13 @@
           },
           {
             "provider": "Ripio",
-            "total_clicks": 11,
-            "days_active": 7
+            "total_clicks": 9,
+            "days_active": 6
           },
           {
             "provider": "Belo",
-            "total_clicks": 3,
-            "days_active": 3
-          }
-        ],
-        "PF UVA precancelable": [
-          {
-            "provider": "Banco Nación",
-            "total_clicks": 16,
-            "days_active": 9
-          },
-          {
-            "provider": "Banco Provincia",
-            "total_clicks": 6,
-            "days_active": 3
-          },
-          {
-            "provider": "Banco del Sol",
-            "total_clicks": 4,
-            "days_active": 3
+            "total_clicks": 2,
+            "days_active": 2
           }
         ],
         "Cuenta Remunerada USD": [
@@ -1882,8 +1906,8 @@
         "Criptomonedas": [
           {
             "provider": "Lune.fi",
-            "total_clicks": 35,
-            "days_active": 14
+            "total_clicks": 33,
+            "days_active": 13
           },
           {
             "provider": "Nexo",
@@ -1902,13 +1926,8 @@
           },
           {
             "provider": "Fiwind",
-            "total_clicks": 3,
-            "days_active": 3
-          },
-          {
-            "provider": "LB Finanzas",
-            "total_clicks": 1,
-            "days_active": 1
+            "total_clicks": 2,
+            "days_active": 2
           },
           {
             "provider": "Lemon",
@@ -1924,34 +1943,12 @@
         "Remesas": [
           {
             "provider": "ARQ",
-            "total_clicks": 228,
+            "total_clicks": 234,
             "days_active": 30
           },
           {
             "provider": "Peanut",
             "total_clicks": 2,
-            "days_active": 1
-          }
-        ],
-        "FAL": [
-          {
-            "provider": "BBVA",
-            "total_clicks": 11,
-            "days_active": 7
-          },
-          {
-            "provider": "Ualá Fondos",
-            "total_clicks": 3,
-            "days_active": 3
-          },
-          {
-            "provider": "Balanz",
-            "total_clicks": 2,
-            "days_active": 1
-          },
-          {
-            "provider": "Cocos",
-            "total_clicks": 1,
             "days_active": 1
           }
         ],
@@ -1965,7 +1962,7 @@
         "Comisiones de cobro": [
           {
             "provider": "Mercado Pago",
-            "total_clicks": 16,
+            "total_clicks": 17,
             "days_active": 9
           },
           {
@@ -1984,17 +1981,22 @@
             "days_active": 5
           },
           {
+            "provider": "Payway",
+            "total_clicks": 5,
+            "days_active": 3
+          },
+          {
             "provider": "Chytapay",
             "total_clicks": 3,
             "days_active": 3
           },
           {
-            "provider": "Payway",
-            "total_clicks": 3,
+            "provider": "Ualá Bis",
+            "total_clicks": 2,
             "days_active": 2
           },
           {
-            "provider": "Ualá Bis",
+            "provider": "Nave",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -2002,13 +2004,13 @@
         "Sponsors y recursos externos": [
           {
             "provider": "CAFCI",
-            "total_clicks": 30,
-            "days_active": 19
+            "total_clicks": 29,
+            "days_active": 18
           },
           {
             "provider": "X Salinas",
-            "total_clicks": 16,
-            "days_active": 11
+            "total_clicks": 15,
+            "days_active": 10
           },
           {
             "provider": "Docta Capital",
@@ -2041,21 +2043,43 @@
             "days_active": 1
           }
         ],
+        "FAL": [
+          {
+            "provider": "BBVA",
+            "total_clicks": 9,
+            "days_active": 6
+          },
+          {
+            "provider": "Ualá Fondos",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
+            "provider": "Balanz",
+            "total_clicks": 2,
+            "days_active": 1
+          },
+          {
+            "provider": "Cocos",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
         "Página de entidad": [
           {
             "provider": "ARGt Prime · Arbitrum",
-            "total_clicks": 73,
-            "days_active": 15
+            "total_clicks": 75,
+            "days_active": 16
           },
           {
             "provider": "Fiwind",
-            "total_clicks": 41,
-            "days_active": 18
+            "total_clicks": 44,
+            "days_active": 19
           },
           {
             "provider": "Lune.fi",
-            "total_clicks": 22,
-            "days_active": 10
+            "total_clicks": 24,
+            "days_active": 12
           },
           {
             "provider": "Banco BICA",
@@ -2064,13 +2088,13 @@
           },
           {
             "provider": "Ualá",
-            "total_clicks": 17,
-            "days_active": 9
+            "total_clicks": 19,
+            "days_active": 10
           },
           {
             "provider": "Banco Nación",
-            "total_clicks": 13,
-            "days_active": 5
+            "total_clicks": 14,
+            "days_active": 6
           },
           {
             "provider": "Brubank",
@@ -2128,6 +2152,11 @@
             "days_active": 4
           },
           {
+            "provider": "Belo",
+            "total_clicks": 4,
+            "days_active": 4
+          },
+          {
             "provider": "Banco Credicoop",
             "total_clicks": 3,
             "days_active": 2
@@ -2136,11 +2165,6 @@
             "provider": "Banco Galicia",
             "total_clicks": 3,
             "days_active": 2
-          },
-          {
-            "provider": "Belo",
-            "total_clicks": 3,
-            "days_active": 3
           },
           {
             "provider": "ICBC",
@@ -2153,6 +2177,11 @@
             "days_active": 2
           },
           {
+            "provider": "Ripio",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
             "provider": "Supervielle",
             "total_clicks": 3,
             "days_active": 3
@@ -2161,11 +2190,23 @@
             "provider": "Banco Macro",
             "total_clicks": 2,
             "days_active": 2
+          }
+        ],
+        "PF UVA precancelable": [
+          {
+            "provider": "Banco Nación",
+            "total_clicks": 13,
+            "days_active": 8
           },
           {
             "provider": "Banco Provincia",
-            "total_clicks": 2,
-            "days_active": 2
+            "total_clicks": 6,
+            "days_active": 3
+          },
+          {
+            "provider": "Banco del Sol",
+            "total_clicks": 4,
+            "days_active": 3
           }
         ],
         "Money Market": [
@@ -2252,68 +2293,80 @@
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 221,
-          "avg_daily_clicks": 7.37
-        },
-        {
-          "provider": "AstroPay",
-          "event_type": "provider_click",
-          "total_clicks": 140,
-          "avg_daily_clicks": 10.77
+          "total_clicks": 226,
+          "avg_daily_clicks": 7.53
         },
         {
           "provider": "ARGt Prime · Arbitrum",
           "event_type": "provider_click",
-          "total_clicks": 134,
-          "avg_daily_clicks": 6.38
+          "total_clicks": 136,
+          "avg_daily_clicks": 6.18
+        },
+        {
+          "provider": "AstroPay",
+          "event_type": "provider_click",
+          "total_clicks": 122,
+          "avg_daily_clicks": 10.17
         },
         {
           "provider": "Fiwind",
           "event_type": "provider_click",
-          "total_clicks": 85,
-          "avg_daily_clicks": 3.15
+          "total_clicks": 84,
+          "avg_daily_clicks": 3.11
         },
         {
           "provider": "Banco Nación",
           "event_type": "provider_click",
-          "total_clicks": 72,
-          "avg_daily_clicks": 3.79
+          "total_clicks": 70,
+          "avg_daily_clicks": 3.68
         },
         {
           "provider": "Banco Nación",
           "event_type": "click",
-          "total_clicks": 67,
-          "avg_daily_clicks": 6.09
+          "total_clicks": 64,
+          "avg_daily_clicks": 6.4
         },
         {
           "provider": "Naranja X",
           "event_type": "provider_click",
-          "total_clicks": 66,
-          "avg_daily_clicks": 4.4
+          "total_clicks": 62,
+          "avg_daily_clicks": 4.43
         },
         {
           "provider": "Lune.fi",
           "event_type": "provider_click",
           "total_clicks": 57,
-          "avg_daily_clicks": 2.48
+          "avg_daily_clicks": 2.38
         },
         {
           "provider": "Cocos",
           "event_type": "provider_click",
-          "total_clicks": 56,
-          "avg_daily_clicks": 2.95
-        },
-        {
-          "provider": "Banco BICA",
-          "event_type": "provider_click",
-          "total_clicks": 48,
-          "avg_daily_clicks": 2.29
+          "total_clicks": 53,
+          "avg_daily_clicks": 2.94
         },
         {
           "provider": "KPK · Arc",
           "event_type": "provider_click",
           "total_clicks": 46,
           "avg_daily_clicks": 5.11
+        },
+        {
+          "provider": "Balanz",
+          "event_type": "click",
+          "total_clicks": 45,
+          "avg_daily_clicks": 2.5
+        },
+        {
+          "provider": "Banco BICA",
+          "event_type": "provider_click",
+          "total_clicks": 45,
+          "avg_daily_clicks": 2.25
+        },
+        {
+          "provider": "Ualá",
+          "event_type": "provider_click",
+          "total_clicks": 45,
+          "avg_daily_clicks": 2.25
         },
         {
           "provider": "Bull Market",
@@ -2334,34 +2387,16 @@
           "avg_daily_clicks": 4
         },
         {
-          "provider": "Balanz",
-          "event_type": "click",
-          "total_clicks": 44,
-          "avg_daily_clicks": 2.44
-        },
-        {
-          "provider": "Ualá",
-          "event_type": "provider_click",
-          "total_clicks": 44,
-          "avg_daily_clicks": 2.2
-        },
-        {
           "provider": "Banco Ciudad",
           "event_type": "click",
-          "total_clicks": 43,
-          "avg_daily_clicks": 3.58
+          "total_clicks": 41,
+          "avg_daily_clicks": 3.73
         },
         {
           "provider": "Brubank",
           "event_type": "provider_click",
-          "total_clicks": 38,
-          "avg_daily_clicks": 2.11
-        },
-        {
-          "provider": "Cocos",
-          "event_type": "click",
-          "total_clicks": 34,
-          "avg_daily_clicks": 1.89
+          "total_clicks": 37,
+          "avg_daily_clicks": 2.18
         },
         {
           "provider": "ICBC",
@@ -2376,28 +2411,16 @@
           "avg_daily_clicks": 2.2
         },
         {
+          "provider": "Cocos",
+          "event_type": "click",
+          "total_clicks": 32,
+          "avg_daily_clicks": 1.88
+        },
+        {
           "provider": "Reba",
           "event_type": "provider_click",
-          "total_clicks": 31,
-          "avg_daily_clicks": 1.48
-        },
-        {
-          "provider": "CapyFi",
-          "event_type": "provider_click",
           "total_clicks": 30,
-          "avg_daily_clicks": 2.73
-        },
-        {
-          "provider": "BBVA",
-          "event_type": "click",
-          "total_clicks": 29,
-          "avg_daily_clicks": 2.07
-        },
-        {
-          "provider": "Tuplazofijo",
-          "event_type": "provider_click",
-          "total_clicks": 28,
-          "avg_daily_clicks": 4.67
+          "avg_daily_clicks": 1.5
         },
         {
           "provider": "IEB+",
@@ -2406,22 +2429,10 @@
           "avg_daily_clicks": 1.8
         },
         {
-          "provider": "Banco Voii",
-          "event_type": "provider_click",
+          "provider": "BBVA",
+          "event_type": "click",
           "total_clicks": 26,
-          "avg_daily_clicks": 1.86
-        },
-        {
-          "provider": "Banco CMF",
-          "event_type": "provider_click",
-          "total_clicks": 26,
-          "avg_daily_clicks": 2.36
-        },
-        {
-          "provider": "Prex",
-          "event_type": "provider_click",
-          "total_clicks": 25,
-          "avg_daily_clicks": 2.08
+          "avg_daily_clicks": 2
         },
         {
           "provider": "Belo",
@@ -2430,22 +2441,46 @@
           "avg_daily_clicks": 1.79
         },
         {
+          "provider": "CapyFi",
+          "event_type": "provider_click",
+          "total_clicks": 24,
+          "avg_daily_clicks": 2.4
+        },
+        {
+          "provider": "Prex",
+          "event_type": "provider_click",
+          "total_clicks": 23,
+          "avg_daily_clicks": 2.09
+        },
+        {
+          "provider": "Banco CMF",
+          "event_type": "provider_click",
+          "total_clicks": 23,
+          "avg_daily_clicks": 2.3
+        },
+        {
+          "provider": "Banco Voii",
+          "event_type": "provider_click",
+          "total_clicks": 21,
+          "avg_daily_clicks": 1.62
+        },
+        {
           "provider": "KPK · Ethereum",
           "event_type": "provider_click",
           "total_clicks": 21,
           "avg_daily_clicks": 2.33
         },
         {
-          "provider": "CAFCI",
+          "provider": "Mercado Pago",
           "event_type": "click",
           "total_clicks": 18,
           "avg_daily_clicks": 1.8
         },
         {
-          "provider": "Ripio",
+          "provider": "Tuplazofijo",
           "event_type": "provider_click",
           "total_clicks": 17,
-          "avg_daily_clicks": 1.55
+          "avg_daily_clicks": 3.4
         },
         {
           "provider": "Carrefour Banco",
@@ -2454,22 +2489,22 @@
           "avg_daily_clicks": 1.31
         },
         {
-          "provider": "Mercado Pago",
+          "provider": "CAFCI",
           "event_type": "click",
           "total_clicks": 17,
-          "avg_daily_clicks": 1.7
+          "avg_daily_clicks": 1.89
         },
         {
-          "provider": "X Salinas",
-          "event_type": "click",
+          "provider": "Ripio",
+          "event_type": "provider_click",
           "total_clicks": 16,
           "avg_daily_clicks": 1.45
         },
         {
-          "provider": "Banco Meridian",
-          "event_type": "provider_click",
-          "total_clicks": 14,
-          "avg_daily_clicks": 1.56
+          "provider": "X Salinas",
+          "event_type": "click",
+          "total_clicks": 15,
+          "avg_daily_clicks": 1.5
         },
         {
           "provider": "Banco Hipotecario",
@@ -2490,16 +2525,10 @@
           "avg_daily_clicks": 1.86
         },
         {
-          "provider": "Cresium",
+          "provider": "Banco Meridian",
           "event_type": "provider_click",
           "total_clicks": 12,
-          "avg_daily_clicks": 1.09
-        },
-        {
-          "provider": "Banco Provincia",
-          "event_type": "provider_click",
-          "total_clicks": 12,
-          "avg_daily_clicks": 1.71
+          "avg_daily_clicks": 1.5
         },
         {
           "provider": "Banco Macro",
@@ -2514,10 +2543,10 @@
           "avg_daily_clicks": 1.33
         },
         {
-          "provider": "PPI",
-          "event_type": "click",
+          "provider": "Banco Provincia",
+          "event_type": "provider_click",
           "total_clicks": 11,
-          "avg_daily_clicks": 1.38
+          "avg_daily_clicks": 1.83
         },
         {
           "provider": "Docta Capital",
@@ -2532,6 +2561,24 @@
           "avg_daily_clicks": 1.25
         },
         {
+          "provider": "Cresium",
+          "event_type": "provider_click",
+          "total_clicks": 10,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "PPI",
+          "event_type": "click",
+          "total_clicks": 10,
+          "avg_daily_clicks": 1.43
+        },
+        {
+          "provider": "ARQ",
+          "event_type": "click",
+          "total_clicks": 9,
+          "avg_daily_clicks": 1.13
+        },
+        {
           "provider": "Viumi",
           "event_type": "click",
           "total_clicks": 9,
@@ -2544,22 +2591,10 @@
           "avg_daily_clicks": 2.25
         },
         {
-          "provider": "ARQ",
-          "event_type": "click",
-          "total_clicks": 8,
-          "avg_daily_clicks": 1.14
-        },
-        {
           "provider": "Eco Valores",
           "event_type": "click",
-          "total_clicks": 8,
-          "avg_daily_clicks": 1.14
-        },
-        {
-          "provider": "Banco de Comercio",
-          "event_type": "provider_click",
           "total_clicks": 7,
-          "avg_daily_clicks": 1.4
+          "avg_daily_clicks": 1.17
         },
         {
           "provider": "Banco del Sol",
@@ -2568,16 +2603,22 @@
           "avg_daily_clicks": 1.17
         },
         {
-          "provider": "LB Finanzas",
-          "event_type": "provider_click",
-          "total_clicks": 6,
-          "avg_daily_clicks": 1.2
-        },
-        {
           "provider": "Banco Mariva",
           "event_type": "provider_click",
           "total_clicks": 6,
           "avg_daily_clicks": 1.5
+        },
+        {
+          "provider": "Banco de Comercio",
+          "event_type": "provider_click",
+          "total_clicks": 5,
+          "avg_daily_clicks": 1.25
+        },
+        {
+          "provider": "Allaria",
+          "event_type": "click",
+          "total_clicks": 5,
+          "avg_daily_clicks": 1.67
         },
         {
           "provider": "Supervielle",
@@ -2646,12 +2687,6 @@
           "avg_daily_clicks": 1.5
         },
         {
-          "provider": "CapyFi",
-          "event_type": "click",
-          "total_clicks": 2,
-          "avg_daily_clicks": 1
-        },
-        {
           "provider": "ARGt Prime · Arbitrum",
           "event_type": "click",
           "total_clicks": 2,
@@ -2659,6 +2694,12 @@
         },
         {
           "provider": "Reba",
+          "event_type": "click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "CapyFi",
           "event_type": "click",
           "total_clicks": 1,
           "avg_daily_clicks": 1
@@ -2728,46 +2769,46 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260928",
-      "end_date": "20261226",
-      "total_clicks": 10291,
-      "total_events": 15556,
+      "start_date": "20260929",
+      "end_date": "20261227",
+      "total_clicks": 10161,
+      "total_events": 15353,
       "unique_providers": 110,
       "days_tracked": 90,
       "previous": {
-        "start_date": "20260630",
-        "end_date": "20260927",
-        "total_clicks": 16918,
+        "start_date": "20260701",
+        "end_date": "20260928",
+        "total_clicks": 16867,
         "unique_providers": 108
       },
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 9695
+          "total_clicks": 9572
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 5861
+          "total_clicks": 5781
         }
       ],
       "clicks_by_category": [
         {
           "category": "Plazo Fijo",
           "section": "plazos-fijos",
-          "total_clicks": 2259,
+          "total_clicks": 2195,
           "provider_count": 36,
           "top_providers": [
             {
               "provider": "Banco Ciudad",
-              "clicks": 263
+              "clicks": 259
             },
             {
               "provider": "Banco Voii",
-              "clicks": 257
+              "clicks": 237
             },
             {
               "provider": "Reba",
-              "clicks": 238
+              "clicks": 235
             },
             {
               "provider": "Cocos",
@@ -2775,23 +2816,23 @@
             },
             {
               "provider": "ICBC",
-              "clicks": 149
+              "clicks": 147
             }
           ]
         },
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 1410,
+          "total_clicks": 1401,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "comparadolar.ar",
-              "clicks": 468
+              "clicks": 463
             },
             {
               "provider": "dolarito.ar",
-              "clicks": 354
+              "clicks": 350
             },
             {
               "provider": "argentinadatos.com",
@@ -2799,7 +2840,7 @@
             },
             {
               "provider": "enqueinvierto.ar",
-              "clicks": 95
+              "clicks": 93
             },
             {
               "provider": "comparapix.ar",
@@ -2810,16 +2851,16 @@
         {
           "category": "Billetera USD",
           "section": "usd",
-          "total_clicks": 970,
+          "total_clicks": 950,
           "provider_count": 3,
           "top_providers": [
             {
               "provider": "AstroPay",
-              "clicks": 851
+              "clicks": 834
             },
             {
               "provider": "LB Finanzas",
-              "clicks": 63
+              "clicks": 60
             },
             {
               "provider": "Prex",
@@ -2830,20 +2871,20 @@
         {
           "category": "Cuenta Remunerada",
           "section": "cuentas-billeteras",
-          "total_clicks": 829,
+          "total_clicks": 814,
           "provider_count": 12,
           "top_providers": [
             {
               "provider": "Banco Nación",
-              "clicks": 340
+              "clicks": 335
             },
             {
               "provider": "Ualá",
-              "clicks": 254
+              "clicks": 247
             },
             {
               "provider": "Banco BICA Cuenta Positiva 1",
-              "clicks": 94
+              "clicks": 92
             },
             {
               "provider": "Brubank",
@@ -2851,23 +2892,23 @@
             },
             {
               "provider": "Carrefour Banco",
-              "clicks": 35
+              "clicks": 34
             }
           ]
         },
         {
           "category": "Criptopesos",
           "section": "criptopesos",
-          "total_clicks": 709,
+          "total_clicks": 701,
           "provider_count": 6,
           "top_providers": [
             {
               "provider": "CapyFi",
-              "clicks": 351
+              "clicks": 346
             },
             {
               "provider": "Ripio",
-              "clicks": 189
+              "clicks": 186
             },
             {
               "provider": "ARGt Prime · Arbitrum",
@@ -2886,12 +2927,12 @@
         {
           "category": "Remesas",
           "section": "remesas",
-          "total_clicks": 633,
+          "total_clicks": 631,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 612
+              "clicks": 610
             },
             {
               "provider": "Cocos",
@@ -2914,16 +2955,16 @@
         {
           "category": "Brokers",
           "section": "comisiones-brokers",
-          "total_clicks": 622,
+          "total_clicks": 627,
           "provider_count": 16,
           "top_providers": [
             {
               "provider": "Bull Market",
-              "clicks": 125
+              "clicks": 123
             },
             {
               "provider": "IOL",
-              "clicks": 107
+              "clicks": 109
             },
             {
               "provider": "IEB+",
@@ -2935,27 +2976,27 @@
             },
             {
               "provider": "Balanz",
-              "clicks": 78
+              "clicks": 81
             }
           ]
         },
         {
           "category": "Criptomonedas",
           "section": "criptomonedas",
-          "total_clicks": 618,
+          "total_clicks": 610,
           "provider_count": 11,
           "top_providers": [
             {
               "provider": "Lune.fi",
-              "clicks": 219
+              "clicks": 215
             },
             {
               "provider": "Nexo",
-              "clicks": 171
+              "clicks": 169
             },
             {
               "provider": "Belo",
-              "clicks": 150
+              "clicks": 148
             },
             {
               "provider": "Ripio",
@@ -2970,24 +3011,24 @@
         {
           "category": "Frascos",
           "section": "cuentas-billeteras",
-          "total_clicks": 513,
+          "total_clicks": 506,
           "provider_count": 1,
           "top_providers": [
             {
               "provider": "Naranja X",
-              "clicks": 513
+              "clicks": 506
             }
           ]
         },
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 366,
+          "total_clicks": 361,
           "provider_count": 9,
           "top_providers": [
             {
               "provider": "CAFCI",
-              "clicks": 152
+              "clicks": 150
             },
             {
               "provider": "X Salinas",
@@ -2995,7 +3036,7 @@
             },
             {
               "provider": "Docta Capital",
-              "clicks": 51
+              "clicks": 50
             },
             {
               "provider": "Docs.google",
@@ -3010,20 +3051,20 @@
         {
           "category": "Página de entidad",
           "section": "entidades",
-          "total_clicks": 321,
+          "total_clicks": 334,
           "provider_count": 44,
           "top_providers": [
             {
               "provider": "ARGt Prime · Arbitrum",
-              "clicks": 73
+              "clicks": 75
             },
             {
               "provider": "Fiwind",
-              "clicks": 44
+              "clicks": 47
             },
             {
               "provider": "Lune.fi",
-              "clicks": 22
+              "clicks": 24
             },
             {
               "provider": "Banco BICA",
@@ -3031,7 +3072,7 @@
             },
             {
               "provider": "Ualá",
-              "clicks": 17
+              "clicks": 19
             }
           ]
         },
@@ -3066,24 +3107,24 @@
         {
           "category": "Money Market",
           "section": "fondos",
-          "total_clicks": 158,
+          "total_clicks": 148,
           "provider_count": 6,
           "top_providers": [
             {
               "provider": "IOL",
-              "clicks": 44
+              "clicks": 41
             },
             {
               "provider": "IEB+",
-              "clicks": 43
+              "clicks": 39
             },
             {
               "provider": "Balanz",
-              "clicks": 37
+              "clicks": 35
             },
             {
               "provider": "Cocos",
-              "clicks": 30
+              "clicks": 29
             },
             {
               "provider": "Fondociclonova",
@@ -3094,19 +3135,19 @@
         {
           "category": "PF UVA pago periódico",
           "section": "plazos-fijos",
-          "total_clicks": 117,
+          "total_clicks": 115,
           "provider_count": 1,
           "top_providers": [
             {
               "provider": "Banco Nación",
-              "clicks": 117
+              "clicks": 115
             }
           ]
         },
         {
           "category": "Billetera",
           "section": "cuentas-billeteras",
-          "total_clicks": 110,
+          "total_clicks": 108,
           "provider_count": 8,
           "top_providers": [
             {
@@ -3119,7 +3160,7 @@
             },
             {
               "provider": "Mercado Pago",
-              "clicks": 8
+              "clicks": 6
             },
             {
               "provider": "Ripio",
@@ -3134,8 +3175,8 @@
         {
           "category": "Comisiones de cobro",
           "section": "comisiones-cobro",
-          "total_clicks": 97,
-          "provider_count": 7,
+          "total_clicks": 102,
+          "provider_count": 8,
           "top_providers": [
             {
               "provider": "Viumi",
@@ -3143,7 +3184,7 @@
             },
             {
               "provider": "Mercado Pago",
-              "clicks": 24
+              "clicks": 26
             },
             {
               "provider": "Getnet",
@@ -3155,7 +3196,7 @@
             },
             {
               "provider": "Payway",
-              "clicks": 6
+              "clicks": 7
             }
           ]
         },
@@ -3263,73 +3304,73 @@
       "top_providers": [
         {
           "provider": "AstroPay",
-          "total_clicks": 857,
-          "days_active": 74
+          "total_clicks": 840,
+          "days_active": 73
         },
         {
           "provider": "Banco Nación",
-          "total_clicks": 656,
+          "total_clicks": 650,
           "days_active": 80
         },
         {
           "provider": "ARQ",
-          "total_clicks": 613,
+          "total_clicks": 611,
           "days_active": 90
         },
         {
           "provider": "Naranja X",
-          "total_clicks": 529,
-          "days_active": 74
+          "total_clicks": 522,
+          "days_active": 73
         },
         {
           "provider": "CapyFi",
-          "total_clicks": 361,
-          "days_active": 70
+          "total_clicks": 356,
+          "days_active": 69
         },
         {
           "provider": "Ualá",
-          "total_clicks": 311,
+          "total_clicks": 304,
           "days_active": 76
         },
         {
-          "provider": "Banco Galicia",
-          "total_clicks": 286,
-          "days_active": 72
+          "provider": "Cocos",
+          "total_clicks": 281,
+          "days_active": 74
         },
         {
-          "provider": "Cocos",
-          "total_clicks": 282,
-          "days_active": 75
+          "provider": "Banco Galicia",
+          "total_clicks": 280,
+          "days_active": 71
         },
         {
           "provider": "Banco Ciudad",
-          "total_clicks": 278,
-          "days_active": 75
+          "total_clicks": 274,
+          "days_active": 74
         },
         {
-          "provider": "Banco Voii",
-          "total_clicks": 264,
-          "days_active": 63
+          "provider": "Reba",
+          "total_clicks": 258,
+          "days_active": 72
         }
       ],
       "top_providers_by_category": {
         "Frascos": [
           {
             "provider": "Naranja X",
-            "total_clicks": 513,
-            "days_active": 72
+            "total_clicks": 506,
+            "days_active": 71
           }
         ],
         "Billetera USD": [
           {
             "provider": "AstroPay",
-            "total_clicks": 851,
-            "days_active": 73
+            "total_clicks": 834,
+            "days_active": 72
           },
           {
             "provider": "LB Finanzas",
-            "total_clicks": 63,
-            "days_active": 37
+            "total_clicks": 60,
+            "days_active": 36
           },
           {
             "provider": "Prex",
@@ -3340,13 +3381,13 @@
         "Criptopesos": [
           {
             "provider": "CapyFi",
-            "total_clicks": 351,
-            "days_active": 69
+            "total_clicks": 346,
+            "days_active": 68
           },
           {
             "provider": "Ripio",
-            "total_clicks": 189,
-            "days_active": 62
+            "total_clicks": 186,
+            "days_active": 61
           },
           {
             "provider": "ARGt Prime · Arbitrum",
@@ -3372,18 +3413,18 @@
         "Plazo Fijo": [
           {
             "provider": "Banco Ciudad",
-            "total_clicks": 263,
-            "days_active": 70
+            "total_clicks": 259,
+            "days_active": 69
           },
           {
             "provider": "Banco Voii",
-            "total_clicks": 257,
-            "days_active": 58
+            "total_clicks": 237,
+            "days_active": 57
           },
           {
             "provider": "Reba",
-            "total_clicks": 238,
-            "days_active": 63
+            "total_clicks": 235,
+            "days_active": 62
           },
           {
             "provider": "Cocos",
@@ -3392,43 +3433,43 @@
           },
           {
             "provider": "ICBC",
-            "total_clicks": 149,
-            "days_active": 60
+            "total_clicks": 147,
+            "days_active": 59
           },
           {
             "provider": "Banco CMF",
-            "total_clicks": 137,
-            "days_active": 47
+            "total_clicks": 134,
+            "days_active": 46
           },
           {
             "provider": "Banco Galicia",
-            "total_clicks": 136,
-            "days_active": 49
+            "total_clicks": 130,
+            "days_active": 48
           },
           {
             "provider": "Banco Meridian",
-            "total_clicks": 125,
-            "days_active": 38
-          },
-          {
-            "provider": "Banco BICA",
-            "total_clicks": 122,
-            "days_active": 52
+            "total_clicks": 121,
+            "days_active": 37
           },
           {
             "provider": "BBVA",
-            "total_clicks": 122,
-            "days_active": 56
+            "total_clicks": 121,
+            "days_active": 55
           },
           {
-            "provider": "Banco Hipotecario",
-            "total_clicks": 87,
-            "days_active": 43
+            "provider": "Banco BICA",
+            "total_clicks": 120,
+            "days_active": 51
           },
           {
             "provider": "Banco Santander",
             "total_clicks": 85,
             "days_active": 46
+          },
+          {
+            "provider": "Banco Hipotecario",
+            "total_clicks": 81,
+            "days_active": 42
           },
           {
             "provider": "Banco de Comercio",
@@ -3437,13 +3478,13 @@
           },
           {
             "provider": "Banco Macro",
-            "total_clicks": 72,
-            "days_active": 46
+            "total_clicks": 70,
+            "days_active": 45
           },
           {
             "provider": "Ualá",
-            "total_clicks": 35,
-            "days_active": 24
+            "total_clicks": 33,
+            "days_active": 23
           },
           {
             "provider": "Tuplazofijo",
@@ -3452,28 +3493,28 @@
           },
           {
             "provider": "Crédito Regional",
-            "total_clicks": 28,
-            "days_active": 18
-          },
-          {
-            "provider": "Banco del Sol",
-            "total_clicks": 21,
-            "days_active": 18
+            "total_clicks": 24,
+            "days_active": 17
           },
           {
             "provider": "Banco Provincia",
-            "total_clicks": 21,
-            "days_active": 16
+            "total_clicks": 20,
+            "days_active": 15
           },
           {
-            "provider": "Bancor",
-            "total_clicks": 21,
-            "days_active": 18
+            "provider": "Banco del Sol",
+            "total_clicks": 19,
+            "days_active": 17
           },
           {
             "provider": "Banco Nación",
             "total_clicks": 19,
             "days_active": 19
+          },
+          {
+            "provider": "Bancor",
+            "total_clicks": 19,
+            "days_active": 17
           },
           {
             "provider": "Brubank",
@@ -3499,18 +3540,18 @@
         "Cuenta Remunerada": [
           {
             "provider": "Banco Nación",
-            "total_clicks": 340,
-            "days_active": 68
-          },
-          {
-            "provider": "Ualá",
-            "total_clicks": 254,
+            "total_clicks": 335,
             "days_active": 67
           },
           {
+            "provider": "Ualá",
+            "total_clicks": 247,
+            "days_active": 66
+          },
+          {
             "provider": "Banco BICA Cuenta Positiva 1",
-            "total_clicks": 94,
-            "days_active": 46
+            "total_clicks": 92,
+            "days_active": 45
           },
           {
             "provider": "Brubank",
@@ -3519,8 +3560,8 @@
           },
           {
             "provider": "Carrefour Banco",
-            "total_clicks": 35,
-            "days_active": 26
+            "total_clicks": 34,
+            "days_active": 25
           },
           {
             "provider": "Supervielle",
@@ -3561,12 +3602,12 @@
         "Página Amiga": [
           {
             "provider": "comparadolar.ar",
-            "total_clicks": 468,
-            "days_active": 84
+            "total_clicks": 463,
+            "days_active": 83
           },
           {
             "provider": "dolarito.ar",
-            "total_clicks": 354,
+            "total_clicks": 350,
             "days_active": 75
           },
           {
@@ -3576,7 +3617,7 @@
           },
           {
             "provider": "enqueinvierto.ar",
-            "total_clicks": 95,
+            "total_clicks": 93,
             "days_active": 56
           },
           {
@@ -3591,18 +3632,18 @@
           },
           {
             "provider": "dolarya.info",
-            "total_clicks": 61,
+            "total_clicks": 60,
             "days_active": 43
           },
           {
             "provider": "impuestito.org",
-            "total_clicks": 53,
-            "days_active": 39
+            "total_clicks": 55,
+            "days_active": 40
           },
           {
             "provider": "betece.app",
-            "total_clicks": 41,
-            "days_active": 32
+            "total_clicks": 42,
+            "days_active": 33
           },
           {
             "provider": "icons.com.ar",
@@ -3613,7 +3654,7 @@
         "Remesas": [
           {
             "provider": "ARQ",
-            "total_clicks": 612,
+            "total_clicks": 610,
             "days_active": 90
           },
           {
@@ -3675,8 +3716,8 @@
           },
           {
             "provider": "Mercado Pago",
-            "total_clicks": 8,
-            "days_active": 7
+            "total_clicks": 6,
+            "days_active": 6
           },
           {
             "provider": "Ripio",
@@ -3707,8 +3748,8 @@
         "PF UVA pago periódico": [
           {
             "provider": "Banco Nación",
-            "total_clicks": 117,
-            "days_active": 50
+            "total_clicks": 115,
+            "days_active": 49
           }
         ],
         "Préstamos Personales": [
@@ -3761,8 +3802,8 @@
         "Sponsors y recursos externos": [
           {
             "provider": "CAFCI",
-            "total_clicks": 152,
-            "days_active": 68
+            "total_clicks": 150,
+            "days_active": 67
           },
           {
             "provider": "X Salinas",
@@ -3771,8 +3812,8 @@
           },
           {
             "provider": "Docta Capital",
-            "total_clicks": 51,
-            "days_active": 35
+            "total_clicks": 50,
+            "days_active": 34
           },
           {
             "provider": "Docs.google",
@@ -3786,8 +3827,8 @@
           },
           {
             "provider": "Cafecito",
-            "total_clicks": 22,
-            "days_active": 19
+            "total_clicks": 21,
+            "days_active": 18
           },
           {
             "provider": "X (Twitter)",
@@ -3796,8 +3837,8 @@
           },
           {
             "provider": "Bcra.gob",
-            "total_clicks": 8,
-            "days_active": 6
+            "total_clicks": 7,
+            "days_active": 5
           },
           {
             "provider": "Cafecito Salinas",
@@ -3808,18 +3849,18 @@
         "Criptomonedas": [
           {
             "provider": "Lune.fi",
-            "total_clicks": 219,
-            "days_active": 72
+            "total_clicks": 215,
+            "days_active": 71
           },
           {
             "provider": "Nexo",
-            "total_clicks": 171,
-            "days_active": 66
+            "total_clicks": 169,
+            "days_active": 65
           },
           {
             "provider": "Belo",
-            "total_clicks": 150,
-            "days_active": 56
+            "total_clicks": 148,
+            "days_active": 55
           },
           {
             "provider": "Ripio",
@@ -3865,13 +3906,13 @@
         "Brokers": [
           {
             "provider": "Bull Market",
-            "total_clicks": 125,
+            "total_clicks": 123,
             "days_active": 59
           },
           {
             "provider": "IOL",
-            "total_clicks": 107,
-            "days_active": 54
+            "total_clicks": 109,
+            "days_active": 55
           },
           {
             "provider": "IEB+",
@@ -3879,13 +3920,13 @@
             "days_active": 43
           },
           {
-            "provider": "Cocos",
+            "provider": "Balanz",
             "total_clicks": 81,
-            "days_active": 42
+            "days_active": 43
           },
           {
-            "provider": "Balanz",
-            "total_clicks": 78,
+            "provider": "Cocos",
+            "total_clicks": 81,
             "days_active": 42
           },
           {
@@ -3920,13 +3961,13 @@
           },
           {
             "provider": "Rava",
-            "total_clicks": 4,
-            "days_active": 4
+            "total_clicks": 5,
+            "days_active": 5
           },
           {
             "provider": "Adcap",
-            "total_clicks": 3,
-            "days_active": 3
+            "total_clicks": 4,
+            "days_active": 4
           },
           {
             "provider": "Puente",
@@ -3991,8 +4032,8 @@
           },
           {
             "provider": "Mercado Pago",
-            "total_clicks": 24,
-            "days_active": 16
+            "total_clicks": 26,
+            "days_active": 17
           },
           {
             "provider": "Getnet",
@@ -4006,7 +4047,7 @@
           },
           {
             "provider": "Payway",
-            "total_clicks": 6,
+            "total_clicks": 7,
             "days_active": 5
           },
           {
@@ -4016,8 +4057,13 @@
           },
           {
             "provider": "Ualá Bis",
-            "total_clicks": 2,
-            "days_active": 2
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
+            "provider": "Nave",
+            "total_clicks": 1,
+            "days_active": 1
           }
         ],
         "Fondos (FCI)": [
@@ -4085,23 +4131,23 @@
         "Money Market": [
           {
             "provider": "IOL",
-            "total_clicks": 44,
-            "days_active": 26
+            "total_clicks": 41,
+            "days_active": 25
           },
           {
             "provider": "IEB+",
-            "total_clicks": 43,
-            "days_active": 21
+            "total_clicks": 39,
+            "days_active": 20
           },
           {
             "provider": "Balanz",
-            "total_clicks": 37,
-            "days_active": 13
+            "total_clicks": 35,
+            "days_active": 12
           },
           {
             "provider": "Cocos",
-            "total_clicks": 30,
-            "days_active": 19
+            "total_clicks": 29,
+            "days_active": 18
           },
           {
             "provider": "Adcap",
@@ -4164,18 +4210,18 @@
         "Página de entidad": [
           {
             "provider": "ARGt Prime · Arbitrum",
-            "total_clicks": 73,
-            "days_active": 15
+            "total_clicks": 75,
+            "days_active": 16
           },
           {
             "provider": "Fiwind",
-            "total_clicks": 44,
-            "days_active": 20
+            "total_clicks": 47,
+            "days_active": 21
           },
           {
             "provider": "Lune.fi",
-            "total_clicks": 22,
-            "days_active": 10
+            "total_clicks": 24,
+            "days_active": 12
           },
           {
             "provider": "Banco BICA",
@@ -4184,13 +4230,13 @@
           },
           {
             "provider": "Ualá",
-            "total_clicks": 17,
-            "days_active": 9
+            "total_clicks": 19,
+            "days_active": 10
           },
           {
             "provider": "Banco Nación",
-            "total_clicks": 13,
-            "days_active": 5
+            "total_clicks": 14,
+            "days_active": 6
           },
           {
             "provider": "Brubank",
@@ -4248,6 +4294,11 @@
             "days_active": 4
           },
           {
+            "provider": "Belo",
+            "total_clicks": 4,
+            "days_active": 4
+          },
+          {
             "provider": "Banco Credicoop",
             "total_clicks": 3,
             "days_active": 2
@@ -4256,11 +4307,6 @@
             "provider": "Banco Galicia",
             "total_clicks": 3,
             "days_active": 2
-          },
-          {
-            "provider": "Belo",
-            "total_clicks": 3,
-            "days_active": 3
           },
           {
             "provider": "ICBC",
@@ -4273,17 +4319,17 @@
             "days_active": 2
           },
           {
+            "provider": "Ripio",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
             "provider": "Supervielle",
             "total_clicks": 3,
             "days_active": 3
           },
           {
             "provider": "Adcap",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Banco Macro",
             "total_clicks": 2,
             "days_active": 2
           }
@@ -4293,92 +4339,92 @@
         {
           "provider": "AstroPay",
           "event_type": "provider_click",
-          "total_clicks": 840,
-          "avg_daily_clicks": 11.51
+          "total_clicks": 823,
+          "avg_daily_clicks": 11.43
         },
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 568,
-          "avg_daily_clicks": 6.31
+          "total_clicks": 565,
+          "avg_daily_clicks": 6.28
         },
         {
           "provider": "Naranja X",
           "event_type": "provider_click",
-          "total_clicks": 525,
-          "avg_daily_clicks": 7.09
+          "total_clicks": 518,
+          "avg_daily_clicks": 7.1
         },
         {
           "provider": "Banco Nación",
           "event_type": "click",
-          "total_clicks": 398,
-          "avg_daily_clicks": 5.69
+          "total_clicks": 393,
+          "avg_daily_clicks": 5.7
         },
         {
           "provider": "CapyFi",
           "event_type": "provider_click",
-          "total_clicks": 350,
+          "total_clicks": 345,
           "avg_daily_clicks": 5
         },
         {
           "provider": "Ualá",
           "event_type": "provider_click",
-          "total_clicks": 301,
-          "avg_daily_clicks": 3.96
+          "total_clicks": 296,
+          "avg_daily_clicks": 3.89
         },
         {
           "provider": "Banco Galicia",
           "event_type": "click",
-          "total_clicks": 277,
-          "avg_daily_clicks": 4.07
+          "total_clicks": 271,
+          "avg_daily_clicks": 4.04
         },
         {
           "provider": "Banco Ciudad",
           "event_type": "click",
-          "total_clicks": 272,
+          "total_clicks": 268,
           "avg_daily_clicks": 3.83
         },
         {
           "provider": "Banco Nación",
           "event_type": "provider_click",
-          "total_clicks": 258,
-          "avg_daily_clicks": 3.63
+          "total_clicks": 257,
+          "avg_daily_clicks": 3.62
         },
         {
           "provider": "Reba",
           "event_type": "provider_click",
-          "total_clicks": 253,
-          "avg_daily_clicks": 3.47
-        },
-        {
-          "provider": "Banco Voii",
-          "event_type": "provider_click",
           "total_clicks": 250,
-          "avg_daily_clicks": 3.97
+          "avg_daily_clicks": 3.47
         },
         {
           "provider": "Lune.fi",
           "event_type": "provider_click",
-          "total_clicks": 241,
-          "avg_daily_clicks": 2.98
+          "total_clicks": 239,
+          "avg_daily_clicks": 2.91
+        },
+        {
+          "provider": "Banco Voii",
+          "event_type": "provider_click",
+          "total_clicks": 231,
+          "avg_daily_clicks": 3.73
         },
         {
           "provider": "Ripio",
           "event_type": "provider_click",
-          "total_clicks": 210,
-          "avg_daily_clicks": 3.09
+          "total_clicks": 208,
+          "avg_daily_clicks": 3.06
         },
         {
           "provider": "Belo",
           "event_type": "provider_click",
-          "total_clicks": 201,
-          "avg_daily_clicks": 3
+          "total_clicks": 200,
+          "avg_daily_clicks": 2.99
         },
         {
           "provider": "Nexo",
           "event_type": "provider_click",
-          "total_clicks": 172,
-          "avg_daily_clicks": 2.53
+          "total_clicks": 170,
+          "avg_daily_clicks": 2.54
         },
         {
           "provider": "Cocos",
@@ -4389,80 +4435,80 @@
         {
           "provider": "IOL",
           "event_type": "click",
-          "total_clicks": 152,
-          "avg_daily_clicks": 2.17
+          "total_clicks": 151,
+          "avg_daily_clicks": 2.16
         },
         {
           "provider": "ICBC",
           "event_type": "click",
-          "total_clicks": 148,
+          "total_clicks": 146,
           "avg_daily_clicks": 2.47
         },
         {
           "provider": "Banco BICA",
           "event_type": "provider_click",
-          "total_clicks": 140,
+          "total_clicks": 138,
           "avg_daily_clicks": 2.26
         },
         {
           "provider": "CAFCI",
           "event_type": "click",
-          "total_clicks": 140,
-          "avg_daily_clicks": 2.37
-        },
-        {
-          "provider": "Banco CMF",
-          "event_type": "provider_click",
-          "total_clicks": 137,
-          "avg_daily_clicks": 2.69
-        },
-        {
-          "provider": "BBVA",
-          "event_type": "click",
-          "total_clicks": 134,
-          "avg_daily_clicks": 2.27
+          "total_clicks": 138,
+          "avg_daily_clicks": 2.38
         },
         {
           "provider": "ARGt Prime · Arbitrum",
           "event_type": "provider_click",
-          "total_clicks": 134,
-          "avg_daily_clicks": 6.38
+          "total_clicks": 136,
+          "avg_daily_clicks": 6.18
         },
         {
-          "provider": "Banco Meridian",
+          "provider": "Banco CMF",
           "event_type": "provider_click",
-          "total_clicks": 128,
-          "avg_daily_clicks": 3.05
+          "total_clicks": 134,
+          "avg_daily_clicks": 2.68
+        },
+        {
+          "provider": "BBVA",
+          "event_type": "click",
+          "total_clicks": 133,
+          "avg_daily_clicks": 2.29
         },
         {
           "provider": "Fiwind",
           "event_type": "provider_click",
-          "total_clicks": 128,
-          "avg_daily_clicks": 2.72
+          "total_clicks": 131,
+          "avg_daily_clicks": 2.73
         },
         {
-          "provider": "IEB+",
-          "event_type": "click",
-          "total_clicks": 126,
-          "avg_daily_clicks": 2.21
+          "provider": "Banco Meridian",
+          "event_type": "provider_click",
+          "total_clicks": 124,
+          "avg_daily_clicks": 3.02
         },
         {
           "provider": "Bull Market",
           "event_type": "click",
-          "total_clicks": 125,
-          "avg_daily_clicks": 2.12
+          "total_clicks": 123,
+          "avg_daily_clicks": 2.08
         },
         {
-          "provider": "Cocos",
+          "provider": "IEB+",
           "event_type": "click",
-          "total_clicks": 117,
-          "avg_daily_clicks": 2.05
+          "total_clicks": 122,
+          "avg_daily_clicks": 2.18
         },
         {
           "provider": "Balanz",
           "event_type": "click",
-          "total_clicks": 117,
-          "avg_daily_clicks": 2.17
+          "total_clicks": 118,
+          "avg_daily_clicks": 2.19
+        },
+        {
+          "provider": "Cocos",
+          "event_type": "click",
+          "total_clicks": 116,
+          "avg_daily_clicks": 2.07
         },
         {
           "provider": "Banco Santander",
@@ -4473,20 +4519,20 @@
         {
           "provider": "Banco BICA Cuenta Positiva 1",
           "event_type": "provider_click",
-          "total_clicks": 92,
-          "avg_daily_clicks": 2
-        },
-        {
-          "provider": "Banco Hipotecario",
-          "event_type": "click",
-          "total_clicks": 90,
-          "avg_daily_clicks": 2.05
+          "total_clicks": 91,
+          "avg_daily_clicks": 2.02
         },
         {
           "provider": "Banco Macro",
           "event_type": "click",
-          "total_clicks": 90,
+          "total_clicks": 88,
           "avg_daily_clicks": 1.76
+        },
+        {
+          "provider": "Banco Hipotecario",
+          "event_type": "click",
+          "total_clicks": 84,
+          "avg_daily_clicks": 1.95
         },
         {
           "provider": "Banco de Comercio",
@@ -4495,16 +4541,16 @@
           "avg_daily_clicks": 2.48
         },
         {
-          "provider": "LB Finanzas",
-          "event_type": "provider_click",
-          "total_clicks": 67,
-          "avg_daily_clicks": 1.68
-        },
-        {
           "provider": "X Salinas",
           "event_type": "click",
           "total_clicks": 66,
           "avg_daily_clicks": 1.53
+        },
+        {
+          "provider": "LB Finanzas",
+          "event_type": "provider_click",
+          "total_clicks": 64,
+          "avg_daily_clicks": 1.64
         },
         {
           "provider": "Brubank",
@@ -4521,8 +4567,14 @@
         {
           "provider": "Docta Capital",
           "event_type": "click",
-          "total_clicks": 51,
-          "avg_daily_clicks": 1.46
+          "total_clicks": 50,
+          "avg_daily_clicks": 1.47
+        },
+        {
+          "provider": "ARQ",
+          "event_type": "click",
+          "total_clicks": 46,
+          "avg_daily_clicks": 1.64
         },
         {
           "provider": "KPK · Arc",
@@ -4531,16 +4583,10 @@
           "avg_daily_clicks": 5.11
         },
         {
-          "provider": "ARQ",
-          "event_type": "click",
-          "total_clicks": 45,
-          "avg_daily_clicks": 1.67
-        },
-        {
           "provider": "Carrefour Banco",
           "event_type": "provider_click",
-          "total_clicks": 44,
-          "avg_daily_clicks": 1.33
+          "total_clicks": 43,
+          "avg_daily_clicks": 1.34
         },
         {
           "provider": "Mercado Pago",
@@ -4591,34 +4637,34 @@
           "avg_daily_clicks": 1.44
         },
         {
-          "provider": "Crédito Regional",
-          "event_type": "provider_click",
+          "provider": "Docs.google",
+          "event_type": "click",
+          "total_clicks": 24,
+          "avg_daily_clicks": 1.6
+        },
+        {
+          "provider": "GitHub",
+          "event_type": "click",
           "total_clicks": 24,
           "avg_daily_clicks": 1.33
         },
         {
-          "provider": "Banco del Sol",
+          "provider": "Crédito Regional",
           "event_type": "provider_click",
-          "total_clicks": 21,
-          "avg_daily_clicks": 1.24
+          "total_clicks": 23,
+          "avg_daily_clicks": 1.35
         },
         {
           "provider": "Banco Provincia",
           "event_type": "click",
-          "total_clicks": 19,
-          "avg_daily_clicks": 1.36
+          "total_clicks": 18,
+          "avg_daily_clicks": 1.38
         },
         {
           "provider": "AstroPay",
           "event_type": "click",
           "total_clicks": 17,
           "avg_daily_clicks": 1.13
-        },
-        {
-          "provider": "Bancor",
-          "event_type": "click",
-          "total_clicks": 16,
-          "avg_daily_clicks": 1.14
         },
         {
           "provider": "Banco Macro",
@@ -4633,16 +4679,16 @@
           "avg_daily_clicks": 1.23
         },
         {
-          "provider": "Banco Voii",
-          "event_type": "click",
-          "total_clicks": 14,
-          "avg_daily_clicks": 1.75
-        },
-        {
           "provider": "Supervielle",
           "event_type": "click",
           "total_clicks": 14,
           "avg_daily_clicks": 1.17
+        },
+        {
+          "provider": "Banco Voii",
+          "event_type": "click",
+          "total_clicks": 13,
+          "avg_daily_clicks": 1.86
         },
         {
           "provider": "CAFCI",
@@ -4655,18 +4701,6 @@
           "event_type": "click",
           "total_clicks": 11,
           "avg_daily_clicks": 1.1
-        },
-        {
-          "provider": "Ualá",
-          "event_type": "click",
-          "total_clicks": 10,
-          "avg_daily_clicks": 1.11
-        },
-        {
-          "provider": "Bancor",
-          "event_type": "provider_click",
-          "total_clicks": 9,
-          "avg_daily_clicks": 1.13
         },
         {
           "provider": "Brubank",
@@ -4685,6 +4719,12 @@
           "event_type": "click",
           "total_clicks": 8,
           "avg_daily_clicks": 1.14
+        },
+        {
+          "provider": "Ualá",
+          "event_type": "click",
+          "total_clicks": 8,
+          "avg_daily_clicks": 1
         },
         {
           "provider": "BBVA",
@@ -4723,22 +4763,10 @@
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Banco del Sol",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 1
-        },
-        {
           "provider": "Mercado Pago",
           "event_type": "provider_click",
           "total_clicks": 4,
           "avg_daily_clicks": 1.33
-        },
-        {
-          "provider": "Crédito Regional",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 2
         },
         {
           "provider": "LB Finanzas",
@@ -4801,12 +4829,6 @@
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Banco BICA Cuenta Positiva 1",
-          "event_type": "click",
-          "total_clicks": 2,
-          "avg_daily_clicks": 1
-        },
-        {
           "provider": "KPK · Arc",
           "event_type": "click",
           "total_clicks": 1,
@@ -4831,7 +4853,19 @@
           "avg_daily_clicks": 1
         },
         {
+          "provider": "Banco BICA Cuenta Positiva 1",
+          "event_type": "click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
           "provider": "Carrefour Banco",
+          "event_type": "click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Crédito Regional",
           "event_type": "click",
           "total_clicks": 1,
           "avg_daily_clicks": 1
@@ -4842,20 +4876,20 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20260123",
-      "end_date": "20261226",
-      "total_clicks": 70327,
-      "total_events": 118135,
+      "end_date": "20261227",
+      "total_clicks": 70372,
+      "total_events": 118197,
       "unique_providers": 128,
-      "days_tracked": 338,
+      "days_tracked": 339,
       "previous": null,
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 68561
+          "total_clicks": 68603
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 49574
+          "total_clicks": 49594
         }
       ],
       "clicks_by_category": [
@@ -4918,7 +4952,7 @@
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 6654,
+          "total_clicks": 6664,
           "provider_count": 10,
           "top_providers": [
             {
@@ -4927,19 +4961,19 @@
             },
             {
               "provider": "dolarito.ar",
-              "clicks": 1335
+              "clicks": 1336
             },
             {
               "provider": "enqueinvierto.ar",
-              "clicks": 594
+              "clicks": 595
             },
             {
               "provider": "argentinadatos.com",
-              "clicks": 589
+              "clicks": 591
             },
             {
               "provider": "comparapix.ar",
-              "clicks": 415
+              "clicks": 416
             }
           ]
         },
@@ -5050,12 +5084,12 @@
         {
           "category": "Remesas",
           "section": "remesas",
-          "total_clicks": 3136,
+          "total_clicks": 3144,
           "provider_count": 14,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 3019
+              "clicks": 3027
             },
             {
               "provider": "Global66",
@@ -5186,16 +5220,16 @@
         {
           "category": "Brokers",
           "section": "comisiones-brokers",
-          "total_clicks": 720,
+          "total_clicks": 728,
           "provider_count": 17,
           "top_providers": [
             {
               "provider": "Bull Market",
-              "clicks": 170
+              "clicks": 171
             },
             {
               "provider": "IOL",
-              "clicks": 107
+              "clicks": 109
             },
             {
               "provider": "IEB+",
@@ -5207,7 +5241,7 @@
             },
             {
               "provider": "Balanz",
-              "clicks": 78
+              "clicks": 81
             }
           ]
         },
@@ -5254,20 +5288,20 @@
         {
           "category": "Página de entidad",
           "section": "entidades",
-          "total_clicks": 321,
+          "total_clicks": 334,
           "provider_count": 44,
           "top_providers": [
             {
               "provider": "ARGt Prime · Arbitrum",
-              "clicks": 73
+              "clicks": 75
             },
             {
               "provider": "Fiwind",
-              "clicks": 44
+              "clicks": 47
             },
             {
               "provider": "Lune.fi",
-              "clicks": 22
+              "clicks": 24
             },
             {
               "provider": "Banco BICA",
@@ -5275,7 +5309,7 @@
             },
             {
               "provider": "Ualá",
-              "clicks": 17
+              "clicks": 19
             }
           ]
         },
@@ -5350,7 +5384,7 @@
         {
           "category": "Comisiones de cobro",
           "section": "comisiones-cobro",
-          "total_clicks": 180,
+          "total_clicks": 186,
           "provider_count": 11,
           "top_providers": [
             {
@@ -5363,11 +5397,11 @@
             },
             {
               "provider": "Mercado Pago",
-              "clicks": 24
+              "clicks": 26
             },
             {
               "provider": "Payway",
-              "clicks": 15
+              "clicks": 17
             },
             {
               "provider": "+Pagos Nación",
@@ -5435,8 +5469,8 @@
       "top_providers": [
         {
           "provider": "Banco Nación",
-          "total_clicks": 6105,
-          "days_active": 328
+          "total_clicks": 6106,
+          "days_active": 329
         },
         {
           "provider": "AstroPay",
@@ -5445,13 +5479,13 @@
         },
         {
           "provider": "IOL",
-          "total_clicks": 3401,
-          "days_active": 224
+          "total_clicks": 3403,
+          "days_active": 225
         },
         {
           "provider": "ARQ",
-          "total_clicks": 3020,
-          "days_active": 338
+          "total_clicks": 3028,
+          "days_active": 339
         },
         {
           "provider": "Banco Voii",
@@ -5465,13 +5499,13 @@
         },
         {
           "provider": "Ualá",
-          "total_clicks": 2443,
-          "days_active": 309
+          "total_clicks": 2445,
+          "days_active": 310
         },
         {
           "provider": "Mercado Pago",
-          "total_clicks": 2055,
-          "days_active": 217
+          "total_clicks": 2057,
+          "days_active": 218
         },
         {
           "provider": "Nexo",
@@ -5743,43 +5777,43 @@
           },
           {
             "provider": "dolarito.ar",
-            "total_clicks": 1335,
-            "days_active": 290
+            "total_clicks": 1336,
+            "days_active": 291
           },
           {
             "provider": "enqueinvierto.ar",
-            "total_clicks": 594,
-            "days_active": 262
-          },
-          {
-            "provider": "argentinadatos.com",
-            "total_clicks": 589,
+            "total_clicks": 595,
             "days_active": 263
           },
           {
+            "provider": "argentinadatos.com",
+            "total_clicks": 591,
+            "days_active": 264
+          },
+          {
             "provider": "comparapix.ar",
-            "total_clicks": 415,
-            "days_active": 212
+            "total_clicks": 416,
+            "days_active": 213
           },
           {
             "provider": "dolarya.info",
-            "total_clicks": 404,
-            "days_active": 200
+            "total_clicks": 405,
+            "days_active": 201
           },
           {
             "provider": "betece.app",
-            "total_clicks": 374,
-            "days_active": 174
+            "total_clicks": 375,
+            "days_active": 175
           },
           {
             "provider": "impuestito.org",
-            "total_clicks": 301,
-            "days_active": 193
+            "total_clicks": 303,
+            "days_active": 194
           },
           {
             "provider": "icons.com.ar",
-            "total_clicks": 217,
-            "days_active": 141
+            "total_clicks": 218,
+            "days_active": 142
           },
           {
             "provider": "comparatiendas.com.ar",
@@ -5790,8 +5824,8 @@
         "Remesas": [
           {
             "provider": "ARQ",
-            "total_clicks": 3019,
-            "days_active": 338
+            "total_clicks": 3027,
+            "days_active": 339
           },
           {
             "provider": "Global66",
@@ -6117,13 +6151,13 @@
         "Brokers": [
           {
             "provider": "Bull Market",
-            "total_clicks": 170,
-            "days_active": 74
+            "total_clicks": 171,
+            "days_active": 75
           },
           {
             "provider": "IOL",
-            "total_clicks": 107,
-            "days_active": 54
+            "total_clicks": 109,
+            "days_active": 55
           },
           {
             "provider": "IEB+",
@@ -6131,13 +6165,13 @@
             "days_active": 43
           },
           {
-            "provider": "Cocos",
+            "provider": "Balanz",
             "total_clicks": 81,
-            "days_active": 42
+            "days_active": 43
           },
           {
-            "provider": "Balanz",
-            "total_clicks": 78,
+            "provider": "Cocos",
+            "total_clicks": 81,
             "days_active": 42
           },
           {
@@ -6171,18 +6205,18 @@
             "days_active": 5
           },
           {
-            "provider": "Puente",
-            "total_clicks": 4,
-            "days_active": 3
+            "provider": "Rava",
+            "total_clicks": 5,
+            "days_active": 5
           },
           {
-            "provider": "Rava",
+            "provider": "Adcap",
             "total_clicks": 4,
             "days_active": 4
           },
           {
-            "provider": "Adcap",
-            "total_clicks": 3,
+            "provider": "Puente",
+            "total_clicks": 4,
             "days_active": 3
           },
           {
@@ -6268,13 +6302,13 @@
           },
           {
             "provider": "Mercado Pago",
-            "total_clicks": 24,
-            "days_active": 16
+            "total_clicks": 26,
+            "days_active": 17
           },
           {
             "provider": "Payway",
-            "total_clicks": 15,
-            "days_active": 13
+            "total_clicks": 17,
+            "days_active": 14
           },
           {
             "provider": "+Pagos Nación",
@@ -6287,12 +6321,12 @@
             "days_active": 9
           },
           {
-            "provider": "Bezza Pay",
-            "total_clicks": 6,
-            "days_active": 5
+            "provider": "Ualá Bis",
+            "total_clicks": 7,
+            "days_active": 6
           },
           {
-            "provider": "Ualá Bis",
+            "provider": "Bezza Pay",
             "total_clicks": 6,
             "days_active": 5
           },
@@ -6308,8 +6342,8 @@
           },
           {
             "provider": "Nave",
-            "total_clicks": 2,
-            "days_active": 1
+            "total_clicks": 3,
+            "days_active": 2
           }
         ],
         "Fondos (FCI)": [
@@ -6541,18 +6575,18 @@
         "Página de entidad": [
           {
             "provider": "ARGt Prime · Arbitrum",
-            "total_clicks": 73,
-            "days_active": 15
+            "total_clicks": 75,
+            "days_active": 16
           },
           {
             "provider": "Fiwind",
-            "total_clicks": 44,
-            "days_active": 20
+            "total_clicks": 47,
+            "days_active": 21
           },
           {
             "provider": "Lune.fi",
-            "total_clicks": 22,
-            "days_active": 10
+            "total_clicks": 24,
+            "days_active": 12
           },
           {
             "provider": "Banco BICA",
@@ -6561,13 +6595,13 @@
           },
           {
             "provider": "Ualá",
-            "total_clicks": 17,
-            "days_active": 9
+            "total_clicks": 19,
+            "days_active": 10
           },
           {
             "provider": "Banco Nación",
-            "total_clicks": 13,
-            "days_active": 5
+            "total_clicks": 14,
+            "days_active": 6
           },
           {
             "provider": "Brubank",
@@ -6625,6 +6659,11 @@
             "days_active": 4
           },
           {
+            "provider": "Belo",
+            "total_clicks": 4,
+            "days_active": 4
+          },
+          {
             "provider": "Banco Credicoop",
             "total_clicks": 3,
             "days_active": 2
@@ -6633,11 +6672,6 @@
             "provider": "Banco Galicia",
             "total_clicks": 3,
             "days_active": 2
-          },
-          {
-            "provider": "Belo",
-            "total_clicks": 3,
-            "days_active": 3
           },
           {
             "provider": "ICBC",
@@ -6650,17 +6684,17 @@
             "days_active": 2
           },
           {
+            "provider": "Ripio",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
             "provider": "Supervielle",
             "total_clicks": 3,
             "days_active": 3
           },
           {
             "provider": "Adcap",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Banco Macro",
             "total_clicks": 2,
             "days_active": 2
           }
@@ -6754,8 +6788,8 @@
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 2866,
-          "avg_daily_clicks": 8.48
+          "total_clicks": 2873,
+          "avg_daily_clicks": 8.47
         },
         {
           "provider": "Banco Voii",
@@ -6772,14 +6806,14 @@
         {
           "provider": "Ualá",
           "event_type": "provider_click",
-          "total_clicks": 2336,
-          "avg_daily_clicks": 7.56
+          "total_clicks": 2338,
+          "avg_daily_clicks": 7.54
         },
         {
           "provider": "Banco Nación",
           "event_type": "provider_click",
-          "total_clicks": 2336,
-          "avg_daily_clicks": 7.44
+          "total_clicks": 2337,
+          "avg_daily_clicks": 7.42
         },
         {
           "provider": "Nexo",
@@ -6808,8 +6842,8 @@
         {
           "provider": "Fiwind",
           "event_type": "provider_click",
-          "total_clicks": 1597,
-          "avg_daily_clicks": 6.29
+          "total_clicks": 1600,
+          "avg_daily_clicks": 6.27
         },
         {
           "provider": "Reba",
@@ -6844,8 +6878,8 @@
         {
           "provider": "Lune.fi",
           "event_type": "provider_click",
-          "total_clicks": 1036,
-          "avg_daily_clicks": 4.77
+          "total_clicks": 1038,
+          "avg_daily_clicks": 4.74
         },
         {
           "provider": "Banco Galicia",
@@ -6874,8 +6908,8 @@
         {
           "provider": "Ripio",
           "event_type": "provider_click",
-          "total_clicks": 849,
-          "avg_daily_clicks": 3.55
+          "total_clicks": 850,
+          "avg_daily_clicks": 3.54
         },
         {
           "provider": "Banco BICA Cuenta Positiva 1",
@@ -6910,8 +6944,8 @@
         {
           "provider": "Belo",
           "event_type": "provider_click",
-          "total_clicks": 642,
-          "avg_daily_clicks": 2.92
+          "total_clicks": 643,
+          "avg_daily_clicks": 2.91
         },
         {
           "provider": "X Salinas",
@@ -6958,7 +6992,7 @@
         {
           "provider": "IOL",
           "event_type": "click",
-          "total_clicks": 408,
+          "total_clicks": 410,
           "avg_daily_clicks": 2.81
         },
         {
@@ -6994,7 +7028,7 @@
         {
           "provider": "Balanz",
           "event_type": "click",
-          "total_clicks": 324,
+          "total_clicks": 327,
           "avg_daily_clicks": 2.79
         },
         {
@@ -7006,8 +7040,8 @@
         {
           "provider": "Mercado Pago",
           "event_type": "click",
-          "total_clicks": 311,
-          "avg_daily_clicks": 3.05
+          "total_clicks": 313,
+          "avg_daily_clicks": 3.04
         },
         {
           "provider": "Banco Santander",
@@ -7070,16 +7104,16 @@
           "avg_daily_clicks": 1.71
         },
         {
+          "provider": "Bull Market",
+          "event_type": "click",
+          "total_clicks": 171,
+          "avg_daily_clicks": 2.28
+        },
+        {
           "provider": "Vesseo",
           "event_type": "provider_click",
           "total_clicks": 171,
           "avg_daily_clicks": 1.66
-        },
-        {
-          "provider": "Bull Market",
-          "event_type": "click",
-          "total_clicks": 170,
-          "avg_daily_clicks": 2.3
         },
         {
           "provider": "Cafecito",
@@ -7096,7 +7130,7 @@
         {
           "provider": "ARQ",
           "event_type": "click",
-          "total_clicks": 154,
+          "total_clicks": 155,
           "avg_daily_clicks": 1.67
         },
         {
@@ -7234,8 +7268,8 @@
         {
           "provider": "Adcap",
           "event_type": "click",
-          "total_clicks": 21,
-          "avg_daily_clicks": 1.31
+          "total_clicks": 22,
+          "avg_daily_clicks": 1.29
         },
         {
           "provider": "Lune.fi",
@@ -7307,31 +7341,6 @@
     }
   },
   "daily": [
-    {
-      "date": "20260928",
-      "total": 175,
-      "sources": {
-        "provider_click": 100,
-        "click": 75
-      },
-      "categories": {
-        "Plazo Fijo": 64,
-        "Billetera USD": 20,
-        "Frascos": 7,
-        "Criptopesos": 8,
-        "Página Amiga": 19,
-        "Remesas": 10,
-        "Money Market": 10,
-        "Cuenta Remunerada": 15,
-        "PF UVA pago periódico": 2,
-        "Brokers": 3,
-        "Billetera": 2,
-        "Criptomonedas": 8,
-        "Sponsors y recursos externos": 5,
-        "Comisiones de cobro": 1
-      },
-      "providers": 46
-    },
     {
       "date": "20260929",
       "total": 210,
@@ -9454,20 +9463,36 @@
     },
     {
       "date": "20261226",
-      "total": 33,
+      "total": 35,
       "sources": {
-        "provider_click": 24,
+        "provider_click": 26,
         "click": 9
       },
       "categories": {
-        "Página de entidad": 21,
+        "Página de entidad": 22,
         "Fondos (FCI)": 2,
         "Sponsors y recursos externos": 1,
         "Página Amiga": 5,
         "Brokers": 3,
-        "Remesas": 1
+        "Remesas": 2
       },
-      "providers": 22
+      "providers": 23
+    },
+    {
+      "date": "20261227",
+      "total": 43,
+      "sources": {
+        "provider_click": 18,
+        "click": 25
+      },
+      "categories": {
+        "Página de entidad": 12,
+        "Remesas": 7,
+        "Brokers": 8,
+        "Comisiones de cobro": 6,
+        "Página Amiga": 10
+      },
+      "providers": 26
     }
   ],
   "monthly": [
@@ -9765,35 +9790,35 @@
     },
     {
       "month": "202612",
-      "total": 2119,
+      "total": 2164,
       "sources": {
-        "provider_click": 1217,
-        "click": 902
+        "provider_click": 1237,
+        "click": 927
       },
       "categories": {
         "Billetera USD": 119,
-        "Página Amiga": 353,
+        "Página Amiga": 363,
         "Plazo Fijo": 256,
         "Billetera": 36,
-        "Brokers": 201,
+        "Brokers": 209,
         "Préstamos Personales": 50,
         "Frascos": 46,
         "Cuenta Remunerada": 116,
         "Criptopesos": 140,
         "Criptomonedas": 69,
-        "Remesas": 214,
+        "Remesas": 222,
         "FAL": 15,
-        "Página de entidad": 311,
+        "Página de entidad": 324,
         "Sponsors y recursos externos": 66,
         "PF UVA pago periódico": 25,
         "Money Market": 13,
-        "Comisiones de cobro": 38,
+        "Comisiones de cobro": 44,
         "PF UVA precancelable": 21,
         "Fondos (FCI)": 14,
         "Cuenta Remunerada USD": 5
       },
-      "providers": 91
+      "providers": 92
     }
   ],
-  "generated_at": "2026-12-27T01:03:31.969Z"
+  "generated_at": "2026-12-28T01:45:18.450Z"
 }
