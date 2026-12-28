@@ -22,6 +22,43 @@ export interface AlternativaFal {
   enlace: string | null
   condiciones: string | null
   metadata?: Record<string, unknown> | null
+  /** Números de registro CNV de los vehículos de esta alternativa. */
+  vehiculosCnv?: number[]
+}
+
+export interface EntidadHabilitadaFal {
+  id: number
+  denominacion: string
+  entidad: string
+  nombreComercial: string
+  estado: string | null
+  cantidadVehiculos: number
+  enlace: string
+}
+
+export interface VehiculoCnvFal {
+  numeroRegistro: number
+  serieId: number
+  denominacion: string
+  vehiculo: string
+  entidadHabilitadaId: number
+  entidadHabilitada: string
+  fechaAutorizacion: string | null
+  enlace: string
+  contratoUrl: string | null
+}
+
+export interface RegistroCnvFal {
+  fechaActualizacion: string
+  fuenteUrl: string
+  entidadesHabilitadas: EntidadHabilitadaFal[]
+  vehiculos: VehiculoCnvFal[]
+  cuotapartes?: Array<{
+    id: number
+    fecha: string | null
+    fechaRecepcion: string | null
+    enlace: string | null
+  }>
 }
 
 export interface FalFiltros {
@@ -116,7 +153,11 @@ function normalizar(value: string | null | undefined): string {
     .trim()
 }
 
-export function filterAlternativasFal(rows: AlternativaFal[], filtros: FalFiltros): AlternativaFal[] {
+export function filterAlternativasFal(
+  rows: AlternativaFal[],
+  filtros: FalFiltros,
+  vehiculosCnv: ReadonlyMap<number, VehiculoCnvFal> = new Map(),
+): AlternativaFal[] {
   const q = normalizar(filtros.q)
 
   return rows.filter((row) => {
@@ -134,6 +175,7 @@ export function filterAlternativasFal(rows: AlternativaFal[], filtros: FalFiltro
         row.sociedadGerente,
         row.condiciones,
         row.entidad,
+        ...(row.vehiculosCnv ?? []).map((numero) => vehiculosCnv.get(numero)?.denominacion),
       ].join(' '),
     )
 
@@ -273,6 +315,7 @@ export function agruparOfertasFal<T extends AlternativaFal>(rows: T[]): Array<Of
       condiciones: null,
       comisionAnual: actuales.length ? Math.min(...actuales) : null,
       comisionPosteriorAnual: posteriores.length ? Math.min(...posteriores) : null,
+      vehiculosCnv: [...new Set(ofertas.flatMap((oferta) => oferta.vehiculosCnv ?? []))],
       ofertas,
     }
   })
@@ -351,4 +394,62 @@ export function sortAlternativasFal<T extends AlternativaFal>(
     const texto = (row: T) => String((row as Record<string, unknown>)[criterio.id] ?? '')
     return texto(a).localeCompare(texto(b), 'es') * direccion
   })
+}
+
+export interface FilaRegistroCnvFal extends VehiculoCnvFal {
+  entidad: string
+  nombreComercial: string
+}
+
+export interface RegistroCnvFalFiltros {
+  q: string
+  vehiculo: string
+  entidad?: string | null
+}
+
+export function indexarVehiculosCnvFal(
+  registro: RegistroCnvFal | null | undefined,
+): Map<number, VehiculoCnvFal> {
+  return new Map((registro?.vehiculos ?? []).map((vehiculo) => [vehiculo.numeroRegistro, vehiculo]))
+}
+
+export function filasRegistroCnvFal(
+  registro: RegistroCnvFal | null | undefined,
+): FilaRegistroCnvFal[] {
+  const entidades = new Map(
+    (registro?.entidadesHabilitadas ?? []).map((entidad) => [entidad.id, entidad]),
+  )
+
+  return (registro?.vehiculos ?? []).map((vehiculo) => {
+    const entidad = entidades.get(vehiculo.entidadHabilitadaId)
+    return {
+      ...vehiculo,
+      entidad: entidad?.entidad ?? String(vehiculo.entidadHabilitadaId),
+      nombreComercial: entidad?.nombreComercial ?? vehiculo.entidadHabilitada,
+    }
+  })
+}
+
+export function filterRegistroCnvFal(
+  rows: FilaRegistroCnvFal[],
+  filtros: RegistroCnvFalFiltros,
+): FilaRegistroCnvFal[] {
+  const q = normalizar(filtros.q).replace(/^(n\.?[°º]?|#)\s*(?=\d)/, '')
+
+  return rows.filter((row) => {
+    if (filtros.vehiculo !== 'all' && row.vehiculo !== filtros.vehiculo) return false
+    if (filtros.entidad && row.entidad !== filtros.entidad) return false
+    if (!q) return true
+    if (/^\d+$/.test(q) && String(row.numeroRegistro) === q) return true
+
+    return normalizar(
+      [row.denominacion, row.nombreComercial, row.entidadHabilitada, row.entidad].join(' '),
+    ).includes(q)
+  })
+}
+
+export function resumenRegistroCnvFal(numeros: number[] | undefined): string | null {
+  if (!numeros?.length) return null
+  if (numeros.length === 1) return `CNV N.º ${numeros[0]}`
+  return `${numeros.length} vehículos en CNV`
 }

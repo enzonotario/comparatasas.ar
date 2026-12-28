@@ -6,6 +6,7 @@ import {
   getCategoryBest,
   mapComisionesBrokers,
   mapCuentas,
+  mapFal,
   mapFondos,
   mapPlazosFijos,
   mapPlazosFijosPrecancelables,
@@ -583,5 +584,31 @@ describe('getCategoryBest', () => {
     expect(formatCategoryBest({ value: 0, count: 1, to: '/' })).toBe('0%')
     expect(formatCategoryBest({ count: 2, to: '/' })).toBe('Sí')
     expect(formatCategoryBest(undefined)).toBe('—')
+  })
+})
+
+describe('mapFal', () => {
+  it('suma entidades habilitadas por la CNV sin alternativa comercial', () => {
+    const { products, unmatched } = mapFal({
+      alternativas: [
+        { entidad: 'bbva', nombreComercial: 'BBVA', nombrePlan: 'FAL I', comisionAnual: 0 },
+      ],
+      registroCnv: {
+        entidadesHabilitadas: [
+          { entidad: 'bbva', nombreComercial: 'BBVA', cantidadVehiculos: 19 },
+          { entidad: 'comafi', nombreComercial: 'Banco Comafi', cantidadVehiculos: 1 },
+          { entidad: 'comafi', nombreComercial: 'Banco Comafi', cantidadVehiculos: 3 },
+          { entidad: 'macro', nombreComercial: 'Banco Macro', cantidadVehiculos: 0 },
+          { entidad: 'chimpay', nombreComercial: 'Chimpay', cantidadVehiculos: 1 },
+        ],
+      },
+    })
+
+    expect(products.map((product) => [product.entitySlug, product.product, product.to])).toEqual([
+      ['bbva', 'FAL I', '/fal'],
+      ['banco-comafi', '4 vehículos autorizados por la CNV', '/fal?entidad=comafi'],
+    ])
+    expect(unmatched).toEqual([])
+    expect(resolveEntityDetailSectionTo('/fal?entidad=comafi')).toBe('/fal')
   })
 })

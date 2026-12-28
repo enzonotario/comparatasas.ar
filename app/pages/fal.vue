@@ -22,7 +22,9 @@ import {
   filterAlternativasFal,
   formatVidaFal,
   horizonteLabels,
+  indexarVehiculosCnvFal,
   labelConocido,
+  resumenRegistroCnvFal,
   resumenTasasFal,
   sortAlternativasFal,
   vehiculoLabels,
@@ -41,6 +43,7 @@ const UButton = resolveComponent('UButton')
 const { trackProviderClick } = useAnalytics()
 const {
   alternativas,
+  registroCnv,
   fechaActualizacion,
   loading,
   error,
@@ -68,6 +71,8 @@ interface FalRow extends AlternativaFal {
   planLabel: string | null
   aclaracionComun: string | null
   tramos: { titulo: string; detalle: string | null }[]
+  cnvLabel: string | null
+  cnvUrl: string | null
 }
 
 const isDesktop = useClientMediaQuery('(min-width: 1024px)')
@@ -121,6 +126,9 @@ function filaVisible(grupo: ReturnType<typeof agruparOfertasFal<AlternativaFal>>
   const entityPath = getEntityDetailPath([displayName, grupo.entidad], 'fal')
   const varios = grupo.ofertas.length > 1
   const aclaraciones = varios ? aclaracionesDeTramos(grupo.ofertas) : null
+  const cnv = (grupo.vehiculosCnv ?? [])
+    .map((numero) => vehiculosCnv.value.get(numero))
+    .filter((item) => item !== undefined)
 
   return {
     ...grupo,
@@ -141,16 +149,32 @@ function filaVisible(grupo: ReturnType<typeof agruparOfertasFal<AlternativaFal>>
     planLabel: varios ? null : grupo.nombrePlan || 'Alternativa única',
     aclaracionComun: aclaraciones?.comun ?? null,
     tramos: aclaraciones?.tramos ?? [],
+    cnvLabel: cnv.length ? resumenRegistroCnvFal(cnv.map((item) => item.numeroRegistro)) : null,
+    cnvUrl: cnv.length === 1 ? withOutboundUtm(cnv[0]!.enlace, 'fal') : null,
   }
 }
 
+const vehiculosCnv = computed(() => indexarVehiculosCnvFal(registroCnv.value))
+const entidadCnv = useRouteQuery<string>('entidad', '')
+const busquedaCnv = useRouteQuery<string>('cnv', '')
+
+function verEnRegistroCnv(entidad: string) {
+  busquedaCnv.value = ''
+  entidadCnv.value = entidad
+  document.getElementById('registro-cnv')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 const filteredRows = computed(() => {
-  const filtradas = filterAlternativasFal(alternativas.value, {
-    q: searchQuery.value || '',
-    horizonte: horizonteFilter.value || 'all',
-    vehiculo: vehiculoFilter.value || 'all',
-    comision: comisionFilter.value || 'all',
-  })
+  const filtradas = filterAlternativasFal(
+    alternativas.value,
+    {
+      q: searchQuery.value || '',
+      horizonte: horizonteFilter.value || 'all',
+      vehiculo: vehiculoFilter.value || 'all',
+      comision: comisionFilter.value || 'all',
+    },
+    vehiculosCnv.value,
+  )
 
   return agruparOfertasFal(filtradas).map(filaVisible)
 })
@@ -353,6 +377,39 @@ function renderComisionCell(row: FalRow) {
   ])
 }
 
+function renderVehiculoCell(row: FalRow) {
+  const clase = 'text-left text-xs text-primary-600 hover:underline dark:text-primary-400'
+  let cnv = null
+  if (row.cnvLabel && row.cnvUrl) {
+    cnv = h(
+      'a',
+      {
+        href: row.cnvUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        class: clase,
+        onClick: (event: Event) => event.stopPropagation(),
+      },
+      row.cnvLabel,
+    )
+  } else if (row.cnvLabel) {
+    cnv = h(
+      'button',
+      {
+        type: 'button',
+        class: clase,
+        onClick: (event: Event) => {
+          event.stopPropagation()
+          verEnRegistroCnv(row.entidad)
+        },
+      },
+      row.cnvLabel,
+    )
+  }
+
+  return h('div', { class: 'min-w-0 space-y-0.5 break-words' }, [h('p', row.vehiculoLabel), cnv])
+}
+
 const wrapCell = {
   class: {
     th: '!whitespace-normal align-bottom',
@@ -379,6 +436,7 @@ const columns = computed<TableColumn<FalRow>[]>(() => [
   {
     accessorKey: 'vehiculoLabel',
     header: sortableHeader('Vehículo', 'Vehículo de inversión'),
+    cell: ({ row }) => renderVehiculoCell(row.original),
     meta: columnMeta('w-[11%]'),
   },
   {
@@ -465,6 +523,13 @@ const hasActiveFilters = computed(
               Cada fila es una entidad. Si el mismo fondo publica varios honorarios, quedan juntos y cada
               uno conserva su aclaración. «Sin dato» significa que esa página no informa la comisión
               propia. El tope legal del 1% anual no se muestra como precio.
+              <a
+                v-if="registroCnv?.vehiculos.length"
+                href="#registro-cnv"
+                class="font-medium text-primary-600 hover:underline dark:text-primary-400"
+              >
+                Ver los {{ registroCnv.vehiculos.length }} vehículos autorizados por la CNV.
+              </a>
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
@@ -618,6 +683,28 @@ const hasActiveFilters = computed(
               <div>
                 <dt class="text-neutral-500">Vehículo</dt>
                 <dd>{{ row.vehiculoLabel }}</dd>
+                <dd v-if="row.cnvLabel">
+                  <a
+                    v-if="row.cnvUrl"
+                    :href="row.cnvUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-primary-600 hover:underline dark:text-primary-400"
+                    @click.stop
+                  >
+                    {{ row.cnvLabel }}
+                  </a>
+                  <span
+                    v-else
+                    role="link"
+                    tabindex="0"
+                    class="cursor-pointer text-primary-600 hover:underline dark:text-primary-400"
+                    @click.stop="verEnRegistroCnv(row.entidad)"
+                    @keydown.enter.stop.prevent="verEnRegistroCnv(row.entidad)"
+                  >
+                    {{ row.cnvLabel }}
+                  </span>
+                </dd>
               </div>
               <div>
                 <dt class="text-neutral-500">Horizonte</dt>
@@ -652,6 +739,13 @@ const hasActiveFilters = computed(
             </a>
           </button>
         </div>
+
+        <FalRegistroCnv
+          v-if="registroCnv?.vehiculos.length"
+          v-model:busqueda="busquedaCnv"
+          v-model:entidad="entidadCnv"
+          :registro="registroCnv"
+        />
       </div>
     </template>
   </UContainer>

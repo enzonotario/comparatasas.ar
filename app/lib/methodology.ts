@@ -382,11 +382,15 @@ export const methodologySections: MethodologySection[] = [
     title: 'Fondo de Asistencia Laboral',
     category: 'otros',
     categoryLabel: 'Otros productos',
-    source: 'Argentina Datos / páginas oficiales',
+    source: 'Argentina Datos / páginas oficiales / CNV',
     blocks: [
       {
         type: 'p',
         text: 'La tabla lista alternativas del FAL (Ley 27.802), una fila por entidad y plan. Los datos salen de Argentina Datos (/v1/finanzas/fal), que lee la página oficial de cada entidad.',
+      },
+      {
+        type: 'p',
+        text: 'Debajo mostramos el registro completo de vehículos FAL autorizados por la CNV, con su número de registro, la sociedad gerente o fiduciario y el enlace a la ficha oficial. Cuando una alternativa de la tabla corresponde a un vehículo del registro, enlazamos esa ficha. El registro se actualiza semanalmente.',
       },
       {
         type: 'p',

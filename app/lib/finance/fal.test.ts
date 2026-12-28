@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest'
 import {
   aclaracionesDeTramos,
   agruparOfertasFal,
+  filasRegistroCnvFal,
   filterAlternativasFal,
+  filterRegistroCnvFal,
+  indexarVehiculosCnvFal,
+  resumenRegistroCnvFal,
+  type RegistroCnvFal,
   formatComisionFal,
   formatMontoFal,
   presetsEmpleadosFal,
@@ -200,5 +205,87 @@ describe('FAL', () => {
       '$2 M',
       '$2,5 M',
     ])
+  })
+})
+
+describe('registro CNV del FAL', () => {
+  const registro: RegistroCnvFal = {
+    fechaActualizacion: '2026-12-28T00:00:00.000Z',
+    fuenteUrl: 'https://site.cnv.gov.ar/fondos-asistencia-laboral',
+    entidadesHabilitadas: [
+      {
+        id: 1,
+        denominacion: 'Macro Fondos S.A.',
+        entidad: 'macro',
+        nombreComercial: 'Banco Macro',
+        estado: 'En Oferta Pública',
+        cantidadVehiculos: 1,
+        enlace: 'https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=1',
+      },
+    ],
+    vehiculos: [
+      {
+        numeroRegistro: 33,
+        serieId: 88976,
+        denominacion: 'PIONERO FAL LIQUIDEZ',
+        vehiculo: 'fci_abierto',
+        entidadHabilitadaId: 1,
+        entidadHabilitada: 'Macro Fondos S.A.',
+        fechaAutorizacion: '2026-10-02',
+        enlace: 'https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88976',
+        contratoUrl: null,
+      },
+      {
+        numeroRegistro: 114,
+        serieId: 89108,
+        denominacion: 'Fideicomiso Financiero Criteria FAL',
+        vehiculo: 'fideicomiso',
+        entidadHabilitadaId: 2,
+        entidadHabilitada: 'TMF Trust',
+        fechaAutorizacion: '2026-10-19',
+        enlace:
+          'https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89108',
+        contratoUrl: null,
+      },
+    ],
+  }
+  const filas = filasRegistroCnvFal(registro)
+
+  it('suma la marca comercial a cada vehículo', () => {
+    expect(filas.map((row) => row.nombreComercial)).toEqual(['Banco Macro', 'TMF Trust'])
+    expect(filasRegistroCnvFal(null)).toEqual([])
+  })
+
+  it('filtra por nombre, número de registro, tipo y entidad', () => {
+    const numeros = (q: string, vehiculo = 'all', entidad?: string) =>
+      filterRegistroCnvFal(filas, { q, vehiculo, entidad }).map((row) => row.numeroRegistro)
+
+    expect(numeros('banco macro')).toEqual([33])
+    expect(numeros('N.º 114')).toEqual([114])
+    expect(numeros('', 'fideicomiso')).toEqual([114])
+    expect(numeros('', 'all', 'macro')).toEqual([33])
+  })
+
+  it('encuentra alternativas por el nombre oficial del vehículo', () => {
+    const rows = [fila({ entidad: 'macro', vehiculosCnv: [33] }), fila({ entidad: 'bbva' })]
+    const filtros = { q: 'pionero', horizonte: 'all', vehiculo: 'all', comision: 'all' }
+
+    expect(
+      filterAlternativasFal(rows, filtros, indexarVehiculosCnvFal(registro)).map((r) => r.entidad),
+    ).toEqual(['macro'])
+  })
+
+  it('resume los vehículos vinculados', () => {
+    expect(resumenRegistroCnvFal([])).toBeNull()
+    expect(resumenRegistroCnvFal([6])).toBe('CNV N.º 6')
+    expect(resumenRegistroCnvFal([6, 7])).toBe('2 vehículos en CNV')
+  })
+
+  it('une los vehículos de las ofertas agrupadas', () => {
+    const [grupo] = agruparOfertasFal([
+      fila({ entidad: 'wise-capital', plan: 'a', vehiculosCnv: [75] }),
+      fila({ entidad: 'wise-capital', plan: 'b', vehiculosCnv: [75] }),
+    ])
+    expect(grupo?.vehiculosCnv).toEqual([75])
   })
 })

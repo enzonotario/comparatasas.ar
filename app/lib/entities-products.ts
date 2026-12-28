@@ -758,9 +758,16 @@ interface FalRow {
   comisionAnual: number | null
 }
 
+interface FalEntidadCnvRow {
+  entidad: string
+  nombreComercial: string
+  cantidadVehiculos: number
+}
+
 export function mapFal(raw: unknown): EntityProductsResult {
-  return collect(
-    rowsOf<FalRow>(raw, 'alternativas'),
+  const alternativas = rowsOf<FalRow>(raw, 'alternativas')
+  const result = collect(
+    alternativas,
     (row) => [row.nombreComercial, row.entidad],
     (row) => ({
       category: 'fal',
@@ -769,6 +776,31 @@ export function mapFal(raw: unknown): EntityProductsResult {
       to: '/fal',
     }),
   )
+
+  // Entidades habilitadas por la CNV que no tienen una alternativa comercial relevada.
+  const registro = (raw as { registroCnv?: unknown } | null)?.registroCnv
+  const cubiertas = new Set(alternativas.map((row) => row.entidad))
+  const porEntidad = new Map<string, FalEntidadCnvRow>()
+  for (const row of rowsOf<FalEntidadCnvRow>(registro, 'entidadesHabilitadas')) {
+    if (cubiertas.has(row.entidad) || !isPositive(row.cantidadVehiculos)) continue
+    const previa = porEntidad.get(row.entidad)
+    porEntidad.set(row.entidad, {
+      ...row,
+      cantidadVehiculos: row.cantidadVehiculos + (previa?.cantidadVehiculos ?? 0),
+    })
+  }
+
+  const cnv = collect(
+    [...porEntidad.values()],
+    (row) => [row.nombreComercial, row.entidad],
+    (row) => ({
+      category: 'fal',
+      product: `${row.cantidadVehiculos} ${row.cantidadVehiculos === 1 ? 'vehículo autorizado' : 'vehículos autorizados'} por la CNV`,
+      to: `/fal?entidad=${encodeURIComponent(row.entidad)}`,
+    }),
+  )
+
+  return { products: [...result.products, ...cnv.products], unmatched: result.unmatched }
 }
 
 interface HipotecarioRow {
@@ -945,7 +977,11 @@ export function buildEntitiesFromSources(responses: Partial<Record<EntitySourceK
 export function resolveEntityDetailSectionTo(productTo: string): string {
   let best: string | undefined
   for (const section of ENTITY_DETAIL_SECTIONS) {
-    if (productTo === section.to || productTo.startsWith(`${section.to}/`)) {
+    if (
+      productTo === section.to ||
+      productTo.startsWith(`${section.to}/`) ||
+      productTo.startsWith(`${section.to}?`)
+    ) {
       if (!best || section.to.length > best.length) best = section.to
     }
   }
