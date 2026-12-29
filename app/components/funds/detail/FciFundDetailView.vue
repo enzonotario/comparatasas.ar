@@ -277,6 +277,7 @@ useSeoMeta({
 <template>
   <UDashboardPanel
     id="fondos-detail"
+    data-guide-viewport
     class="max-lg:h-auto max-lg:min-h-0 lg:h-full lg:min-h-0"
     :ui="{
       root: 'max-lg:!min-h-0 max-lg:h-auto lg:h-full lg:min-h-0 lg:!min-h-0',
@@ -285,6 +286,7 @@ useSeoMeta({
   >
     <template #header>
       <UDashboardNavbar
+        data-guide-sticky
         :title="navbarTitle"
         :ui="{
           root: 'max-lg:sticky max-lg:top-[var(--ui-header-height)] max-lg:z-40 max-lg:bg-default/95 max-lg:backdrop-blur-md',
