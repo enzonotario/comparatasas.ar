@@ -6,6 +6,7 @@ import { hideInvitationFor, isInvitationHidden } from '~/lib/guide/invitation'
 import type { MascotScene } from '~/lib/guide/mascot-scene'
 import { createGuidePlayback, releaseGuideAudio, type GuidePlayback } from '~/lib/guide/playback'
 import {
+  createMascotFailureReporter,
   fetchMascotModel,
   forgetMascotModel,
   hasWebGL,
@@ -132,9 +133,11 @@ function open() {
   })
 }
 
-function trackFallback(kind: 'audio' | '3d') {
+function trackFallback(kind: 'audio' | '3d' | '3d-preload') {
   trackGuide({ action: 'fallback', route: props.guide.route, fallback: kind })
 }
+
+const reportSceneFailure = createMascotFailureReporter(trackFallback)
 
 async function loadScene(background: boolean) {
   cancelPreload()
@@ -179,7 +182,7 @@ function failScene() {
   disposeScene()
   showsLauncherModel.value = false
   stageState.value = 'fallback'
-  if (isOpen.value) trackFallback('3d')
+  reportSceneFailure(isOpen.value)
   nextTick(updatePlacement)
 }
 
@@ -340,7 +343,7 @@ onMounted(() => {
       () => {
         if (sceneLoading) return
         if (hasWebGL()) void loadScene(true)
-        else failScene()
+        else showsLauncherModel.value = false
       },
     )
   }

@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   canPreloadMascot,
+  createMascotFailureReporter,
   fetchMascotModel,
   forgetMascotModel,
   scheduleMascotPreload,
@@ -21,6 +22,18 @@ describe('canPreloadMascot', () => {
     expect(canPreloadMascot({ effectiveType: '2g' }, true)).toBe(false)
     expect(canPreloadMascot({ effectiveType: 'slow-2g' }, true)).toBe(false)
     expect(canPreloadMascot({ effectiveType: '4g' }, false)).toBe(false)
+  })
+})
+
+describe('createMascotFailureReporter', () => {
+  it('reports background failures once and open failures every time', () => {
+    const report = vi.fn()
+    const fail = createMascotFailureReporter(report)
+    fail(false)
+    fail(false)
+    fail(true)
+    fail(true)
+    expect(report.mock.calls).toEqual([['3d-preload'], ['3d'], ['3d']])
   })
 })
 

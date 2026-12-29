@@ -47,7 +47,7 @@ export function useAnalytics() {
     route: string
     step?: string
     linkUrl?: string
-    fallback?: 'audio' | '3d'
+    fallback?: 'audio' | '3d' | '3d-preload'
   }) {
     gtag('event', `guide_${params.action}`, {
       event_category: 'guide',

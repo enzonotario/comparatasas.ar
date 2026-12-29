@@ -33,6 +33,20 @@ export function supportsMascotPreload(): boolean {
   return canPreloadMascot(connection, typeof WebGL2RenderingContext !== 'undefined')
 }
 
+/**
+ * Decide which 3D failure to report. Failures while the guide is closed are
+ * reported once per page view; skipped preloads never get here.
+ */
+export function createMascotFailureReporter(report: (kind: '3d' | '3d-preload') => void) {
+  let reportedPreload = false
+  return (isOpen: boolean) => {
+    if (isOpen) return report('3d')
+    if (reportedPreload) return
+    reportedPreload = true
+    report('3d-preload')
+  }
+}
+
 /** Probe for a usable WebGL 2 context, releasing it right away. */
 export function hasWebGL(): boolean {
   try {
