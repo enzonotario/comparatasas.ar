@@ -28,7 +28,8 @@ function buildNominalTnaShared(): Promise<StaticNominalTnaFile> {
   return build
 }
 
-// Nominal TNA estimates (~230 history fetches). Computed at most once per cache
+// Nominal TNA estimates from the catalog (history only for funds without
+// effective days). Computed at most once per cache
 // window and shared by `/api/fci/nominal-tna.json` and the catalog rows.
 // Throws on failure: nothing is cached and SWR keeps serving the previous value.
 export const getFciNominalTna = defineCachedFunction(

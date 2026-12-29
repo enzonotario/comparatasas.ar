@@ -115,6 +115,21 @@ async function loadTargets(options: BuildFciNominalTnaOptions): Promise<Target[]
   return selectNominalTnaTargets(catalog.fondos)
 }
 
+/**
+ * Whether the catalog already carries the rolling returns and their effective
+ * days. Those match what the history would yield, so fetching it is redundant.
+ */
+export function hasApiEffectiveDays(fund: Pick<CatalogFund, 'rendimientos'>): boolean {
+  const returns = fund.rendimientos
+  if (!returns || returns.diasUltimos7Dias === undefined) return false
+  const windows = [
+    [returns.ultimos7Dias, returns.diasUltimos7Dias],
+    [returns.unMes, returns.diasUnMes],
+    [returns.noventaDias, returns.diasNoventaDias],
+  ]
+  return windows.every(([value, days]) => value == null || (days ?? 0) > 0)
+}
+
 // Fetches one history and returns only the trimmed points (raw payload is dropped here).
 async function fetchTrimmedHistory(
   fetchJson: FetchJson,
@@ -190,15 +205,20 @@ export async function buildFciNominalTnaFile(
   const targets = await loadTargets(options)
   const bySlug: Record<string, StaticNominalTnaEntry> = {}
   let failedHistories = 0
+  let fetchedHistories = 0
 
   await mapPool(targets, options.concurrency ?? DEFAULT_CONCURRENCY, async (target) => {
-    let points: SlimHistoryPoint[] | null = null
-    try {
-      points = await fetchTrimmedHistory(fetchJson, target)
-    } catch (error) {
-      logger.warn(`[fci-tna] History fetch failed for ${target.slug}:`, error)
+    let points: SlimHistoryPoint[] | null = []
+    if (!hasApiEffectiveDays(target)) {
+      fetchedHistories += 1
+      try {
+        points = await fetchTrimmedHistory(fetchJson, target)
+      } catch (error) {
+        points = null
+        logger.warn(`[fci-tna] History fetch failed for ${target.slug}:`, error)
+      }
+      if (points == null) failedHistories += 1
     }
-    if (points == null) failedHistories += 1
 
     try {
       const entry = estimateEntry(target, points ?? [])
@@ -208,9 +228,9 @@ export async function buildFciNominalTnaFile(
     }
   })
 
-  if (targets.length > 0 && failedHistories > targets.length * MAX_HISTORY_FAILURE_RATIO) {
+  if (fetchedHistories > 0 && failedHistories > fetchedHistories * MAX_HISTORY_FAILURE_RATIO) {
     throw new Error(
-      `[fci-tna] ${failedHistories}/${targets.length} history fetches failed; upstream looks unavailable`,
+      `[fci-tna] ${failedHistories}/${fetchedHistories} history fetches failed; upstream looks unavailable`,
     )
   }
 
