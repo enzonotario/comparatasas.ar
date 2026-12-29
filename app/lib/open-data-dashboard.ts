@@ -5,7 +5,11 @@ export interface OpenDataNavItem {
   id: string
   label: string
   icon: string
+  /** Shown only while its section is rendered. */
+  optional?: boolean
 }
+
+export const OPEN_DATA_GUIDE_ID = 'carpincho'
 
 export interface OpenDataNavGroup {
   label?: string
@@ -28,6 +32,7 @@ export const OPEN_DATA_NAV: readonly OpenDataNavGroup[] = [
       { id: 'visitas-sistemas', label: 'Sistemas operativos', icon: 'i-lucide-monitor-smartphone' },
       { id: 'visitas-entrada', label: 'Páginas de entrada', icon: 'i-lucide-log-in' },
       { id: 'visitas-paginas', label: 'Páginas', icon: 'i-lucide-file-text' },
+      { id: OPEN_DATA_GUIDE_ID, label: 'El carpincho', icon: 'i-lucide-paw-print', optional: true },
     ],
   },
   {
@@ -47,6 +52,14 @@ export const OPEN_DATA_NAV: readonly OpenDataNavGroup[] = [
     ],
   },
 ]
+
+/** Nav groups without the optional entries that are not in `shown`. */
+export function visibleOpenDataNav(shown: readonly string[]): OpenDataNavGroup[] {
+  return OPEN_DATA_NAV.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => !item.optional || shown.includes(item.id)),
+  })).filter((group) => group.items.length > 0)
+}
 
 export const OPEN_DATA_NAV_IDS: readonly string[] = OPEN_DATA_NAV.flatMap((group) =>
   group.items.map((item) => item.id),

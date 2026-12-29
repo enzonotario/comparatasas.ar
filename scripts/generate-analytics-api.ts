@@ -29,6 +29,7 @@ import {
   toEventRows,
   type StoredEventRow,
 } from './analytics-stored-rows'
+import { fetchGuideUsage } from './guide-report'
 import { createAnalyticsClient, EVENTS_V2_TABLE, gaProperty } from './sync-analytics'
 import type { DailyTraffic, MonthlyTraffic } from './sync-traffic'
 import {
@@ -271,8 +272,8 @@ async function generateLiveTraffic(earliest: string | undefined) {
 type AnalyticsClient = ReturnType<typeof createAnalyticsClient>
 
 /**
- * Geography, new vs returning, landing pages, hour of day and operating system per window
- * (6 requests × 4 windows). Each file is generated on its own: a rejected request skips only
+ * Geography, new vs returning, landing pages, hour of day, operating system and page guide
+ * usage per window (8 requests × 4 windows). Each file is generated on its own: a rejected request skips only
  * that file and keeps its previous version (the dashboard treats missing files as optional).
  */
 async function generateTrafficBreakdowns(
@@ -319,6 +320,10 @@ async function generateTrafficBreakdowns(
       payload: async (window) => ({
         rows: await fetchBreakdown(client, property, 'operatingSystem', window, { limit: 20 }),
       }),
+    },
+    {
+      name: 'guide.json',
+      payload: async (window) => ({ ...(await fetchGuideUsage(client, property, window)) }),
     },
   ]
 

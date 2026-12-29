@@ -6,6 +6,7 @@ import OpenDataTrafficSection from '~/components/OpenDataTrafficSection.vue'
 import OpenDataPeriodSelector from '~/components/OpenDataPeriodSelector.vue'
 import {
   useOpenDataAnalytics,
+  useOpenDataGuide,
   useOpenDataPeriodQuery,
   useOpenDataProviderTrend,
   useOpenDataTraffic,
@@ -25,6 +26,8 @@ import {
   type TrafficMetric,
 } from '~/lib/open-data-kpi-trends'
 import OpenDataKpiCard, { type OpenDataKpi } from '~/components/open-data/OpenDataKpiCard.vue'
+import OpenDataGuideSection from '~/components/open-data/OpenDataGuideSection.vue'
+import { GUIDE_MIN_OPENS, GUIDE_USAGE_FILE } from '~/lib/open-data-guide'
 import {
   clickWindowView,
   openDataPeriodDays,
@@ -58,7 +61,7 @@ import {
   defaultComparisonProviders,
   PROVIDER_COMPARISON_MAX,
   formatYmd,
-  OPEN_DATA_ENDPOINTS,
+  availableOpenDataEndpoints,
   openDataEndpointPath,
   openDataEndpointUrl,
 } from '~/lib/open-data-analytics'
@@ -85,7 +88,9 @@ useHead({
     { rel: 'alternate', hreflang: 'es-AR', href: PAGE_URL },
     { rel: 'alternate', hreflang: 'x-default', href: PAGE_URL },
   ],
-  script: [jsonLdScript(openDataDatasetJsonLd(OPEN_DATA_ENDPOINTS, openDataEndpointUrl))],
+  script: [
+    jsonLdScript(openDataDatasetJsonLd(availableOpenDataEndpoints([]), openDataEndpointUrl)),
+  ],
 })
 
 /**
@@ -157,6 +162,9 @@ const clicksView = computed(() => clickWindowView(data.value?.byWindow, period.v
 
 const traffic = useOpenDataTraffic()
 const trafficWindow = computed(() => findWindow(traffic.data.value?.summary, period.value))
+
+const guide = useOpenDataGuide({ load: true })
+const availableFiles = computed(() => (guide.data.value ? [GUIDE_USAGE_FILE] : []))
 
 /** Both windows end on the last complete day; visits and clicks share the range. */
 const periodRange = computed(() => {
@@ -612,6 +620,8 @@ function removeProvider(provider: string) {
 
       <OpenDataTrafficSection :period="period" />
 
+      <OpenDataGuideSection />
+
       <h2 id="clics" class="text-xl font-semibold text-highlighted" :class="ANCHOR">
         Clics salientes
       </h2>
@@ -836,7 +846,7 @@ function removeProvider(provider: string) {
             </p>
           </div>
         </template>
-        <OpenDataEndpointList />
+        <OpenDataEndpointList :available="availableFiles" />
       </UCard>
 
       <UCard id="como-leer" :class="ANCHOR">
@@ -876,6 +886,12 @@ function removeProvider(provider: string) {
             <li>
               <strong>Ubicación y horario:</strong> el país y la provincia son aproximados (Google
               Analytics los estima a partir de la conexión) y las horas son de Argentina.
+            </li>
+            <li>
+              <strong>El carpincho:</strong> mide el uso de la guía que explica cada página. Compara
+              cuántas de las personas que la vieron la abrieron, y cuántas explicaciones iniciadas
+              (aperturas y repeticiones) llegaron hasta el final, con o sin sonido. La sección
+              aparece cuando el período tiene al menos {{ GUIDE_MIN_OPENS }} aperturas.
             </li>
             <li>
               <strong>Actualización:</strong> los datos se sincronizan una vez por día desde Google

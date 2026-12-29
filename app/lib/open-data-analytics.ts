@@ -91,6 +91,8 @@ export interface OpenDataEndpoint {
   traffic?: boolean
   /** Published from the next production sync on; drop the flag once the file exists. */
   pendingSync?: boolean
+  /** Listed only after the client has loaded the file, so there is no dead link. */
+  whenAvailable?: boolean
 }
 
 export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
@@ -277,7 +279,22 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     traffic: true,
     pendingSync: true,
   },
+  {
+    file: 'guide.json',
+    title: 'Uso del carpincho',
+    description:
+      'Personas que vieron y abrieron la guía del carpincho, explicaciones iniciadas y vistas hasta el final, y aperturas por página. En la raíz, los últimos 30 días; en windows, cada período.',
+    pendingSync: true,
+    whenAvailable: true,
+  },
 ]
+
+/** Endpoints that can be offered, leaving out `whenAvailable` files that were not loaded. */
+export function availableOpenDataEndpoints(available: readonly string[]): OpenDataEndpoint[] {
+  return OPEN_DATA_ENDPOINTS.filter(
+    (endpoint) => !endpoint.whenAvailable || available.includes(endpoint.file),
+  )
+}
 
 export function openDataEndpointPath(file: string): string {
   return `${OPEN_DATA_BASE_PATH}/${file}`

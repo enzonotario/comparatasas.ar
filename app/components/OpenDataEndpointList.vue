@@ -1,15 +1,22 @@
 <script setup lang="ts">
 import {
-  OPEN_DATA_ENDPOINTS,
+  availableOpenDataEndpoints,
   openDataEndpointPath,
   openDataEndpointUrl,
 } from '~/lib/open-data-analytics'
+
+const props = defineProps<{
+  /** Optional files known to exist. */
+  available?: readonly string[]
+}>()
+
+const endpoints = computed(() => availableOpenDataEndpoints(props.available ?? []))
 </script>
 
 <template>
   <ul class="divide-y divide-default">
     <li
-      v-for="endpoint in OPEN_DATA_ENDPOINTS"
+      v-for="endpoint in endpoints"
       :key="endpoint.file"
       class="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
     >

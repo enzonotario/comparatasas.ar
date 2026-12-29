@@ -4,16 +4,18 @@ import {
   scrollToOpenDataSection,
   useOpenDataActiveSection,
 } from '~/composables/useOpenDataDashboard'
-import { OPEN_DATA_NAV } from '~/lib/open-data-dashboard'
+import { useOpenDataGuide } from '~/composables/useOpenDataAnalytics'
+import { OPEN_DATA_GUIDE_ID, visibleOpenDataNav } from '~/lib/open-data-dashboard'
 
 const emit = defineEmits<{
   select: []
 }>()
 
 const active = useOpenDataActiveSection()
+const guide = useOpenDataGuide()
 
 const mainLinks = computed<NavigationMenuItem[]>(() =>
-  OPEN_DATA_NAV.flatMap((group) => [
+  visibleOpenDataNav(guide.usage.value ? [OPEN_DATA_GUIDE_ID] : []).flatMap((group) => [
     ...(group.label ? [{ label: group.label, type: 'label' as const }] : []),
     ...group.items.map((item) => ({
       label: item.label,

@@ -27,6 +27,12 @@ import {
   type ClicksByWindow,
   type OpenDataPeriod,
 } from '~/lib/open-data-periods'
+import {
+  GUIDE_USAGE_FILE,
+  isGuideUsageFile,
+  visibleGuideUsage,
+  type GuideUsageFile,
+} from '~/lib/open-data-guide'
 
 export interface OpenDataAnalytics {
   summary: AnalyticsSummary
@@ -201,6 +207,23 @@ export function useOpenDataTraffic() {
   )
 
   return { data, loading, hasData }
+}
+
+/**
+ * Optional page guide usage file, fetched once by the dashboard page. `usage` is the selected
+ * period when it has enough opens, and null otherwise; the section and its sidebar entry both
+ * follow it.
+ */
+export function useOpenDataGuide(options: { load?: boolean } = {}) {
+  const data = useState<GuideUsageFile | null>('open-data-guide', () => null)
+  if (options.load) {
+    onMounted(async () => {
+      data.value = await fetchOptionalFile<GuideUsageFile>(GUIDE_USAGE_FILE, isGuideUsageFile)
+    })
+  }
+  const period = useOpenDataPeriodQuery('periodo')
+  const usage = computed(() => visibleGuideUsage(data.value, period.value))
+  return { data, usage }
 }
 
 /**

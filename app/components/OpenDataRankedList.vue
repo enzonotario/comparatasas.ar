@@ -10,6 +10,8 @@ export interface OpenDataRankedItem {
   /** Section icon URL (categories). Ignored when `avatar` is set. */
   image?: string
   hint?: string
+  /** Optional page the label links to. */
+  to?: string
   /** Optional breakdown (e.g. the categories of a section), shown collapsible under the row. */
   children?: Array<{ key: string; label: string; value: number }>
 }
@@ -59,7 +61,15 @@ function width(value: number) {
           class="size-6 shrink-0 object-contain"
         />
         <span v-else class="size-6 shrink-0 rounded-full bg-elevated" />
-        <span class="min-w-0 flex-1 truncate" :title="item.label">{{ item.label }}</span>
+        <NuxtLink
+          v-if="item.to"
+          :to="item.to"
+          class="min-w-0 flex-1 truncate hover:underline"
+          :title="item.label"
+        >
+          {{ item.label }}
+        </NuxtLink>
+        <span v-else class="min-w-0 flex-1 truncate" :title="item.label">{{ item.label }}</span>
         <span class="shrink-0 font-medium tabular-nums">{{ numberFormat.format(item.value) }}</span>
       </div>
       <div class="mt-1 flex items-center gap-2" :class="plain ? 'pl-7' : 'pl-[3.75rem]'">

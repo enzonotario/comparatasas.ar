@@ -65,5 +65,32 @@ Group by `guide_route` to compare pages. A run is one `guide_open` or `guide_rep
 - **Sound:** share of `guide_complete` and `guide_close` with `guide_sound=on`.
 - **Suggested links:** `guide_next_link` / `guide_complete`.
 
-The analytics sync scripts only read `provider_click`, `sponsor_click` and `click`, and
-traffic uses `screenPageViews`, so these events do not reach `/datos-abiertos`.
+## Open data
+
+The daily analytics generator publishes aggregate usage in `public/api/analytics/guide.json`
+(`scripts/guide-report.ts`). It queries GA4 live for the 7d, 30d, 90d and all-time windows,
+limited to the production hostnames. The 30-day payload is at the top level and every period
+is under `windows`.
+
+| Field             | Value                                                               |
+| ----------------- | ------------------------------------------------------------------- |
+| `viewers`         | `guide_view` users                                                  |
+| `openers`         | `guide_open` users                                                  |
+| `open_rate`       | `openers / viewers`                                                 |
+| `opens`           | `guide_open` events                                                 |
+| `runs`            | `guide_open` + `guide_replay` events                                |
+| `completions`     | `guide_complete` events                                             |
+| `completion_rate` | `completions / runs`                                                |
+| `routes`          | `{ route, opens, openers }` per known guide route, by `opens` desc. |
+
+Rates are 0 without a denominator and capped at 1. Users are unique within each window and
+each route, so they must not be summed across routes. `(not set)`, `unknown` and any route
+without a guide in `app/lib/guides/` are dropped. If GA4 rejects `customEvent:guide_route` or
+returns no rows, `routes` is empty and the totals are still published. A failed totals request
+skips the file and keeps its previous version.
+
+`/datos-abiertos` shows the "El carpincho" section and its sidebar entry only when the selected
+period has at least `GUIDE_MIN_OPENS` (100) opens (`app/lib/open-data-guide.ts`). A missing or
+malformed file hides both. The download link appears once the file loads.
+
+Only these four events are published. Clicks and traffic reports do not read guide events.
