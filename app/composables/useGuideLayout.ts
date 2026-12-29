@@ -13,6 +13,7 @@ import {
   getHeaderBottom,
   getTargetRect,
   getTopInset,
+  getViewportScroller,
   getVisibleTargetRect,
   isFixed,
   isInFixedShell,
@@ -113,10 +114,14 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
     }
     const header = getHeaderBottom()
     const inset = getTopInset(elements[0])
-    const scrollable = !isFixed(elements[0]) && !isInStickyBar(elements[0])
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+    const fixed = isFixed(elements[0])
+    const panel = fixed ? getViewportScroller(elements[0]) : undefined
+    const scrollable = (!fixed || !!panel) && !isInStickyBar(elements[0])
+    const remaining = panel
+      ? panel.scrollHeight - panel.clientHeight - panel.scrollTop
+      : document.documentElement.scrollHeight - window.innerHeight - window.scrollY
     const reachableTop = scrollable
-      ? Math.max(inset + GUIDE_GEOMETRY.scrollGap, rect.top - (maxScroll - window.scrollY))
+      ? Math.max(inset + GUIDE_GEOMETRY.scrollGap, rect.top - remaining)
       : rect.top
     const height = rect.bottom - rect.top
     const finalRect = { ...rect, top: reachableTop, bottom: reachableTop + height }
@@ -150,7 +155,9 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
       const fixed = isFixed(elements[0]!)
       const { ringPadding, ringDockGap, compactWidth } = GUIDE_GEOMETRY
       const bounds: Rect = {
-        top: (fixed ? 0 : getTopInset(elements[0])) + ringPadding,
+        top:
+          (fixed && !getViewportScroller(elements[0]!) ? 0 : getTopInset(elements[0])) +
+          ringPadding,
         left: ringPadding,
         right: window.innerWidth - ringPadding,
         bottom: window.innerHeight - ringPadding,

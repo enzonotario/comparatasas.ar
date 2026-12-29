@@ -71,10 +71,27 @@ export function getHeaderBottom(): number {
   return bottom
 }
 
+/** Marked panel that scrolls `target` vertically, when it is scrolling. */
+export function getViewportScroller(target: HTMLElement): HTMLElement | undefined {
+  const panel = target.parentElement?.closest<HTMLElement>(`[${GUIDE_ATTR.viewport}]`)
+  if (!panel) return undefined
+  let found: HTMLElement | undefined
+  for (let node = target.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node)
+    if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight) {
+      found = node
+    }
+    if (node === panel) break
+  }
+  return found
+}
+
 /** Bottom edge of the header plus any marked sticky bar above the target. */
 export function getTopInset(target?: HTMLElement): number {
   let bottom = getHeaderBottom()
   if (!target) return bottom
+  const panel = getViewportScroller(target)
+  if (panel) bottom = Math.max(bottom, panel.getBoundingClientRect().top)
   for (const bar of document.querySelectorAll<HTMLElement>(`[${GUIDE_ATTR.sticky}]`)) {
     if (bar.contains(target)) continue
     const style = getComputedStyle(bar)
@@ -129,7 +146,13 @@ export function scrollToTarget(elements: HTMLElement[], smooth: boolean): (() =>
   const fixed = isFixed(first)
   if (fixed && !isInFixedShell(first)) return
   const behavior: ScrollBehavior = smooth ? 'smooth' : 'instant'
-  if (!fixed) {
+  const panel = fixed ? getViewportScroller(first) : undefined
+  if (panel) {
+    panel.scrollTo({
+      top: scrollTopForTarget(rect.top, panel.scrollTop, getTopInset(first)),
+      behavior,
+    })
+  } else if (!fixed) {
     window.scrollTo({
       top: scrollTopForTarget(rect.top, window.scrollY, getTopInset(first)),
       behavior,

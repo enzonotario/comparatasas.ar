@@ -11,6 +11,8 @@ export const GUIDE_ATTR = {
   sticky: 'data-guide-sticky',
   /** Scrolling table with a sticky header; its horizontal scroll is restored afterwards. */
   scroller: 'data-guide-scroller',
+  /** Panel, or its container, that scrolls vertically instead of the page on desktop dashboards. */
+  viewport: 'data-guide-viewport',
 } as const
 
 export const GUIDE_EVENT = {
