@@ -166,7 +166,8 @@ describe('mascot model request', () => {
     const file = readFileSync(new URL(`../../../public${GUIDE_MODEL_URL}`, import.meta.url))
     const hash = createHash('sha256').update(file).digest('hex').slice(0, 10)
     expect(GUIDE_MODEL_URL).toBe(`/guide/carpincho.${hash}.glb`)
-    expect(readdirSync(new URL('../../../public/guide/', import.meta.url))).toEqual([
+    expect(readdirSync(new URL('../../../public/guide/', import.meta.url)).sort()).toEqual([
+      'audio',
       `carpincho.${hash}.glb`,
     ])
   })

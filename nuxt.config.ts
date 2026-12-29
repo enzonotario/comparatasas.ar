@@ -10,11 +10,12 @@ import { CATEGORY_ICON_MAX_AGE } from './app/lib/category-icon-url'
 import { getLegacyAccountHistoryRouteRules } from './app/lib/entity-links'
 import {
   GUIDE_CHUNK_NAME,
+  GUIDE_DATA_CHUNK_PREFIX,
   disableGuideChunkHints,
   guideChunkPlugin,
   isGuideChunkUrl,
 } from './app/lib/guide/chunk'
-import { GUIDE_MODEL_MAX_AGE, GUIDE_MODEL_URL } from './app/lib/guide/types'
+import { GUIDE_MODEL_MAX_AGE } from './app/lib/guide/types'
 import { getPrerenderRoutes } from './app/lib/prerender-routes'
 import { jsonLdScript, siteOrganization } from './app/lib/json-ld'
 
@@ -155,10 +156,10 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
-    // Exact path: `/guide/audio/*` sets its own cache headers.
+    // Every file under `/guide/` carries its content hash in the name.
     ...(process.env.NODE_ENV === 'production'
       ? {
-          [GUIDE_MODEL_URL]: {
+          '/guide/**': {
             headers: { 'cache-control': `public, max-age=${GUIDE_MODEL_MAX_AGE}, immutable` },
           },
         }
@@ -216,7 +217,7 @@ export default defineNuxtConfig({
                 '/api/fci/nominal-tna.json',
                 '/api/fci/types.json',
                 '/api/entidades.json',
-                GUIDE_MODEL_URL,
+                '/guide/*',
               ],
             },
           },
@@ -332,6 +333,7 @@ export default defineNuxtConfig({
         '_nuxt/builds/**',
         '**/*.html',
         `_nuxt/${GUIDE_CHUNK_NAME}-*`,
+        `_nuxt/${GUIDE_DATA_CHUNK_PREFIX}-*`,
       ],
       // Reemplaza el transform del módulo, que re-agrega `_nuxt/builds/latest.json`.
       manifestTransforms: [

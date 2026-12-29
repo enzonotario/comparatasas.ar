@@ -42,7 +42,10 @@ export interface GuideVoice {
 }
 
 export interface Guide {
-  /** Route path the guide belongs to, e.g. `/plazos-fijos`. */
+  /**
+   * Route path the guide belongs to, e.g. `/plazos-fijos`. A `[name]` segment
+   * matches any single segment, e.g. `/fondos/[nombre]`.
+   */
   route: string
   /** Invitation shown next to the collapsed launcher. */
   invitation?: string
@@ -73,9 +76,23 @@ export function defineGuide(guide: Guide): Guide {
   return guide
 }
 
-/** File-system friendly id derived from the route. */
+/** File-system friendly id derived from the route. Pattern segments become `_name`. */
 export function guideId(route: string): string {
-  return normalizeGuideRoute(route).replace(/^\/+/, '').replace(/\//g, '--') || 'home'
+  return (
+    normalizeGuideRoute(route)
+      .replace(/^\/+/, '')
+      .replace(/\[([\w-]+)\]/g, '_$1')
+      .replace(/\//g, '--') || 'home'
+  )
+}
+
+/** Route a `guideId` was derived from. */
+export function guideRouteFromId(id: string): string {
+  if (id === 'home') return '/'
+  return `/${id
+    .split('--')
+    .map((part) => (part.startsWith('_') ? `[${part.slice(1)}]` : part))
+    .join('/')}`
 }
 
 export function normalizeGuideRoute(route: string): string {
@@ -87,9 +104,40 @@ export function normalizeGuideRoute(route: string): string {
 /** Routes that render another route's page. */
 export const GUIDE_ROUTE_ALIASES: Readonly<Record<string, string>> = {
   '/': '/cuentas-billeteras',
+  '/comisiones-brokers/[producto]': '/comisiones-brokers',
+}
+
+const isParam = (segment: string) => /^\[[\w-]+\]$/.test(segment)
+
+export function isGuidePattern(route: string): boolean {
+  return route.split('/').some(isParam)
+}
+
+export function matchesGuidePattern(pattern: string, path: string): boolean {
+  const expected = pattern.split('/')
+  const actual = path.split('/')
+  return (
+    expected.length === actual.length &&
+    expected.every((segment, i) => (isParam(segment) ? !!actual[i] : segment === actual[i]))
+  )
 }
 
 export function resolveGuideRoute(path: string): string {
   const route = normalizeGuideRoute(path)
-  return Object.hasOwn(GUIDE_ROUTE_ALIASES, route) ? GUIDE_ROUTE_ALIASES[route]! : route
+  if (Object.hasOwn(GUIDE_ROUTE_ALIASES, route)) return GUIDE_ROUTE_ALIASES[route]!
+  for (const [alias, target] of Object.entries(GUIDE_ROUTE_ALIASES)) {
+    if (isGuidePattern(alias) && matchesGuidePattern(alias, route)) return target
+  }
+  return route
+}
+
+/** Guide route serving `path`: an exact route wins over a pattern. */
+export function matchGuideRoute(routes: Iterable<string>, path: string): string | undefined {
+  const route = resolveGuideRoute(path)
+  const all = new Set(routes)
+  if (all.has(route)) return route
+  for (const candidate of all) {
+    if (isGuidePattern(candidate) && matchesGuidePattern(candidate, route)) return candidate
+  }
+  return undefined
 }

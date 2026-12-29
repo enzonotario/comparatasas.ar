@@ -21,9 +21,8 @@ import {
   type GuideTimeline,
 } from '~/lib/guide/timeline'
 import { GUIDE_MODEL_URL, type Guide } from '~/lib/guide/types'
-import { getGuideAudioUrl, loadGuideTimeline } from '~/lib/guide/voice'
 
-const props = defineProps<{ guide: Guide }>()
+const props = defineProps<{ guide: Guide; recorded?: GuideTimeline }>()
 
 const storage = () => localStorage
 const LOGO = '/assets/logo.png'
@@ -51,7 +50,7 @@ const stageState = ref<'loading' | 'ready' | 'fallback'>('loading')
 const { dockStyle, ringStyle, setHighlight, clearHighlight, updatePlacement, resetPlacement } =
   useGuideLayout({ root: rootRef, dock: dockRef, reducedMotion: isCalm })
 
-const audioUrl = getGuideAudioUrl(props.guide.route)
+const audioUrl = props.recorded?.audio
 const modelUrl = GUIDE_MODEL_URL
 /** Whether the closed state shows the 3D mascot instead of the round image. */
 const showsLauncherModel = ref(supportsMascotPreload())
@@ -80,22 +79,10 @@ function dismissInvitation() {
   launcherRef.value?.focus()
 }
 
-async function prepareTimeline() {
-  try {
-    const recorded = await loadGuideTimeline(props.guide.route)
-    if (!recorded) {
-      voiceMatches = false
-      return
-    }
-    if (timelineMismatches(props.guide, recorded).length) {
-      voiceMatches = false
-      return
-    }
-    timeline = recorded
-  } catch {
-    // Keep the estimated timeline.
-    voiceMatches = false
-  }
+if (props.recorded && !timelineMismatches(props.guide, props.recorded).length) {
+  timeline = props.recorded
+} else {
+  voiceMatches = false
 }
 
 function open() {
@@ -334,7 +321,6 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-  void prepareTimeline()
   document.addEventListener('keydown', onKeydown)
   if (showsLauncherModel.value) {
     const { readyTarget } = props.guide

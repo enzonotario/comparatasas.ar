@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { guideRevealBindings, revealGuideTarget } from '../app/lib/guide/markers'
-import { guideRegistry } from '../app/lib/guide/registry'
+import { loadAllGuides } from '../app/lib/guide/registry'
 import plazosFijos from '../app/lib/guides/plazos-fijos'
 import {
   findGuidePage,
@@ -13,8 +13,10 @@ import {
 
 const appDir = fileURLToPath(new URL('../app', import.meta.url))
 
+const allGuides = await loadAllGuides()
+
 describe('guide targets', () => {
-  it.each(guideRegistry.all)('$route declares every highlight and live note', (guide) => {
+  it.each(allGuides)('$route declares every highlight and live note', (guide) => {
     expect(missingGuideTargets(appDir, guide)).toEqual([])
   })
 

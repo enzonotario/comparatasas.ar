@@ -11,7 +11,14 @@ import {
   unionTargetRects,
 } from './highlight'
 import plazosFijos from '../guides/plazos-fijos'
-import { createGuideRegistry, findGuide, guideRegistry } from './registry'
+import {
+  createGuideRegistry,
+  findGuideRoute,
+  guideRoutes,
+  loadAllGuides,
+  loadGuide,
+  loadGuideTimeline,
+} from './registry'
 import {
   estimateTimeline,
   mouthOpenAt,
@@ -19,20 +26,42 @@ import {
   timelineMismatches,
   type GuideTimeline,
 } from './timeline'
-import { GUIDE_ANIMATIONS, guideId } from './types'
-import { getGuideAudioUrl, loadGuideTimeline } from './voice'
+import { GUIDE_ANIMATIONS, guideId, guideRouteFromId } from './types'
+
+const allGuides = await loadAllGuides()
 
 describe('guide registry', () => {
   it('finds the guide of a route', () => {
-    expect(findGuide('/plazos-fijos')).toBe(plazosFijos)
-    expect(findGuide('/plazos-fijos/')).toBe(plazosFijos)
-    expect(findGuide('/plazos-fijos?dias=30#tabla')).toBe(plazosFijos)
+    expect(findGuideRoute('/plazos-fijos')).toBe('/plazos-fijos')
+    expect(findGuideRoute('/plazos-fijos/')).toBe('/plazos-fijos')
+    expect(findGuideRoute('/plazos-fijos?dias=30#tabla')).toBe('/plazos-fijos')
   })
 
   it('returns nothing for routes without a guide', () => {
-    expect(findGuide('/about')).toBeUndefined()
-    expect(findGuide('/fondos/mercado')).toBeUndefined()
-    expect(findGuide('/toString')).toBeUndefined()
+    expect(findGuideRoute('/about')).toBeUndefined()
+    expect(findGuideRoute('/metodologia/fondos')).toBeUndefined()
+    expect(findGuideRoute('/toString')).toBeUndefined()
+  })
+
+  it('names every guide file after its route', async () => {
+    for (const route of guideRoutes) expect((await loadGuide(route))?.route).toBe(route)
+  })
+
+  it('matches route patterns after exact routes', () => {
+    const detail = { ...plazosFijos, route: '/fondos/[nombre]' }
+    const history = { ...plazosFijos, route: '/fondos/[nombre]/historico' }
+    const market = { ...plazosFijos, route: '/fondos/mercado' }
+    const registry = createGuideRegistry([detail, history, market])
+    expect(registry.find('/fondos/some-fund')).toBe(detail)
+    expect(registry.find('/fondos/some-fund/historico')).toBe(history)
+    expect(registry.find('/fondos/mercado')).toBe(market)
+    expect(registry.find('/fondos')).toBeUndefined()
+    expect(registry.find('/fondos/some-fund/other')).toBeUndefined()
+  })
+
+  it('reuses a guide through a pattern alias', () => {
+    const brokers = { ...plazosFijos, route: '/comisiones-brokers' }
+    expect(createGuideRegistry([brokers]).find('/comisiones-brokers/acciones')).toBe(brokers)
   })
 
   it('finds a guide through a route alias', () => {
@@ -48,9 +77,13 @@ describe('guide registry', () => {
     expect(guideId('/plazos-fijos')).toBe('plazos-fijos')
     expect(guideId('/plazos-fijos/uva-pago-periodico')).toBe('plazos-fijos--uva-pago-periodico')
     expect(guideId('/')).toBe('home')
+    expect(guideId('/fondos/[nombre]/historico')).toBe('fondos--_nombre--historico')
+    for (const route of ['/', '/usd', '/fondos/[nombre]/historico']) {
+      expect(guideRouteFromId(guideId(route))).toBe(route)
+    }
   })
 
-  it.each(guideRegistry.all)('$route has unique steps and known animations', (guide) => {
+  it.each(allGuides)('$route has unique steps and known animations', (guide) => {
     const ids = guide.steps.map((step) => step.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const step of guide.steps) expect(GUIDE_ANIMATIONS).toContain(step.anim)
@@ -116,17 +149,14 @@ describe('timeline sync', () => {
     expect(timelineMismatches(edited, timeline)).toContain('step hello: text changed')
   })
 
-  it.each(guideRegistry.all)('$route copy matches its recorded voice', async (guide) => {
+  it.each(allGuides)('$route copy matches its recorded voice', async (guide) => {
     const timeline = await loadGuideTimeline(guide.route)
-    const audio = getGuideAudioUrl(guide.route)
+    const audio = timeline?.audio
     expect(timeline, `missing timeline for ${guide.route}`).toBeDefined()
     expect(timelineMismatches(guide, timeline!)).toEqual([])
     expect(isCurrentTimeline(guide, guideVoice(guide), timeline), 'stale recording').toBe(true)
-    expect(audio).toBe(timeline!.audio)
-    expect(audio).toMatch(/\?v=[a-f0-9]+$/)
-    const file = audio!.split('?')[0]!.split('/').at(-1)!
-    const mp3 = readFileSync(new URL(`../../../server/assets/guide/${file}`, import.meta.url))
-    expect(audio).toBe(`/guide/audio/${file}?v=${contentHash(mp3)}`)
+    const mp3 = readFileSync(new URL(`../../../public${audio}`, import.meta.url))
+    expect(audio).toBe(`/guide/audio/${guideId(guide.route)}.${contentHash(mp3)}.mp3`)
     const { fps, values } = timeline!.mouth
     expect(Math.abs(values.length / fps - timeline!.duration)).toBeLessThan(0.1)
   })

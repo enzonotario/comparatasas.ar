@@ -43,10 +43,15 @@ import {
 } from './guide-voice'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const guidesDir = join(root, 'app/lib/guides')
-const timelineDir = join(root, 'app/lib/guide/voice')
-const manifestPath = join(timelineDir, 'manifest.json')
-const audioDir = join(root, 'server/assets/guide')
+const { values: staging } = parseArgs({
+  options: { staging: { type: 'string' } },
+  strict: false,
+})
+// `--staging <dir>` records `<dir>/guides/*.ts` into `<dir>/voice` and `<dir>/audio`.
+const stagingDir = staging.staging ? resolve(String(staging.staging)) : undefined
+const guidesDir = stagingDir ? join(stagingDir, 'guides') : join(root, 'app/lib/guides')
+const timelineDir = stagingDir ? join(stagingDir, 'voice') : join(root, 'app/lib/guide/voice')
+const audioDir = stagingDir ? join(stagingDir, 'audio') : join(root, 'public/guide/audio')
 const API = 'https://api.elevenlabs.io/v1'
 const SAMPLE_RATE = 16000
 const SPLICE_RATE = 44100
@@ -56,6 +61,7 @@ const { values: args } = parseArgs({
     route: { type: 'string' },
     voice: { type: 'string' },
     step: { type: 'string' },
+    staging: { type: 'string' },
     budget: { type: 'string', default: '6000' },
     force: { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
@@ -76,7 +82,10 @@ async function loadGuides(): Promise<Guide[]> {
 }
 
 const timelinePath = (guide: Guide) => join(timelineDir, `${guideId(guide.route)}.json`)
-const audioPath = (guide: Guide) => join(audioDir, `${guideId(guide.route)}.mp3`)
+const audioPath = (guide: Guide) => {
+  const audio = readTimeline(guide)?.audio
+  return audio ? join(audioDir, audio.slice(audio.lastIndexOf('/') + 1)) : ''
+}
 
 function readTimeline(guide: Guide): GuideTimeline | undefined {
   const path = timelinePath(guide)
@@ -183,7 +192,7 @@ function save(
   const samples = decodeAudio(audio)
   const timeline: GuideTimeline = {
     route: guide.route,
-    audio: `/guide/audio/${id}.mp3?v=${contentHash(audio)}`,
+    audio: `/guide/audio/${id}.${contentHash(audio)}.mp3`,
     sourceHash: sourceHash(guide, voice),
     voice: { id: voice.id, name: voice.name, model: voice.model },
     ...(splices?.length ? { splices } : {}),
@@ -197,7 +206,11 @@ function save(
   }
   mkdirSync(audioDir, { recursive: true })
   mkdirSync(timelineDir, { recursive: true })
-  writeFileSync(audioPath(guide), audio)
+  const file = timeline.audio.slice(timeline.audio.lastIndexOf('/') + 1)
+  writeFileSync(join(audioDir, file), audio)
+  for (const old of readdirSync(audioDir)) {
+    if (old !== file && old.startsWith(`${id}.`)) rmSync(join(audioDir, old))
+  }
   writeFileSync(timelinePath(guide), `${JSON.stringify(timeline)}\n`)
   console.log(`recorded ${guide.route}: ${timeline.duration.toFixed(1)} s -> ${timeline.audio}`)
   return timeline
@@ -288,13 +301,4 @@ if (args.step) {
   if (!args['dry-run']) {
     for (const guide of pending) await generate(guide)
   }
-}
-
-if (!args['dry-run']) {
-  const manifest: Record<string, string> = {}
-  for (const guide of [...allGuides].sort((a, b) => a.route.localeCompare(b.route))) {
-    const timeline = readTimeline(guide)
-    if (timeline) manifest[guide.route] = timeline.audio
-  }
-  writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`)
 }

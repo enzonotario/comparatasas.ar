@@ -1,8 +1,19 @@
 /** Name of the lazy chunk holding three.js and the mascot scene. */
 export const GUIDE_CHUNK_NAME = 'guide-3d'
 
+/** Prefix of the lazy chunks holding each page's guide and timeline. */
+export const GUIDE_DATA_CHUNK_PREFIX = 'guide-data'
+
 export function isGuideChunkUrl(url: string): boolean {
-  return url.includes(`_nuxt/${GUIDE_CHUNK_NAME}-`)
+  return (
+    url.includes(`_nuxt/${GUIDE_CHUNK_NAME}-`) || url.includes(`_nuxt/${GUIDE_DATA_CHUNK_PREFIX}-`)
+  )
+}
+
+function isGuideDataModule(id: string): boolean {
+  return /[\\/]app[\\/]lib[\\/](?:guides[\\/][^\\/]+\.ts|guide[\\/]voice[\\/][^\\/]+\.json)$/.test(
+    id,
+  )
 }
 
 // Mascot modules must not import shared runtime modules: the chunk group
@@ -13,18 +24,23 @@ function isGuideModule(id: string): boolean {
   )
 }
 
-/** Keep Nuxt from hinting the 3D chunk: it must load only after the rest of the page. */
+/** Keep Nuxt from hinting the 3D and guide data chunks: they load on demand. */
 export function disableGuideChunkHints(
   manifest: Record<string, { file: string; prefetch?: boolean; preload?: boolean }>,
 ) {
   for (const chunk of Object.values(manifest)) {
-    if (!chunk.file.startsWith(`${GUIDE_CHUNK_NAME}-`)) continue
+    if (!isGuideChunkUrl(`_nuxt/${chunk.file}`)) continue
     chunk.prefetch = false
     chunk.preload = false
   }
 }
 
-type ChunkFileNames = string | ((chunk: { name: string }) => string)
+interface ChunkLike {
+  name: string
+  facadeModuleId?: string | null
+}
+
+type ChunkFileNames = string | ((chunk: ChunkLike) => string)
 
 interface OutputOptionsLike {
   chunkFileNames?: ChunkFileNames
@@ -53,12 +69,14 @@ export const guideChunkPlugin = {
           ...(splitting.groups ?? []),
         ],
       },
-      chunkFileNames: (chunk: { name: string }) =>
+      chunkFileNames: (chunk: ChunkLike) =>
         chunk.name === GUIDE_CHUNK_NAME
           ? `_nuxt/${GUIDE_CHUNK_NAME}-[hash].js`
-          : typeof upstream === 'function'
-            ? upstream(chunk)
-            : upstream,
+          : chunk.facadeModuleId && isGuideDataModule(chunk.facadeModuleId)
+            ? `_nuxt/${GUIDE_DATA_CHUNK_PREFIX}-[hash].js`
+            : typeof upstream === 'function'
+              ? upstream(chunk)
+              : upstream,
     }
   },
 }

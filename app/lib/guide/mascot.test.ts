@@ -19,7 +19,7 @@ import { mouthResponse } from './mascot-mouth'
 import { createReleaseGate } from './mascot-release'
 import { mouthOpenAt } from './timeline'
 import { GUIDE_ANIMATIONS, GUIDE_MODEL_URL } from './types'
-import { loadGuideTimeline } from './voice'
+import { loadGuideTimeline } from './registry'
 
 describe('mascot chunk', () => {
   it('imports no shared runtime modules', () => {
