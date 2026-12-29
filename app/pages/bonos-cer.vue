@@ -171,7 +171,7 @@ const columns: TableColumn<CerBondRow>[] = [
   {
     id: 'durationYears',
     accessorFn: (row) => durationYearsCerAprox(row.fechaVencimiento),
-    header: createSortableHeader('Duration', 'durationYears', 'Duration (años)'),
+    header: createSortableHeader('Años', 'durationYears', 'Años al vencimiento'),
     cell: ({ row }) =>
       h('div', {}, durationYearsCerAprox(row.original.fechaVencimiento).toFixed(2)),
   },
@@ -245,8 +245,8 @@ const textoActualizacion = computed(() => {
               <span class="font-bold text-neutral-900 dark:text-white">{{ item.ticker }}</span>
               <p class="text-xs text-muted">
                 {{ formatDateShort(item.fechaVencimiento) }} ·
-                {{ diasAlVencimientoCer(item.fechaVencimiento) }} días · duration
-                {{ durationYearsCerAprox(item.fechaVencimiento).toFixed(2) }}
+                {{ diasAlVencimientoCer(item.fechaVencimiento) }} días ·
+                {{ durationYearsCerAprox(item.fechaVencimiento).toFixed(2) }} años
               </p>
               <p class="text-xs text-muted tabular-nums">
                 Precio {{ formatCurrency(item.precioArs) }}
