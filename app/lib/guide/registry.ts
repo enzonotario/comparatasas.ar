@@ -1,14 +1,4 @@
-import { normalizeGuideRoute, type Guide } from './types'
-
-/** Routes that render another route's page. */
-export const GUIDE_ROUTE_ALIASES: Readonly<Record<string, string>> = {
-  '/': '/cuentas-billeteras',
-}
-
-export function resolveGuideRoute(path: string): string {
-  const route = normalizeGuideRoute(path)
-  return Object.hasOwn(GUIDE_ROUTE_ALIASES, route) ? GUIDE_ROUTE_ALIASES[route]! : route
-}
+import { resolveGuideRoute, type Guide } from './types'
 
 export interface GuideRegistry {
   all: Guide[]

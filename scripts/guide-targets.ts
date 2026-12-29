@@ -1,8 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
 import { GUIDE_ATTR } from '../app/lib/guide/markers'
-import { resolveGuideRoute } from '../app/lib/guide/registry'
-import type { Guide } from '../app/lib/guide/types'
+import { resolveGuideRoute, type Guide } from '../app/lib/guide/types'
 
 export interface GuideMarkers {
   targets: Set<string>

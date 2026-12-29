@@ -28,7 +28,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { timelineMismatches, type GuideTimeline } from '../app/lib/guide/timeline'
-import { guideId, normalizeGuideRoute, type Guide } from '../app/lib/guide/types'
+import { guideId, resolveGuideRoute, type Guide } from '../app/lib/guide/types'
 import { spliceStep } from './guide-splice'
 import {
   buildMouthCurve,
@@ -259,7 +259,7 @@ async function regenerateStep(guide: Guide, stepId: string) {
 }
 
 const allGuides = await loadGuides()
-const route = args.route ? normalizeGuideRoute(args.route) : undefined
+const route = args.route ? resolveGuideRoute(args.route) : undefined
 const guides = route ? allGuides.filter((guide) => guide.route === route) : allGuides
 if (!guides.length) throw new Error(`No guide found${route ? ` for ${route}` : ''}`)
 
