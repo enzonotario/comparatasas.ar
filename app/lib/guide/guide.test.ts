@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { contentHash, guideVoice, isCurrentTimeline } from '../../../scripts/guide-voice'
 import { parseByteRange } from './byte-range'
 import { disableGuideChunkHints, isGuideChunkUrl } from './chunk'
-import { clipRect, scrollTopForTarget, unionTargetRects } from './highlight'
+import {
+  clipRect,
+  dockBottomFor,
+  ringStyleFor,
+  scrollTopForTarget,
+  unionTargetRects,
+} from './highlight'
 import plazosFijos from '../guides/plazos-fijos'
 import { createGuideRegistry, findGuide, guideRegistry } from './registry'
 import {
@@ -183,5 +189,21 @@ describe('parseByteRange', () => {
     expect(parseByteRange('bytes=0-1,5-6', 100)).toBeUndefined()
     expect(parseByteRange('bytes=100-', 100)).toBeNull()
     expect(parseByteRange('bytes=20-10', 100)).toBeNull()
+  })
+})
+
+describe('guide geometry', () => {
+  it('pads the ring around its target', () => {
+    expect(ringStyleFor({ left: 10, top: 20, right: 110, bottom: 70 })).toEqual({
+      transform: 'translate(6px, 16px)',
+      width: '108px',
+      height: '58px',
+    })
+  })
+
+  it('lifts the dock above fixed elements', () => {
+    expect(dockBottomFor(0)).toBe(16)
+    expect(dockBottomFor(2)).toBe(16)
+    expect(dockBottomFor(50)).toBe(62)
   })
 })

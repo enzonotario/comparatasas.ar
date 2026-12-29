@@ -1,16 +1,7 @@
 <script setup lang="ts">
 import { useAnalytics } from '~/composables/useAnalytics'
-import { clipRect, overlaps, type Rect } from '~/lib/guide/highlight'
-import {
-  findGuideTargets,
-  getBottomObstacle,
-  getHeaderBottom,
-  getTargetRect,
-  getVisibleTargetRect,
-  isFixed,
-  readGuideNote,
-  scrollToTarget,
-} from '~/lib/guide/highlight-dom'
+import { useGuideLayout } from '~/composables/useGuideLayout'
+import { findGuideTargets, readGuideNote } from '~/lib/guide/highlight-dom'
 import type { MascotScene } from '~/lib/guide/mascot-scene'
 import { createGuidePlayback, type GuidePlayback } from '~/lib/guide/playback'
 import {
@@ -32,7 +23,6 @@ import { getGuideAudioUrl, loadGuideTimeline } from '~/lib/guide/voice'
 const props = defineProps<{ guide: Guide }>()
 
 const DISMISSED_KEY = 'page-guide:invitation-dismissed'
-const COMPACT_WIDTH = 768
 const LOGO = '/assets/logo.png'
 
 const { trackGuide } = useAnalytics()
@@ -54,9 +44,9 @@ const muted = ref(false)
 const stepIndex = ref(0)
 const spokenWords = ref(0)
 const liveNote = ref<string>()
-const ring = ref<Rect>()
 const stageState = ref<'loading' | 'ready' | 'fallback'>('loading')
-const placement = ref<{ bottom?: number; top?: number }>({ bottom: 16 })
+const { dockStyle, ringStyle, setHighlight, clearHighlight, updatePlacement, resetPlacement } =
+  useGuideLayout({ root: rootRef, dock: dockRef, reducedMotion: isCalm })
 
 const audioUrl = getGuideAudioUrl(props.guide.route)
 const modelUrl = guideModelUrl(useRuntimeConfig().public.guideModelVersion as string)
@@ -75,11 +65,6 @@ let playback: GuidePlayback | undefined
 let scene: MascotScene | undefined
 let sceneLoading: AbortController | undefined
 let session = 0
-let highlightTarget: string | undefined
-let concealTarget: HTMLElement | undefined
-let highlightFrame = 0
-let obstacle = 0
-let placementTimer = 0
 
 function readDismissed() {
   try {
@@ -238,106 +223,6 @@ function enterStep(index: number) {
   void setHighlight(next.highlight)
 }
 
-function clearHighlight() {
-  cancelAnimationFrame(highlightFrame)
-  highlightFrame = 0
-  highlightTarget = undefined
-  ring.value = undefined
-  concealTarget?.dispatchEvent(new CustomEvent('guide-conceal', { bubbles: true }))
-  concealTarget = undefined
-  if (placement.value.top !== undefined) {
-    placement.value = { bottom: baseBottom() }
-    nextTick(updatePlacement)
-  }
-}
-
-async function setHighlight(target: string | undefined) {
-  clearHighlight()
-  if (!target) return
-  highlightTarget = target
-  const [first] = findGuideTargets(target)
-  if (!first) {
-    highlightTarget = undefined
-    return
-  }
-  if (first.dataset.guideReveal !== undefined) {
-    // Listen on a stable ancestor: revealing may replace `first`.
-    concealTarget = first.closest<HTMLElement>('[data-guide-scope]') ?? first
-    first.dispatchEvent(new CustomEvent('guide-reveal', { bubbles: true }))
-    await nextTick()
-    if (highlightTarget !== target) return
-  }
-  const elements = findGuideTargets(target)
-  if (!elements.length) {
-    clearHighlight()
-    return
-  }
-  scrollToTarget(elements, !isCalm.value)
-  await nextTick()
-  if (highlightTarget !== target) return
-  placeAroundHighlight(elements)
-  highlightElements = elements
-  highlightLookup = performance.now()
-  followHighlight()
-}
-
-function placeAroundHighlight(elements: HTMLElement[]) {
-  const dock = dockRef.value
-  const rect = getTargetRect(elements)
-  if (!dock || !rect || !elements[0]) return
-  const box = dock.getBoundingClientRect()
-  const baseTop = window.innerHeight - baseBottom() - box.height
-  const dockRect = { top: baseTop, bottom: baseTop + box.height, left: box.left, right: box.right }
-  const header = getHeaderBottom()
-  const scrollable = !isFixed(elements[0])
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-  const reachableTop = scrollable
-    ? Math.max(header + 16, rect.top - (maxScroll - window.scrollY))
-    : rect.top
-  const finalRect = { ...rect, top: reachableTop, bottom: reachableTop + (rect.bottom - rect.top) }
-  const usable = dockRect.top - Math.max(finalRect.top, header)
-  const hidden =
-    overlaps(dockRect, finalRect) &&
-    (!scrollable || usable < Math.min(160, finalRect.bottom - finalRect.top))
-  if (hidden) placement.value = { top: header + 12 }
-  else updatePlacement()
-}
-
-let highlightElements: HTMLElement[] = []
-let highlightLookup = 0
-
-function followHighlight() {
-  const target = highlightTarget
-  const dock = dockRef.value
-  if (!target || !dock) return
-  const now = performance.now()
-  if (now - highlightLookup > 250 || highlightElements.some((el) => !el.isConnected)) {
-    highlightElements = findGuideTargets(target)
-    highlightLookup = now
-  }
-  const elements = highlightElements
-  const rect = elements.length ? getVisibleTargetRect(elements) : undefined
-  if (!rect) {
-    ring.value = undefined
-  } else {
-    const box = dock.getBoundingClientRect()
-    const fixed = isFixed(elements[0]!)
-    const bounds: Rect = {
-      top: fixed ? 4 : getHeaderBottom() + 4,
-      left: 4,
-      right: window.innerWidth - 4,
-      bottom: window.innerHeight - 4,
-    }
-    const compact = window.innerWidth < COMPACT_WIDTH
-    if (overlaps(rect, box) && (compact || rect.right - rect.left < window.innerWidth / 2)) {
-      if (placement.value.top !== undefined) bounds.top = Math.max(bounds.top, box.bottom + 8)
-      else bounds.bottom = box.top - 8
-    }
-    ring.value = clipRect(rect, bounds)
-  }
-  highlightFrame = requestAnimationFrame(followHighlight)
-}
-
 function finish() {
   finished.value = true
   paused.value = true
@@ -429,7 +314,7 @@ function close() {
   teardown()
   isOpen.value = false
   finished.value = false
-  placement.value = { bottom: baseBottom() }
+  resetPlacement()
   launcherHovered.value = false
   if (showsLauncherModel.value) {
     scene?.play('idle')
@@ -454,44 +339,9 @@ function onKeydown(event: KeyboardEvent) {
   close()
 }
 
-function baseBottom() {
-  return Math.max(16, obstacle ? obstacle + 12 : 16)
-}
-
-function updatePlacement() {
-  const dock = dockRef.value
-  const root = rootRef.value
-  if (!dock || !root || placement.value.top !== undefined) return
-  const box = dock.getBoundingClientRect()
-  obstacle = getBottomObstacle(box.left, box.right, root)
-  placement.value = { bottom: baseBottom() }
-}
-
-const dockStyle = computed(() =>
-  placement.value.top !== undefined
-    ? { top: `${placement.value.top}px` }
-    : { bottom: `${placement.value.bottom}px` },
-)
-
-const ringStyle = computed(() => {
-  const r = ring.value
-  if (!r) return undefined
-  return {
-    transform: `translate(${r.left - 4}px, ${r.top - 4}px)`,
-    width: `${r.right - r.left + 8}px`,
-    height: `${r.bottom - r.top + 8}px`,
-  }
-})
-
 onMounted(() => {
   void prepareTimeline()
   document.addEventListener('keydown', onKeydown)
-  window.addEventListener('resize', updatePlacement)
-  updatePlacement()
-  // Fixed page elements (simulator, survey prompt) appear without notifying.
-  placementTimer = window.setInterval(() => {
-    if (!document.hidden) updatePlacement()
-  }, 800)
   if (showsLauncherModel.value) {
     const { readyTarget } = props.guide
     cancelPreload = scheduleMascotPreload(
@@ -509,9 +359,7 @@ onBeforeUnmount(() => {
   cancelPreload()
   teardown()
   disposeScene()
-  window.clearInterval(placementTimer)
   document.removeEventListener('keydown', onKeydown)
-  window.removeEventListener('resize', updatePlacement)
 })
 </script>
 
