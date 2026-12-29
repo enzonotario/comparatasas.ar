@@ -1,6 +1,6 @@
 /**
  * Outermost points of the mascot across every frame of every clip, in model
- * units (feet at the origin, facing +Z). Measured on `public/guide/carpincho.glb`.
+ * units (feet at the origin, facing +Z). Measured on `public/guide/carpincho.<hash>.glb`.
  */
 export const MASCOT_EXTREMES: ReadonlyArray<readonly [number, number, number]> = [
   [-0.141, 1.007, -0.011],

@@ -1,6 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
   AGENT_NEGOTIATED_ROUTES,
@@ -26,13 +24,6 @@ const categoryIconVersions = readCategoryIconVersions(
   categoryIconsDir,
   process.env.NODE_ENV === 'production',
 )
-const guideModelVersion =
-  process.env.NODE_ENV === 'production'
-    ? createHash('sha256')
-        .update(readFileSync(new URL(`./public${GUIDE_MODEL_URL}`, import.meta.url)))
-        .digest('hex')
-        .slice(0, 10)
-    : ''
 // Coolify Dockerfile sets NITRO_PRESET=bun. Cloudflare Pages keeps the default.
 const isBunPreset = process.env.NITRO_PRESET === 'bun'
 // `isr` is platform-specific (Vercel/Netlify). Bun needs Nitro `swr` cache.
@@ -156,7 +147,6 @@ export default defineNuxtConfig({
     public: {
       showProductScenarios: false,
       categoryIconVersions,
-      guideModelVersion,
       opinaUrl: process.env.NUXT_PUBLIC_OPINA_URL || 'https://opina.enzonotario.me',
       opinaKey: process.env.NUXT_PUBLIC_OPINA_KEY || 'pk_ukf7rlillrzg7io6',
       /** CSAT survey for visit-gated prompt + footer (page-feedback slot is separate). */
@@ -166,7 +156,7 @@ export default defineNuxtConfig({
   },
   routeRules: {
     // Exact path: `/guide/audio/*` sets its own cache headers.
-    ...(guideModelVersion
+    ...(process.env.NODE_ENV === 'production'
       ? {
           [GUIDE_MODEL_URL]: {
             headers: { 'cache-control': `public, max-age=${GUIDE_MODEL_MAX_AGE}, immutable` },

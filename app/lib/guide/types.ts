@@ -3,13 +3,12 @@ export const GUIDE_ANIMATIONS = ['idle', 'wave', 'talk', 'point', 'think', 'cele
 
 export type GuideAnimation = (typeof GUIDE_ANIMATIONS)[number]
 
-export const GUIDE_MODEL_URL = '/guide/carpincho.glb'
-/** One year. Safe only because the production URL carries the file hash. */
+/**
+ * The name carries the first 10 hex digits of the file's SHA-256, so the file
+ * can be cached forever. Replacing the model means renaming it; a test checks this.
+ */
+export const GUIDE_MODEL_URL = '/guide/carpincho.a8803a9a68.glb'
 export const GUIDE_MODEL_MAX_AGE = 60 * 60 * 24 * 365
-
-export function guideModelUrl(version?: string): string {
-  return version ? `${GUIDE_MODEL_URL}?v=${version}` : GUIDE_MODEL_URL
-}
 
 export interface GuideStep {
   id: string

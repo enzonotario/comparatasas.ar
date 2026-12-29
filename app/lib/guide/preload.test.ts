@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   canPreloadMascot,
@@ -5,7 +7,7 @@ import {
   forgetMascotModel,
   scheduleMascotPreload,
 } from './preload'
-import { GUIDE_MODEL_URL, guideModelUrl } from './types'
+import { GUIDE_MODEL_URL } from './types'
 
 describe('canPreloadMascot', () => {
   it('preloads on ordinary connections', () => {
@@ -147,9 +149,13 @@ describe('mascot model request', () => {
     expect(fetchMock).toHaveBeenCalledOnce()
   })
 
-  it('versions the URL with the file hash', () => {
-    expect(guideModelUrl('abc123')).toBe(`${GUIDE_MODEL_URL}?v=abc123`)
-    expect(guideModelUrl('')).toBe(GUIDE_MODEL_URL)
+  it('carries the file hash in its name', () => {
+    const file = readFileSync(new URL(`../../../public${GUIDE_MODEL_URL}`, import.meta.url))
+    const hash = createHash('sha256').update(file).digest('hex').slice(0, 10)
+    expect(GUIDE_MODEL_URL).toBe(`/guide/carpincho.${hash}.glb`)
+    expect(readdirSync(new URL('../../../public/guide/', import.meta.url))).toEqual([
+      `carpincho.${hash}.glb`,
+    ])
   })
 
   it('uses low priority only for background loads', async () => {

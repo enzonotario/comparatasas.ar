@@ -19,7 +19,7 @@ import {
   timelineMismatches,
   type GuideTimeline,
 } from '~/lib/guide/timeline'
-import { guideModelUrl, type Guide } from '~/lib/guide/types'
+import { GUIDE_MODEL_URL, type Guide } from '~/lib/guide/types'
 import { getGuideAudioUrl, loadGuideTimeline } from '~/lib/guide/voice'
 
 const props = defineProps<{ guide: Guide }>()
@@ -51,7 +51,7 @@ const { dockStyle, ringStyle, setHighlight, clearHighlight, updatePlacement, res
   useGuideLayout({ root: rootRef, dock: dockRef, reducedMotion: isCalm })
 
 const audioUrl = getGuideAudioUrl(props.guide.route)
-const modelUrl = guideModelUrl(useRuntimeConfig().public.guideModelVersion as string)
+const modelUrl = GUIDE_MODEL_URL
 /** Whether the closed state shows the 3D mascot instead of the round image. */
 const showsLauncherModel = ref(supportsMascotPreload())
 const launcherHovered = ref(false)
