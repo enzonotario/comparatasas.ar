@@ -234,7 +234,7 @@ const textoActualizacion = computed(() => {
 
     <div v-else-if="bonds.length" class="space-y-6">
       <!-- Mobile: lista -->
-      <div class="sm:hidden flex flex-col gap-3">
+      <div data-guide="cer-table" class="sm:hidden flex flex-col gap-3">
         <div
           v-for="item in bondsForList"
           :key="item.ticker"
@@ -274,7 +274,10 @@ const textoActualizacion = computed(() => {
       </div>
 
       <!-- sm+: tabla -->
-      <div class="hidden sm:block border border-default rounded-lg overflow-hidden">
+      <div
+        data-guide="cer-table"
+        class="hidden sm:block border border-default rounded-lg overflow-hidden"
+      >
         <UTable
           v-model:sorting="sorting"
           v-model:row-selection="rowSelection"
@@ -290,7 +293,10 @@ const textoActualizacion = computed(() => {
         </UTable>
       </div>
 
-      <div class="border border-default rounded-lg p-4 bg-white dark:bg-neutral-900">
+      <div
+        data-guide="cer-curve"
+        class="border border-default rounded-lg p-4 bg-white dark:bg-neutral-900"
+      >
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h3 class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
             Curva de Rendimientos ({{ curvaMode === 'tem' ? 'TEM' : 'TIR' }} vs Días)
