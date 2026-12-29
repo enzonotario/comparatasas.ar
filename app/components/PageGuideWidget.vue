@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { useAnalytics } from '~/composables/useAnalytics'
 import { useGuideLayout } from '~/composables/useGuideLayout'
+import {
+  createGuideTracker,
+  whenInViewport,
+  type GuideCloseReason,
+  type GuideLauncher,
+  type GuidePageView,
+  type GuideSource,
+  type GuideStepVia,
+} from '~/lib/guide/analytics'
 import { findGuideTargets, readGuideNote } from '~/lib/guide/highlight-dom'
 import { hideInvitationFor, isInvitationHidden } from '~/lib/guide/invitation'
 import type { MascotScene } from '~/lib/guide/mascot-scene'
@@ -22,7 +31,7 @@ import {
 } from '~/lib/guide/timeline'
 import { GUIDE_MODEL_URL, type Guide } from '~/lib/guide/types'
 
-const props = defineProps<{ guide: Guide; recorded?: GuideTimeline }>()
+const props = defineProps<{ guide: Guide; recorded?: GuideTimeline; pageView?: GuidePageView }>()
 
 const storage = () => localStorage
 const LOGO = '/assets/logo.png'
@@ -67,6 +76,38 @@ let playback: GuidePlayback | undefined
 let scene: MascotScene | undefined
 let sceneLoading: AbortController | undefined
 let session = 0
+let audioFailed = false
+let stepVia: GuideStepVia = 'playback'
+let stopWatchingView = () => {}
+
+const tracker = createGuideTracker({
+  route: props.guide.route,
+  steps: props.guide.steps,
+  track: trackGuide,
+  pageView: props.pageView,
+  sound: () => (audioFailed ? 'unavailable' : muted.value ? 'off' : 'on'),
+})
+
+function launcherType(): GuideLauncher {
+  return showsLauncherModel.value && stageState.value === 'ready' ? '3d' : 'image'
+}
+
+/** Count the view once the launcher has settled and is on screen. */
+function watchView() {
+  stopWatchingView()
+  const launcher = launcherRef.value
+  if (tracker.isViewed() || !launcher) return
+  if (showsLauncherModel.value && stageState.value !== 'ready') return
+  stopWatchingView = whenInViewport(launcher, () =>
+    tracker.view(launcherType(), !invitationDismissed.value),
+  )
+}
+
+watch([launcherRef, stageState, showsLauncherModel], watchView, { flush: 'post' })
+
+function trackProgress() {
+  if (playback) tracker.progress(playback.time())
+}
 
 function hideInvitation(reason: 'open' | 'dismiss') {
   invitationDismissed.value = true
@@ -75,7 +116,7 @@ function hideInvitation(reason: 'open' | 'dismiss') {
 
 function dismissInvitation() {
   hideInvitation('dismiss')
-  trackGuide({ action: 'dismiss', route: props.guide.route })
+  tracker.dismiss()
   launcherRef.value?.focus()
 }
 
@@ -85,8 +126,10 @@ if (props.recorded && !timelineMismatches(props.guide, props.recorded).length) {
   voiceMatches = false
 }
 
-function open() {
+function open(source: GuideSource) {
   if (isOpen.value) return
+  stopWatchingView()
+  tracker.open(source, launcherType(), !invitationDismissed.value)
   isOpen.value = true
   finished.value = false
   paused.value = false
@@ -96,21 +139,27 @@ function open() {
   const current = ++session
 
   const audio = voiceMatches ? audioRef.value : undefined
+  audioFailed = false
   if (!audio) trackFallback('audio')
   if (audio) audio.muted = muted.value
   playback = createGuidePlayback({
     audio,
     getDuration: () => timeline.duration,
     onTick,
-    onEnd: finish,
+    onEnd: () => {
+      tracker.progress(timeline.duration)
+      finish()
+    },
+    onExternalPause: (value) => {
+      trackProgress()
+      setPaused(value)
+    },
     onFallback: () => trackFallback('audio'),
-    onExternalPause: setPaused,
   })
   // Synchronous, inside the click handler: iOS rejects deferred playback.
   playback.start()
   scene?.setCompact(false)
   enterStep(0)
-  trackGuide({ action: 'open', route: props.guide.route })
   if (!sceneLoading) void loadScene(false)
 
   nextTick(() => {
@@ -121,7 +170,8 @@ function open() {
 }
 
 function trackFallback(kind: 'audio' | '3d' | '3d-preload') {
-  trackGuide({ action: 'fallback', route: props.guide.route, fallback: kind })
+  if (kind === 'audio') audioFailed = true
+  tracker.fallback(kind)
 }
 
 const reportSceneFailure = createMascotFailureReporter(trackFallback)
@@ -185,6 +235,7 @@ function currentAnimation() {
 }
 
 function onTick(time: number) {
+  tracker.progress(time)
   const index = stepIndexAt(timeline.steps, time)
   if (index !== stepIndex.value) {
     stepIndex.value = index
@@ -199,6 +250,7 @@ function onTick(time: number) {
 function enterStep(index: number) {
   const next = props.guide.steps[index]
   if (!next) return
+  tracker.step(index, stepVia)
   scene?.play(paused.value ? 'idle' : next.anim)
   liveNote.value = next.liveNote ? readGuideNote(next.liveNote) : undefined
   void setHighlight(next.highlight)
@@ -212,7 +264,7 @@ function finish() {
   spokenWords.value = subtitle.value.length
   liveNote.value = undefined
   scene?.play('idle')
-  trackGuide({ action: 'complete', route: props.guide.route })
+  tracker.complete()
   const hadFocus = dockRef.value?.contains(document.activeElement)
   nextTick(() => {
     updatePlacement()
@@ -233,9 +285,12 @@ function setPaused(value: boolean) {
 function togglePause() {
   if (!playback || finished.value) return
   if (paused.value) {
+    tracker.control('resume')
     playback.resume()
     setPaused(false)
   } else {
+    tracker.control('pause')
+    trackProgress()
     playback.pause()
     setPaused(true)
   }
@@ -246,15 +301,24 @@ function goTo(index: number) {
   const target = timeline.steps[index]
   if (!target) return
   finished.value = false
-  playback.seek(Math.max(0, target.start))
+  const time = Math.max(0, target.start)
+  trackProgress()
+  tracker.seeked(time)
+  stepVia = 'skip'
+  playback.seek(time)
+  stepVia = 'playback'
 }
 
 function previous() {
-  if (stepIndex.value > 0) goTo(stepIndex.value - 1)
+  if (stepIndex.value <= 0) return
+  tracker.control('previous')
+  goTo(stepIndex.value - 1)
 }
 
 function next() {
+  tracker.control('next')
   if (isLast.value) {
+    trackProgress()
     playback?.end()
     finish()
     return
@@ -264,6 +328,8 @@ function next() {
 
 function replay() {
   if (!playback) return
+  tracker.replay()
+  audioFailed = !voiceMatches
   finished.value = false
   spokenWords.value = 0
   paused.value = false
@@ -278,6 +344,7 @@ function replay() {
 
 function toggleMute() {
   muted.value = !muted.value
+  tracker.control(muted.value ? 'mute' : 'unmute')
   if (audioRef.value) audioRef.value.muted = muted.value
 }
 
@@ -288,10 +355,10 @@ function teardown() {
   clearHighlight()
 }
 
-function close() {
+function close(reason: GuideCloseReason) {
   if (!isOpen.value) return
-  if (!finished.value)
-    trackGuide({ action: 'close', route: props.guide.route, step: step.value.id })
+  trackProgress()
+  tracker.close(reason)
   teardown()
   isOpen.value = false
   finished.value = false
@@ -310,18 +377,24 @@ function close() {
   })
 }
 
-function followLink(to: string) {
-  trackGuide({ action: 'next_link', route: props.guide.route, linkUrl: to })
-  close()
+function followLink(to: string, index: number) {
+  tracker.nextLink(to, index)
+  close('navigation')
+}
+
+function onPagehide() {
+  close('pagehide')
 }
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key !== 'Escape' || !isOpen.value || event.defaultPrevented) return
-  close()
+  close('escape')
 }
 
 onMounted(() => {
   document.addEventListener('keydown', onKeydown)
+  window.addEventListener('pagehide', onPagehide)
+  watchView()
   if (showsLauncherModel.value) {
     const { readyTarget } = props.guide
     cancelPreload = scheduleMascotPreload(
@@ -337,6 +410,10 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   cancelPreload()
+  stopWatchingView()
+  trackProgress()
+  tracker.close('navigation')
+  window.removeEventListener('pagehide', onPagehide)
   teardown()
   releaseGuideAudio(audioRef.value)
   disposeScene()
@@ -381,7 +458,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="py-2 pl-3 pr-1 text-sm font-medium text-highlighted whitespace-nowrap rounded-full focus-visible:outline-2 focus-visible:outline-primary"
-            @click="open"
+            @click="open('invitation')"
           >
             {{ guide.invitation ?? '¿Te explico esta página?' }}
           </button>
@@ -409,7 +486,7 @@ onBeforeUnmount(() => {
             ]"
             aria-label="Explicame esta página"
             aria-haspopup="dialog"
-            @click="open"
+            @click="open('mascot')"
             @pointerenter="launcherHovered = $event.pointerType === 'mouse'"
             @pointerleave="launcherHovered = false"
           >
@@ -466,7 +543,7 @@ onBeforeUnmount(() => {
                 :data-guide-first-action="i === 0 ? '' : undefined"
                 trailing-icon="i-lucide-arrow-right"
                 block
-                @click="followLink(link.to)"
+                @click="followLink(link.to, i)"
               />
               <UButton
                 label="Ver de nuevo"
@@ -529,7 +606,7 @@ onBeforeUnmount(() => {
               variant="ghost"
               class="rounded-full"
               aria-label="Cerrar la explicación"
-              @click="close"
+              @click="close('button')"
             />
           </div>
         </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useAnalytics } from '~/composables/useAnalytics'
+import type { GuidePageView } from '~/lib/guide/analytics'
 import type { GuideTimeline } from '~/lib/guide/timeline'
 import { isGuideShownFor, type Guide } from '~/lib/guide/types'
 
@@ -10,6 +11,7 @@ const PageGuideWidget = defineAsyncComponent(() => import('./PageGuideWidget.vue
 interface LoadedGuide {
   guide: Guide
   timeline?: GuideTimeline
+  pageView: GuidePageView
 }
 
 const loaded = shallowRef<LoadedGuide>()
@@ -26,7 +28,8 @@ async function load(path: string) {
       loadGuide(target),
       loadGuideTimeline(target).catch(() => undefined),
     ])
-    if (guide && current === request) loaded.value = { guide, timeline }
+    if (guide && current === request)
+      loaded.value = { guide, timeline, pageView: { viewed: false } }
   } catch {
     // The page works without its guide. Report the route pattern once per page view.
     if (current !== request) return
@@ -49,5 +52,6 @@ onBeforeUnmount(() => request++)
     :key="route.path"
     :guide="loaded.guide"
     :recorded="loaded.timeline"
+    :page-view="loaded.pageView"
   />
 </template>

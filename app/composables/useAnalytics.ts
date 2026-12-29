@@ -1,4 +1,5 @@
 import type { AnalyticsCategory } from '~/lib/analytics-categories'
+import type { GuideEvent } from '~/lib/guide/analytics'
 
 /** Sent when a caller omits `contentType`; callers should pass an explicit category. */
 const FALLBACK_CONTENT_TYPE = 'link'
@@ -42,20 +43,35 @@ export function useAnalytics() {
     })
   }
 
-  function trackGuide(params: {
-    action: 'open' | 'complete' | 'close' | 'dismiss' | 'next_link' | 'fallback'
-    route: string
-    step?: string
-    linkUrl?: string
-    fallback?: 'audio' | '3d' | '3d-preload' | 'load'
-  }) {
-    gtag('event', `guide_${params.action}`, {
+  /** Page guide events; see docs/guide-analytics.md. */
+  function trackGuide(params: GuideEvent) {
+    if (import.meta.server) return
+    const values: Record<string, string | number | undefined> = {
       event_category: 'guide',
       guide_route: params.route,
-      ...(params.fallback ? { guide_fallback: params.fallback } : {}),
-      ...(params.step ? { guide_step: params.step } : {}),
-      ...(params.linkUrl ? { link_url: params.linkUrl } : {}),
-    })
+      guide_fallback: params.fallback,
+      guide_step: params.step,
+      guide_step_position: params.stepPosition,
+      guide_step_via: params.stepVia,
+      guide_launcher: params.launcher,
+      guide_invitation: params.invitation,
+      guide_source: params.source,
+      guide_control: params.control,
+      guide_seconds: params.seconds,
+      guide_sound: params.sound,
+      guide_close_reason: params.reason,
+      link_url: params.linkUrl,
+      guide_link_position: params.linkPosition,
+    }
+    try {
+      gtag(
+        'event',
+        `guide_${params.action}`,
+        Object.fromEntries(Object.entries(values).filter(([, value]) => value !== undefined)),
+      )
+    } catch {
+      // Blocked or broken analytics must not affect the guide.
+    }
   }
 
   return {
