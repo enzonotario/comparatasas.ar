@@ -8,10 +8,11 @@
  * Pages whose text and voice are unchanged are skipped. Voice settings come
  * from the guide data.
  *
- * The current /plazos-fijos recording has a spliced sentence: the first
- * sentence of step `tna` comes from the separately approved clip `tna-1`
- * (see `splices` in its timeline). It counts as current and is kept unless
- * the text or voice changes, or `--force` or `--step tna` re-records it.
+ * Some recordings contain spliced takes, listed under `splices` in their
+ * timelines: /plazos-fijos (step `tna`), /plazos-fijos/uva-pago-periodico
+ * (step `table`) and /fondos (step `returns`). They count as current and are
+ * kept unless the text or voice changes or `--step` re-records that step.
+ * `--force` refuses to overwrite them without `--overwrite-splices`.
  */
 import { execFileSync } from 'node:child_process'
 import {
@@ -64,6 +65,7 @@ const { values: args } = parseArgs({
     staging: { type: 'string' },
     budget: { type: 'string', default: '6000' },
     force: { type: 'boolean', default: false },
+    'overwrite-splices': { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
   },
 })
@@ -290,6 +292,11 @@ if (args.step) {
         `skip ${guide.route}: text and voice unchanged${spliced ? ` (spliced: ${spliced})` : ''}`,
       )
       return false
+    }
+    if (args.force && existing?.splices?.length && !args['overwrite-splices']) {
+      throw new Error(
+        `${guide.route} has spliced takes; pass --overwrite-splices to replace them with --force`,
+      )
     }
     return true
   })
