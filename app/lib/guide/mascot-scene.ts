@@ -26,6 +26,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createMascotAnimator, type MascotAnimator } from './mascot-animation'
 import { frameMascot, MASCOT_FOV } from './mascot-framing'
 import { mouthResponse } from './mascot-mouth'
+import { createReleaseGate } from './mascot-release'
 import type { GuideAnimation } from './types'
 
 export interface MascotSceneOptions {
@@ -130,9 +131,13 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
   const camera = new PerspectiveCamera(MASCOT_FOV, 1, 0.1, 20)
   let environment: ReturnType<PMREMGenerator['fromScene']> | undefined
 
+  // three's compileAsync polls forever if the context is lost mid-compile,
+  // so every wait during loading also ends when the scene is released.
+  const { release, wait: untilReleased } = createReleaseGate()
+
   async function compile(root: Object3D, target?: Scene) {
     if (typeof renderer.compileAsync === 'function') {
-      await renderer.compileAsync(root, camera, target)
+      await untilReleased(renderer.compileAsync(root, camera, target))
     } else {
       renderer.compile(root, camera, target)
     }
@@ -203,6 +208,7 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
   function dispose() {
     if (disposed) return
     disposed = true
+    release()
     stop()
     window.clearTimeout(shrinkTimer)
     observer?.disconnect()
@@ -230,6 +236,7 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
   }
   canvas.addEventListener('webglcontextlost', onContextLost)
   options.signal?.addEventListener('abort', dispose)
+  if (options.signal?.aborted) dispose()
 
   let compact = options.compact ?? false
   const isStill = () => compact && reducedMotion
@@ -306,7 +313,7 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
   }
 
   async function step() {
-    await yieldToMain()
+    await untilReleased(yieldToMain())
     assertAlive()
   }
 
@@ -315,12 +322,19 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     await setupEnvironment()
     await step()
     setupLights()
-    const data = await options.model
+    const data = await untilReleased(options.model)
     await step()
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    const gltf = await loader.parseAsync(data, '')
+    const parsing = loader.parseAsync(data, '')
+    parsing.then(
+      (gltf) => {
+        if (disposed) disposeTree(gltf.scene)
+      },
+      () => {},
+    )
+    const gltf = await untilReleased(parsing)
     const model = gltf.scene
-    if (disposed || options.signal?.aborted) {
+    if (options.signal?.aborted) {
       disposeTree(model)
       assertAlive()
     }
@@ -377,7 +391,9 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     })
     const compiling: Promise<void>[] = []
     for (const mesh of meshes) {
-      compiling.push(compile(mesh, scene))
+      const compiled = compile(mesh, scene)
+      compiled.catch(() => {})
+      compiling.push(compiled)
       await step()
     }
     await Promise.all(compiling)

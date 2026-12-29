@@ -16,6 +16,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { createMascotAnimator, CROSSFADE_SECONDS } from './mascot-animation'
 import { frameMascot, MASCOT_FOV } from './mascot-framing'
 import { mouthResponse } from './mascot-mouth'
+import { createReleaseGate } from './mascot-release'
 import { mouthOpenAt } from './timeline'
 import { GUIDE_ANIMATIONS, GUIDE_MODEL_URL } from './types'
 import { loadGuideTimeline } from './voice'
@@ -223,5 +224,16 @@ describe('mouthResponse', () => {
       const gap = (timeline.steps[i - 1]!.end + timeline.steps[i]!.start) / 2
       expect(mouthResponse(mouthOpenAt(timeline.mouth, gap))).toBe(0)
     }
+  })
+})
+
+describe('mascot release gate', () => {
+  it('settles work that would never finish once released', async () => {
+    const gate = createReleaseGate()
+    expect(await gate.wait(Promise.resolve(1))).toBe(1)
+    const stuck = gate.wait(new Promise(() => {}))
+    gate.release()
+    await expect(stuck).rejects.toThrow(/released/)
+    await expect(gate.wait(new Promise(() => {}))).rejects.toThrow(/released/)
   })
 })
