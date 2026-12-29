@@ -632,7 +632,11 @@ const hasActiveFilters = computed(
           description="Probá aflojar algún filtro o limpiar la búsqueda."
         />
 
-        <div v-if="isDesktop" class="overflow-x-auto rounded-lg border border-default">
+        <div
+          v-if="isDesktop"
+          data-guide="fal-table"
+          class="overflow-x-auto rounded-lg border border-default"
+        >
           <UTable
             v-model:sorting="sorting"
             v-model:row-selection="rowSelection"
@@ -648,7 +652,7 @@ const hasActiveFilters = computed(
           />
         </div>
 
-        <div v-else class="flex flex-col gap-3">
+        <div v-else data-guide="fal-table" class="flex flex-col gap-3">
           <button
             v-for="row in sortedRows"
             :key="row.rowId"
