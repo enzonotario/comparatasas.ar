@@ -11,6 +11,7 @@ import {
   resolvePlazoFijoRatesByStandardPlazo,
 } from '../lib/plazo-fijo-rates'
 import {
+  dedupePlazoFijoEntities,
   getPlazoFijoShortName,
   getPlazoFijoLogo,
   getPlazoFijoUrl,
@@ -62,7 +63,9 @@ export function usePlazosFijos() {
   )
 
   const plazosFijosTableRows = computed((): PlazoFijoTableRow[] => {
-    return (plazosFijos.value ?? []).flatMap(mapEntityToTableRows).sort(comparePlazoFijoTableRows)
+    return dedupePlazoFijoEntities(plazosFijos.value ?? [])
+      .flatMap(mapEntityToTableRows)
+      .sort(comparePlazoFijoTableRows)
   })
 
   const plazosFijosPlazoColumns = computed(() =>

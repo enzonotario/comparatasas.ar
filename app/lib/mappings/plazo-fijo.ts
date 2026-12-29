@@ -29,7 +29,12 @@ export const plazoFijoInstitutions: Array<{
     url: 'https://www.santander.com.ar/personas?ref=comparatasas',
   },
   {
-    names: ['BANCO DE GALICIA Y BUENOS AIRES S.A.U.', 'Banco Galicia', 'Galicia+'],
+    names: [
+      'BANCO DE GALICIA Y BUENOS AIRES S.A.',
+      'BANCO DE GALICIA Y BUENOS AIRES S.A.U.',
+      'Banco Galicia',
+      'Galicia+',
+    ],
     logo: 'https://api.argentinadatos.com/static/logos/banco-galicia.png',
     shortName: 'Banco Galicia',
     url: 'https://www.galicia.ar/personas?ref=comparatasas',
@@ -83,6 +88,7 @@ export const plazoFijoInstitutions: Array<{
   },
   {
     names: ['BANCO DE COMERCIO S.A.', 'Banco de Comercio'],
+    logo: '/assets/logos/banco-de-comercio.png',
     shortName: 'Banco de Comercio',
     url: 'https://www.bancodecomercio.com.ar/',
   },
@@ -118,6 +124,7 @@ export const plazoFijoInstitutions: Array<{
   },
   {
     names: ['BANCO DEL CHUBUT S.A.', 'Banco del Chubut', 'BANCO DEL CHUBUT'],
+    logo: 'https://api.argentinadatos.com/static/logos/banco-chubut.png',
     shortName: 'Banco del Chubut',
     url: 'https://bancochubut.com.ar/?ref=comparatasas',
   },
@@ -129,6 +136,7 @@ export const plazoFijoInstitutions: Array<{
   },
   {
     names: ['BANCO DINO S.A.', 'Banco Dino', 'BANCO DINO'],
+    logo: 'https://api.argentinadatos.com/static/logos/banco-dino.png',
     shortName: 'Banco Dino',
     url: 'https://bancodino.com/?ref=comparatasas',
   },
@@ -146,22 +154,25 @@ export const plazoFijoInstitutions: Array<{
   },
   {
     names: ['BANCO MASVENTAS S.A.', 'Banco Masventas', 'BANCO MASVENTAS', 'BMV'],
+    logo: 'https://api.argentinadatos.com/static/logos/banco-masventas.jpeg',
     shortName: 'Banco Masventas',
     url: 'https://masventas.com.ar/?ref=comparatasas',
   },
   {
     names: ['BANCO MERIDIAN S.A.', 'Banco Meridian', 'BANCO MERIDIAN'],
+    logo: 'https://api.argentinadatos.com/static/logos/banco-meridian.jpg',
     shortName: 'Banco Meridian',
     url: 'https://bancomeridian.com.ar/?ref=comparatasas',
   },
   {
     names: [
+      'BANCO PROVINCIA DE TIERRA DEL FUEGO',
       'BANCO DE LA PROVINCIA DE TIERRA DEL FUEGO',
       'BANCO TIERRA DEL FUEGO',
       'Banco Tierra del Fuego',
       'BTF',
     ],
-    logo: 'https://api.argentinadatos.com/static/logos/banco-tierra-del-fuego.png',
+    logo: '/assets/logos/banco-tierra-del-fuego.png',
     shortName: 'Banco Tierra del Fuego',
     url: 'https://www.btf.com.ar/?ref=comparatasas',
   },
@@ -173,6 +184,7 @@ export const plazoFijoInstitutions: Array<{
   },
   {
     names: ['BIBANK S.A.', 'Bibank', 'BIBANK'],
+    logo: 'https://api.argentinadatos.com/static/logos/bibank.jpeg',
     shortName: 'Bibank',
     url: 'https://bibank.com.ar/?ref=comparatasas',
   },
@@ -184,23 +196,26 @@ export const plazoFijoInstitutions: Array<{
   },
   {
     names: ['Banco Mariva', 'Banco Mariva S.A.'],
+    logo: 'https://api.argentinadatos.com/static/logos/banco-mariva.png',
     shortName: 'Banco Mariva',
     url: 'https://mariva.com.ar/?ref=comparatasas',
   },
   {
     names: ['REBA COMPAÑIA FINANCIERA S.A.', 'Reba'],
+    logo: 'https://api.argentinadatos.com/static/logos/reba.png',
     shortName: 'Reba',
     url: 'https://reba.com.ar/?ref=comparatasas',
   },
   {
-    names: ['CRÉDITO REGIONAL COMPAÑÍA FINANCIERA S.A.U.', 'Crédito Regional'],
-    shortName: 'Crédito Regional',
-    url: 'https://creditoregional.com.ar/',
+    names: ['BANCO PATAGONIA S.A.', 'Banco Patagonia'],
+    logo: 'https://api.argentinadatos.com/static/logos/banco-patagonia.svg',
+    shortName: 'Banco Patagonia',
+    url: 'https://www.bancopatagonia.com.ar/?ref=comparatasas',
   },
   {
-    names: ['BANCO DE FORMOSA S.A.', 'Banco de Formosa'],
-    shortName: 'Banco de Formosa',
-    url: 'https://www.bancoformosa.com.ar/simulador-plazo-fijo.aspx',
+    names: ['BANCO PIANO S.A.', 'Banco Piano'],
+    shortName: 'Banco Piano',
+    url: 'https://www.bancopiano.com.ar/?ref=comparatasas',
   },
   {
     names: ['UALA', 'Ualá', 'UALÁ'],
@@ -271,4 +286,20 @@ export function getPlazoFijoUrl(name: string, medium = 'plazos-fijos'): string |
   }
 
   return undefined
+}
+
+/**
+ * Keeps one entry per institution. ArgentinaDatos lists BCRA entities first and
+ * appends extra sources after them, so the first entry is the canonical one.
+ */
+export function dedupePlazoFijoEntities<T extends { entidad: string }>(items: T[]): T[] {
+  const seen = new Set<string>()
+
+  return items.filter((item) => {
+    const key = plazoFijoNameKey(getPlazoFijoShortName(item?.entidad))
+    if (!key) return true
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }

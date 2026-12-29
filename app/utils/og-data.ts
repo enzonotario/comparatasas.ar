@@ -1,4 +1,4 @@
-import { getPlazoFijoShortName } from '../lib/mappings/plazo-fijo'
+import { dedupePlazoFijoEntities, getPlazoFijoShortName } from '../lib/mappings/plazo-fijo'
 
 export interface OgTopItem {
   name: string
@@ -50,7 +50,7 @@ export function top3PlazosFijos(
     tasas?: Array<{ tna: number }>
   }>,
 ): OgTopItem[] {
-  const flat = data.flatMap((item) => {
+  const flat = dedupePlazoFijoEntities(data).flatMap((item) => {
     if (item.tasas?.length) {
       return item.tasas.map((tasa) => ({ entidad: item.entidad, tnaClientes: tasa.tna }))
     }

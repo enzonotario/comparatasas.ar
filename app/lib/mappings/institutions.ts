@@ -39,6 +39,7 @@ export const institutions: Array<{
   },
   {
     names: [
+      'BANCO DE GALICIA Y BUENOS AIRES S.A.',
       'BANCO DE GALICIA Y BUENOS AIRES S.A.U.',
       'Banco Galicia',
       'Galicia',
@@ -433,6 +434,12 @@ export const institutions: Array<{
     logo: 'https://api.argentinadatos.com/static/logos/banco-dino.png',
     shortName: 'Banco Dino',
     url: 'https://bancodino.com/?ref=comparatasas',
+  },
+  {
+    names: ['BANCO DE COMERCIO S.A.', 'Banco de Comercio'],
+    logo: '/assets/logos/banco-de-comercio.png',
+    shortName: 'Banco de Comercio',
+    url: 'https://www.bancodecomercio.com.ar/?ref=comparatasas',
   },
   {
     names: ['BANCO MASVENTAS S.A.', 'Banco Masventas', 'BANCO MASVENTAS', 'BMV'],
