@@ -63,6 +63,19 @@ const { plazosFijosTableRows, plazosFijosPlazoColumns, chartItemsForDays, loadin
 const { amount, days, isSimulating } = useInvestmentSimulator()
 
 const plazosFijosChartItems = computed(() => chartItemsForDays(days.value))
+
+const GUIDE_COLUMNS = { '30': 'tna-30' }
+
+const maxTna30GuideNote = computed(() => {
+  const max = Math.max(
+    0,
+    ...plazosFijosTableRows.value.flatMap((row) =>
+      (row.ratesByPlazo['30'] ?? []).map((c) => c.tna),
+    ),
+  )
+  if (!(max > 0)) return undefined
+  return `La TNA más alta a 30 días que hay hoy en la tabla es ${max.toFixed(2)}%.`
+})
 </script>
 
 <template>
@@ -76,6 +89,7 @@ const plazosFijosChartItems = computed(() => chartItemsForDays(days.value))
         { value: 180, label: '180d' },
         { value: 365, label: '365d' },
       ]"
+      guide-target="simulator"
       days-field-description="Elegí un plazo para resaltar la columna correspondiente y simular la ganancia con interés simple."
     />
 
@@ -104,6 +118,10 @@ const plazosFijosChartItems = computed(() => chartItemsForDays(days.value))
         :simulator-days="days"
         :amount="amount"
         entity-section="plazos-fijos"
+        data-guide="rates-table"
+        :guide-columns="GUIDE_COLUMNS"
+        :data-guide-note="maxTna30GuideNote ? 'max-tna-30' : undefined"
+        :data-guide-value="maxTna30GuideNote"
       />
 
       <div v-if="!loading && !plazosFijosTableRows.length" class="text-center py-8">
