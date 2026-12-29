@@ -168,10 +168,11 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
     highlightFrame = requestAnimationFrame(followHighlight)
   }
 
+  // Offsets use a transform so placing the dock never counts as a layout shift.
   const dockStyle = computed(() =>
     placement.value.top !== undefined
       ? { top: `${placement.value.top}px` }
-      : { bottom: `${placement.value.bottom}px` },
+      : { bottom: '0px', transform: `translateY(-${placement.value.bottom}px)` },
   )
 
   const ringStyle = computed(() => (ring.value ? ringStyleFor(ring.value) : undefined))
