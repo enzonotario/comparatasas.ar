@@ -268,7 +268,7 @@ function previous() {
 
 function next() {
   if (isLast.value) {
-    playback?.pause()
+    playback?.end()
     finish()
     return
   }

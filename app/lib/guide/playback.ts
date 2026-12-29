@@ -12,6 +12,8 @@ export interface GuidePlayback {
   /** Must run synchronously inside a user gesture the first time. */
   start: () => void
   pause: () => void
+  /** End the run early; only start() or seek() bring it back. */
+  end: () => void
   resume: () => void
   seek: (time: number) => void
   time: () => number
@@ -156,12 +158,12 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
 
   function onPlay() {
     if (!audio || stopped || audio.paused) return
-    if (!usingAudio) {
-      // The timer owns this run; keep the abandoned audio silent.
+    if (!usingAudio || ended) {
+      // The timer owns this run, or it is over: keep the audio silent.
       audio.pause()
       return
     }
-    if (!paused || ended) return
+    if (!paused) return
     paused = false
     options.onExternalPause?.(false)
     arm()
@@ -210,6 +212,16 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
       disarm()
       audio?.pause()
       cancel()
+    },
+    end() {
+      if (stopped) return
+      ended = true
+      offset = options.getDuration()
+      paused = true
+      playId++
+      cancel()
+      disarm()
+      audio?.pause()
     },
     resume() {
       if (paused && !ended) play()

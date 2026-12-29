@@ -139,6 +139,25 @@ describe('createGuidePlayback', () => {
     expect(playback.isPaused()).toBe(false)
   })
 
+  it.each(['natural', 'early'])('ignores an external play after a %s end', (kind) => {
+    const { audio, playback, onExternalPause } = setup()
+    playback.start()
+    if (kind === 'early') {
+      playback.end()
+    } else {
+      audio.ended = true
+      audio.pause()
+      audio.emit('ended')
+      audio.ended = false
+    }
+    void audio.play()
+    expect(audio.paused).toBe(true)
+    expect(playback.isPaused()).toBe(true)
+    expect(onExternalPause).not.toHaveBeenCalled()
+    playback.start()
+    expect(audio.paused).toBe(false)
+  })
+
   it('falls back to the timer when play() is rejected', async () => {
     const { audio, playback, onFallback, onEnd } = setup()
     audio.playResult = () => Promise.reject(new DOMException('no', 'NotAllowedError'))
