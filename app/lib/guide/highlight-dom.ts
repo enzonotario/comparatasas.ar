@@ -1,4 +1,5 @@
 import { clipRect, scrollTopForTarget, unionTargetRects, type Rect } from './highlight'
+import { GUIDE_ATTR } from './markers'
 
 function toRect(rect: DOMRect): Rect {
   return { top: rect.top, left: rect.left, right: rect.right, bottom: rect.bottom }
@@ -11,7 +12,7 @@ function byAttribute(name: string, value: string): HTMLElement[] {
 /** Visible elements marked with this `data-guide`, widened to their table cell. */
 export function findGuideTargets(target: string): HTMLElement[] {
   const found = new Set<HTMLElement>()
-  for (const element of byAttribute('data-guide', target)) {
+  for (const element of byAttribute(GUIDE_ATTR.target, target)) {
     const box = element.closest<HTMLElement>('th, td') ?? element
     const rect = box.getBoundingClientRect()
     if (rect.width > 0 && rect.height > 0) found.add(box)
@@ -20,8 +21,8 @@ export function findGuideTargets(target: string): HTMLElement[] {
 }
 
 export function readGuideNote(key: string): string | undefined {
-  return byAttribute('data-guide-note', key)
-    .map((element) => element.dataset.guideValue?.trim())
+  return byAttribute(GUIDE_ATTR.note, key)
+    .map((element) => element.getAttribute(GUIDE_ATTR.value)?.trim())
     .find(Boolean)
 }
 

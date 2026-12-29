@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { guideRevealBindings } from '~/lib/guide/markers'
+
 interface PresetAmount {
   value: number
   label: string
@@ -143,23 +145,22 @@ function onGuideConceal() {
   if (openedByGuide && !isSimulating.value) isOpen.value = false
   openedByGuide = false
 }
+
+const guideBindings = computed(() =>
+  guideRevealBindings(props.guideTarget, { reveal: onGuideReveal, conceal: onGuideConceal }),
+)
 </script>
 
 <template>
   <!-- Todo su contenido es fixed/drawer: `contents` evita que el wrapper vacío reciba el margen de un space-y del padre. -->
-  <div
-    class="contents"
-    :data-guide-scope="guideTarget ? '' : undefined"
-    @guide-reveal="onGuideReveal"
-    @guide-conceal="onGuideConceal"
-  >
+  <div class="contents" v-bind="guideBindings.scope" v-on="guideBindings.scopeEvents">
     <ClientOnly>
       <!-- Botón flotante para abrir/reabrir en desktop -->
       <div
         v-if="isDesktop && !isOpen"
         class="fixed bottom-4 left-4 z-50"
         :data-guide="guideTarget"
-        :data-guide-reveal="guideTarget ? '' : undefined"
+        v-bind="guideBindings.reveal"
       >
         <UButton
           v-if="!isSimulating"

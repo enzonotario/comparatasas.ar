@@ -16,6 +16,7 @@ import {
   isFixed,
   scrollToTarget,
 } from '~/lib/guide/highlight-dom'
+import { emitGuideEvent, GUIDE_EVENT, revealGuideTarget } from '~/lib/guide/markers'
 
 const PLACEMENT_INTERVAL_MS = 800
 const TARGET_LOOKUP_MS = 250
@@ -56,7 +57,7 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
     highlightFrame = 0
     highlightTarget = undefined
     ring.value = undefined
-    concealTarget?.dispatchEvent(new CustomEvent('guide-conceal', { bubbles: true }))
+    if (concealTarget) emitGuideEvent(concealTarget, GUIDE_EVENT.conceal)
     concealTarget = undefined
     if (placement.value.top !== undefined) {
       resetPlacement()
@@ -73,10 +74,8 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
       highlightTarget = undefined
       return
     }
-    if (first.dataset.guideReveal !== undefined) {
-      // Listen on a stable ancestor: revealing may replace `first`.
-      concealTarget = first.closest<HTMLElement>('[data-guide-scope]') ?? first
-      first.dispatchEvent(new CustomEvent('guide-reveal', { bubbles: true }))
+    concealTarget = revealGuideTarget(first)
+    if (concealTarget) {
       await nextTick()
       if (highlightTarget !== target) return
     }
