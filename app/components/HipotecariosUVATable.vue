@@ -335,7 +335,7 @@ const actualizarInflacion = (index: number, valor: number) => {
       </div>
     </template>
 
-    <div class="flex flex-row flex-wrap gap-4 p-2">
+    <div data-guide="mortgage-inputs" class="flex flex-row flex-wrap gap-4 p-2">
       <UFormField label="Monto de la propiedad" class="max-w-40">
         <UInput v-model.number="montoPropiedadConfig" type="number" step="1000" min="0">
           <template #trailing>USD</template>
@@ -369,7 +369,7 @@ const actualizarInflacion = (index: number, valor: number) => {
       </UFormField>
     </div>
 
-    <div class="overflow-x-auto" @mouseleave="handleColumnHover(null)">
+    <div data-guide="mortgage-table" class="overflow-x-auto" @mouseleave="handleColumnHover(null)">
       <table class="w-full border-collapse text-sm min-w-full table-hover">
         <thead>
           <tr class="border-b">
