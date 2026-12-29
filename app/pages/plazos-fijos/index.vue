@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { maxRateNote } from '~/lib/guide/notes'
 import PlazosFijosRatesTable from '~/components/PlazosFijosRatesTable.vue'
 import PlazosFijosTnaBarChart from '~/components/charts/PlazosFijosTnaBarChart.vue'
 import { ogUpdatedAtDate, top3PlazosFijos } from '~/utils/og-data'
@@ -66,16 +67,12 @@ const plazosFijosChartItems = computed(() => chartItemsForDays(days.value))
 
 const GUIDE_COLUMNS = { '30': 'tna-30' }
 
-const maxTna30GuideNote = computed(() => {
-  const max = Math.max(
-    0,
-    ...plazosFijosTableRows.value.flatMap((row) =>
-      (row.ratesByPlazo['30'] ?? []).map((c) => c.tna),
-    ),
-  )
-  if (!(max > 0)) return undefined
-  return `La TNA más alta a 30 días que hay hoy en la tabla es ${max.toFixed(2)}%.`
-})
+const maxTna30GuideNote = computed(() =>
+  maxRateNote(
+    plazosFijosTableRows.value.flatMap((row) => (row.ratesByPlazo['30'] ?? []).map((c) => c.tna)),
+    'La TNA más alta a 30 días que hay hoy en la tabla es',
+  ),
+)
 </script>
 
 <template>
