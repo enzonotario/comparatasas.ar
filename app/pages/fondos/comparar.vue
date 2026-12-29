@@ -443,6 +443,7 @@ function patrimonioLabel(fund: FciCompareFund) {
     }"
   >
     <UDashboardNavbar
+      data-guide-sticky
       title="Comparar fondos FCI (ARS/USD)"
       class="shrink-0"
       :ui="{
@@ -488,6 +489,7 @@ function patrimonioLabel(fund: FciCompareFund) {
     </UDashboardNavbar>
 
     <div
+      data-guide-viewport
       class="flex min-h-0 flex-1 flex-col gap-4 p-3 sm:p-4 max-lg:flex-none max-lg:overflow-visible lg:overflow-y-auto"
     >
       <FundsPageBanner />
@@ -503,7 +505,7 @@ function patrimonioLabel(fund: FciCompareFund) {
       />
 
       <template v-else-if="(allFunds ?? []).length">
-        <div class="flex shrink-0 flex-col gap-3">
+        <div data-guide="compare-picker" class="flex shrink-0 flex-col gap-3">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
             <div class="min-w-0">
               <h2 class="text-lg font-medium">Comparador de FCI · {{ currencyFilter }}</h2>
@@ -568,7 +570,10 @@ function patrimonioLabel(fund: FciCompareFund) {
 
         <template v-if="comparedFunds.length">
           <!-- Desktop comparison matrix -->
-          <div class="hidden sm:block shrink-0 border border-default rounded-lg overflow-x-auto">
+          <div
+            data-guide="compare-metrics"
+            class="hidden sm:block shrink-0 border border-default rounded-lg overflow-x-auto"
+          >
             <table class="w-full text-sm min-w-[40rem]">
               <thead>
                 <tr class="border-b border-default bg-elevated/40">
@@ -652,7 +657,7 @@ function patrimonioLabel(fund: FciCompareFund) {
           </div>
 
           <!-- Mobile stacked cards -->
-          <div class="sm:hidden flex shrink-0 flex-col gap-3">
+          <div data-guide="compare-metrics" class="sm:hidden flex shrink-0 flex-col gap-3">
             <div
               v-for="fund in comparedFunds"
               :key="fund.compareKey"
@@ -736,7 +741,11 @@ function patrimonioLabel(fund: FciCompareFund) {
               description="La tabla de métricas está disponible; los gráficos pueden quedar incompletos."
             />
 
-            <FciCompareEvolutionCharts :funds="chartFunds" :loading="isHistoryLoading" />
+            <FciCompareEvolutionCharts
+              data-guide="compare-chart"
+              :funds="chartFunds"
+              :loading="isHistoryLoading"
+            />
 
             <p class="text-xs text-muted pb-2">
               Solo fondos con reporte CNV reciente. El patrimonio suma todas las clases del mismo
