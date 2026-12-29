@@ -71,7 +71,7 @@ const routeItems = computed<OpenDataRankedItem[]>(() =>
         El carpincho
       </h2>
       <p class="text-sm text-muted">
-        Cuánto se usa la guía del carpincho, que explica cada página del sitio.
+        Cuánto se usa la guía del carpincho, que explica las principales páginas del sitio.
       </p>
     </div>
 

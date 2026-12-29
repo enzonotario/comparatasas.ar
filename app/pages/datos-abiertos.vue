@@ -888,10 +888,11 @@ function removeProvider(provider: string) {
               Analytics los estima a partir de la conexión) y las horas son de Argentina.
             </li>
             <li>
-              <strong>El carpincho:</strong> mide el uso de la guía que explica cada página. Compara
-              cuántas de las personas que la vieron la abrieron, y cuántas explicaciones iniciadas
-              (aperturas y repeticiones) llegaron hasta el final, con o sin sonido. La sección
-              aparece cuando el período tiene al menos {{ GUIDE_MIN_OPENS }} aperturas.
+              <strong>El carpincho:</strong> mide el uso de la guía que explica las principales
+              páginas del sitio. Compara cuántas de las personas que la vieron la abrieron, y
+              cuántas explicaciones iniciadas (aperturas y repeticiones) llegaron hasta el final,
+              con o sin sonido. La sección aparece cuando el período tiene al menos
+              {{ GUIDE_MIN_OPENS }} aperturas.
             </li>
             <li>
               <strong>Actualización:</strong> los datos se sincronizan una vez por día desde Google
