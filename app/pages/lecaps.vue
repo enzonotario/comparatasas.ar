@@ -269,7 +269,10 @@ function formatFechaActualizacionUtc(iso: string): string {
       por defecto).
     </p>
 
-    <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 sm:items-start">
+    <div
+      data-guide="lecaps-controls"
+      class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 sm:items-start"
+    >
       <UFormField label="Buscar">
         <UInput
           v-model="searchQuery"
@@ -342,6 +345,7 @@ function formatFechaActualizacionUtc(iso: string): string {
 
     <div v-else-if="filteredItems.length" class="space-y-6">
       <LecapsComparadorTabla
+        data-guide="lecaps-table"
         :items="filteredItems"
         :comision="selectedComision"
         :monto-invertir="montoInvertir"
