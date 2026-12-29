@@ -29,6 +29,8 @@ export interface Guide {
   route: string
   /** Invitation shown next to the collapsed launcher. */
   invitation?: string
+  /** Spoken replacements for words, e.g. acronyms. Subtitles keep the written form. */
+  pronunciations?: Record<string, string>
   steps: GuideStep[]
   next: GuideLink[]
 }

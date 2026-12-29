@@ -41,6 +41,29 @@ describe('guide voice', () => {
     expect(second!.words).toHaveLength(2)
   })
 
+  it('speaks replacements but keeps the subtitle word', () => {
+    const acronym = defineGuide({
+      route: '/acronym',
+      pronunciations: { TNA: 'Té, Ene, A' },
+      steps: [{ id: 'a', anim: 'talk', text: 'Es la TNA, anual.' }],
+      next: [],
+    })
+    const speech = buildSpeech(acronym)
+    expect(speech).toBe('Es la Té, Ene, A, anual.')
+    const characters = Array.from(speech)
+    const [step] = buildSteps(
+      acronym,
+      {
+        characters,
+        character_start_times_seconds: characters.map((_, i) => i / 10),
+        character_end_times_seconds: characters.map((_, i) => (i + 1) / 10),
+      },
+      100,
+    )
+    expect(step!.words.map((word) => word.word)).toEqual(['Es', 'la', 'TNA,', 'anual.'])
+    expect(step!.words[2]).toEqual({ word: 'TNA,', start: 0.6, end: 1.7 })
+  })
+
   it('fails when the alignment lacks a step', () => {
     const empty = {
       characters: [],

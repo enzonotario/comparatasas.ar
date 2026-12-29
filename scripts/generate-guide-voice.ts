@@ -39,13 +39,15 @@ const manifestPath = join(timelineDir, 'manifest.json')
 const audioDir = join(root, 'server/assets/guide')
 const API = 'https://api.elevenlabs.io/v1'
 const SAMPLE_RATE = 16000
+// Agustín - Relaxed, Warm and Approachable (Argentine Spanish).
+const DEFAULT_VOICE_ID = 'ByVRQtaK1WDOvTmP1PKO'
 
 const { values: args } = parseArgs({
   options: {
     route: { type: 'string' },
     voice: { type: 'string' },
     model: { type: 'string', default: 'eleven_multilingual_v2' },
-    speed: { type: 'string', default: '1' },
+    speed: { type: 'string', default: '1.06' },
     budget: { type: 'string', default: '6000' },
     force: { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
@@ -88,9 +90,9 @@ function voiceSettings(id: string, name: string): VoiceSettings {
     name,
     model: args.model,
     settings: {
-      stability: 0.45,
+      stability: 0.4,
       similarity_boost: 0.75,
-      style: 0.2,
+      style: 0.3,
       use_speaker_boost: true,
       speed: Number(args.speed),
     },
@@ -171,8 +173,7 @@ if (!guides.length) throw new Error(`No guide found${route ? ` for ${route}` : '
 const previousVoice = allGuides
   .map((guide) => readTimeline(join(timelineDir, `${guideId(guide.route)}.json`))?.voice.id)
   .find(Boolean)
-const voiceId = args.voice ?? process.env.GUIDE_VOICE_ID ?? previousVoice
-if (!voiceId) throw new Error('Pass --voice <elevenlabs voice id>')
+const voiceId = args.voice ?? process.env.GUIDE_VOICE_ID ?? previousVoice ?? DEFAULT_VOICE_ID
 
 const settings = voiceSettings(voiceId, voiceId)
 const pending = guides.filter((guide) => {

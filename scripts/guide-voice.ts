@@ -21,9 +21,36 @@ export function contentHash(data: string | Buffer, length = 12): string {
   return createHash('sha256').update(data).digest('hex').slice(0, length)
 }
 
+interface SpokenWord {
+  word: string
+  start: number
+  end: number
+}
+
+/** Text sent to the voice for one step, with each subtitle word's span inside it. */
+function spokenStep(guide: Guide, text: string): { text: string; words: SpokenWord[] } {
+  const pronunciations = guide.pronunciations ?? {}
+  let spoken = ''
+  const words: SpokenWord[] = []
+  for (const part of text.split(/(\s+)/)) {
+    if (!part || /^\s+$/.test(part)) {
+      spoken += part
+      continue
+    }
+    const [, before, core, after] = part.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u)!
+    const replacement = Object.hasOwn(pronunciations, core!) ? pronunciations[core!] : core
+    const start = spoken.length
+    spoken += `${before}${replacement}${after}`
+    words.push({ word: part, start, end: spoken.length })
+  }
+  return { text: spoken, words }
+}
+
 /** Join the steps into one request, with a short pause between them. */
 export function buildSpeech(guide: Guide): string {
-  return guide.steps.map((step) => step.text).join('\n\n<break time="0.7s" />\n\n')
+  return guide.steps
+    .map((step) => spokenStep(guide, step.text).text)
+    .join('\n\n<break time="0.5s" />\n\n')
 }
 
 export function sourceHash(guide: Guide, voice: VoiceSettings): string {
@@ -55,14 +82,15 @@ export function buildSteps(
   })
   let cursor = 0
   return guide.steps.map((step) => {
-    const offset = aligned.indexOf(step.text, cursor)
+    const spoken = spokenStep(guide, step.text)
+    const offset = aligned.indexOf(spoken.text, cursor)
     if (offset < 0) throw new Error(`ElevenLabs alignment does not contain step ${step.id}`)
-    cursor = offset + step.text.length
-    const words: GuideWord[] = Array.from(step.text.matchAll(/\S+/g), (match) => {
-      const first = entryAt[offset + match.index]!
-      const last = entryAt[offset + match.index + match[0].length - 1]!
+    cursor = offset + spoken.text.length
+    const words: GuideWord[] = spoken.words.map((word) => {
+      const first = entryAt[offset + word.start]!
+      const last = entryAt[offset + word.end - 1]!
       return {
-        word: match[0],
+        word: word.word,
         start: round(alignment.character_start_times_seconds[first]!),
         end: round(Math.min(alignment.character_end_times_seconds[last]!, duration)),
       }
@@ -77,10 +105,12 @@ export function buildMouthCurve(
   sampleRate: number,
   fps = 30,
 ): GuideMouthCurve {
-  const window = Math.round(sampleRate / fps)
+  const frames = Math.ceil((samples.length * fps) / sampleRate)
   const levels: number[] = []
-  for (let offset = 0; offset < samples.length; offset += window) {
-    const end = Math.min(samples.length, offset + window)
+  for (let frame = 0; frame < frames; frame++) {
+    // Derive boundaries from the frame index so rounding never drifts.
+    const offset = Math.floor((frame * sampleRate) / fps)
+    const end = Math.min(samples.length, Math.floor(((frame + 1) * sampleRate) / fps))
     let sum = 0
     for (let i = offset; i < end; i++) sum += samples[i]! * samples[i]!
     levels.push(Math.sqrt(sum / (end - offset)))

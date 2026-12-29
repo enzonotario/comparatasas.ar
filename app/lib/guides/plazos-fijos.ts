@@ -2,6 +2,7 @@ import { defineGuide } from '../guide/types'
 
 export default defineGuide({
   route: '/plazos-fijos',
+  pronunciations: { TNA: 'Té, Ene, A' },
   steps: [
     {
       id: 'hello',
