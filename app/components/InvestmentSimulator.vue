@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { guideRevealBindings } from '~/lib/guide/markers'
+import { useGuideSimulatorPreview } from '~/composables/useGuideSimulatorPreview'
 
 interface PresetAmount {
   value: number
@@ -118,37 +118,13 @@ const closeSimulator = () => {
   isSimulating.value = false
 }
 
-// The page guide previews the desktop panel without starting a simulation.
-let openedByGuide = false
-
-function onGuideReveal() {
-  if (!isDesktop.value || isOpen.value) return
-  openedByGuide = true
-  isOpen.value = true
-}
-
-function onGuidePanelInteract() {
-  // Once the user engages with the previewed panel, behave like a normal opening.
-  if (!openedByGuide) return
-  openedByGuide = false
-  isSimulating.value = true
-}
-
-watch([amount, days], onGuidePanelInteract)
-
-function onGuidePanelClick(event: MouseEvent) {
-  // Preset and stepper buttons count as input even when the value stays put.
-  if ((event.target as Element).closest('button')) onGuidePanelInteract()
-}
-
-function onGuideConceal() {
-  if (openedByGuide && !isSimulating.value) isOpen.value = false
-  openedByGuide = false
-}
-
-const guideBindings = computed(() =>
-  guideRevealBindings(props.guideTarget, { reveal: onGuideReveal, conceal: onGuideConceal }),
-)
+const { guideBindings, guidePanelEvents } = useGuideSimulatorPreview({
+  target: () => props.guideTarget,
+  isDesktop,
+  isOpen,
+  isSimulating,
+  inputs: [amount, days],
+})
 </script>
 
 <template>
@@ -211,7 +187,7 @@ const guideBindings = computed(() =>
             </div>
           </template>
 
-          <div class="space-y-4" @input="onGuidePanelInteract" @click="onGuidePanelClick">
+          <div class="space-y-4" v-on="guidePanelEvents">
             <UFormField label="Monto inicial" name="amount">
               <UInputNumber v-model="amount" :min="amountMin" :step="amountStep" />
               <template #hint>
