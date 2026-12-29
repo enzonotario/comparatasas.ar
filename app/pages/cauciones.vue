@@ -396,7 +396,7 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     <FundsLoading v-if="loading && !items.length" />
 
     <div v-else-if="items.length" class="space-y-6">
-      <div class="sm:hidden flex flex-col gap-3">
+      <div data-guide="cauciones-table" class="sm:hidden flex flex-col gap-3">
         <div
           v-for="item in tableRows"
           :key="`${item.plazo}-${item.fechaVencimientoDate}-${item.montoContado}`"
@@ -437,7 +437,10 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
       </div>
 
       <!-- sm+: tabla -->
-      <div class="hidden sm:block border border-default rounded-lg overflow-hidden">
+      <div
+        data-guide="cauciones-table"
+        class="hidden sm:block border border-default rounded-lg overflow-hidden"
+      >
         <UTable
           v-model:sorting="sorting"
           v-model:row-selection="rowSelection"
@@ -455,6 +458,7 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
 
       <div
         id="simulador"
+        data-guide="cauciones-simulator"
         class="border border-default rounded-lg p-4 bg-white dark:bg-neutral-900 space-y-4 scroll-mt-16"
       >
         <div class="space-y-1">
