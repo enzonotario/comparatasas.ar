@@ -8,7 +8,12 @@ import {
 import { readCategoryIconVersions } from './app/lib/category-icons'
 import { CATEGORY_ICON_MAX_AGE } from './app/lib/category-icon-url'
 import { getLegacyAccountHistoryRouteRules } from './app/lib/entity-links'
-import { GUIDE_CHUNK_NAME, guideChunkPlugin, isGuideChunkUrl } from './app/lib/guide/chunk'
+import {
+  GUIDE_CHUNK_NAME,
+  disableGuideChunkHints,
+  guideChunkPlugin,
+  isGuideChunkUrl,
+} from './app/lib/guide/chunk'
 import { getPrerenderRoutes } from './app/lib/prerender-routes'
 import { jsonLdScript, siteOrganization } from './app/lib/json-ld'
 
@@ -230,6 +235,7 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    'build:manifest': disableGuideChunkHints,
     async 'nitro:config'(nitroConfig) {
       nitroConfig.prerender = nitroConfig.prerender || {}
       const existing = Array.isArray(nitroConfig.prerender.routes)

@@ -9,6 +9,17 @@ function isGuideModule(id: string): boolean {
   return /[\\/]node_modules[\\/]three[\\/]/.test(id) || id.includes('/app/lib/guide/mascot-scene.')
 }
 
+/** Keep Nuxt from hinting the 3D chunk: it must load only after the click. */
+export function disableGuideChunkHints(
+  manifest: Record<string, { file: string; prefetch?: boolean; preload?: boolean }>,
+) {
+  for (const chunk of Object.values(manifest)) {
+    if (!chunk.file.startsWith(`${GUIDE_CHUNK_NAME}-`)) continue
+    chunk.prefetch = false
+    chunk.preload = false
+  }
+}
+
 type ChunkFileNames = string | ((chunk: { name: string }) => string)
 
 interface OutputOptionsLike {

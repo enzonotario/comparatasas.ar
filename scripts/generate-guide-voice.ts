@@ -36,7 +36,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const guidesDir = join(root, 'app/lib/guides')
 const timelineDir = join(root, 'app/lib/guide/voice')
 const manifestPath = join(timelineDir, 'manifest.json')
-const audioDir = join(root, 'public/guide/audio')
+const audioDir = join(root, 'server/assets/guide')
 const API = 'https://api.elevenlabs.io/v1'
 const SAMPLE_RATE = 16000
 

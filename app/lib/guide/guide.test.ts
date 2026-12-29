@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { isGuideChunkUrl } from './chunk'
+import { parseByteRange } from './byte-range'
+import { disableGuideChunkHints, isGuideChunkUrl } from './chunk'
 import { clipRect, scrollTopForTarget, unionTargetRects } from './highlight'
 import plazosFijos from '../guides/plazos-fijos'
 import { createGuideRegistry, findGuide, guideRegistry } from './registry'
@@ -146,5 +147,31 @@ describe('highlight geometry', () => {
   it('recognizes the 3D chunk', () => {
     expect(isGuideChunkUrl('_nuxt/guide-3d-abc.js')).toBe(true)
     expect(isGuideChunkUrl('_nuxt/abc.js')).toBe(false)
+  })
+
+  it('disables preload hints only for the 3D chunk', () => {
+    const manifest = {
+      a: { file: 'guide-3d-abc.js', prefetch: true, preload: true },
+      b: { file: 'abc.js', prefetch: true, preload: true },
+    }
+    disableGuideChunkHints(manifest)
+    expect(manifest.a).toMatchObject({ prefetch: false, preload: false })
+    expect(manifest.b).toMatchObject({ prefetch: true, preload: true })
+  })
+})
+
+describe('parseByteRange', () => {
+  it('parses open, closed and suffix ranges', () => {
+    expect(parseByteRange('bytes=0-1', 100)).toEqual({ start: 0, end: 1 })
+    expect(parseByteRange('bytes=10-', 100)).toEqual({ start: 10, end: 99 })
+    expect(parseByteRange('bytes=10-500', 100)).toEqual({ start: 10, end: 99 })
+    expect(parseByteRange('bytes=-20', 100)).toEqual({ start: 80, end: 99 })
+  })
+
+  it('ignores missing headers and rejects unsatisfiable ranges', () => {
+    expect(parseByteRange(undefined, 100)).toBeUndefined()
+    expect(parseByteRange('bytes=0-1,5-6', 100)).toBeUndefined()
+    expect(parseByteRange('bytes=100-', 100)).toBeNull()
+    expect(parseByteRange('bytes=20-10', 100)).toBeNull()
   })
 })
