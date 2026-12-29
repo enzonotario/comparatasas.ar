@@ -4,6 +4,8 @@ export interface GuidePlaybackOptions {
   onTick: (time: number) => void
   onEnd: () => void
   onFallback?: () => void
+  /** Called when something outside the widget pauses or resumes the audio. */
+  onExternalPause?: (paused: boolean) => void
 }
 
 export interface GuidePlayback {
@@ -17,9 +19,12 @@ export interface GuidePlayback {
   stop: () => void
 }
 
+/** Time without progress before the timer takes over from the audio. */
+export const STALL_TIMEOUT_MS = 6000
+
 /**
- * Clock driven by the audio element. When playback is rejected or fails, a
- * plain timer takes over so subtitles keep advancing.
+ * Clock driven by the audio element. When playback is rejected, fails or
+ * stalls, a plain timer takes over so subtitles keep advancing.
  */
 export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlayback {
   const { audio } = options
@@ -31,6 +36,8 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
   let since = 0
   let frame = 0
   let playId = 0
+  let watchdog: ReturnType<typeof setTimeout> | undefined
+  let lastProgress = 0
 
   function time() {
     if (usingAudio && audio) return audio.currentTime
@@ -43,12 +50,30 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
     offset = options.getDuration()
     paused = true
     cancel()
+    disarm()
     options.onEnd()
   }
 
   function cancel() {
     cancelAnimationFrame(frame)
     frame = 0
+  }
+
+  function disarm() {
+    clearTimeout(watchdog)
+    watchdog = undefined
+  }
+
+  function arm() {
+    disarm()
+    if (!audio || !usingAudio || paused || stopped) return
+    lastProgress = audio.currentTime
+    watchdog = setTimeout(() => {
+      watchdog = undefined
+      if (!usingAudio || paused || stopped) return
+      if (audio.currentTime !== lastProgress) arm()
+      else fallback(audio.currentTime || 0)
+    }, STALL_TIMEOUT_MS)
   }
 
   function tick() {
@@ -69,8 +94,10 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
 
   function fallback(at = 0) {
     if (!usingAudio || stopped) return
-    audio?.pause()
     usingAudio = false
+    playId++
+    disarm()
+    audio?.pause()
     offset = at
     since = performance.now()
     options.onFallback?.()
@@ -90,6 +117,7 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
     } catch {
       fallback(0)
     }
+    arm()
   }
 
   function onEnded() {
@@ -105,9 +133,41 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
     if (!stopped && !paused && document.hidden) options.onTick(time())
   }
 
-  audio?.addEventListener('ended', onEnded)
-  audio?.addEventListener('error', onError)
-  audio?.addEventListener('timeupdate', onTimeUpdate)
+  // Media events are queued, so compare against the element's live state:
+  // pauses and plays issued by the widget already match `paused`.
+  function onPause() {
+    if (!audio || !usingAudio || stopped || paused || ended) return
+    if (!audio.paused || audio.ended || audio.error) return
+    offset = audio.currentTime
+    paused = true
+    playId++
+    cancel()
+    disarm()
+    options.onExternalPause?.(true)
+  }
+
+  function onPlay() {
+    if (!audio || stopped || audio.paused) return
+    if (!usingAudio) {
+      // The timer owns this run; keep the abandoned audio silent.
+      audio.pause()
+      return
+    }
+    if (!paused || ended) return
+    paused = false
+    options.onExternalPause?.(false)
+    arm()
+    schedule()
+  }
+
+  const listeners: [string, () => void][] = [
+    ['ended', onEnded],
+    ['error', onError],
+    ['timeupdate', onTimeUpdate],
+    ['pause', onPause],
+    ['play', onPlay],
+  ]
+  for (const [type, listener] of listeners) audio?.addEventListener(type, listener)
 
   function play() {
     if (stopped) return
@@ -124,8 +184,14 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
 
   return {
     start() {
+      if (stopped) return
       offset = 0
-      if (audio && usingAudio && audio.currentTime > 0) audio.currentTime = 0
+      if (audio) {
+        if (audio.error) audio.load()
+        usingAudio = true
+        playId++
+        if (audio.currentTime > 0) audio.currentTime = 0
+      }
       play()
     },
     pause() {
@@ -133,6 +199,7 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
       offset = time()
       paused = true
       playId++
+      disarm()
       audio?.pause()
       cancel()
     },
@@ -150,6 +217,7 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
         } catch {
           fallback(offset)
         }
+        arm()
       }
       options.onTick(offset)
     },
@@ -160,10 +228,9 @@ export function createGuidePlayback(options: GuidePlaybackOptions): GuidePlaybac
       paused = true
       playId++
       cancel()
+      disarm()
       if (!audio) return
-      audio.removeEventListener('ended', onEnded)
-      audio.removeEventListener('error', onError)
-      audio.removeEventListener('timeupdate', onTimeUpdate)
+      for (const [type, listener] of listeners) audio.removeEventListener(type, listener)
       audio.pause()
       audio.currentTime = 0
     },

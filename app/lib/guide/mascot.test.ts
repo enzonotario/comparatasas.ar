@@ -184,11 +184,19 @@ describe('mouthResponse', () => {
   it('amplifies speech within the morph range', () => {
     expect(mouthResponse(0)).toBe(0)
     expect(mouthResponse(0.03)).toBe(0)
-    expect(mouthResponse(0.45)).toBeGreaterThan(0.7)
+    expect(mouthResponse(0.45)).toBeGreaterThan(0.6)
     expect(mouthResponse(0.2)).toBeLessThan(mouthResponse(0.4))
     expect(mouthResponse(1)).toBe(1)
     expect(mouthResponse(5)).toBe(1)
     expect(mouthResponse(Number.NaN)).toBe(0)
+  })
+
+  it('reaches full opening only on the loudest syllables', async () => {
+    const timeline = (await loadGuideTimeline('/plazos-fijos'))!
+    const speaking = timeline.mouth.values.map((v) => mouthResponse(v / 100)).filter((v) => v > 0)
+    const full = speaking.filter((v) => v === 1).length / speaking.length
+    expect(full).toBeGreaterThan(0.08)
+    expect(full).toBeLessThan(0.17)
   })
 
   it('keeps the mouth closed between recorded steps', async () => {

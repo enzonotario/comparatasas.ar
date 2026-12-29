@@ -28,6 +28,8 @@ import type { GuideAnimation } from './types'
 export interface MascotSceneOptions {
   container: HTMLElement
   modelUrl: string
+  /** Aborting while loading releases the renderer right away. */
+  signal?: AbortSignal
   /** Returns the mouth opening for the current frame, in [0, 1]. */
   getMouthOpen: () => number
   reducedMotion: boolean
@@ -141,6 +143,7 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     observer?.disconnect()
     document.removeEventListener('visibilitychange', onVisibilityChange)
     canvas.removeEventListener('webglcontextlost', onContextLost)
+    options.signal?.removeEventListener('abort', dispose)
     animator?.dispose()
     disposeTree(scene)
     scene.environment = null
@@ -150,11 +153,18 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     canvas.remove()
   }
 
+  let loaded = false
   function onContextLost() {
     if (disposed) return
+    if (!loaded) {
+      dispose()
+      return
+    }
     stop()
     options.onContextLost()
   }
+  canvas.addEventListener('webglcontextlost', onContextLost)
+  options.signal?.addEventListener('abort', dispose)
 
   let lastTime = 0
   function render(now: number) {
@@ -184,6 +194,10 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     const gltf = await loader.loadAsync(options.modelUrl)
     const model = gltf.scene
+    if (disposed || options.signal?.aborted) {
+      disposeTree(model)
+      throw new Error('Mascot scene was released while loading')
+    }
     scene.add(model)
     model.traverse((object) => {
       const mesh = object as Mesh
@@ -221,10 +235,10 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     canvas.style.width = '100%'
     canvas.style.height = '100%'
     container.appendChild(canvas)
-    canvas.addEventListener('webglcontextlost', onContextLost)
     document.addEventListener('visibilitychange', onVisibilityChange)
     observer = new ResizeObserver(resize)
     observer.observe(container)
+    loaded = true
     resize()
     play('idle')
     start()

@@ -43,14 +43,16 @@ export function useAnalytics() {
   }
 
   function trackGuide(params: {
-    action: 'open' | 'complete' | 'close' | 'dismiss' | 'next_link'
+    action: 'open' | 'complete' | 'close' | 'dismiss' | 'next_link' | 'fallback'
     route: string
     step?: string
     linkUrl?: string
+    fallback?: 'audio' | '3d'
   }) {
     gtag('event', `guide_${params.action}`, {
       event_category: 'guide',
       guide_route: params.route,
+      ...(params.fallback ? { guide_fallback: params.fallback } : {}),
       ...(params.step ? { guide_step: params.step } : {}),
       ...(params.linkUrl ? { link_url: params.linkUrl } : {}),
     })

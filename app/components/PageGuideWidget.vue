@@ -62,6 +62,7 @@ let timeline: Timeline = estimateTimeline(props.guide)
 let voiceMatches = true
 let playback: GuidePlayback | undefined
 let scene: MascotScene | undefined
+let sceneLoading: AbortController | undefined
 let session = 0
 let highlightTarget: string | undefined
 let concealTarget: HTMLElement | undefined
@@ -121,12 +122,15 @@ function open() {
   const current = ++session
 
   const audio = voiceMatches ? audioRef.value : undefined
+  if (!audio) trackFallback('audio')
   if (audio) audio.muted = muted.value
   playback = createGuidePlayback({
     audio,
     getDuration: () => timeline.duration,
     onTick,
     onEnd: finish,
+    onFallback: () => trackFallback('audio'),
+    onExternalPause: setPaused,
   })
   // Synchronous, inside the click handler: iOS rejects deferred playback.
   playback.start()
@@ -141,13 +145,20 @@ function open() {
   })
 }
 
+function trackFallback(kind: 'audio' | '3d') {
+  trackGuide({ action: 'fallback', route: props.guide.route, fallback: kind })
+}
+
 async function loadScene(current: number) {
   stageState.value = 'loading'
+  const loading = new AbortController()
+  sceneLoading = loading
   try {
     const { createMascotScene } = await import('~/lib/guide/mascot-scene')
     if (current !== session || !stageRef.value) return
     const created = await createMascotScene({
       container: stageRef.value,
+      signal: loading.signal,
       modelUrl: GUIDE_MODEL_URL,
       getMouthOpen: () =>
         playback && !playback.isPaused() ? mouthOpenAt(timeline.mouth, playback.time()) : 0,
@@ -156,6 +167,7 @@ async function loadScene(current: number) {
         if (current !== session) return
         disposeScene()
         stageState.value = 'fallback'
+        trackFallback('3d')
       },
     })
     if (current !== session) {
@@ -164,15 +176,23 @@ async function loadScene(current: number) {
     }
     scene = created
     stageState.value = 'ready'
-    scene.play(finished.value ? 'idle' : step.value.anim)
+    scene.play(currentAnimation())
   } catch {
-    if (current === session) stageState.value = 'fallback'
+    if (current !== session) return
+    stageState.value = 'fallback'
+    trackFallback('3d')
   }
 }
 
 function disposeScene() {
+  sceneLoading?.abort()
+  sceneLoading = undefined
   scene?.dispose()
   scene = undefined
+}
+
+function currentAnimation() {
+  return finished.value || paused.value ? 'idle' : step.value.anim
 }
 
 function onTick(time: number) {
@@ -190,7 +210,7 @@ function onTick(time: number) {
 function enterStep(index: number) {
   const next = props.guide.steps[index]
   if (!next) return
-  scene?.play(next.anim)
+  scene?.play(paused.value ? 'idle' : next.anim)
   liveNote.value = next.liveNote ? readGuideNote(next.liveNote) : undefined
   void setHighlight(next.highlight)
 }
@@ -316,14 +336,19 @@ function focusFirst(selector: string) {
   dockRef.value?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true })
 }
 
+function setPaused(value: boolean) {
+  paused.value = value
+  scene?.play(currentAnimation())
+}
+
 function togglePause() {
   if (!playback || finished.value) return
   if (paused.value) {
-    paused.value = false
     playback.resume()
+    setPaused(false)
   } else {
     playback.pause()
-    paused.value = true
+    setPaused(true)
   }
 }
 

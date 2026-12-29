@@ -62,6 +62,11 @@ const { values: args } = parseArgs({
   },
 })
 
+const budget = Number(args.budget)
+if (!/^\d+$/.test(args.budget.trim()) || !Number.isSafeInteger(budget)) {
+  throw new Error(`--budget must be a whole number of characters, got "${args.budget}"`)
+}
+
 async function loadGuides(): Promise<Guide[]> {
   const files = readdirSync(guidesDir).filter((file) => file.endsWith('.ts'))
   const modules = await Promise.all(
@@ -199,8 +204,8 @@ function save(
 }
 
 function checkBudget(characters: number) {
-  if (characters > Number(args.budget)) {
-    throw new Error(`Needs ${characters} characters, over the --budget of ${args.budget}`)
+  if (characters > budget) {
+    throw new Error(`Needs ${characters} characters, over the --budget of ${budget}`)
   }
 }
 

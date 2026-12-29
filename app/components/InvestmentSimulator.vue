@@ -132,6 +132,13 @@ function onGuidePanelInteract() {
   isSimulating.value = true
 }
 
+watch([amount, days], onGuidePanelInteract)
+
+function onGuidePanelClick(event: MouseEvent) {
+  // Preset and stepper buttons count as input even when the value stays put.
+  if ((event.target as Element).closest('button')) onGuidePanelInteract()
+}
+
 function onGuideConceal() {
   if (openedByGuide && !isSimulating.value) isOpen.value = false
   openedByGuide = false
@@ -186,8 +193,6 @@ function onGuideConceal() {
         v-if="isDesktop && isOpen"
         class="fixed bottom-4 left-4 w-80 z-50"
         :data-guide="guideTarget"
-        @pointerdown="onGuidePanelInteract"
-        @keydown="onGuidePanelInteract"
       >
         <UCard>
           <template #header>
@@ -205,7 +210,7 @@ function onGuideConceal() {
             </div>
           </template>
 
-          <div class="space-y-4">
+          <div class="space-y-4" @input="onGuidePanelInteract" @click="onGuidePanelClick">
             <UFormField label="Monto inicial" name="amount">
               <UInputNumber v-model="amount" :min="amountMin" :step="amountStep" />
               <template #hint>

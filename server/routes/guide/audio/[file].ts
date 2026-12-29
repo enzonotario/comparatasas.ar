@@ -1,5 +1,11 @@
 import { parseByteRange } from '../../../../app/lib/guide/byte-range'
 
+/** Same short content hash the voice generator puts in `?v=`. */
+async function versionOf(data: Uint8Array<ArrayBuffer>): Promise<string> {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
+  return Array.from(digest.subarray(0, 6), (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
 // Nitro's static assets ignore `Range`, which Safari needs to play audio and
 // every browser needs to seek. Guide audio is served from here instead.
 export default defineEventHandler(async (event) => {
@@ -17,11 +23,12 @@ export default defineEventHandler(async (event) => {
   const data = typeof raw === 'string' ? Buffer.from(raw, 'base64') : Buffer.from(raw)
   const size = data.byteLength
 
+  const requested = getQuery(event).v
+  const current = typeof requested === 'string' && requested === (await versionOf(data))
   setResponseHeaders(event, {
     'Content-Type': 'audio/mpeg',
     'Accept-Ranges': 'bytes',
-    // The `?v=` query is the content hash.
-    'Cache-Control': getQuery(event).v ? 'public, max-age=31536000, immutable' : 'no-cache',
+    'Cache-Control': current ? 'public, max-age=31536000, immutable' : 'no-cache',
   })
 
   const range = parseByteRange(getRequestHeader(event, 'range'), size)
@@ -36,5 +43,6 @@ export default defineEventHandler(async (event) => {
     setResponseHeader(event, 'Content-Range', `bytes ${range.start}-${range.end}/${size}`)
   }
   setResponseHeader(event, 'Content-Length', body.byteLength)
-  return event.method === 'HEAD' ? null : body
+  // HEAD returns the body too: the HTTP layer drops it, while `null` becomes a 204.
+  return body
 })
