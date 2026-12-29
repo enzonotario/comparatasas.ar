@@ -106,6 +106,7 @@ const maxTnaGuideNote = computed(() =>
   <UContainer class="w-full mx-auto space-y-6 max-w-none px-0">
     <InvestmentSimulator
       guide-target="simulator"
+      interest-info-mode="simple"
       :default-days="30"
       :preset-days="[
         { value: 30, label: '30d' },

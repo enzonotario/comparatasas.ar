@@ -72,7 +72,7 @@ defineOgImage('ComparaTasas.takumi', {
 
 <template>
   <div class="space-y-6">
-    <InvestmentSimulator guide-target="simulator" />
+    <InvestmentSimulator guide-target="simulator" interest-info-mode="compound" />
 
     <div>
       <div class="flex items-center justify-between mb-2">

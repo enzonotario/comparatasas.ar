@@ -24,8 +24,12 @@ const props = withDefaults(
     daysMin?: number
     /** Máximo de días editables (p. ej. 1095). */
     daysMax?: number
-    /** Modo informativo del recuadro ámbar (plazo fijo tradicional vs PF UVA). */
-    interestInfoMode?: 'default' | 'uvaPagoPeriodico'
+    /**
+     * Modo informativo del recuadro ámbar. Debe coincidir con el cálculo de la página:
+     * `default` y `compound` interés compuesto, `simple` interés simple, `uvaPagoPeriodico`
+     * compuesto sobre la TNA adicional.
+     */
+    interestInfoMode?: 'default' | 'compound' | 'simple' | 'uvaPagoPeriodico'
     daysFieldDescription?: string
     /** `data-guide` value for the page guide, which shows the desktop panel. */
     guideTarget?: string
@@ -96,6 +100,12 @@ watch(
     }
   },
 )
+
+const interestInfo = computed(() => {
+  if (props.interestInfoMode === 'simple') return 'Calcula con interés simple.'
+  if (props.interestInfoMode === 'compound') return 'Calcula con interés compuesto.'
+  return 'Calcula con interés compuesto. Algunos proveedores tienen límites máximos.'
+})
 
 const resolvedDaysMin = computed(() => props.daysMin ?? 1)
 const resolvedDaysMax = computed(() => props.daysMax)
@@ -245,9 +255,7 @@ const { guideBindings, guidePanelEvents } = useGuideSimulatorPreview({
                     </p>
                   </template>
                   <template v-else>
-                    <p v-if="!fixedDays">
-                      Calcula con interés compuesto. Algunos proveedores tienen límites máximos.
-                    </p>
+                    <p v-if="!fixedDays">{{ interestInfo }}</p>
                     <p v-if="fixedDays">Plazos fijos: {{ fixedDays }} días con interés simple.</p>
                   </template>
                 </div>
@@ -339,9 +347,7 @@ const { guideBindings, guidePanelEvents } = useGuideSimulatorPreview({
                     </p>
                   </template>
                   <template v-else>
-                    <p v-if="!fixedDays">
-                      Calcula con interés compuesto. Algunos proveedores tienen límites máximos.
-                    </p>
+                    <p v-if="!fixedDays">{{ interestInfo }}</p>
                     <p v-if="fixedDays">Plazos fijos: {{ fixedDays }} días con interés simple.</p>
                   </template>
                 </div>

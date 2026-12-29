@@ -87,6 +87,7 @@ const maxTna30GuideNote = computed(() =>
         { value: 365, label: '365d' },
       ]"
       guide-target="simulator"
+      interest-info-mode="simple"
       days-field-description="Elegí un plazo para resaltar la columna correspondiente y simular la ganancia con interés simple."
     />
 
