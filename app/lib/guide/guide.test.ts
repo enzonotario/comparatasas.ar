@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { contentHash } from '../../../scripts/guide-voice'
+import { contentHash, guideVoice, isCurrentTimeline } from '../../../scripts/guide-voice'
 import { parseByteRange } from './byte-range'
 import { disableGuideChunkHints, isGuideChunkUrl } from './chunk'
 import { clipRect, scrollTopForTarget, unionTargetRects } from './highlight'
@@ -107,6 +107,7 @@ describe('timeline sync', () => {
     const audio = getGuideAudioUrl(guide.route)
     expect(timeline, `missing timeline for ${guide.route}`).toBeDefined()
     expect(timelineMismatches(guide, timeline!)).toEqual([])
+    expect(isCurrentTimeline(guide, guideVoice(guide), timeline), 'stale recording').toBe(true)
     expect(audio).toBe(timeline!.audio)
     expect(audio).toMatch(/\?v=[a-f0-9]+$/)
     const file = audio!.split('?')[0]!.split('/').at(-1)!

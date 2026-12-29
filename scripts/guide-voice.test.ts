@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { defineGuide } from '../app/lib/guide/types'
+import type { GuideTimeline } from '../app/lib/guide/timeline'
+import { DEFAULT_GUIDE_VOICE, defineGuide } from '../app/lib/guide/types'
 import {
   buildMouthCurve,
   buildSpeech,
   buildSteps,
+  guideVoice,
+  isCurrentTimeline,
   sourceHash,
   type VoiceSettings,
 } from './guide-voice'
@@ -24,6 +27,23 @@ describe('guide voice', () => {
     expect(sourceHash(guide, { ...voice, id: 'v2' })).not.toBe(sourceHash(guide, voice))
     const edited = { ...guide, steps: [{ ...guide.steps[0]!, text: 'Hola' }, guide.steps[1]!] }
     expect(sourceHash(edited, voice)).not.toBe(sourceHash(guide, voice))
+  })
+
+  it('reads the voice from the guide data and detects stale recordings', () => {
+    expect(guideVoice(guide).id).toBe(DEFAULT_GUIDE_VOICE.id)
+    const custom = {
+      ...guide,
+      voice: {
+        ...DEFAULT_GUIDE_VOICE,
+        settings: { ...DEFAULT_GUIDE_VOICE.settings, style: 0.1 },
+      },
+    }
+    const recorded = { sourceHash: sourceHash(custom, guideVoice(custom)) } as GuideTimeline
+    expect(guideVoice(custom).settings.style).toBe(0.1)
+    expect(isCurrentTimeline(custom, guideVoice(custom), recorded)).toBe(true)
+    expect(isCurrentTimeline(guide, guideVoice(guide), recorded)).toBe(false)
+    expect(isCurrentTimeline(custom, guideVoice(custom, 'other'), recorded)).toBe(false)
+    expect(isCurrentTimeline(custom, guideVoice(custom), undefined)).toBe(false)
   })
 
   it('splits the character alignment into steps and words', () => {

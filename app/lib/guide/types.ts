@@ -24,15 +24,42 @@ export interface GuideLink {
   to: string
 }
 
+export interface GuideVoice {
+  id: string
+  model: string
+  settings: {
+    stability: number
+    similarity_boost: number
+    style: number
+    use_speaker_boost: boolean
+    speed: number
+  }
+}
+
 export interface Guide {
   /** Route path the guide belongs to, e.g. `/plazos-fijos`. */
   route: string
   /** Invitation shown next to the collapsed launcher. */
   invitation?: string
+  /** Voice used to record the guide. Defaults to `DEFAULT_GUIDE_VOICE`. */
+  voice?: GuideVoice
   /** Spoken replacements for words, e.g. acronyms. Subtitles keep the written form. */
   pronunciations?: Record<string, string>
   steps: GuideStep[]
   next: GuideLink[]
+}
+
+/** Agustín - Relaxed, Warm and Approachable (Argentine Spanish). */
+export const DEFAULT_GUIDE_VOICE: GuideVoice = {
+  id: 'ByVRQtaK1WDOvTmP1PKO',
+  model: 'eleven_multilingual_v2',
+  settings: {
+    stability: 0.4,
+    similarity_boost: 0.75,
+    style: 0.3,
+    use_speaker_boost: true,
+    speed: 1.06,
+  },
 }
 
 export function defineGuide(guide: Guide): Guide {

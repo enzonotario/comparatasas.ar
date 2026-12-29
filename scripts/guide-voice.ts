@@ -1,6 +1,11 @@
 import { createHash } from 'node:crypto'
-import type { Guide } from '../app/lib/guide/types'
-import type { GuideMouthCurve, GuideTimelineStep, GuideWord } from '../app/lib/guide/timeline'
+import { DEFAULT_GUIDE_VOICE, type Guide } from '../app/lib/guide/types'
+import type {
+  GuideMouthCurve,
+  GuideTimeline,
+  GuideTimelineStep,
+  GuideWord,
+} from '../app/lib/guide/timeline'
 
 export interface VoiceSettings {
   id: string
@@ -51,6 +56,22 @@ export function buildSpeech(guide: Guide): string {
   return guide.steps
     .map((step) => spokenStep(guide, step.text).text)
     .join('\n\n<break time="0.5s" />\n\n')
+}
+
+/** Voice configured in the guide data, optionally with another voice id. */
+export function guideVoice(guide: Guide, id?: string): VoiceSettings {
+  const config = guide.voice ?? DEFAULT_GUIDE_VOICE
+  const voiceId = id || config.id
+  return { id: voiceId, name: voiceId, model: config.model, settings: { ...config.settings } }
+}
+
+/** Whether a recorded timeline already matches the guide text and voice. */
+export function isCurrentTimeline(
+  guide: Guide,
+  voice: VoiceSettings,
+  timeline: GuideTimeline | undefined,
+): timeline is GuideTimeline {
+  return timeline?.sourceHash === sourceHash(guide, voice)
 }
 
 export function sourceHash(guide: Guide, voice: VoiceSettings): string {

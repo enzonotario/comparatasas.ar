@@ -1,8 +1,9 @@
-import { defineGuide } from '../guide/types'
+import { DEFAULT_GUIDE_VOICE, defineGuide } from '../guide/types'
 
 export default defineGuide({
   route: '/plazos-fijos',
-  pronunciations: { TNA: 'Té, Ene, A' },
+  voice: DEFAULT_GUIDE_VOICE,
+  pronunciations: { TNA: 'te enee áá', UVA: 'uva' },
   steps: [
     {
       id: 'hello',

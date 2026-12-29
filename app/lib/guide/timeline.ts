@@ -29,6 +29,8 @@ export interface GuideTimeline {
   /** Hash of the inputs (text and voice). Unchanged input skips regeneration. */
   sourceHash: string
   voice: { id: string; name: string; model: string }
+  /** Sentences spliced in from separately approved takes. */
+  splices?: { step: string; text: string; clip: string }[]
   duration: number
   steps: GuideTimelineStep[]
   mouth: GuideMouthCurve

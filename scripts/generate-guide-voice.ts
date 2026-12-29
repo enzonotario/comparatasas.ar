@@ -1,10 +1,17 @@
 /**
  * Records the page guide voice with ElevenLabs: one mp3 and one timeline per page.
  *
- *   node --env-file=<env> --import tsx scripts/generate-guide-voice.ts --route /plazos-fijos --voice <id>
- *   pnpm generate-guide-voice --route /plazos-fijos --voice <id>
+ *   node --env-file=<env> --import tsx scripts/generate-guide-voice.ts --route /plazos-fijos
+ *   pnpm generate-guide-voice --route /plazos-fijos
+ *   pnpm generate-guide-voice --route /plazos-fijos --step tna   # re-record and splice one step
  *
- * Pages whose text and voice are unchanged are skipped.
+ * Pages whose text and voice are unchanged are skipped. Voice settings come
+ * from the guide data.
+ *
+ * The current /plazos-fijos recording has a spliced sentence: the first
+ * sentence of step `tna` comes from the separately approved clip `tna-1`
+ * (see `splices` in its timeline). It counts as current and is kept unless
+ * the text or voice changes, or `--force` or `--step tna` re-records it.
  */
 import { execFileSync } from 'node:child_process'
 import {
@@ -22,11 +29,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { timelineMismatches, type GuideTimeline } from '../app/lib/guide/timeline'
 import { guideId, normalizeGuideRoute, type Guide } from '../app/lib/guide/types'
+import { spliceStep } from './guide-splice'
 import {
   buildMouthCurve,
   buildSpeech,
   buildSteps,
   contentHash,
+  guideVoice,
+  isCurrentTimeline,
   sourceHash,
   type CharacterAlignment,
   type VoiceSettings,
@@ -39,15 +49,13 @@ const manifestPath = join(timelineDir, 'manifest.json')
 const audioDir = join(root, 'server/assets/guide')
 const API = 'https://api.elevenlabs.io/v1'
 const SAMPLE_RATE = 16000
-// Agustín - Relaxed, Warm and Approachable (Argentine Spanish).
-const DEFAULT_VOICE_ID = 'ByVRQtaK1WDOvTmP1PKO'
+const SPLICE_RATE = 44100
 
 const { values: args } = parseArgs({
   options: {
     route: { type: 'string' },
     voice: { type: 'string' },
-    model: { type: 'string', default: 'eleven_multilingual_v2' },
-    speed: { type: 'string', default: '1.06' },
+    step: { type: 'string' },
     budget: { type: 'string', default: '6000' },
     force: { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
@@ -62,7 +70,11 @@ async function loadGuides(): Promise<Guide[]> {
   return modules.map((mod) => mod.default as Guide)
 }
 
-function readTimeline(path: string): GuideTimeline | undefined {
+const timelinePath = (guide: Guide) => join(timelineDir, `${guideId(guide.route)}.json`)
+const audioPath = (guide: Guide) => join(audioDir, `${guideId(guide.route)}.mp3`)
+
+function readTimeline(guide: Guide): GuideTimeline | undefined {
+  const path = timelinePath(guide)
   return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as GuideTimeline) : undefined
 }
 
@@ -84,54 +96,15 @@ async function elevenLabs<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (await response.json()) as T
 }
 
-function voiceSettings(id: string, name: string): VoiceSettings {
-  return {
-    id,
-    name,
-    model: args.model,
-    settings: {
-      stability: 0.4,
-      similarity_boost: 0.75,
-      style: 0.3,
-      use_speaker_boost: true,
-      speed: Number(args.speed),
-    },
-  }
-}
+const voiceFor = (guide: Guide) => guideVoice(guide, args.voice ?? process.env.GUIDE_VOICE_ID)
 
-async function resolveVoice(id: string): Promise<VoiceSettings> {
-  const voice = await elevenLabs<{ name: string }>(`/voices/${encodeURIComponent(id)}`)
-  return voiceSettings(id, voice.name)
-}
-
-function decodeAudio(audio: Buffer): Float32Array {
-  const dir = mkdtempSync(join(tmpdir(), 'guide-voice-'))
-  try {
-    const path = join(dir, 'voice.mp3')
-    writeFileSync(path, audio)
-    return decodeFile(path)
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
-  }
-}
-
-function decodeFile(path: string): Float32Array {
-  const pcm = execFileSync(
-    'ffmpeg',
-    ['-v', 'error', '-i', path, '-ac', '1', '-ar', String(SAMPLE_RATE), '-f', 'f32le', 'pipe:1'],
-    { maxBuffer: 256 * 1024 * 1024 },
-  )
-  return new Float32Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength))
-}
-
-async function generate(guide: Guide, voice: VoiceSettings): Promise<GuideTimeline> {
-  const id = guideId(guide.route)
+async function synthesize(voice: VoiceSettings, text: string) {
   const result = await elevenLabs<{ audio_base64: string; alignment: CharacterAlignment }>(
     `/text-to-speech/${encodeURIComponent(voice.id)}/with-timestamps?output_format=mp3_44100_128`,
     {
       method: 'POST',
       body: JSON.stringify({
-        text: buildSpeech(guide),
+        text,
         model_id: voice.model,
         voice_settings: voice.settings,
       }),
@@ -140,28 +113,144 @@ async function generate(guide: Guide, voice: VoiceSettings): Promise<GuideTimeli
   if (!result.alignment?.characters?.length) {
     throw new Error('ElevenLabs returned no character alignment')
   }
+  return { audio: Buffer.from(result.audio_base64, 'base64'), alignment: result.alignment }
+}
 
-  const audio = Buffer.from(result.audio_base64, 'base64')
+function decodeAudio(audio: Buffer, rate = SAMPLE_RATE): Float32Array {
+  const dir = mkdtempSync(join(tmpdir(), 'guide-voice-'))
+  try {
+    const path = join(dir, 'voice.mp3')
+    writeFileSync(path, audio)
+    const pcm = execFileSync(
+      'ffmpeg',
+      ['-v', 'error', '-i', path, '-ac', '1', '-ar', String(rate), '-f', 'f32le', 'pipe:1'],
+      { maxBuffer: 256 * 1024 * 1024 },
+    )
+    return new Float32Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+function encodeMp3(samples: Float32Array, rate: number): Buffer {
+  const dir = mkdtempSync(join(tmpdir(), 'guide-voice-'))
+  try {
+    const path = join(dir, 'voice.mp3')
+    execFileSync(
+      'ffmpeg',
+      [
+        '-v',
+        'error',
+        '-f',
+        'f32le',
+        '-ar',
+        String(rate),
+        '-ac',
+        '1',
+        '-i',
+        'pipe:0',
+        '-c:a',
+        'libmp3lame',
+        // VBR keeps the loudness of the decoded audio; 128k CBR lowers it.
+        '-q:a',
+        '2',
+        path,
+      ],
+      { input: Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength) },
+    )
+    return readFileSync(path)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+const durationOf = (samples: Float32Array, rate = SAMPLE_RATE) =>
+  Math.round((samples.length / rate) * 1000) / 1000
+
+function save(
+  guide: Guide,
+  voice: VoiceSettings,
+  audio: Buffer,
+  steps: GuideTimeline['steps'],
+  splices?: GuideTimeline['splices'],
+): GuideTimeline {
+  const id = guideId(guide.route)
   const samples = decodeAudio(audio)
-  const duration = Math.round((samples.length / SAMPLE_RATE) * 1000) / 1000
   const timeline: GuideTimeline = {
     route: guide.route,
     audio: `/guide/audio/${id}.mp3?v=${contentHash(audio)}`,
     sourceHash: sourceHash(guide, voice),
     voice: { id: voice.id, name: voice.name, model: voice.model },
-    duration,
-    steps: buildSteps(guide, result.alignment, duration),
+    ...(splices?.length ? { splices } : {}),
+    duration: durationOf(samples),
+    steps,
     mouth: buildMouthCurve(samples, SAMPLE_RATE),
   }
   const problems = timelineMismatches(guide, timeline)
-  if (problems.length)
+  if (problems.length) {
     throw new Error(`Invalid timeline for ${guide.route}: ${problems.join('; ')}`)
-
+  }
   mkdirSync(audioDir, { recursive: true })
   mkdirSync(timelineDir, { recursive: true })
-  writeFileSync(join(audioDir, `${id}.mp3`), audio)
-  writeFileSync(join(timelineDir, `${id}.json`), `${JSON.stringify(timeline)}\n`)
+  writeFileSync(audioPath(guide), audio)
+  writeFileSync(timelinePath(guide), `${JSON.stringify(timeline)}\n`)
+  console.log(`recorded ${guide.route}: ${timeline.duration.toFixed(1)} s -> ${timeline.audio}`)
   return timeline
+}
+
+function checkBudget(characters: number) {
+  if (characters > Number(args.budget)) {
+    throw new Error(`Needs ${characters} characters, over the --budget of ${args.budget}`)
+  }
+}
+
+async function generate(guide: Guide) {
+  const voice = voiceFor(guide)
+  voice.name = (await elevenLabs<{ name: string }>(`/voices/${encodeURIComponent(voice.id)}`)).name
+  const { audio, alignment } = await synthesize(voice, buildSpeech(guide))
+  save(guide, voice, audio, buildSteps(guide, alignment, durationOf(decodeAudio(audio))))
+}
+
+async function regenerateStep(guide: Guide, stepId: string) {
+  const index = guide.steps.findIndex((step) => step.id === stepId)
+  if (index < 0) throw new Error(`No step ${stepId} in ${guide.route}`)
+  const existing = readTimeline(guide)
+  const voice = voiceFor(guide)
+  if (!isCurrentTimeline(guide, voice, existing) || !existsSync(audioPath(guide))) {
+    throw new Error('Record the full page first: text or voice changed')
+  }
+  voice.name = existing.voice.name
+  const single = { ...guide, steps: [guide.steps[index]!] }
+  const text = buildSpeech(single)
+  console.log(`1 step to record, ${text.length} characters`)
+  checkBudget(text.length)
+  if (args['dry-run']) return
+
+  const take = await synthesize(voice, text)
+  const takeSamples = decodeAudio(take.audio, SPLICE_RATE)
+  const [takeStep] = buildSteps(single, take.alignment, durationOf(takeSamples, SPLICE_RATE))
+  const result = spliceStep(
+    decodeAudio(readFileSync(audioPath(guide)), SPLICE_RATE),
+    existing.steps,
+    index,
+    takeSamples,
+    takeStep!,
+    SPLICE_RATE,
+  )
+  console.log(`spliced ${stepId} with gain ${result.gain.toFixed(2)}`)
+  let samples = result.samples
+  let audio = encodeMp3(samples, SPLICE_RATE)
+  // Encoding can push peaks up; keep the result below -1 dBFS.
+  const ceiling = 10 ** (-1 / 20)
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const peak = decodeAudio(audio, SPLICE_RATE).reduce((max, v) => Math.max(max, Math.abs(v)), 0)
+    if (peak <= ceiling) break
+    const scale = (ceiling * 0.97) / peak
+    samples = samples.map((v) => v * scale)
+    audio = encodeMp3(samples, SPLICE_RATE)
+  }
+  const splices = existing.splices?.filter((splice) => splice.step !== stepId)
+  save(guide, voice, audio, result.steps, splices)
 }
 
 const allGuides = await loadGuides()
@@ -169,43 +258,37 @@ const route = args.route ? normalizeGuideRoute(args.route) : undefined
 const guides = route ? allGuides.filter((guide) => guide.route === route) : allGuides
 if (!guides.length) throw new Error(`No guide found${route ? ` for ${route}` : ''}`)
 
-// Reuse the voice of an earlier recording unless one is passed explicitly.
-const previousVoice = allGuides
-  .map((guide) => readTimeline(join(timelineDir, `${guideId(guide.route)}.json`))?.voice.id)
-  .find(Boolean)
-const voiceId = args.voice ?? process.env.GUIDE_VOICE_ID ?? previousVoice ?? DEFAULT_VOICE_ID
+if (args.step) {
+  if (!route) throw new Error('--step requires --route')
+  await regenerateStep(guides[0]!, args.step)
+} else {
+  const pending = guides.filter((guide) => {
+    const existing = readTimeline(guide)
+    const unchanged =
+      isCurrentTimeline(guide, voiceFor(guide), existing) && existsSync(audioPath(guide))
+    if (unchanged && !args.force) {
+      const spliced = existing.splices?.map((splice) => splice.step).join(', ')
+      console.log(
+        `skip ${guide.route}: text and voice unchanged${spliced ? ` (spliced: ${spliced})` : ''}`,
+      )
+      return false
+    }
+    return true
+  })
 
-const settings = voiceSettings(voiceId, voiceId)
-const pending = guides.filter((guide) => {
-  const id = guideId(guide.route)
-  const existing = readTimeline(join(timelineDir, `${id}.json`))
-  const unchanged =
-    existing?.sourceHash === sourceHash(guide, settings) && existsSync(join(audioDir, `${id}.mp3`))
-  if (unchanged && !args.force) {
-    console.log(`skip ${guide.route}: text and voice unchanged`)
-    return false
-  }
-  return true
-})
+  const characters = pending.reduce((total, guide) => total + buildSpeech(guide).length, 0)
+  console.log(`${pending.length} page(s) to record, ${characters} characters`)
+  checkBudget(characters)
 
-const characters = pending.reduce((total, guide) => total + buildSpeech(guide).length, 0)
-console.log(`${pending.length} page(s) to record, ${characters} characters`)
-if (characters > Number(args.budget)) {
-  throw new Error(`Needs ${characters} characters, over the --budget of ${args.budget}`)
-}
-
-if (!args['dry-run'] && pending.length) {
-  const voice = await resolveVoice(voiceId)
-  for (const guide of pending) {
-    const timeline = await generate(guide, voice)
-    console.log(`recorded ${guide.route}: ${timeline.duration.toFixed(1)} s -> ${timeline.audio}`)
+  if (!args['dry-run']) {
+    for (const guide of pending) await generate(guide)
   }
 }
 
 if (!args['dry-run']) {
   const manifest: Record<string, string> = {}
   for (const guide of [...allGuides].sort((a, b) => a.route.localeCompare(b.route))) {
-    const timeline = readTimeline(join(timelineDir, `${guideId(guide.route)}.json`))
+    const timeline = readTimeline(guide)
     if (timeline) manifest[guide.route] = timeline.audio
   }
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`)
