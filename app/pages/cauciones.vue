@@ -302,7 +302,11 @@ const columns = computed<TableColumn<CaucionRowConNeta>[]>(() => {
     },
     {
       accessorKey: 'montoContado',
-      header: createSortableHeader('Monto contado', 'Monto en pesos a invertir', true),
+      header: createSortableHeader(
+        'Monto contado',
+        `Monto en ${moneda.value === 'usd' ? 'dólares' : 'pesos'} a invertir`,
+        true,
+      ),
       cell: ({ row }) =>
         h(
           'div',
