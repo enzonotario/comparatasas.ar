@@ -123,6 +123,28 @@ describe('buildFciNominalTnaFile', () => {
     expect(file.bySlug['alpha-pesos-clase-a']!.estimate).toMatchObject({ period: '7D', days: 6 })
   })
 
+  it('keeps the other estimates when a fallback history request fails', async () => {
+    const withDays = (name: string) => {
+      const base = fund(name)
+      return {
+        ...base,
+        rendimientos: { ...base.rendimientos, diasUltimos7Dias: 6, diasUnMes: 30 },
+      }
+    }
+    const fetchJson = vi.fn(async (url: string) => {
+      if (url === `${FCI_API_BASE}/fondos`) {
+        return { fondos: [withDays(CURATED), withDays(SIBLING), fund(CURATED.replace(/A$/, 'C'))] }
+      }
+      return null
+    }) as unknown as FetchJson
+    const file = await buildFciNominalTnaFile({ fetchJson, logger: { warn: vi.fn() } })
+
+    expect(fetchJson).toHaveBeenCalledTimes(2)
+    expect(Object.keys(file.bySlug)).toEqual(
+      expect.arrayContaining(['alpha-pesos-clase-a', 'alpha-pesos-clase-b']),
+    )
+  })
+
   it('throws when the catalog is unavailable', async () => {
     const { fetchJson } = mockFetch({ [`${FCI_API_BASE}/fondos`]: null })
     await expect(buildFciNominalTnaFile({ fetchJson })).rejects.toThrow(/catalog/)

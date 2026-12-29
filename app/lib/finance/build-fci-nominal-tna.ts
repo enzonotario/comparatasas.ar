@@ -193,10 +193,12 @@ function estimateEntry(target: Target, points: SlimHistoryPoint[]): StaticNomina
 
 /**
  * Nominal TNA/TEA estimates for curated funds and their sibling classes, from
- * the upstream catalog plus a trimmed VCP history per fund.
+ * the upstream catalog. Only funds without effective days need a trimmed VCP
+ * history.
  *
  * Throws when the catalog is unavailable or most history fetches fail, so
- * callers can keep a previous value instead of caching a degraded one.
+ * callers can keep a previous value instead of caching a degraded one. The ratio
+ * is over all targets: a few failed fallbacks must not discard the rest.
  */
 export async function buildFciNominalTnaFile(
   options: BuildFciNominalTnaOptions,
@@ -205,12 +207,10 @@ export async function buildFciNominalTnaFile(
   const targets = await loadTargets(options)
   const bySlug: Record<string, StaticNominalTnaEntry> = {}
   let failedHistories = 0
-  let fetchedHistories = 0
 
   await mapPool(targets, options.concurrency ?? DEFAULT_CONCURRENCY, async (target) => {
     let points: SlimHistoryPoint[] | null = []
     if (!hasApiEffectiveDays(target)) {
-      fetchedHistories += 1
       try {
         points = await fetchTrimmedHistory(fetchJson, target)
       } catch (error) {
@@ -228,9 +228,9 @@ export async function buildFciNominalTnaFile(
     }
   })
 
-  if (fetchedHistories > 0 && failedHistories > fetchedHistories * MAX_HISTORY_FAILURE_RATIO) {
+  if (failedHistories > targets.length * MAX_HISTORY_FAILURE_RATIO) {
     throw new Error(
-      `[fci-tna] ${failedHistories}/${fetchedHistories} history fetches failed; upstream looks unavailable`,
+      `[fci-tna] ${failedHistories} history fetches failed for ${targets.length} funds; upstream looks unavailable`,
     )
   }
 
