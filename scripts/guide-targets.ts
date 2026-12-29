@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
 import { GUIDE_ATTR } from '../app/lib/guide/markers'
+import { resolveGuideRoute } from '../app/lib/guide/registry'
 import type { Guide } from '../app/lib/guide/types'
 
 export interface GuideMarkers {
@@ -35,7 +36,7 @@ function componentIndex(componentsDir: string): Map<string, string> {
 }
 
 export function findGuidePage(pagesDir: string, route: string): string | undefined {
-  const path = route.replace(/^\/+|\/+$/g, '')
+  const path = resolveGuideRoute(route).replace(/^\/+|\/+$/g, '')
   return [join(pagesDir, `${path}.vue`), join(pagesDir, path, 'index.vue')].find((file) =>
     existsSync(file),
   )

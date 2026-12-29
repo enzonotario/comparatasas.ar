@@ -35,6 +35,11 @@ describe('guide registry', () => {
     expect(findGuide('/toString')).toBeUndefined()
   })
 
+  it('finds a guide through a route alias', () => {
+    const accounts = { ...plazosFijos, route: '/cuentas-billeteras' }
+    expect(createGuideRegistry([accounts]).find('/')).toBe(accounts)
+  })
+
   it('rejects duplicate routes', () => {
     expect(() => createGuideRegistry([plazosFijos, plazosFijos])).toThrow(/Duplicate/)
   })

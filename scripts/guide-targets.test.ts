@@ -1,15 +1,27 @@
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { guideRevealBindings, revealGuideTarget } from '../app/lib/guide/markers'
 import { guideRegistry } from '../app/lib/guide/registry'
 import plazosFijos from '../app/lib/guides/plazos-fijos'
-import { collectGuideMarkers, collectPageMarkers, missingGuideTargets } from './guide-targets'
+import {
+  findGuidePage,
+  collectGuideMarkers,
+  collectPageMarkers,
+  missingGuideTargets,
+} from './guide-targets'
 
 const appDir = fileURLToPath(new URL('../app', import.meta.url))
 
 describe('guide targets', () => {
   it.each(guideRegistry.all)('$route declares every highlight and live note', (guide) => {
     expect(missingGuideTargets(appDir, guide)).toEqual([])
+  })
+
+  it('resolves the home route to the accounts page', () => {
+    expect(findGuidePage(join(appDir, 'pages'), '/')).toBe(
+      join(appDir, 'pages/cuentas-billeteras/index.vue'),
+    )
   })
 
   it('finds the markers of /plazos-fijos', () => {
