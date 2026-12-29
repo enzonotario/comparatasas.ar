@@ -144,6 +144,15 @@ describe('highlight geometry', () => {
     })
   })
 
+  it('merges neighbouring table columns', () => {
+    expect(unionTargetRects([cell(0), cell(0, 180), cell(40), cell(40, 180)])).toEqual({
+      top: 0,
+      left: 100,
+      right: 260,
+      bottom: 80,
+    })
+  })
+
   it('keeps only the first of scattered targets', () => {
     expect(unionTargetRects([cell(0), cell(200)])).toEqual(cell(0))
     expect(unionTargetRects([])).toBeUndefined()

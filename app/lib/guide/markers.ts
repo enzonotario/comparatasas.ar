@@ -7,6 +7,10 @@ export const GUIDE_ATTR = {
   scope: 'data-guide-scope',
   /** Target that must be revealed before it can be highlighted. */
   reveal: 'data-guide-reveal',
+  /** Sticky bar that targets below it must clear. */
+  sticky: 'data-guide-sticky',
+  /** Horizontal scroller that returns to its position after the highlight. */
+  restoreScroll: 'data-guide-restore-scroll',
 } as const
 
 export const GUIDE_EVENT = {

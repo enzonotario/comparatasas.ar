@@ -24,16 +24,22 @@ export interface Rect {
 }
 
 /**
- * Combine elements sharing one `data-guide` value. Contiguous stacked pieces
- * (the cells of a table column) become a single rect; otherwise only the
- * first piece is used.
+ * Combine elements sharing one `data-guide` value. Contiguous pieces (the
+ * cells of one or more neighbouring table columns) become a single rect;
+ * otherwise only the first piece is used.
  */
 export function unionTargetRects(rects: Rect[]): Rect | undefined {
   const [first, ...rest] = rects
   if (!first) return undefined
   const result = { ...first }
   for (const rect of rest) {
-    const aligned = Math.abs(rect.left - first.left) < 4 && Math.abs(rect.right - first.right) < 4
+    const sameRow = Math.abs(rect.top - result.top) < 4 && Math.abs(rect.left - result.right) < 4
+    if (sameRow) {
+      result.right = rect.right
+      result.bottom = Math.max(result.bottom, rect.bottom)
+      continue
+    }
+    const aligned = rect.left > result.left - 4 && rect.right < result.right + 4
     const contiguous = rect.top - result.bottom < 8 && rect.bottom >= result.top
     if (!aligned || !contiguous) break
     result.bottom = Math.max(result.bottom, rect.bottom)

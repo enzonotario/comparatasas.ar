@@ -12,8 +12,11 @@ import {
   getBottomObstacle,
   getHeaderBottom,
   getTargetRect,
+  getTopInset,
   getVisibleTargetRect,
   isFixed,
+  isInFixedShell,
+  isInStickyBar,
   scrollToTarget,
 } from '~/lib/guide/highlight-dom'
 import { emitGuideEvent, GUIDE_EVENT, revealGuideTarget } from '~/lib/guide/markers'
@@ -34,6 +37,7 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
 
   let highlightTarget: string | undefined
   let concealTarget: HTMLElement | undefined
+  let restoreScroll: (() => void) | undefined
   let highlightFrame = 0
   let highlightElements: HTMLElement[] = []
   let highlightLookup = 0
@@ -59,6 +63,8 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
     ring.value = undefined
     if (concealTarget) emitGuideEvent(concealTarget, GUIDE_EVENT.conceal)
     concealTarget = undefined
+    restoreScroll?.()
+    restoreScroll = undefined
     if (placement.value.top !== undefined) {
       resetPlacement()
       nextTick(updatePlacement)
@@ -84,7 +90,7 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
       clearHighlight()
       return
     }
-    scrollToTarget(elements, !reducedMotion.value)
+    restoreScroll = scrollToTarget(elements, !reducedMotion.value)
     await nextTick()
     if (highlightTarget !== target) return
     placeAroundHighlight(elements)
@@ -106,17 +112,19 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
       right: box.right,
     }
     const header = getHeaderBottom()
-    const scrollable = !isFixed(elements[0])
+    const inset = getTopInset(elements[0])
+    const scrollable = !isFixed(elements[0]) && !isInStickyBar(elements[0])
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight
     const reachableTop = scrollable
-      ? Math.max(header + GUIDE_GEOMETRY.scrollGap, rect.top - (maxScroll - window.scrollY))
+      ? Math.max(inset + GUIDE_GEOMETRY.scrollGap, rect.top - (maxScroll - window.scrollY))
       : rect.top
     const height = rect.bottom - rect.top
     const finalRect = { ...rect, top: reachableTop, bottom: reachableTop + height }
-    const usable = dockRect.top - Math.max(finalRect.top, header)
+    const usable = dockRect.top - Math.max(finalRect.top, inset)
+    const floating = isFixed(elements[0]) && !isInFixedShell(elements[0])
     const hidden =
       overlaps(dockRect, finalRect) &&
-      (!scrollable || usable < Math.min(GUIDE_GEOMETRY.minVisibleTarget, height))
+      (floating || usable < Math.min(GUIDE_GEOMETRY.minVisibleTarget, height))
     if (hidden) placement.value = { top: header + GUIDE_GEOMETRY.dockObstacleGap }
     else updatePlacement()
   }
@@ -142,7 +150,7 @@ export function useGuideLayout({ root, dock, reducedMotion }: GuideLayoutOptions
       const fixed = isFixed(elements[0]!)
       const { ringPadding, ringDockGap, compactWidth } = GUIDE_GEOMETRY
       const bounds: Rect = {
-        top: (fixed ? 0 : getHeaderBottom()) + ringPadding,
+        top: (fixed ? 0 : getTopInset(elements[0])) + ringPadding,
         left: ringPadding,
         right: window.innerWidth - ringPadding,
         bottom: window.innerHeight - ringPadding,

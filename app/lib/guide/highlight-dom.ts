@@ -39,6 +39,16 @@ export function isFixed(element: HTMLElement): boolean {
   return false
 }
 
+/** Whether a fixed ancestor is a whole page shell, such as a dashboard layout. */
+export function isInFixedShell(element: HTMLElement): boolean {
+  for (let node: HTMLElement | null = element; node; node = node.parentElement) {
+    if (getComputedStyle(node).position !== 'fixed') continue
+    const box = node.getBoundingClientRect()
+    return box.width >= window.innerWidth * 0.8 && box.height >= window.innerHeight * 0.8
+  }
+  return false
+}
+
 /** Bottom edge of the fixed header and any sticky bar right below it. */
 export function getHeaderBottom(): number {
   const header = document.querySelector<HTMLElement>('header')
@@ -48,6 +58,25 @@ export function getHeaderBottom(): number {
     bottom = Math.max(bottom, bottom + next.offsetHeight)
   }
   return bottom
+}
+
+/** Bottom edge of the header plus any marked sticky bar above the target. */
+export function getTopInset(target?: HTMLElement): number {
+  let bottom = getHeaderBottom()
+  if (!target) return bottom
+  for (const bar of document.querySelectorAll<HTMLElement>(`[${GUIDE_ATTR.sticky}]`)) {
+    if (bar.contains(target)) continue
+    const style = getComputedStyle(bar)
+    if (style.position !== 'sticky') continue
+    bottom = Math.max(bottom, (parseFloat(style.top) || 0) + bar.offsetHeight)
+  }
+  return bottom
+}
+
+/** Whether the target sits inside a marked sticky bar. */
+export function isInStickyBar(target: HTMLElement): boolean {
+  const bar = target.closest<HTMLElement>(`[${GUIDE_ATTR.sticky}]`)
+  return !!bar && getComputedStyle(bar).position === 'sticky'
 }
 
 function horizontalScrollers(element: HTMLElement): HTMLElement[] {
@@ -78,21 +107,33 @@ export function getVisibleTargetRect(elements: HTMLElement[]): Rect | undefined 
   return clipRect(rect, bounds)
 }
 
-export function scrollToTarget(elements: HTMLElement[], smooth: boolean) {
+/**
+ * Bring a target into view. Returns a function that undoes the horizontal
+ * scroll of a marked scroller, when one was needed.
+ */
+export function scrollToTarget(elements: HTMLElement[], smooth: boolean): (() => void) | undefined {
   const first = elements[0]
   const rect = getTargetRect(elements)
-  if (!first || !rect || isFixed(first)) return
+  if (!first || !rect || isInStickyBar(first)) return
+  const fixed = isFixed(first)
+  if (fixed && !isInFixedShell(first)) return
   const behavior: ScrollBehavior = smooth ? 'smooth' : 'instant'
-  window.scrollTo({
-    top: scrollTopForTarget(rect.top, window.scrollY, getHeaderBottom()),
-    behavior,
-  })
+  if (!fixed) {
+    window.scrollTo({
+      top: scrollTopForTarget(rect.top, window.scrollY, getTopInset(first)),
+      behavior,
+    })
+  }
   const scroller = horizontalScrollers(first)[0]
   if (scroller) {
     const box = scroller.getBoundingClientRect()
     if (rect.left < box.left || rect.right > box.right) {
       const offset = rect.left - box.left - (box.width - (rect.right - rect.left)) / 2
-      scroller.scrollTo({ left: scroller.scrollLeft + offset, behavior })
+      const previous = scroller.scrollLeft
+      scroller.scrollTo({ left: previous + offset, behavior })
+      if (scroller.hasAttribute(GUIDE_ATTR.restoreScroll)) {
+        return () => scroller.scrollTo({ left: previous, behavior })
+      }
     }
   }
 }
