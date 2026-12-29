@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { guideRevealBindings } from '~/lib/guide/markers'
+
 interface PresetAmount {
   value: number
   label: string
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     presetAmounts?: PresetAmount[]
+    guideTarget?: string
   }>(),
   {
     presetAmounts: () => [
@@ -34,13 +37,48 @@ const resumenActivo = computed(() => {
   }).format(amount.value)
   return sumarIva.value ? `${formatted} · + IVA` : formatted
 })
+
+// The page guide previews the desktop panel without starting a simulation.
+let openedByGuide = false
+
+function onGuideReveal() {
+  if (!isDesktop.value || isOpen.value) return
+  openedByGuide = true
+  isOpen.value = true
+}
+
+function onGuidePanelInteract() {
+  if (!openedByGuide) return
+  openedByGuide = false
+  isSimulating.value = true
+}
+
+watch([amount, sumarIva], onGuidePanelInteract)
+
+function onGuidePanelClick(event: MouseEvent) {
+  if ((event.target as Element).closest('button')) onGuidePanelInteract()
+}
+
+function onGuideConceal() {
+  if (openedByGuide && !isSimulating.value) isOpen.value = false
+  openedByGuide = false
+}
+
+const guideBindings = computed(() =>
+  guideRevealBindings(props.guideTarget, { reveal: onGuideReveal, conceal: onGuideConceal }),
+)
 </script>
 
 <template>
-  <div>
+  <div v-bind="guideBindings.scope" v-on="guideBindings.scopeEvents">
     <ClientOnly>
       <!-- Botón flotante desktop -->
-      <div v-if="isDesktop && !isOpen" class="fixed bottom-4 left-4 z-50">
+      <div
+        v-if="isDesktop && !isOpen"
+        class="fixed bottom-4 left-4 z-50"
+        :data-guide="guideTarget"
+        v-bind="guideBindings.reveal"
+      >
         <UButton
           v-if="!isSimulating"
           color="primary"
@@ -69,7 +107,11 @@ const resumenActivo = computed(() => {
       </div>
 
       <!-- Panel flotante desktop -->
-      <div v-if="isDesktop && isOpen" class="fixed bottom-4 left-4 z-50 w-80">
+      <div
+        v-if="isDesktop && isOpen"
+        class="fixed bottom-4 left-4 z-50 w-80"
+        :data-guide="guideTarget"
+      >
         <UCard>
           <template #header>
             <div class="flex items-center justify-between gap-2">
@@ -89,7 +131,7 @@ const resumenActivo = computed(() => {
             </div>
           </template>
 
-          <div class="space-y-4">
+          <div class="space-y-4" @input="onGuidePanelInteract" @click="onGuidePanelClick">
             <UFormField label="Monto de la venta" name="amount">
               <UInputNumber v-model="amount" :min="amountMin" :step="amountStep" />
               <template #hint>
@@ -130,11 +172,12 @@ const resumenActivo = computed(() => {
       <div v-if="!isDesktop" class="fixed inset-x-0 bottom-4 z-50 flex w-full justify-center">
         <UButton
           v-if="!isOpen && !isSimulating"
+          :data-guide="guideTarget"
           label="Abrir Simulador"
           icon="i-lucide-calculator"
           @click="openSimulator"
         />
-        <div v-else-if="!isOpen && isSimulating" class="flex gap-2">
+        <div v-else-if="!isOpen && isSimulating" class="flex gap-2" :data-guide="guideTarget">
           <UButton label="Ver Simulador" icon="i-lucide-calculator" @click="isOpen = true" />
           <UButton
             color="error"
@@ -149,7 +192,7 @@ const resumenActivo = computed(() => {
       <!-- Drawer mobile -->
       <UDrawer v-if="!isDesktop" v-model:open="isOpen" title="Simulador de cobro">
         <template #body>
-          <div class="space-y-4">
+          <div class="space-y-4" :data-guide="guideTarget">
             <UFormField label="Monto de la venta" name="amount">
               <UInputNumber v-model="amount" :min="amountMin" :step="amountStep" />
               <template #hint>

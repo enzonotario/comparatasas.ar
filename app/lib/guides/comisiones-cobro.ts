@@ -24,7 +24,8 @@ export default defineGuide({
     },
     {
       id: 'simulator',
-      anim: 'talk',
+      anim: 'point',
+      highlight: 'simulator',
       text: 'Con el simulador cargás el monto de una venta y ves el costo y lo que te queda.',
     },
     {

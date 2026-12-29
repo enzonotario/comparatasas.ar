@@ -638,7 +638,7 @@ const hasActiveFilters = computed(
 
 <template>
   <UContainer class="w-full mx-auto space-y-6 max-w-none px-0">
-    <ComisionesCobroSimulator />
+    <ComisionesCobroSimulator guide-target="simulator" />
 
     <UAlert
       v-if="error"
