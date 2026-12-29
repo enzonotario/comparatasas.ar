@@ -459,7 +459,7 @@ const columns = computed<TableColumn<FalRow>[]>(() => [
   },
   {
     accessorKey: 'canalLabel',
-    header: sortableHeader('Alta', 'Fecha de alta'),
+    header: sortableHeader('Alta', 'Canal de alta'),
     meta: columnMeta('w-[12%]'),
   },
   {
