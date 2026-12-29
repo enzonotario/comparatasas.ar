@@ -20,9 +20,10 @@ let request = 0
 async function load(path: string) {
   const current = ++request
   loaded.value = undefined
+  let target: string | undefined
   try {
     const { findGuideRoute, loadGuide, loadGuideTimeline } = await import('~/lib/guide/registry')
-    const target = findGuideRoute(path)
+    target = findGuideRoute(path)
     if (!target || current !== request) return
     const [guide, timeline] = await Promise.all([
       loadGuide(target),
@@ -31,13 +32,10 @@ async function load(path: string) {
     if (guide && current === request)
       loaded.value = { guide, timeline, pageView: { viewed: false } }
   } catch {
-    // The page works without its guide. Report the route pattern once per page view.
+    // The page works without its guide. Report the guide route once per page view.
+    // Without the registry it is unknown whether this page has a guide.
     if (current !== request) return
-    trackGuide({
-      action: 'fallback',
-      route: route.matched.at(-1)?.path ?? 'unknown',
-      fallback: 'load',
-    })
+    trackGuide({ action: 'fallback', route: target ?? 'unknown', fallback: 'load' })
   }
 }
 

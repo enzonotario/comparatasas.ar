@@ -19,6 +19,10 @@ Every event carries `event_category=guide` and `guide_route`, the route pattern
 | `guide_next_link` | The visitor follows a suggested link.                                                                                                                                                               | `link_url`, `guide_link_position`                                                         |
 | `guide_fallback`  | Audio, 3D or guide loading failed.                                                                                                                                                                  | `guide_fallback`                                                                          |
 
+A `load` fallback uses the guide route when the registry loaded and the guide itself failed.
+If the registry failed, it is unknown whether the page has a guide, so `guide_route` is
+`unknown`.
+
 ## Parameters
 
 | Parameter             | Values                                                          |
