@@ -52,7 +52,7 @@ const { values: staging } = parseArgs({
 const stagingDir = staging.staging ? resolve(String(staging.staging)) : undefined
 const guidesDir = stagingDir ? join(stagingDir, 'guides') : join(root, 'app/lib/guides')
 const timelineDir = stagingDir ? join(stagingDir, 'voice') : join(root, 'app/lib/guide/voice')
-const audioDir = stagingDir ? join(stagingDir, 'audio') : join(root, 'public/guide/audio')
+const audioDir = stagingDir ? join(stagingDir, 'audio') : join(root, 'public/guide/audio/v2')
 const API = 'https://api.elevenlabs.io/v1'
 const SAMPLE_RATE = 16000
 const SPLICE_RATE = 44100
@@ -194,7 +194,7 @@ function save(
   const samples = decodeAudio(audio)
   const timeline: GuideTimeline = {
     route: guide.route,
-    audio: `/guide/audio/${id}.${contentHash(audio)}.mp3`,
+    audio: `/guide/audio/v2/${id}.${contentHash(audio)}.mp3`,
     sourceHash: sourceHash(guide, voice),
     voice: { id: voice.id, name: voice.name, model: voice.model },
     ...(splices?.length ? { splices } : {}),

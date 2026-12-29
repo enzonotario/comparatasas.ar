@@ -164,7 +164,7 @@ describe('timeline sync', () => {
     expect(timelineMismatches(guide, timeline!)).toEqual([])
     expect(isCurrentTimeline(guide, guideVoice(guide), timeline), 'stale recording').toBe(true)
     const mp3 = readFileSync(new URL(`../../../public${audio}`, import.meta.url))
-    expect(audio).toBe(`/guide/audio/${guideId(guide.route)}.${contentHash(mp3)}.mp3`)
+    expect(audio).toBe(`/guide/audio/v2/${guideId(guide.route)}.${contentHash(mp3)}.mp3`)
     const { fps, values } = timeline!.mouth
     expect(Math.abs(values.length / fps - timeline!.duration)).toBeLessThan(0.1)
   })

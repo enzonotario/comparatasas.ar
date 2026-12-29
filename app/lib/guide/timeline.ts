@@ -24,7 +24,7 @@ export interface GuideMouthCurve {
 
 export interface GuideTimeline {
   route: string
-  /** Content-hashed URL of the page audio, a static file under `public/guide/audio`. */
+  /** Content-hashed URL of the page audio, a static file under `public/guide/audio/v2`. */
   audio: string
   /** Hash of the inputs (text and voice). Unchanged input skips regeneration. */
   sourceHash: string
