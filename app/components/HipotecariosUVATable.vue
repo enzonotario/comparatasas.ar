@@ -374,17 +374,17 @@ const actualizarInflacion = (index: number, valor: number) => {
         <thead>
           <tr class="border-b">
             <th
-              class="text-left p-2 font-medium sticky left-0 bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 min-w-[80px] shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
+              class="sticky-lead text-left p-2 font-medium sticky left-0 bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 min-w-[80px] shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
             >
               Tipo
             </th>
             <th
-              class="text-left p-2 font-medium sticky left-[80px] bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 min-w-[120px] shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
+              class="sticky-lead text-left p-2 font-medium sticky left-[80px] bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 min-w-[120px] shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
             >
               Inflación
             </th>
             <th
-              class="text-left p-2 font-medium sticky left-[200px] bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 min-w-[80px] shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
+              class="sticky-month text-left p-2 font-medium sticky left-[200px] bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 min-w-[80px] shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
             >
               Mes
             </th>
@@ -437,7 +437,7 @@ const actualizarInflacion = (index: number, valor: number) => {
             <td
               v-if="item.rowspanTipo > 0"
               :rowspan="item.rowspanTipo"
-              class="p-2 font-medium sticky left-0 bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 row-hover-cell shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
+              class="sticky-lead p-2 font-medium sticky left-0 bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 row-hover-cell shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
               :class="{ 'vertical-text': item.rowspanTipo >= 2 }"
             >
               <span v-if="item.tipoInflacion" class="text-xs">
@@ -446,7 +446,7 @@ const actualizarInflacion = (index: number, valor: number) => {
               <span v-else class="text-xs text-muted">Estimada</span>
             </td>
             <td
-              class="p-2 font-medium sticky left-[80px] bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 row-hover-cell shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
+              class="sticky-lead p-2 font-medium sticky left-[80px] bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 row-hover-cell shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
             >
               <UInput
                 :model-value="item.inflacion.toFixed(1)"
@@ -463,7 +463,7 @@ const actualizarInflacion = (index: number, valor: number) => {
               </UInput>
             </td>
             <td
-              class="p-2 font-medium sticky left-[200px] bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 row-hover-cell shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
+              class="sticky-month p-2 font-medium sticky left-[200px] bg-white dark:bg-neutral-950 z-40 border-r border-gray-200 dark:border-gray-800 row-hover-cell shadow-[2px_0_4px_rgba(0,0,0,0.05)] dark:shadow-[2px_0_4px_rgba(0,0,0,0.3)]"
             >
               {{ item.mes }}
             </td>
@@ -644,5 +644,17 @@ td.sticky::before {
   z-index: -1;
   pointer-events: none;
   border-right: inherit;
+}
+
+/* On narrow screens only the month stays pinned, leaving room for the banks. */
+@media (max-width: 639px) {
+  .sticky-lead {
+    position: relative !important;
+    left: auto;
+  }
+
+  .sticky-month {
+    left: 0;
+  }
 }
 </style>
