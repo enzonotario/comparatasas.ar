@@ -10,6 +10,7 @@ import {
   scrollTopForTarget,
   unionTargetRects,
 } from './highlight'
+import fondos from '../guides/fondos'
 import plazosFijos from '../guides/plazos-fijos'
 import {
   createGuideRegistry,
@@ -26,11 +27,18 @@ import {
   timelineMismatches,
   type GuideTimeline,
 } from './timeline'
-import { GUIDE_ANIMATIONS, guideId, guideRouteFromId } from './types'
+import { GUIDE_ANIMATIONS, guideId, guideRouteFromId, isGuideShownFor } from './types'
 
 const allGuides = await loadAllGuides()
 
 describe('guide registry', () => {
+  it('hides the funds guide in the entity views', () => {
+    expect(isGuideShownFor(fondos, {})).toBe(true)
+    expect(isGuideShownFor(fondos, { vista: 'fondos' })).toBe(true)
+    expect(isGuideShownFor(fondos, { vista: 'administradoras' })).toBe(false)
+    expect(isGuideShownFor(fondos, { vista: 'depositarias' })).toBe(false)
+  })
+
   it('finds the guide of a route', () => {
     expect(findGuideRoute('/plazos-fijos')).toBe('/plazos-fijos')
     expect(findGuideRoute('/plazos-fijos/')).toBe('/plazos-fijos')

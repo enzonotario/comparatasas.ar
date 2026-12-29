@@ -3,6 +3,7 @@ import { DEFAULT_GUIDE_VOICE, defineGuide } from '../guide/types'
 export default defineGuide({
   route: '/fondos',
   readyTarget: 'funds-table',
+  hiddenForQuery: { vista: ['administradoras', 'depositarias'] },
   voice: DEFAULT_GUIDE_VOICE,
   pronunciations: { TNA: 'te enee áá' },
   steps: [

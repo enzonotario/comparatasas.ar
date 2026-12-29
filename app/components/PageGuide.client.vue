@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { GuideTimeline } from '~/lib/guide/timeline'
-import type { Guide } from '~/lib/guide/types'
+import { isGuideShownFor, type Guide } from '~/lib/guide/types'
 
 const route = useRoute()
 const PageGuideWidget = defineAsyncComponent(() => import('./PageGuideWidget.vue'))
@@ -37,7 +37,7 @@ onBeforeUnmount(() => request++)
 <template>
   <!-- Keyed by path: navigating away tears down audio, highlights and 3D. -->
   <PageGuideWidget
-    v-if="loaded"
+    v-if="loaded && isGuideShownFor(loaded.guide, route.query)"
     :key="route.path"
     :guide="loaded.guide"
     :recorded="loaded.timeline"

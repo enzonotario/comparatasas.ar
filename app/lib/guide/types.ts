@@ -51,6 +51,8 @@ export interface Guide {
   invitation?: string
   /** `data-guide` target that must be rendered before the mascot loads in the background. */
   readyTarget?: string
+  /** Query values for which the guide is not offered, e.g. `{ vista: ['other'] }`. */
+  hiddenForQuery?: Record<string, string[]>
   /** Voice used to record the guide. Defaults to `DEFAULT_GUIDE_VOICE`. */
   voice?: GuideVoice
   /** Spoken replacements for words, e.g. acronyms. Subtitles keep the written form. */
@@ -74,6 +76,14 @@ export const DEFAULT_GUIDE_VOICE: GuideVoice = {
 
 export function defineGuide(guide: Guide): Guide {
   return guide
+}
+
+/** Whether the guide applies to the page shown with `query`. */
+export function isGuideShownFor(guide: Guide, query: Record<string, unknown>): boolean {
+  return !Object.entries(guide.hiddenForQuery ?? {}).some(([key, values]) => {
+    const value = query[key]
+    return typeof value === 'string' && values.includes(value)
+  })
 }
 
 /** File-system friendly id derived from the route. Pattern segments become `_name`. */
