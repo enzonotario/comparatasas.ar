@@ -2,6 +2,7 @@
 import { useAnalytics } from '~/composables/useAnalytics'
 import { useGuideLayout } from '~/composables/useGuideLayout'
 import { findGuideTargets, readGuideNote } from '~/lib/guide/highlight-dom'
+import { hideInvitationFor, isInvitationHidden } from '~/lib/guide/invitation'
 import type { MascotScene } from '~/lib/guide/mascot-scene'
 import { createGuidePlayback, type GuidePlayback } from '~/lib/guide/playback'
 import {
@@ -22,7 +23,7 @@ import { getGuideAudioUrl, loadGuideTimeline } from '~/lib/guide/voice'
 
 const props = defineProps<{ guide: Guide }>()
 
-const DISMISSED_KEY = 'page-guide:invitation-dismissed'
+const storage = () => localStorage
 const LOGO = '/assets/logo.png'
 
 const { trackGuide } = useAnalytics()
@@ -37,7 +38,7 @@ const audioRef = ref<HTMLAudioElement>()
 const pauseRef = ref<{ $el?: HTMLElement }>()
 
 const isOpen = ref(false)
-const invitationDismissed = ref(readDismissed())
+const invitationDismissed = ref(isInvitationHidden(props.guide.route, storage))
 const paused = ref(false)
 const finished = ref(false)
 const muted = ref(false)
@@ -66,25 +67,13 @@ let scene: MascotScene | undefined
 let sceneLoading: AbortController | undefined
 let session = 0
 
-function readDismissed() {
-  try {
-    return localStorage.getItem(DISMISSED_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function hideInvitation() {
+function hideInvitation(reason: 'open' | 'dismiss') {
   invitationDismissed.value = true
-  try {
-    localStorage.setItem(DISMISSED_KEY, '1')
-  } catch {
-    /* storage unavailable */
-  }
+  hideInvitationFor(props.guide.route, reason, storage)
 }
 
 function dismissInvitation() {
-  hideInvitation()
+  hideInvitation('dismiss')
   trackGuide({ action: 'dismiss', route: props.guide.route })
   launcherRef.value?.focus()
 }
@@ -114,7 +103,7 @@ function open() {
   paused.value = false
   stepIndex.value = 0
   spokenWords.value = 0
-  hideInvitation()
+  hideInvitation('open')
   const current = ++session
 
   const audio = voiceMatches ? audioRef.value : undefined
