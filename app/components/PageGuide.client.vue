@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { useAnalytics } from '~/composables/useAnalytics'
 import type { GuideTimeline } from '~/lib/guide/timeline'
 import { isGuideShownFor, type Guide } from '~/lib/guide/types'
 
 const route = useRoute()
+const { trackGuide } = useAnalytics()
 const PageGuideWidget = defineAsyncComponent(() => import('./PageGuideWidget.vue'))
 
 interface LoadedGuide {
@@ -26,7 +28,13 @@ async function load(path: string) {
     ])
     if (guide && current === request) loaded.value = { guide, timeline }
   } catch {
-    // The page works without its guide.
+    // The page works without its guide. Report the route pattern once per page view.
+    if (current !== request) return
+    trackGuide({
+      action: 'fallback',
+      route: route.matched.at(-1)?.path ?? 'unknown',
+      fallback: 'load',
+    })
   }
 }
 
