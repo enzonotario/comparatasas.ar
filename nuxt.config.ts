@@ -207,6 +207,7 @@ export default defineNuxtConfig({
                 '/api/fci/nominal-tna.json',
                 '/api/fci/types.json',
                 '/api/entidades.json',
+                '/guide/carpincho.glb',
               ],
             },
           },
