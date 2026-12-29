@@ -10,5 +10,7 @@ import OpenDataDashboardSidebar from '~/components/open-data/OpenDataDashboardSi
     </template>
 
     <slot />
+
+    <PageGuide />
   </DashboardShell>
 </template>
