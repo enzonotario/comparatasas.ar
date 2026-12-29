@@ -43,6 +43,9 @@ describe('guide registry', () => {
     const ids = guide.steps.map((step) => step.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const step of guide.steps) expect(GUIDE_ANIMATIONS).toContain(step.anim)
+    if (guide.readyTarget) {
+      expect(guide.steps.map((step) => step.highlight)).toContain(guide.readyTarget)
+    }
   })
 })
 

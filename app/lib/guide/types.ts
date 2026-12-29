@@ -4,6 +4,12 @@ export const GUIDE_ANIMATIONS = ['idle', 'wave', 'talk', 'point', 'think', 'cele
 export type GuideAnimation = (typeof GUIDE_ANIMATIONS)[number]
 
 export const GUIDE_MODEL_URL = '/guide/carpincho.glb'
+/** One year. Safe only because the production URL carries the file hash. */
+export const GUIDE_MODEL_MAX_AGE = 60 * 60 * 24 * 365
+
+export function guideModelUrl(version?: string): string {
+  return version ? `${GUIDE_MODEL_URL}?v=${version}` : GUIDE_MODEL_URL
+}
 
 export interface GuideStep {
   id: string
@@ -41,6 +47,8 @@ export interface Guide {
   route: string
   /** Invitation shown next to the collapsed launcher. */
   invitation?: string
+  /** `data-guide` target that must be rendered before the mascot loads in the background. */
+  readyTarget?: string
   /** Voice used to record the guide. Defaults to `DEFAULT_GUIDE_VOICE`. */
   voice?: GuideVoice
   /** Spoken replacements for words, e.g. acronyms. Subtitles keep the written form. */

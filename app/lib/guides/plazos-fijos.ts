@@ -2,6 +2,7 @@ import { DEFAULT_GUIDE_VOICE, defineGuide } from '../guide/types'
 
 export default defineGuide({
   route: '/plazos-fijos',
+  readyTarget: 'rates-table',
   voice: DEFAULT_GUIDE_VOICE,
   pronunciations: { TNA: 'te enee áá', UVA: 'uva' },
   steps: [

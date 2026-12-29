@@ -14,13 +14,19 @@ import {
 import type { MascotScene } from '~/lib/guide/mascot-scene'
 import { createGuidePlayback, type GuidePlayback } from '~/lib/guide/playback'
 import {
+  fetchMascotModel,
+  hasWebGL,
+  scheduleMascotPreload,
+  supportsMascotPreload,
+} from '~/lib/guide/preload'
+import {
   estimateTimeline,
   mouthOpenAt,
   stepIndexAt,
   timelineMismatches,
   type GuideTimeline,
 } from '~/lib/guide/timeline'
-import { GUIDE_MODEL_URL, type Guide } from '~/lib/guide/types'
+import { guideModelUrl, type Guide } from '~/lib/guide/types'
 import { getGuideAudioUrl, loadGuideTimeline } from '~/lib/guide/voice'
 
 const props = defineProps<{ guide: Guide }>()
@@ -53,6 +59,11 @@ const stageState = ref<'loading' | 'ready' | 'fallback'>('loading')
 const placement = ref<{ bottom?: number; top?: number }>({ bottom: 16 })
 
 const audioUrl = getGuideAudioUrl(props.guide.route)
+const modelUrl = guideModelUrl(useRuntimeConfig().public.guideModelVersion as string)
+/** Whether the closed state shows the 3D mascot instead of the round image. */
+const showsLauncherModel = ref(supportsMascotPreload())
+const launcherHovered = ref(false)
+let cancelPreload = () => {}
 const step = computed(() => props.guide.steps[stepIndex.value]!)
 const subtitle = computed(() => step.value.text.split(/\s+/))
 const isLast = computed(() => stepIndex.value === props.guide.steps.length - 1)
@@ -134,14 +145,15 @@ function open() {
   })
   // Synchronous, inside the click handler: iOS rejects deferred playback.
   playback.start()
+  scene?.setCompact(false)
   enterStep(0)
   trackGuide({ action: 'open', route: props.guide.route })
+  if (!sceneLoading) void loadScene(false)
 
   nextTick(() => {
     if (current !== session) return
     updatePlacement()
     pauseRef.value?.$el?.focus({ preventScroll: true })
-    void loadScene(current)
   })
 }
 
@@ -149,39 +161,50 @@ function trackFallback(kind: 'audio' | '3d') {
   trackGuide({ action: 'fallback', route: props.guide.route, fallback: kind })
 }
 
-async function loadScene(current: number) {
+async function loadScene(background: boolean) {
+  cancelPreload()
   stageState.value = 'loading'
   const loading = new AbortController()
   sceneLoading = loading
+  const model = fetchMascotModel(modelUrl, loading.signal, background)
+  // Handled when awaited below; this only covers an earlier failure.
+  model.catch(() => {})
   try {
     const { createMascotScene } = await import('~/lib/guide/mascot-scene')
-    if (current !== session || !stageRef.value) return
+    if (loading.signal.aborted || !stageRef.value) return
     const created = await createMascotScene({
       container: stageRef.value,
       signal: loading.signal,
-      modelUrl: GUIDE_MODEL_URL,
+      model,
       getMouthOpen: () =>
         playback && !playback.isPaused() ? mouthOpenAt(timeline.mouth, playback.time()) : 0,
       reducedMotion: isCalm.value,
+      compact: !isOpen.value,
       onContextLost: () => {
-        if (current !== session) return
-        disposeScene()
-        stageState.value = 'fallback'
-        trackFallback('3d')
+        if (sceneLoading !== loading) return
+        failScene()
       },
     })
-    if (current !== session) {
+    if (loading.signal.aborted) {
       created.dispose()
       return
     }
     scene = created
-    stageState.value = 'ready'
+    scene.setCompact(!isOpen.value)
     scene.play(currentAnimation())
+    stageState.value = 'ready'
   } catch {
-    if (current !== session) return
-    stageState.value = 'fallback'
-    trackFallback('3d')
+    if (loading.signal.aborted) return
+    failScene()
   }
+}
+
+function failScene() {
+  disposeScene()
+  showsLauncherModel.value = false
+  stageState.value = 'fallback'
+  if (isOpen.value) trackFallback('3d')
+  nextTick(updatePlacement)
 }
 
 function disposeScene() {
@@ -192,7 +215,7 @@ function disposeScene() {
 }
 
 function currentAnimation() {
-  return finished.value || paused.value ? 'idle' : step.value.anim
+  return !isOpen.value || finished.value || paused.value ? 'idle' : step.value.anim
 }
 
 function onTick(time: number) {
@@ -397,7 +420,6 @@ function teardown() {
   playback?.stop()
   playback = undefined
   clearHighlight()
-  disposeScene()
 }
 
 function close() {
@@ -408,6 +430,14 @@ function close() {
   isOpen.value = false
   finished.value = false
   placement.value = { bottom: baseBottom() }
+  launcherHovered.value = false
+  if (showsLauncherModel.value) {
+    scene?.play('idle')
+    scene?.setCompact(true)
+  } else {
+    disposeScene()
+    stageState.value = 'loading'
+  }
   nextTick(() => {
     updatePlacement()
     launcherRef.value?.focus({ preventScroll: true })
@@ -462,10 +492,23 @@ onMounted(() => {
   placementTimer = window.setInterval(() => {
     if (!document.hidden) updatePlacement()
   }, 800)
+  if (showsLauncherModel.value) {
+    const { readyTarget } = props.guide
+    cancelPreload = scheduleMascotPreload(
+      () => !readyTarget || findGuideTargets(readyTarget).length > 0,
+      () => {
+        if (sceneLoading) return
+        if (hasWebGL()) void loadScene(true)
+        else failScene()
+      },
+    )
+  }
 })
 
 onBeforeUnmount(() => {
+  cancelPreload()
   teardown()
+  disposeScene()
   window.clearInterval(placementTimer)
   document.removeEventListener('keydown', onKeydown)
   window.removeEventListener('resize', updatePlacement)
@@ -489,10 +532,22 @@ onBeforeUnmount(() => {
       class="pointer-events-none fixed right-4 z-[52] flex flex-col items-end max-w-[calc(100vw-2rem)] max-sm:right-3 max-sm:max-w-[calc(100vw-1.5rem)]"
       :style="dockStyle"
     >
-      <div v-if="!isOpen" class="flex items-center gap-2">
+      <div
+        ref="stageRef"
+        aria-hidden="true"
+        class="guide-stage pointer-events-none absolute bottom-0 -right-2 h-36 w-36 md:right-0 md:h-64 md:w-60"
+        :class="{
+          'guide-stage--closed': !isOpen,
+          'guide-stage--hover': !isOpen && launcherHovered,
+          'opacity-0': stageState !== 'ready',
+        }"
+      />
+
+      <div v-if="!isOpen" class="relative flex items-center gap-2">
         <div
           v-if="!invitationDismissed"
-          class="pointer-events-auto flex items-center rounded-full bg-default shadow-lg ring ring-default"
+          class="pointer-events-auto flex items-center rounded-full bg-default shadow-lg ring ring-default transition-transform duration-300 ease-out motion-reduce:transition-none"
+          :class="{ 'guide-invitation--pending': showsLauncherModel && stageState !== 'ready' }"
         >
           <button
             type="button"
@@ -511,16 +566,37 @@ onBeforeUnmount(() => {
             @click="dismissInvitation"
           />
         </div>
-        <button
-          ref="launcherRef"
-          type="button"
-          class="pointer-events-auto size-14 shrink-0 overflow-hidden rounded-full bg-amber-100 shadow-lg ring-2 ring-white transition-transform hover:scale-105 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:bg-neutral-800 dark:ring-neutral-600"
-          aria-label="Explicame esta página"
-          aria-haspopup="dialog"
-          @click="open"
+        <div
+          class="relative flex shrink-0 items-end justify-end"
+          :class="showsLauncherModel ? 'guide-launcher' : ''"
         >
-          <img :src="LOGO" alt="" class="size-full object-cover" width="56" height="56" />
-        </button>
+          <button
+            ref="launcherRef"
+            type="button"
+            class="group relative shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            :class="[
+              showsLauncherModel ? 'size-full rounded-3xl' : 'size-14 rounded-full',
+              stageState === 'ready' ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none',
+            ]"
+            aria-label="Explicame esta página"
+            aria-haspopup="dialog"
+            @click="open"
+            @pointerenter="launcherHovered = $event.pointerType === 'mouse'"
+            @pointerleave="launcherHovered = false"
+          >
+            <Transition
+              leave-active-class="transition-opacity! duration-300!"
+              leave-to-class="opacity-0"
+            >
+              <span
+                v-if="stageState !== 'ready'"
+                class="pointer-events-auto absolute right-0 bottom-0 size-14 overflow-hidden rounded-full bg-amber-100 shadow-lg ring-2 ring-white transition-transform group-hover:scale-105 motion-reduce:transition-none dark:bg-neutral-800 dark:ring-neutral-600"
+              >
+                <img :src="LOGO" alt="" class="size-full object-cover" width="56" height="56" />
+              </span>
+            </Transition>
+          </button>
+        </div>
       </div>
 
       <section
@@ -633,7 +709,6 @@ onBeforeUnmount(() => {
           class="relative col-start-2 row-start-2 mt-1 -mr-2 h-36 w-36 shrink-0 md:row-start-1 md:m-0 md:h-64 md:w-60"
           aria-hidden="true"
         >
-          <div v-show="stageState === 'ready'" ref="stageRef" class="absolute inset-0" />
           <img
             v-if="stageState !== 'ready'"
             :src="LOGO"
@@ -645,3 +720,56 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Box of the idle mascot inside the stage, measured on the model. */
+.guide-launcher {
+  width: 74px;
+  height: 96px;
+}
+
+/* Keep the invitation beside the round placeholder without shifting layout. */
+.guide-invitation--pending {
+  transform: translate(18px, 20px);
+}
+
+.guide-stage {
+  transform-origin: 100% 100%;
+  transition:
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease-out;
+}
+
+.guide-stage--closed {
+  transform: translate(12px, 14px) scale(0.8);
+}
+
+.guide-stage--hover {
+  transform: translate(12px, 14px) scale(0.84);
+}
+
+@media (min-width: 48rem) {
+  .guide-launcher {
+    width: 100px;
+    height: 132px;
+  }
+
+  .guide-invitation--pending {
+    transform: translate(44px, 38px);
+  }
+
+  .guide-stage--closed {
+    transform: translate(24px, 20px) scale(0.62);
+  }
+
+  .guide-stage--hover {
+    transform: translate(24px, 20px) scale(0.65);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-stage {
+    transition: opacity 150ms linear;
+  }
+}
+</style>

@@ -13,7 +13,7 @@ function isGuideModule(id: string): boolean {
   )
 }
 
-/** Keep Nuxt from hinting the 3D chunk: it must load only after the click. */
+/** Keep Nuxt from hinting the 3D chunk: it must load only after the rest of the page. */
 export function disableGuideChunkHints(
   manifest: Record<string, { file: string; prefetch?: boolean; preload?: boolean }>,
 ) {
