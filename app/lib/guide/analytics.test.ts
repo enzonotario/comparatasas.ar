@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createGuideTracker, whenInViewport, type GuideEvent } from './analytics'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createGuideTracker, createGuideWiring, whenInViewport, type GuideEvent } from './analytics'
+import { createGuidePlayback } from './playback'
 
 function setup(pageView = { viewed: false }) {
   const events: GuideEvent[] = []
@@ -148,5 +149,105 @@ describe('whenInViewport', () => {
     for (const fn of [...listeners]) fn()
     notify([{ isIntersecting: true, intersectionRatio: 1 }])
     expect(onVisible).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('createGuideWiring', () => {
+  const timeline = { duration: 30, steps: [{ start: 0 }, { start: 10 }, { start: 20 }] }
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] })
+    vi.stubGlobal('requestAnimationFrame', (fn: () => void) => setTimeout(fn, 16))
+    vi.stubGlobal('cancelAnimationFrame', (id: ReturnType<typeof setTimeout>) => clearTimeout(id))
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  function widget() {
+    const { tracker, events, actions } = setup()
+    let open = true
+    const close = vi.fn(() => {
+      open = false
+      playback.stop()
+    })
+    const wiring = createGuideWiring({
+      tracker,
+      playback: () => playback,
+      timeline: () => timeline,
+      isOpen: () => open,
+      close,
+    })
+    const playback = createGuidePlayback({
+      getDuration: () => timeline.duration,
+      onTick: wiring.tick,
+      onEnd: () => {
+        wiring.ended()
+        tracker.complete()
+      },
+    })
+    tracker.open('mascot', '3d', true)
+    playback.start()
+    events.length = 0
+    return { tracker, events, actions, wiring, playback, close }
+  }
+
+  it('tells skipped steps from played ones', () => {
+    const { events, wiring } = widget()
+    vi.advanceTimersByTime(2000)
+    wiring.skip(1, 'next')
+    vi.advanceTimersByTime(10_100)
+    expect(events.filter((e) => e.action === 'step').map((e) => [e.step, e.stepVia])).toEqual([
+      ['table', 'skip'],
+      ['next', 'playback'],
+    ])
+    wiring.close('button')
+    expect(events.at(-1)).toMatchObject({ action: 'close', seconds: 12 })
+  })
+
+  it.each([
+    ['button', (w: ReturnType<typeof createGuideWiring>) => w.close('button')],
+    [
+      'escape',
+      (w: ReturnType<typeof createGuideWiring>) =>
+        w.keydown({ key: 'Escape', defaultPrevented: false }),
+    ],
+    ['pagehide', (w: ReturnType<typeof createGuideWiring>) => w.pagehide()],
+    ['navigation', (w: ReturnType<typeof createGuideWiring>) => w.unmount()],
+  ])('closes once with reason %s', (reason, exit) => {
+    const { events, actions, wiring } = widget()
+    exit(wiring)
+    wiring.unmount()
+    wiring.pagehide()
+    expect(actions()).toEqual(['close'])
+    expect(events[0]?.reason).toBe(reason)
+  })
+
+  it('ignores other keys and handled escapes', () => {
+    const { events, wiring } = widget()
+    wiring.keydown({ key: 'Enter', defaultPrevented: false })
+    wiring.keydown({ key: 'Escape', defaultPrevented: true })
+    expect(events).toEqual([])
+  })
+
+  it('follows a link after completing without a close event', () => {
+    const { events, actions, wiring, close } = widget()
+    vi.advanceTimersByTime(30_100)
+    expect(events.at(-1)).toMatchObject({ action: 'complete', seconds: 30 })
+    events.length = 0
+    wiring.followLink('/lecaps', 0)
+    wiring.unmount()
+    expect(actions()).toEqual(['next_link'])
+    expect(close).toHaveBeenCalledTimes(1)
+  })
+
+  it('sends a single close when a link is followed mid-run', () => {
+    const { actions, wiring, close } = widget()
+    wiring.followLink('/lecaps', 0)
+    wiring.unmount()
+    expect(actions()).toEqual(['next_link', 'close'])
+    expect(close).toHaveBeenCalledTimes(1)
   })
 })

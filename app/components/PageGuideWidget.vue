@@ -3,12 +3,11 @@ import { useAnalytics } from '~/composables/useAnalytics'
 import { useGuideLayout } from '~/composables/useGuideLayout'
 import {
   createGuideTracker,
+  createGuideWiring,
   whenInViewport,
-  type GuideCloseReason,
   type GuideLauncher,
   type GuidePageView,
   type GuideSource,
-  type GuideStepVia,
 } from '~/lib/guide/analytics'
 import { findGuideTargets, readGuideNote } from '~/lib/guide/highlight-dom'
 import { hideInvitationFor, isInvitationHidden } from '~/lib/guide/invitation'
@@ -77,7 +76,6 @@ let scene: MascotScene | undefined
 let sceneLoading: AbortController | undefined
 let session = 0
 let audioFailed = false
-let stepVia: GuideStepVia = 'playback'
 let stopWatchingView = () => {}
 
 const tracker = createGuideTracker({
@@ -105,9 +103,14 @@ function watchView() {
 
 watch([launcherRef, stageState, showsLauncherModel], watchView, { flush: 'post' })
 
-function trackProgress() {
-  if (playback) tracker.progress(playback.time())
-}
+const wiring = createGuideWiring({
+  tracker,
+  playback: () => playback,
+  timeline: () => timeline,
+  isOpen: () => isOpen.value,
+  close: dismissGuide,
+})
+const trackProgress = wiring.progress
 
 function hideInvitation(reason: 'open' | 'dismiss') {
   invitationDismissed.value = true
@@ -147,7 +150,7 @@ function open(source: GuideSource) {
     getDuration: () => timeline.duration,
     onTick,
     onEnd: () => {
-      tracker.progress(timeline.duration)
+      wiring.ended()
       finish()
     },
     onExternalPause: (value) => {
@@ -235,7 +238,7 @@ function currentAnimation() {
 }
 
 function onTick(time: number) {
-  tracker.progress(time)
+  wiring.tick(time)
   const index = stepIndexAt(timeline.steps, time)
   if (index !== stepIndex.value) {
     stepIndex.value = index
@@ -250,7 +253,6 @@ function onTick(time: number) {
 function enterStep(index: number) {
   const next = props.guide.steps[index]
   if (!next) return
-  tracker.step(index, stepVia)
   scene?.play(paused.value ? 'idle' : next.anim)
   liveNote.value = next.liveNote ? readGuideNote(next.liveNote) : undefined
   void setHighlight(next.highlight)
@@ -296,34 +298,19 @@ function togglePause() {
   }
 }
 
-function goTo(index: number) {
-  if (!playback) return
-  const target = timeline.steps[index]
-  if (!target) return
-  finished.value = false
-  const time = Math.max(0, target.start)
-  trackProgress()
-  tracker.seeked(time)
-  stepVia = 'skip'
-  playback.seek(time)
-  stepVia = 'playback'
-}
-
 function previous() {
-  if (stepIndex.value <= 0) return
-  tracker.control('previous')
-  goTo(stepIndex.value - 1)
+  if (stepIndex.value > 0) wiring.skip(stepIndex.value - 1, 'previous')
 }
 
 function next() {
-  tracker.control('next')
   if (isLast.value) {
+    tracker.control('next')
     trackProgress()
     playback?.end()
     finish()
     return
   }
-  goTo(stepIndex.value + 1)
+  wiring.skip(stepIndex.value + 1, 'next')
 }
 
 function replay() {
@@ -355,10 +342,7 @@ function teardown() {
   clearHighlight()
 }
 
-function close(reason: GuideCloseReason) {
-  if (!isOpen.value) return
-  trackProgress()
-  tracker.close(reason)
+function dismissGuide() {
   teardown()
   isOpen.value = false
   finished.value = false
@@ -377,23 +361,9 @@ function close(reason: GuideCloseReason) {
   })
 }
 
-function followLink(to: string, index: number) {
-  tracker.nextLink(to, index)
-  close('navigation')
-}
-
-function onPagehide() {
-  close('pagehide')
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key !== 'Escape' || !isOpen.value || event.defaultPrevented) return
-  close('escape')
-}
-
 onMounted(() => {
-  document.addEventListener('keydown', onKeydown)
-  window.addEventListener('pagehide', onPagehide)
+  document.addEventListener('keydown', wiring.keydown)
+  window.addEventListener('pagehide', wiring.pagehide)
   watchView()
   if (showsLauncherModel.value) {
     const { readyTarget } = props.guide
@@ -411,13 +381,12 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cancelPreload()
   stopWatchingView()
-  trackProgress()
-  tracker.close('navigation')
-  window.removeEventListener('pagehide', onPagehide)
+  wiring.unmount()
+  window.removeEventListener('pagehide', wiring.pagehide)
   teardown()
   releaseGuideAudio(audioRef.value)
   disposeScene()
-  document.removeEventListener('keydown', onKeydown)
+  document.removeEventListener('keydown', wiring.keydown)
 })
 </script>
 
@@ -543,7 +512,7 @@ onBeforeUnmount(() => {
                 :data-guide-first-action="i === 0 ? '' : undefined"
                 trailing-icon="i-lucide-arrow-right"
                 block
-                @click="followLink(link.to, i)"
+                @click="wiring.followLink(link.to, i)"
               />
               <UButton
                 label="Ver de nuevo"
@@ -606,7 +575,7 @@ onBeforeUnmount(() => {
               variant="ghost"
               class="rounded-full"
               aria-label="Cerrar la explicación"
-              @click="close('button')"
+              @click="wiring.close('button')"
             />
           </div>
         </div>

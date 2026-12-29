@@ -1,37 +1,16 @@
-export type GuideLauncher = '3d' | 'image'
-export type GuideSource = 'mascot' | 'invitation'
-export type GuideStepVia = 'playback' | 'skip'
-export type GuideCloseReason = 'button' | 'escape' | 'navigation' | 'pagehide'
-export type GuideControl = 'pause' | 'resume' | 'previous' | 'next' | 'mute' | 'unmute'
-export type GuideSound = 'on' | 'off' | 'unavailable'
+import type { GuidePlayback } from './playback'
+import { stepIndexAt } from './timeline'
+import type {
+  GuideCloseReason,
+  GuideControl,
+  GuideEvent,
+  GuideLauncher,
+  GuideSound,
+  GuideSource,
+  GuideStepVia,
+} from '../guide-analytics-event'
 
-export interface GuideEvent {
-  action:
-    | 'view'
-    | 'open'
-    | 'replay'
-    | 'step'
-    | 'control'
-    | 'complete'
-    | 'close'
-    | 'dismiss'
-    | 'next_link'
-    | 'fallback'
-  route: string
-  step?: string
-  stepPosition?: number
-  stepVia?: GuideStepVia
-  launcher?: GuideLauncher
-  invitation?: 'shown' | 'hidden'
-  source?: GuideSource
-  control?: GuideControl
-  seconds?: number
-  sound?: GuideSound
-  reason?: GuideCloseReason
-  linkUrl?: string
-  linkPosition?: number
-  fallback?: 'audio' | '3d' | '3d-preload' | 'load'
-}
+export type * from '../guide-analytics-event'
 
 /** Shared by every widget mounted during one page view. */
 export interface GuidePageView {
@@ -173,4 +152,69 @@ export function whenInViewport(element: Element, onVisible: () => void): () => v
   document.addEventListener('visibilitychange', check)
   observer.observe(element)
   return stop
+}
+
+export interface GuideWiringOptions {
+  tracker: ReturnType<typeof createGuideTracker>
+  playback: () => GuidePlayback | undefined
+  timeline: () => { duration: number; steps: ReadonlyArray<{ start: number }> }
+  isOpen: () => boolean
+  /** Tear the widget down; called after the close is tracked. */
+  close: () => void
+}
+
+/** Connects the widget's playback and exits to its tracker. */
+export function createGuideWiring(options: GuideWiringOptions) {
+  const { tracker, playback, timeline } = options
+  let via: GuideStepVia = 'playback'
+
+  function progress() {
+    const current = playback()
+    if (current) tracker.progress(current.time())
+  }
+
+  function close(reason: GuideCloseReason) {
+    if (!options.isOpen()) return
+    progress()
+    tracker.close(reason)
+    options.close()
+  }
+
+  return {
+    progress,
+    close,
+    tick(time: number) {
+      tracker.progress(time)
+      tracker.step(stepIndexAt(timeline().steps, time), via)
+    },
+    /** Jump to a step with the previous or next control. */
+    skip(index: number, control: 'previous' | 'next') {
+      const current = playback()
+      const target = timeline().steps[index]
+      if (!current || !target) return
+      tracker.control(control)
+      const time = Math.max(0, target.start)
+      progress()
+      tracker.seeked(time)
+      via = 'skip'
+      current.seek(time)
+      via = 'playback'
+    },
+    /** The audio reached its end. */
+    ended() {
+      tracker.progress(timeline().duration)
+    },
+    followLink(to: string, index: number) {
+      tracker.nextLink(to, index)
+      close('navigation')
+    },
+    keydown(event: Pick<KeyboardEvent, 'key' | 'defaultPrevented'>) {
+      if (event.key === 'Escape' && !event.defaultPrevented) close('escape')
+    },
+    pagehide: () => close('pagehide'),
+    unmount() {
+      progress()
+      tracker.close('navigation')
+    },
+  }
 }
