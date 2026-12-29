@@ -15,6 +15,7 @@
     "sync-analytics": "tsx scripts/sync-analytics.ts",
     "initial-sync-analytics": "tsx scripts/initial-sync-analytics.ts",
     "generate-analytics-api": "tsx scripts/generate-analytics-api.ts",
+    "generate-guide-voice": "tsx scripts/generate-guide-voice.ts",
     "preview-og": "tsx scripts/preview-og.ts",
     "import-meli-products": "tsx scripts/import-meli-products.ts --file productos.json",
     "verify:agent-readiness": "tsx scripts/verify-agent-readiness.ts",
