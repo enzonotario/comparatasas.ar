@@ -548,7 +548,7 @@ const flowKpis = computed(() => {
                     >
                   </th>
                   <th class="py-2 px-1 font-medium text-right">
-                    <TableHeaderTooltip text="Retorno de los últimos 7 días">1D</TableHeaderTooltip>
+                    <TableHeaderTooltip text="Retorno diario">1D</TableHeaderTooltip>
                   </th>
                   <th class="py-2 px-1 font-medium text-right">
                     <TableHeaderTooltip text="Retorno de los últimos 30 días"

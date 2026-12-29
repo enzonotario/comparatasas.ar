@@ -694,7 +694,7 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
   {
     id: 'retorno1d',
     accessorFn: (row) => finiteOrUndefined(row.retorno1d),
-    header: getSortableHeader('1d', 'right', 'Retorno últimos 7 días', true),
+    header: getSortableHeader('1d', 'right', 'Retorno diario', true),
     cell: ({ row }) => {
       const value = row.original.retorno1d
       const formatted = formatPercentAuto(value)

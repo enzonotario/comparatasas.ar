@@ -248,7 +248,7 @@ const metrics: CompareMetric[] = [
   {
     key: 'retorno1d',
     label: 'Retorno 1D',
-    fullLabel: 'Retorno de los últimos 7 días',
+    fullLabel: 'Retorno diario',
     group: 'rendimiento',
     numeric: true,
     higherIsBetter: true,
