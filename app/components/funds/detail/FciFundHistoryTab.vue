@@ -83,7 +83,10 @@ const { rowSelection, onSelect, withSelection } = useComparableTableRows()
     />
 
     <template v-else-if="props.fundHistory">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        data-guide="history-period"
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
         <div class="min-w-0">
           <p class="text-sm font-medium text-highlighted">Período</p>
           <p class="text-xs text-muted">Mostrando {{ periodLabel }}</p>
@@ -129,9 +132,14 @@ const { rowSelection, onSelect, withSelection } = useComparableTableRows()
         </div>
       </div>
 
-      <FciFundEvolutionCharts :points="filteredChronological" :loading="isHistoryLoading" />
+      <FciFundEvolutionCharts
+        data-guide="history-chart"
+        :points="filteredChronological"
+        :loading="isHistoryLoading"
+      />
 
       <UCard
+        data-guide="history-table"
         :ui="{
           body: '!p-0',
         }"
