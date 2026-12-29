@@ -27,9 +27,20 @@ export function readGuideNote(key: string): string | undefined {
 }
 
 export function getTargetRect(elements: HTMLElement[]): Rect | undefined {
-  return unionTargetRects(
-    elements.filter((el) => el.isConnected).map((el) => toRect(el.getBoundingClientRect())),
-  )
+  const connected = elements.filter((el) => el.isConnected)
+  const rects = connected.map((el) => toRect(el.getBoundingClientRect()))
+  const rect = unionTargetRects(rects)
+  const first = connected[0]
+  // A sticky table header stays put while its rows scroll underneath.
+  if (rect && first?.tagName === 'TH' && rects.length > 1) {
+    const scroller = first.closest<HTMLElement>(`[${GUIDE_ATTR.scroller}]`)
+    if (scroller && scroller.scrollTop > 0) {
+      const box = scroller.getBoundingClientRect()
+      const bottom = Math.min(box.bottom, Math.max(...rects.map((r) => r.bottom)))
+      return { ...rect, bottom: Math.max(rect.bottom, bottom) }
+    }
+  }
+  return rect
 }
 
 export function isFixed(element: HTMLElement): boolean {
@@ -131,7 +142,7 @@ export function scrollToTarget(elements: HTMLElement[], smooth: boolean): (() =>
       const offset = rect.left - box.left - (box.width - (rect.right - rect.left)) / 2
       const previous = scroller.scrollLeft
       scroller.scrollTo({ left: previous + offset, behavior })
-      if (scroller.hasAttribute(GUIDE_ATTR.restoreScroll)) {
+      if (scroller.hasAttribute(GUIDE_ATTR.scroller)) {
         return () => scroller.scrollTo({ left: previous, behavior })
       }
     }

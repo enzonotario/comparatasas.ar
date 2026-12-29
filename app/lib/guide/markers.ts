@@ -9,8 +9,8 @@ export const GUIDE_ATTR = {
   reveal: 'data-guide-reveal',
   /** Sticky bar that targets below it must clear. */
   sticky: 'data-guide-sticky',
-  /** Horizontal scroller that returns to its position after the highlight. */
-  restoreScroll: 'data-guide-restore-scroll',
+  /** Scrolling table with a sticky header; its horizontal scroll is restored afterwards. */
+  scroller: 'data-guide-scroller',
 } as const
 
 export const GUIDE_EVENT = {

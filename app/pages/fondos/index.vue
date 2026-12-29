@@ -1327,7 +1327,7 @@ const selectionCompareHint = computed(() => {
         v-model:column-visibility="columnVisibility"
         v-model:expanded="expanded"
         v-model:row-selection="rowSelection"
-        data-guide-restore-scroll
+        data-guide-scroller
         :data-guide="loading ? undefined : 'funds-table'"
         :data-guide-note="avgTnaGuideNote ? 'avg-tna-funds' : undefined"
         :data-guide-value="avgTnaGuideNote"
