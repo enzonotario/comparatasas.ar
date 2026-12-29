@@ -17,7 +17,7 @@ export default defineGuide({
       id: 'table',
       anim: 'point',
       highlight: 'rates-table',
-      text: 'En esta tabla, cada fila es una opción de un banco, y cada columna es un plazo: treinta días, sesenta, y así.',
+      text: 'Acá ves cuánto paga cada banco según el plazo: treinta días, sesenta, y así.',
     },
     {
       id: 'tna',
@@ -30,7 +30,7 @@ export default defineGuide({
       id: 'simulator',
       anim: 'point',
       highlight: 'simulator',
-      text: 'Acá ponés cuánta plata tenés y por cuántos días, y te calculamos cuánto ganarías.',
+      text: 'Con el simulador ponés cuánta plata tenés y por cuántos días, y te calculamos cuánto ganarías.',
     },
     {
       id: 'caveats',
