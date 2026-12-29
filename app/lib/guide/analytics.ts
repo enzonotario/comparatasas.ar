@@ -101,7 +101,6 @@ export function createGuideTracker(options: GuideTrackerOptions) {
     view,
     step,
     isViewed: () => pageView.viewed,
-    isRunning: () => running,
     open(source: GuideSource, launcher: GuideLauncher, invitation: boolean) {
       // An early click can beat the view: count the view first.
       view(launcher, invitation)
