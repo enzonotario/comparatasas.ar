@@ -9,7 +9,7 @@ export default defineGuide({
     {
       id: 'hello',
       anim: 'wave',
-      text: '¡Buenas! Acá ves cuentas y billeteras que te pagan intereses por la plata que dejás ahí.',
+      text: '¡Hola! Soy el carpincho de Compara Tasas. Acá ves cuentas y billeteras que te pagan intereses por la plata que dejás ahí.',
     },
     {
       id: 'accounts',
