@@ -145,7 +145,7 @@ useHead({
       />
     </div>
 
-    <div class="flex flex-wrap items-center gap-3 text-center">
+    <div data-guide="entity-header" class="flex flex-wrap items-center gap-3 text-center">
       <UAvatar
         :src="logo"
         :alt="entity.name"
@@ -180,7 +180,7 @@ useHead({
       Por ahora no hay productos de {{ entity.name }} en nuestras comparativas.
     </p>
 
-    <div v-else class="grid gap-4">
+    <div v-else data-guide="entity-products" class="grid gap-4">
       <UCard
         v-for="section in detailSections"
         :id="`seccion-${section.key}`"
