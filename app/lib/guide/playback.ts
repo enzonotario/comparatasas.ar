@@ -22,6 +22,14 @@ export interface GuidePlayback {
 /** Time without progress before the timer takes over from the audio. */
 export const STALL_TIMEOUT_MS = 6000
 
+/** Silence an audio element for good when its page goes away. */
+export function releaseGuideAudio(audio: HTMLAudioElement | undefined) {
+  if (!audio) return
+  audio.pause()
+  audio.removeAttribute('src')
+  audio.load()
+}
+
 /**
  * Clock driven by the audio element. When playback is rejected, fails or
  * stalls, a plain timer takes over so subtitles keep advancing.

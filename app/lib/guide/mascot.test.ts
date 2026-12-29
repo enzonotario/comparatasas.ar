@@ -50,6 +50,24 @@ describe('mascot asset', () => {
     gltf = await loader.parseAsync(data as ArrayBuffer, '')
   })
 
+  it('can be parsed again from the same cached bytes', async () => {
+    const file = readFileSync(new URL(`../../../public${GUIDE_MODEL_URL}`, import.meta.url))
+    const data = file.buffer.slice(
+      file.byteOffset,
+      file.byteOffset + file.byteLength,
+    ) as ArrayBuffer
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+    loader.register((parser) => {
+      parser.loadTextureImage = async () => new Texture()
+      return { name: 'skip-textures' }
+    })
+    const first = await loader.parseAsync(data, '')
+    const second = await loader.parseAsync(data, '')
+    expect(data.byteLength).toBe(file.byteLength)
+    expect(second.scene).not.toBe(first.scene)
+    expect(second.animations).toHaveLength(first.animations.length)
+  })
+
   it('has every clip and the mouth morph', () => {
     expect(gltf.animations.map((clip) => clip.name).sort()).toEqual([...GUIDE_ANIMATIONS].sort())
     let mouths = 0

@@ -4,9 +4,10 @@ import { useGuideLayout } from '~/composables/useGuideLayout'
 import { findGuideTargets, readGuideNote } from '~/lib/guide/highlight-dom'
 import { hideInvitationFor, isInvitationHidden } from '~/lib/guide/invitation'
 import type { MascotScene } from '~/lib/guide/mascot-scene'
-import { createGuidePlayback, type GuidePlayback } from '~/lib/guide/playback'
+import { createGuidePlayback, releaseGuideAudio, type GuidePlayback } from '~/lib/guide/playback'
 import {
   fetchMascotModel,
+  forgetMascotModel,
   hasWebGL,
   scheduleMascotPreload,
   supportsMascotPreload,
@@ -169,6 +170,7 @@ async function loadScene(background: boolean) {
     stageState.value = 'ready'
   } catch {
     if (loading.signal.aborted) return
+    forgetMascotModel(modelUrl)
     failScene()
   }
 }
@@ -347,6 +349,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cancelPreload()
   teardown()
+  releaseGuideAudio(audioRef.value)
   disposeScene()
   document.removeEventListener('keydown', onKeydown)
 })

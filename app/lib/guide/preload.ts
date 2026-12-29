@@ -44,14 +44,40 @@ export function hasWebGL(): boolean {
   }
 }
 
-export async function fetchMascotModel(
+const models = new Map<string, Promise<ArrayBuffer>>()
+
+/**
+ * Download the model once per visit and reuse its bytes across pages.
+ * `signal` only stops this caller from waiting; the download keeps going so
+ * the next page can use it. Failed downloads are not kept.
+ */
+export function fetchMascotModel(
   url: string,
   signal: AbortSignal,
   background: boolean,
 ): Promise<ArrayBuffer> {
-  const response = await fetch(url, { signal, priority: background ? 'low' : 'auto' })
-  if (!response.ok) throw new Error(`Mascot model request failed: ${response.status}`)
-  return response.arrayBuffer()
+  let model = models.get(url)
+  if (!model) {
+    model = (async () => {
+      const response = await fetch(url, { priority: background ? 'low' : 'auto' })
+      if (!response.ok) throw new Error(`Mascot model request failed: ${response.status}`)
+      return response.arrayBuffer()
+    })()
+    models.set(url, model)
+    model.catch(() => models.delete(url))
+  }
+  const shared = model
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) return reject(signal.reason)
+    const onAbort = () => reject(signal.reason)
+    signal.addEventListener('abort', onAbort, { once: true })
+    shared.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort))
+  })
+}
+
+/** Drop cached bytes, e.g. when they could not be parsed. */
+export function forgetMascotModel(url: string) {
+  models.delete(url)
 }
 
 /**

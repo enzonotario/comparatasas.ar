@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createGuidePlayback, STALL_TIMEOUT_MS } from './playback'
+import { createGuidePlayback, releaseGuideAudio, STALL_TIMEOUT_MS } from './playback'
 
 class FakeAudio extends EventTarget {
   currentTime = 0
@@ -219,5 +219,16 @@ describe('createGuidePlayback', () => {
     vi.advanceTimersByTime(STALL_TIMEOUT_MS * 2)
     expect(onExternalPause).not.toHaveBeenCalled()
     expect(onFallback).not.toHaveBeenCalled()
+  })
+})
+
+describe('releaseGuideAudio', () => {
+  it('pauses and unloads the element', () => {
+    const audio = Object.assign(new FakeAudio(), { removeAttribute: vi.fn() })
+    void audio.play()
+    releaseGuideAudio(audio as unknown as HTMLAudioElement)
+    expect(audio.paused).toBe(true)
+    expect(audio.removeAttribute).toHaveBeenCalledWith('src')
+    expect(audio.loads).toBe(1)
   })
 })

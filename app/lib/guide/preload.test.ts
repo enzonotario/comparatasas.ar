@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { canPreloadMascot, fetchMascotModel, scheduleMascotPreload } from './preload'
+import {
+  canPreloadMascot,
+  fetchMascotModel,
+  forgetMascotModel,
+  scheduleMascotPreload,
+} from './preload'
 import { GUIDE_MODEL_URL, guideModelUrl } from './types'
 
 describe('canPreloadMascot', () => {
@@ -125,7 +130,22 @@ describe('scheduleMascotPreload', () => {
 })
 
 describe('mascot model request', () => {
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    forgetMascotModel('/m.glb')
+  })
+
+  it('reuses the downloaded model across pages', async () => {
+    const fetchMock = vi.fn(async () => new Response(new Uint8Array([1, 2])))
+    vi.stubGlobal('fetch', fetchMock)
+    const first = new AbortController()
+    const pending = fetchMascotModel('/m.glb', first.signal, true)
+    first.abort()
+    await expect(pending).rejects.toBeDefined()
+    const next = await fetchMascotModel('/m.glb', new AbortController().signal, true)
+    expect(await fetchMascotModel('/m.glb', new AbortController().signal, false)).toBe(next)
+    expect(fetchMock).toHaveBeenCalledOnce()
+  })
 
   it('versions the URL with the file hash', () => {
     expect(guideModelUrl('abc123')).toBe(`${GUIDE_MODEL_URL}?v=abc123`)
@@ -137,10 +157,11 @@ describe('mascot model request', () => {
     vi.stubGlobal('fetch', fetchMock)
     const { signal } = new AbortController()
     expect((await fetchMascotModel('/m.glb', signal, true)).byteLength).toBe(2)
+    forgetMascotModel('/m.glb')
     await fetchMascotModel('/m.glb', signal, false)
     expect(fetchMock.mock.calls).toEqual([
-      ['/m.glb', { signal, priority: 'low' }],
-      ['/m.glb', { signal, priority: 'auto' }],
+      ['/m.glb', { priority: 'low' }],
+      ['/m.glb', { priority: 'auto' }],
     ])
   })
 
@@ -148,6 +169,10 @@ describe('mascot model request', () => {
     vi.stubGlobal('fetch', async () => new Response(null, { status: 404 }))
     await expect(fetchMascotModel('/m.glb', new AbortController().signal, true)).rejects.toThrow(
       /404/,
+    )
+    vi.stubGlobal('fetch', async () => new Response(new Uint8Array([1])))
+    expect((await fetchMascotModel('/m.glb', new AbortController().signal, false)).byteLength).toBe(
+      1,
     )
   })
 })
