@@ -1,12 +1,8 @@
 import {
-  AnimationMixer,
-  Box3,
   CanvasTexture,
   Color,
   DirectionalLight,
   HemisphereLight,
-  LoopOnce,
-  LoopRepeat,
   Mesh,
   MeshBasicMaterial,
   NeutralToneMapping,
@@ -16,7 +12,6 @@ import {
   Scene,
   SRGBColorSpace,
   WebGLRenderer,
-  type AnimationAction,
   type Material,
   type Object3D,
   type SkinnedMesh,
@@ -25,6 +20,9 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { createMascotAnimator, type MascotAnimator } from './mascot-animation'
+import { frameMascot, MASCOT_FOV } from './mascot-framing'
+import { mouthResponse } from './mascot-mouth'
 import type { GuideAnimation } from './types'
 
 export interface MascotSceneOptions {
@@ -41,9 +39,8 @@ export interface MascotScene {
   dispose: () => void
 }
 
-const LOOPING: ReadonlySet<GuideAnimation> = new Set(['idle', 'talk', 'think'])
-const CROSSFADE_SECONDS = 0.3
-const MODEL_HEIGHT = 1
+const MAX_PIXEL_RATIO = 2
+const pixelRatio = () => Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
 
 function createShadowTexture(): CanvasTexture {
   const canvas = document.createElement('canvas')
@@ -88,12 +85,12 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
   const { container, reducedMotion } = options
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' })
   renderer.setClearColor(new Color(0x000000), 0)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.setPixelRatio(pixelRatio())
   renderer.outputColorSpace = SRGBColorSpace
   renderer.toneMapping = NeutralToneMapping
 
   const scene = new Scene()
-  const camera = new PerspectiveCamera(30, 1, 0.1, 20)
+  const camera = new PerspectiveCamera(MASCOT_FOV, 1, 0.1, 20)
   const pmrem = new PMREMGenerator(renderer)
   const room = new RoomEnvironment()
   const environment = pmrem.fromScene(room, 0.04)
@@ -123,14 +120,14 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
   )
   shadow.rotation.x = -Math.PI / 2
   shadow.position.y = 0.002
+  shadow.scale.set(0.9, 0.8, 1)
   scene.add(shadow)
 
   const canvas = renderer.domElement
   let disposed = false
   let frame = 0
   let observer: ResizeObserver | undefined
-  let mixer: AnimationMixer | undefined
-  let model: Object3D | undefined
+  let animator: MascotAnimator | undefined
 
   function stop() {
     cancelAnimationFrame(frame)
@@ -144,8 +141,7 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     observer?.disconnect()
     document.removeEventListener('visibilitychange', onVisibilityChange)
     canvas.removeEventListener('webglcontextlost', onContextLost)
-    mixer?.stopAllAction()
-    if (model) mixer?.uncacheRoot(model)
+    animator?.dispose()
     disposeTree(scene)
     scene.environment = null
     environment.dispose()
@@ -165,11 +161,9 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     frame = requestAnimationFrame(render)
     const delta = Math.min((now - lastTime) / 1000, 0.1)
     lastTime = now
-    mixer?.update(delta)
-    const mouth = options.getMouthOpen() * (reducedMotion ? 0.5 : 1)
-    for (const mesh of mouthMeshes) {
-      mesh.morphTargetInfluences![mesh.morphTargetDictionary!.mouthOpen!] = mouth
-    }
+    animator?.update(delta)
+    const mouth = mouthResponse(options.getMouthOpen()) * (reducedMotion ? 0.6 : 1)
+    for (const { influences, index } of mouths) influences[index] = mouth
     renderer.render(scene, camera)
   }
 
@@ -184,99 +178,40 @@ export async function createMascotScene(options: MascotSceneOptions): Promise<Ma
     else start()
   }
 
-  const mouthMeshes: Mesh[] = []
+  const mouths: { influences: number[]; index: number }[] = []
 
   try {
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     const gltf = await loader.loadAsync(options.modelUrl)
-    model = gltf.scene
+    const model = gltf.scene
     scene.add(model)
-
-    const actions = new Map<string, AnimationAction>()
-    mixer = new AnimationMixer(model)
-    for (const clip of gltf.animations) actions.set(clip.name, mixer.clipAction(clip))
-
     model.traverse((object) => {
       const mesh = object as Mesh
-      if (mesh.isMesh && mesh.morphTargetDictionary?.mouthOpen !== undefined) {
-        mouthMeshes.push(mesh)
+      if (!mesh.isMesh) return
+      // Animated bounds move outside the bind pose.
+      mesh.frustumCulled = false
+      const index = mesh.morphTargetDictionary?.mouthOpen
+      if (index !== undefined && mesh.morphTargetInfluences) {
+        mouths.push({ influences: mesh.morphTargetInfluences, index })
       }
     })
-
-    // Frame from the rest pose, leaving headroom for raised arms and jumps.
-    const bounds = new Box3().setFromObject(model)
-    const height = bounds.max.y - bounds.min.y || MODEL_HEIGHT
-    const visibleHeight = height * 1.45
-    let distance = visibleHeight / 2 / Math.tan((camera.fov * Math.PI) / 360)
-    const centerY = height * 0.6
-    camera.position.set(0, centerY + height * 0.25, distance)
-    camera.lookAt(0, centerY, 0)
-    const width = Math.max(bounds.max.x - bounds.min.x, bounds.max.z - bounds.min.z, height * 0.5)
-    shadow.scale.set(width * 1.5, width * 1.1, 1)
-
-    let current: AnimationAction | undefined
-    let followUp: GuideAnimation | undefined
-
-    function resolveAction(anim: GuideAnimation) {
-      return actions.get(anim) ?? actions.get('idle')
-    }
-
-    function crossfadeTo(action: AnimationAction, anim: GuideAnimation) {
-      if (action === current) {
-        // Same non-looping gesture twice in a row: restart it.
-        if (!LOOPING.has(anim)) action.reset().play()
-        return
-      }
-      if (LOOPING.has(anim)) {
-        action.setLoop(LoopRepeat, Infinity)
-        action.clampWhenFinished = false
-      } else {
-        action.setLoop(LoopOnce, 1)
-        action.clampWhenFinished = true
-      }
-      action.reset().setEffectiveWeight(1).setEffectiveTimeScale(1).play()
-      if (current) current.crossFadeTo(action, CROSSFADE_SECONDS, false)
-      else action.fadeIn(CROSSFADE_SECONDS)
-      current = action
-    }
-
-    mixer.addEventListener('finished', (event) => {
-      if (event.action !== current || !followUp) return
-      const next = followUp
-      followUp = undefined
-      const action = resolveAction(next)
-      if (action) crossfadeTo(action, actions.has(next) ? next : 'idle')
-    })
+    animator = createMascotAnimator(model, gltf.animations, reducedMotion)
+    const clips = animator
 
     function play(anim: GuideAnimation) {
-      if (disposed) return
-      if (reducedMotion) {
-        const idle = resolveAction('idle')
-        if (idle && idle !== current) {
-          crossfadeTo(idle, 'idle')
-          idle.setEffectiveTimeScale(0.35)
-        }
-        return
-      }
-      const action = resolveAction(anim)
-      if (!action) return
-      const resolved = actions.has(anim) ? anim : 'idle'
-      followUp = resolved === 'wave' ? 'talk' : resolved === 'celebrate' ? 'idle' : undefined
-      crossfadeTo(action, resolved)
+      if (!disposed) clips.play(anim)
     }
 
     function resize() {
       const w = container.clientWidth
       const h = container.clientHeight
       if (!w || !h || disposed) return
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+      renderer.setPixelRatio(pixelRatio())
       renderer.setSize(w, h, false)
       camera.aspect = w / h
-      // Keep raised arms inside narrow canvases.
-      const halfFov = Math.tan((camera.fov * Math.PI) / 360)
-      const widthDistance = (height * 1.35) / 2 / (halfFov * camera.aspect)
-      distance = Math.max(visibleHeight / 2 / halfFov, widthDistance)
-      camera.position.set(0, centerY + height * 0.25, distance)
+      const { position, target } = frameMascot(camera.aspect)
+      camera.position.set(...position)
+      camera.lookAt(...target)
       camera.updateProjectionMatrix()
       if (!frame) renderer.render(scene, camera)
     }

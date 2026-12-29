@@ -164,7 +164,7 @@ async function loadScene(current: number) {
     }
     scene = created
     stageState.value = 'ready'
-    scene.play(finished.value ? 'celebrate' : step.value.anim)
+    scene.play(finished.value ? 'idle' : step.value.anim)
   } catch {
     if (current === session) stageState.value = 'fallback'
   }
@@ -302,7 +302,7 @@ function finish() {
   stepIndex.value = props.guide.steps.length - 1
   spokenWords.value = subtitle.value.length
   liveNote.value = undefined
-  if (step.value.anim !== 'celebrate') scene?.play('celebrate')
+  scene?.play('idle')
   trackGuide({ action: 'complete', route: props.guide.route })
   const hadFocus = dockRef.value?.contains(document.activeElement)
   nextTick(() => {
@@ -605,7 +605,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-          class="relative col-start-2 row-start-2 -my-2 -mr-3 h-28 w-32 shrink-0 md:row-start-1 md:m-0 md:h-64 md:w-56"
+          class="relative col-start-2 row-start-2 mt-1 -mr-2 h-36 w-36 shrink-0 md:row-start-1 md:m-0 md:h-64 md:w-60"
           aria-hidden="true"
         >
           <div v-show="stageState === 'ready'" ref="stageRef" class="absolute inset-0" />

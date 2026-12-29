@@ -5,8 +5,12 @@ export function isGuideChunkUrl(url: string): boolean {
   return url.includes(`_nuxt/${GUIDE_CHUNK_NAME}-`)
 }
 
+// Mascot modules must not import shared runtime modules: the chunk group
+// would pull those in and load the 3D chunk eagerly.
 function isGuideModule(id: string): boolean {
-  return /[\\/]node_modules[\\/]three[\\/]/.test(id) || id.includes('/app/lib/guide/mascot-scene.')
+  return (
+    /[\\/]node_modules[\\/]three[\\/]/.test(id) || /[\\/]app[\\/]lib[\\/]guide[\\/]mascot-/.test(id)
+  )
 }
 
 /** Keep Nuxt from hinting the 3D chunk: it must load only after the click. */

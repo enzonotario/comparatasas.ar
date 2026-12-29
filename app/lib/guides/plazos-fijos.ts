@@ -36,7 +36,8 @@ export default defineGuide({
     },
     {
       id: 'caveats',
-      anim: 'think',
+      // The `think` clip reads like a wave, so this step talks instead.
+      anim: 'talk',
       text: 'Tené en cuenta dos cosas. En el plazo fijo tradicional, la plata queda quieta hasta que vence. Y si los precios suben más que tu interés, perdés poder de compra.',
     },
     {
