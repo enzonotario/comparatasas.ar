@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { maxRateNote } from '~/lib/guide/notes'
 import {
   groupFundsByVariableRisk,
   VARIABLE_FUND_RISK_LABELS,
@@ -86,6 +87,12 @@ const resolvedFundsAccounts = computed(() => {
 })
 
 const accountsWithSimulation = calculateResults(allAccounts, allFundsCache)
+const maxAccountTnaGuideNote = computed(() =>
+  maxRateNote(
+    allAccounts.value.map((account) => account.tna * 100),
+    'La TNA más alta que hay hoy en esta lista es',
+  ),
+)
 const criptopesosWithSimulation = calculateResults(criptopesos)
 const criptopesosTop3 = computed(() => criptopesosWithSimulation.value.slice(0, 3))
 
@@ -159,10 +166,13 @@ const fundsByRiskWithSimulation = computed(() => {
             :show-simulation="isSimulating"
             :simulator-days="days"
             entity-section="cuentas"
+            data-guide="accounts-list"
+            :data-guide-note="maxAccountTnaGuideNote ? 'max-tna-accounts' : undefined"
+            :data-guide-value="maxAccountTnaGuideNote"
           />
         </div>
 
-        <div>
+        <div data-guide="criptopesos">
           <div class="mb-2">
             <div class="group relative">
               <NuxtLink to="#criptopesos" class="-ml-4.5 flex items-center gap-2 no-underline">
@@ -208,7 +218,7 @@ const fundsByRiskWithSimulation = computed(() => {
           </div>
         </div>
 
-        <div>
+        <div data-guide="variable-funds">
           <div class="mb-2">
             <div class="group relative">
               <NuxtLink
@@ -295,7 +305,7 @@ const fundsByRiskWithSimulation = computed(() => {
             </p>
           </div>
         </div>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 italic">
+        <p data-guide="disclaimer" class="text-sm text-neutral-600 dark:text-neutral-400 italic">
           Nota: Los rendimientos pasados no garantizan rendimientos futuros. Siempre verificá las
           condiciones en la aplicación oficial antes de tomar una decisión de inversión.
         </p>

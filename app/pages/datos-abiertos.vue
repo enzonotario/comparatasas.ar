@@ -560,6 +560,7 @@ function removeProvider(provider: string) {
     }"
   >
     <UDashboardNavbar
+      data-guide-sticky
       title="Datos Abiertos"
       class="shrink-0"
       :ui="{
@@ -578,9 +579,10 @@ function removeProvider(provider: string) {
     </UDashboardNavbar>
 
     <div
+      data-guide-viewport
       class="flex min-h-0 flex-1 flex-col gap-6 p-3 *:shrink-0 sm:p-4 max-lg:flex-none max-lg:overflow-visible lg:overflow-y-auto"
     >
-      <section id="resumen" class="space-y-3" :class="ANCHOR">
+      <section id="resumen" data-guide="open-summary" class="space-y-3" :class="ANCHOR">
         <div class="space-y-1">
           <h2 class="text-xl font-semibold text-highlighted">Resumen</h2>
           <p class="text-sm text-muted">
@@ -628,7 +630,7 @@ function removeProvider(provider: string) {
         ]"
       />
 
-      <div v-else-if="data" class="space-y-4">
+      <div v-else-if="data" data-guide="open-clicks" class="space-y-4">
         <div class="grid grid-cols-2 gap-2">
           <OpenDataKpiCard v-for="kpi in kpis" :key="kpi.label" :kpi="kpi" />
         </div>
@@ -822,7 +824,7 @@ function removeProvider(provider: string) {
         </div>
       </div>
 
-      <UCard id="datos" :class="ANCHOR">
+      <UCard id="datos" data-guide="open-files" :class="ANCHOR">
         <template #header>
           <div class="space-y-1">
             <h2 class="text-base font-semibold">Archivos JSON</h2>

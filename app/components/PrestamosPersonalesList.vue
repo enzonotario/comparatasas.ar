@@ -79,7 +79,7 @@ function onSelect(item: (typeof items.value)[number]) {
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
+  <div data-guide="loans-list" class="flex flex-col gap-3">
     <component
       :is="selectable ? 'button' : item.linkProps ? NuxtLink : 'div'"
       v-for="(item, index) in items"

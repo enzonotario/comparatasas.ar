@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { guideRevealBindings } from '~/lib/guide/markers'
+
 interface PresetAmount {
   value: number
   label: string
@@ -25,6 +27,8 @@ const props = withDefaults(
     /** Modo informativo del recuadro ámbar (plazo fijo tradicional vs PF UVA). */
     interestInfoMode?: 'default' | 'uvaPagoPeriodico'
     daysFieldDescription?: string
+    /** `data-guide` value for the page guide, which shows the desktop panel. */
+    guideTarget?: string
   }>(),
   {
     presetAmounts: () => [
@@ -113,14 +117,51 @@ const closeSimulator = () => {
   isOpen.value = false
   isSimulating.value = false
 }
+
+// The page guide previews the desktop panel without starting a simulation.
+let openedByGuide = false
+
+function onGuideReveal() {
+  if (!isDesktop.value || isOpen.value) return
+  openedByGuide = true
+  isOpen.value = true
+}
+
+function onGuidePanelInteract() {
+  // Once the user engages with the previewed panel, behave like a normal opening.
+  if (!openedByGuide) return
+  openedByGuide = false
+  isSimulating.value = true
+}
+
+watch([amount, days], onGuidePanelInteract)
+
+function onGuidePanelClick(event: MouseEvent) {
+  // Preset and stepper buttons count as input even when the value stays put.
+  if ((event.target as Element).closest('button')) onGuidePanelInteract()
+}
+
+function onGuideConceal() {
+  if (openedByGuide && !isSimulating.value) isOpen.value = false
+  openedByGuide = false
+}
+
+const guideBindings = computed(() =>
+  guideRevealBindings(props.guideTarget, { reveal: onGuideReveal, conceal: onGuideConceal }),
+)
 </script>
 
 <template>
   <!-- Todo su contenido es fixed/drawer: `contents` evita que el wrapper vacío reciba el margen de un space-y del padre. -->
-  <div class="contents">
+  <div class="contents" v-bind="guideBindings.scope" v-on="guideBindings.scopeEvents">
     <ClientOnly>
       <!-- Botón flotante para abrir/reabrir en desktop -->
-      <div v-if="isDesktop && !isOpen" class="fixed bottom-4 left-4 z-50">
+      <div
+        v-if="isDesktop && !isOpen"
+        class="fixed bottom-4 left-4 z-50"
+        :data-guide="guideTarget"
+        v-bind="guideBindings.reveal"
+      >
         <UButton
           v-if="!isSimulating"
           color="primary"
@@ -149,7 +190,11 @@ const closeSimulator = () => {
       </div>
 
       <!-- Panel flotante en desktop -->
-      <div v-if="isDesktop && isOpen" class="fixed bottom-4 left-4 w-80 z-50">
+      <div
+        v-if="isDesktop && isOpen"
+        class="fixed bottom-4 left-4 w-80 z-50"
+        :data-guide="guideTarget"
+      >
         <UCard>
           <template #header>
             <div class="flex items-center justify-between">
@@ -166,7 +211,7 @@ const closeSimulator = () => {
             </div>
           </template>
 
-          <div class="space-y-4">
+          <div class="space-y-4" @input="onGuidePanelInteract" @click="onGuidePanelClick">
             <UFormField label="Monto inicial" name="amount">
               <UInputNumber v-model="amount" :min="amountMin" :step="amountStep" />
               <template #hint>
@@ -240,11 +285,12 @@ const closeSimulator = () => {
       <div v-if="!isDesktop" class="fixed bottom-4 inset-x-0 w-full z-50 flex justify-center">
         <UButton
           v-if="!isOpen && !isSimulating"
+          :data-guide="guideTarget"
           label="Abrir Simulador"
           icon="i-lucide-calculator"
           @click="openSimulator"
         />
-        <div v-else-if="!isOpen && isSimulating" class="flex gap-2">
+        <div v-else-if="!isOpen && isSimulating" class="flex gap-2" :data-guide="guideTarget">
           <UButton label="Ver Simulador" icon="i-lucide-calculator" @click="isOpen = true" />
           <UButton
             color="error"
@@ -259,7 +305,7 @@ const closeSimulator = () => {
       <!-- Drawer en mobile -->
       <UDrawer v-if="!isDesktop" v-model:open="isOpen" title="Simulador de Inversión">
         <template #body>
-          <div class="space-y-4">
+          <div class="space-y-4" :data-guide="guideTarget">
             <UFormField label="Monto inicial" name="amount">
               <UInputNumber v-model="amount" :min="amountMin" :step="amountStep" />
               <template #hint>

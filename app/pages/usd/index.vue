@@ -299,6 +299,7 @@ const fundsByRiskWithSimulation = computed(() => {
 
         <FundsList
           v-else-if="accountsAndWalletsWithSimulation.length > 0"
+          data-guide="usd-accounts"
           :items="accountsAndWalletsWithSimulation"
           key-prop="institution"
           mode="detailed"
@@ -325,12 +326,13 @@ const fundsByRiskWithSimulation = computed(() => {
           variant="soft"
           icon="i-lucide-badge-info"
           class="mt-3"
+          data-guide="usd-withdraw"
           :description="USD_SIN_RETIRO_BANCARIO_ALERT"
         />
       </div>
 
       <!-- Fondos de Inversión USD -->
-      <div>
+      <div data-guide="usd-funds">
         <div class="mb-2">
           <div class="group relative">
             <NuxtLink to="#fondos-usd" class="-ml-4.5 flex items-center gap-2 no-underline">

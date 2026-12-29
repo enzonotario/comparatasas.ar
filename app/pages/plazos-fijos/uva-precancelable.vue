@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { maxRateNote } from '~/lib/guide/notes'
 import PlazosFijosPrecancelableUvaHistoryChart from '~/components/charts/PlazosFijosPrecancelableUvaHistoryChart.vue'
 import PlazosFijosUvaPagoPeriodicoTnaChart from '~/components/charts/PlazosFijosUvaPagoPeriodicoTnaChart.vue'
 import {
@@ -203,6 +204,13 @@ function formatCurrency(value: number | null): string {
     maximumFractionDigits: 1,
   }).format(value)
 }
+
+const maxTnaGuideNote = computed(() =>
+  maxRateNote(
+    plazosFijosPrecancelablesItems.value.map((item) => item.tna),
+    'La TNA adicional más alta que hay hoy en la lista es',
+  ),
+)
 </script>
 
 <template>
@@ -251,6 +259,9 @@ function formatCurrency(value: number | null): string {
         :show-simulation="isSimulating"
         :simulator-days="days"
         entity-section="plazos-fijos-uva-precancelable"
+        data-guide="uva-pre-list"
+        :data-guide-note="maxTnaGuideNote ? 'max-tna-uva-pre' : undefined"
+        :data-guide-value="maxTnaGuideNote"
       >
         <template #badges-end="{ item }">
           <UBadge
@@ -357,7 +368,7 @@ function formatCurrency(value: number | null): string {
           class="mb-4"
         />
         <FundsLoading v-else-if="loadingUVA && !uvaHistorica.length" />
-        <div v-else class="space-y-4">
+        <div v-else class="space-y-4" data-guide="uva-pre-history">
           <USelect
             v-model="selectedRowKey"
             :items="institutionSelectItems"

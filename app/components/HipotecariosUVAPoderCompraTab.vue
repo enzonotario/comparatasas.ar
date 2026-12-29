@@ -76,7 +76,7 @@ const loading = computed(() => loadingUVA.value || loadingDolarHistorico.value)
       </p>
     </div>
 
-    <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+    <div data-guide="uva-dollar-type" class="flex flex-col sm:flex-row sm:items-end gap-3">
       <UFormField label="Tipo de dólar" class="w-full max-w-xs">
         <USelect
           v-model="dolarCasa"
@@ -149,7 +149,7 @@ const loading = computed(() => loadingUVA.value || loadingDolarHistorico.value)
         </ul>
       </div>
 
-      <div class="space-y-2">
+      <div data-guide="uva-dollar-chart" class="space-y-2">
         <div class="flex items-center justify-between gap-2">
           <p class="text-sm font-medium text-neutral-900 dark:text-white">
             Poder de compra del dólar en UVA

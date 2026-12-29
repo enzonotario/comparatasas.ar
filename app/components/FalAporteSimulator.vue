@@ -64,6 +64,7 @@ function elegirSueldo(valor: number) {
 <template>
   <div
     v-if="!isSimulating || !isOpen"
+    data-guide="fal-simulator"
     class="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/40"
   >
     <div
@@ -109,7 +110,7 @@ function elegirSueldo(valor: number) {
     </div>
   </div>
 
-  <UCard v-else>
+  <UCard v-else data-guide="fal-simulator">
     <template #header>
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0 space-y-1">

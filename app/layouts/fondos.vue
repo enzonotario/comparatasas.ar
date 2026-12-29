@@ -32,5 +32,7 @@ useAccounts()
     </template>
 
     <slot />
+
+    <PageGuide />
   </DashboardShell>
 </template>

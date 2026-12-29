@@ -420,7 +420,7 @@ useHead({
     </div>
 
     <template v-else>
-      <div class="space-y-3">
+      <div data-guide="entities-filters" class="space-y-3">
         <div class="grid gap-4 lg:grid-cols-[minmax(0,280px)_1fr] lg:items-end">
           <UFormField label="Buscar">
             <UInput
@@ -514,7 +514,10 @@ useHead({
 
       <template v-else>
         <!-- Desktop: entity × category best values -->
-        <div class="hidden rounded-lg border border-default bg-default lg:block">
+        <div
+          data-guide="entities-list"
+          class="hidden rounded-lg border border-default bg-default lg:block"
+        >
           <UTable
             v-model:sorting="sorting"
             v-model:column-pinning="columnPinning"
@@ -529,7 +532,7 @@ useHead({
         </div>
 
         <!-- Mobile: cards with category badges and values -->
-        <div class="grid gap-3 lg:hidden">
+        <div data-guide="entities-list" class="grid gap-3 lg:hidden">
           <NuxtLink
             v-for="row in filteredRows"
             :key="row.slug"

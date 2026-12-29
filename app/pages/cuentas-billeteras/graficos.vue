@@ -111,7 +111,7 @@ onMounted(() => {
       </div>
 
       <div v-else-if="hasData && isMounted" class="space-y-6">
-        <UCard class="w-full max-w-7xl mx-auto">
+        <UCard data-guide="charts-rates" class="w-full max-w-7xl mx-auto">
           <template #header>
             <div class="flex items-center gap-2">
               <UIcon
@@ -137,7 +137,11 @@ onMounted(() => {
           </div>
         </UCard>
 
-        <UCard v-if="allAccounts.length > 0" class="w-full max-w-7xl mx-auto">
+        <UCard
+          v-if="allAccounts.length > 0"
+          data-guide="charts-cap"
+          class="w-full max-w-7xl mx-auto"
+        >
           <template #header>
             <div class="flex items-center gap-2">
               <UIcon
@@ -163,7 +167,7 @@ onMounted(() => {
         </p>
       </div>
 
-      <div v-else-if="hasFundsData && isMounted" class="space-y-6">
+      <div v-else-if="hasFundsData && isMounted" data-guide="charts-funds" class="space-y-6">
         <UCard
           v-if="variableReturnFunds.some((f) => f.patrimonio && f.patrimonio > 0)"
           class="max-w-7xl mx-auto"

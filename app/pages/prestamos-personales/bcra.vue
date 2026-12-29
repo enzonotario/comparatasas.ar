@@ -86,7 +86,7 @@ useHead({
             </p>
           </div>
 
-          <UFieldGroup size="sm" class="shrink-0">
+          <UFieldGroup data-guide="bcra-view" size="sm" class="shrink-0">
             <UButton
               label="Lista"
               icon="i-lucide-layout-list"
@@ -118,10 +118,11 @@ useHead({
 
         <template v-else-if="prestamosPersonalesBcra.length">
           <PrestamosPersonalesBcraList
+            data-guide="bcra-list"
             v-if="vistaBcra === 'lista'"
             :prestamos="prestamosPersonalesBcra"
           />
-          <div v-else class="w-full overflow-x-auto">
+          <div v-else data-guide="bcra-list" class="w-full overflow-x-auto">
             <PrestamosPersonalesBcraTable :prestamos="prestamosPersonalesBcra" />
           </div>
         </template>

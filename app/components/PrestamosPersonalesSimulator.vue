@@ -259,6 +259,7 @@ onMounted(() => {
   <!-- Cerrado / minimizado: CTA compacta -->
   <div
     v-if="!isSimulating || !isOpen"
+    data-guide="loans-simulator"
     class="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-900/40"
   >
     <div
@@ -307,7 +308,11 @@ onMounted(() => {
   </div>
 
   <!-- Abierto: inputs + lista a la izquierda, resumen sticky a la derecha -->
-  <div v-else class="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(280px,22rem)] items-start">
+  <div
+    v-else
+    data-guide="loans-simulator"
+    class="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(280px,22rem)] items-start"
+  >
     <div class="min-w-0 space-y-4">
       <UCard class="overflow-visible">
         <template #header>

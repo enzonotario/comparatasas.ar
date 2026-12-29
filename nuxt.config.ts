@@ -8,6 +8,14 @@ import {
 import { readCategoryIconVersions } from './app/lib/category-icons'
 import { CATEGORY_ICON_MAX_AGE } from './app/lib/category-icon-url'
 import { getLegacyAccountHistoryRouteRules } from './app/lib/entity-links'
+import {
+  GUIDE_CHUNK_NAME,
+  GUIDE_DATA_CHUNK_PREFIX,
+  disableGuideChunkHints,
+  guideChunkPlugin,
+  isGuideChunkUrl,
+} from './app/lib/guide/chunk'
+import { GUIDE_MODEL_MAX_AGE } from './app/lib/guide/types'
 import { getPrerenderRoutes } from './app/lib/prerender-routes'
 import { jsonLdScript, siteOrganization } from './app/lib/json-ld'
 
@@ -148,6 +156,14 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    // Every file under `/guide/` carries its content hash in the name.
+    ...(process.env.NODE_ENV === 'production'
+      ? {
+          '/guide/**': {
+            headers: { 'cache-control': `public, max-age=${GUIDE_MODEL_MAX_AGE}, immutable` },
+          },
+        }
+      : {}),
     // Old per-account history pages now live in /entidades/:slug (real 301).
     ...getLegacyAccountHistoryRouteRules(),
     ...Object.fromEntries(
@@ -201,6 +217,7 @@ export default defineNuxtConfig({
                 '/api/fci/nominal-tna.json',
                 '/api/fci/types.json',
                 '/api/entidades.json',
+                '/guide/*',
               ],
             },
           },
@@ -224,7 +241,12 @@ export default defineNuxtConfig({
     minify: true,
   },
 
+  vite: {
+    plugins: [guideChunkPlugin],
+  },
+
   hooks: {
+    'build:manifest': disableGuideChunkHints,
     async 'nitro:config'(nitroConfig) {
       nitroConfig.prerender = nitroConfig.prerender || {}
       const existing = Array.isArray(nitroConfig.prerender.routes)
@@ -306,11 +328,19 @@ export default defineNuxtConfig({
       globPatterns: ['_nuxt/**/*.{js,css,woff,woff2}', 'icons/*.png', 'favicon.ico'],
       // El módulo agrega `**/_payload.json` y `_nuxt/builds/**/*.json` (datos
       // prerenderizados / manifest de deploy): nunca deben quedar precacheados.
-      globIgnores: ['**/_payload.json', '_nuxt/builds/**', '**/*.html'],
+      globIgnores: [
+        '**/_payload.json',
+        '_nuxt/builds/**',
+        '**/*.html',
+        `_nuxt/${GUIDE_CHUNK_NAME}-*`,
+        `_nuxt/${GUIDE_DATA_CHUNK_PREFIX}-*`,
+      ],
       // Reemplaza el transform del módulo, que re-agrega `_nuxt/builds/latest.json`.
       manifestTransforms: [
         async (entries) => ({
-          manifest: entries.filter((e) => !e.url.startsWith('_nuxt/builds/')),
+          manifest: entries.filter(
+            (e) => !e.url.startsWith('_nuxt/builds/') && !isGuideChunkUrl(e.url),
+          ),
           warnings: [],
         }),
       ],

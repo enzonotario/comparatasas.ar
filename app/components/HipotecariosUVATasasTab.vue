@@ -34,9 +34,9 @@ const hipotecariosChartItems = computed(() => {
     </div>
 
     <template v-else-if="hipotecariosUVA.length > 0">
-      <HipotecariosUVAList :hipotecarios="hipotecariosUVA" />
+      <HipotecariosUVAList data-guide="mortgage-list" :hipotecarios="hipotecariosUVA" />
 
-      <UCard>
+      <UCard data-guide="mortgage-chart">
         <template #header>
           <div class="flex items-center gap-2">
             <UIcon

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { maxRateNote } from '~/lib/guide/notes'
 import { formatTna, ogUpdatedAtDate } from '~/utils/og-data'
 
 definePageMeta({
@@ -47,6 +48,12 @@ const { criptopesos, loading, error, fetch } = useCriptopesos()
 
 const { calculateResults, isSimulating } = useInvestmentSimulator()
 const criptopesosWithSimulation = calculateResults(criptopesos)
+const maxTnaGuideNote = computed(() =>
+  maxRateNote(
+    criptopesos.value.map((item) => item.tna * 100),
+    'La tasa anual más alta que hay hoy en esta lista es',
+  ),
+)
 
 const { data: ogItems } = await useAsyncData('og-criptopesos', async () => {
   await fetch()
@@ -65,7 +72,7 @@ defineOgImage('ComparaTasas.takumi', {
 
 <template>
   <div class="space-y-6">
-    <InvestmentSimulator />
+    <InvestmentSimulator guide-target="simulator" />
 
     <div>
       <div class="flex items-center justify-between mb-2">
@@ -78,6 +85,9 @@ defineOgImage('ComparaTasas.takumi', {
 
       <FundsList
         v-else
+        data-guide="criptopesos-list"
+        :data-guide-note="maxTnaGuideNote ? 'max-tna-criptopesos' : undefined"
+        :data-guide-value="maxTnaGuideNote"
         :items="criptopesosWithSimulation"
         key-prop="fondo"
         mode="detailed"

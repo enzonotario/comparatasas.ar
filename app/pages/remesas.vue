@@ -975,7 +975,7 @@ const columns: TableColumn<RemesaRow>[] = [
 
     <template v-else>
       <div class="space-y-6">
-        <div class="space-y-3">
+        <div data-guide="remesas-filters" class="space-y-3">
           <div class="grid gap-4 xl:grid-cols-[minmax(0,320px)_1fr]">
             <UFormField label="Buscar plataforma">
               <UInput
@@ -1092,7 +1092,10 @@ const columns: TableColumn<RemesaRow>[] = [
           description="Probá aflojar algún filtro o limpiar la búsqueda."
         />
 
-        <div class="hidden lg:block border border-default rounded-lg overflow-x-auto">
+        <div
+          data-guide="remesas-table"
+          class="hidden lg:block border border-default rounded-lg overflow-x-auto"
+        >
           <UTable
             v-model:sorting="sorting"
             v-model:row-selection="rowSelection"
@@ -1109,7 +1112,7 @@ const columns: TableColumn<RemesaRow>[] = [
           </UTable>
         </div>
 
-        <div v-if="isMobile" class="lg:hidden space-y-4">
+        <div v-if="isMobile" data-guide="remesas-table" class="lg:hidden space-y-4">
           <div class="flex items-center gap-3">
             <USelect
               v-model="activeSortColumn"

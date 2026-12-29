@@ -165,7 +165,7 @@ useHead({
 
     <FundsLoading v-if="loading && !cryptoYields.length" />
 
-    <div v-else>
+    <div v-else data-guide="crypto-yields">
       <!-- Desktop table view -->
       <div class="hidden sm:block">
         <UCard>

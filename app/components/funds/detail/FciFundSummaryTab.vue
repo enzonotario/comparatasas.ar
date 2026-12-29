@@ -154,6 +154,7 @@ const { rowSelection, onSelect, withSelection } = useComparableTableRows()
   <div class="space-y-6">
     <div class="grid items-start gap-6 xl:grid-cols-[minmax(320px,420px)_minmax(0,1fr)]">
       <UCard
+        data-guide="fund-returns"
         :ui="{
           body: '!p-0',
         }"
@@ -189,7 +190,7 @@ const { rowSelection, onSelect, withSelection } = useComparableTableRows()
       </UCard>
 
       <div class="grid items-start gap-6 xl:grid-cols-2">
-        <UCard>
+        <UCard data-guide="fund-costs">
           <template #header>
             <h2 class="text-lg font-semibold">Operativa, honorarios y comisiones</h2>
           </template>
@@ -257,7 +258,7 @@ const { rowSelection, onSelect, withSelection } = useComparableTableRows()
       </div>
     </div>
 
-    <UCard>
+    <UCard data-guide="fund-holdings">
       <template #header>
         <h2 class="text-lg font-semibold">Composición de cartera</h2>
       </template>

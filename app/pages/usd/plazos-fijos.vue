@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { maxRateNote } from '~/lib/guide/notes'
 import PlazosFijosRatesTable from '~/components/PlazosFijosRatesTable.vue'
 import PlazosFijosTnaBarChart from '~/components/charts/PlazosFijosTnaBarChart.vue'
 import { ogUpdatedAtDate } from '~/utils/og-data'
@@ -90,11 +91,21 @@ const {
 const { amount, days, isSimulating } = useInvestmentSimulator()
 
 const chartItems = computed(() => chartItemsForDays(days.value))
+
+const maxTnaGuideNote = computed(() =>
+  maxRateNote(
+    plazosFijosUsdTableRows.value.flatMap((row) =>
+      Object.values(row.ratesByPlazo).flatMap((cells) => (cells ?? []).map((c) => c.tna)),
+    ),
+    'La TNA más alta que hay hoy en esta tabla es',
+  ),
+)
 </script>
 
 <template>
   <UContainer class="w-full mx-auto space-y-6 max-w-none px-0">
     <InvestmentSimulator
+      guide-target="simulator"
       :default-days="30"
       :preset-days="[
         { value: 30, label: '30d' },
@@ -131,6 +142,9 @@ const chartItems = computed(() => chartItemsForDays(days.value))
 
       <PlazosFijosRatesTable
         v-else-if="plazosFijosUsdTableRows.length"
+        data-guide="usd-rates"
+        :data-guide-note="maxTnaGuideNote ? 'max-tna-usd' : undefined"
+        :data-guide-value="maxTnaGuideNote"
         :rows="plazosFijosUsdTableRows"
         :columns="plazosFijosUsdPlazoColumns"
         :show-simulation="isSimulating"

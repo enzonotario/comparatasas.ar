@@ -638,7 +638,7 @@ const hasActiveFilters = computed(
 
 <template>
   <UContainer class="w-full mx-auto space-y-6 max-w-none px-0">
-    <ComisionesCobroSimulator />
+    <ComisionesCobroSimulator guide-target="simulator" />
 
     <UAlert
       v-if="error"
@@ -689,7 +689,7 @@ const hasActiveFilters = computed(
           </div>
         </div>
 
-        <div class="space-y-3">
+        <div data-guide="fees-filters" class="space-y-3">
           <div class="grid gap-4 xl:grid-cols-[minmax(0,280px)_1fr]">
             <UFormField label="Buscar">
               <UInput
@@ -765,7 +765,11 @@ const hasActiveFilters = computed(
           description="Probá aflojar algún filtro o limpiar la búsqueda."
         />
 
-        <div v-if="isDesktop" class="border border-default rounded-lg overflow-x-auto">
+        <div
+          v-if="isDesktop"
+          data-guide="fees-table"
+          class="border border-default rounded-lg overflow-x-auto"
+        >
           <UTable
             v-model:sorting="sorting"
             v-model:row-selection="rowSelection"
@@ -780,7 +784,7 @@ const hasActiveFilters = computed(
           />
         </div>
 
-        <div v-else class="flex flex-col gap-3">
+        <div v-else data-guide="fees-table" class="flex flex-col gap-3">
           <div
             v-for="row in sortedRows"
             :key="`${row.entidad}-${row.producto}-${row.canal}-${row.medioPago}-${row.acreditacionTipo}-${row.arancelLabel}`"

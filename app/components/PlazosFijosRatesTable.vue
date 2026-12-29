@@ -34,6 +34,8 @@ const props = defineProps<{
   entitySection?: EntityDetailSectionKey
   /** Analytics category of outbound clicks (defaults to peso fixed terms). */
   category?: AnalyticsCategory
+  /** `data-guide` value per plazo column key, for the page guide. */
+  guideColumns?: Record<string, string>
 }>()
 
 const isDesktop = useClientMediaQuery('(min-width: 768px)')
@@ -241,6 +243,7 @@ const tableColumns = computed<TableColumn<any>[]>(() => {
       return h(
         'div',
         {
+          'data-guide': props.guideColumns?.[column.key],
           class: [
             'flex justify-center',
             isActivePlazoColumn(column) ? 'text-primary-600 dark:text-primary-400' : '',
@@ -258,20 +261,26 @@ const tableColumns = computed<TableColumn<any>[]>(() => {
       const cells = getCellsForColumn(item, column.key)
       const isHighlighted = isActivePlazoColumn(column)
 
+      const guideTarget = props.guideColumns?.[column.key]
+
       if (!cells.length) {
         return h(
           'div',
-          { class: `text-center text-neutral-400 ${item.simulationDisabled ? 'opacity-50' : ''}` },
+          {
+            class: `text-center text-neutral-400 ${item.simulationDisabled ? 'opacity-50' : ''}`,
+            'data-guide': guideTarget,
+          },
           '—',
         )
       }
 
-      return renderRateCells(cells, {
+      const rateCells = renderRateCells(cells, {
         isHighlighted,
         activeTna: item.activeTna,
         disabled: item.simulationDisabled,
         underlineActive: props.showSimulation && item.activePlazoKey === column.key,
       })
+      return guideTarget ? h('div', { 'data-guide': guideTarget }, [rateCells]) : rateCells
     },
   }))
 
@@ -439,6 +448,7 @@ function handleProviderClick(row: PlazoFijoTableRow) {
               <template v-for="column in columns" :key="`${row.rowKey}-${column.key}`">
                 <div
                   v-if="getCellsForColumn(row, column.key).length"
+                  :data-guide="guideColumns?.[column.key]"
                   class="rounded-lg border px-3 py-2"
                   :class="
                     isActivePlazoColumn(column)

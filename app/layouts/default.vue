@@ -204,6 +204,8 @@ const showProductScenariosRail = computed(() => {
 
       <AppFooter class="mt-12" />
 
+      <PageGuide />
+
     </div>
   </UApp>
 </template>

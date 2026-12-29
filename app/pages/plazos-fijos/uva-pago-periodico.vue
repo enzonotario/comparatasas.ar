@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { maxRateNote } from '~/lib/guide/notes'
 import PlazosFijosUvaPagoPeriodicoTnaChart from '~/components/charts/PlazosFijosUvaPagoPeriodicoTnaChart.vue'
 import { ogUpdatedAtDate } from '~/utils/og-data'
 
@@ -98,6 +99,13 @@ onMounted(() => {
   if (days.value < PF_UVA_DIAS_MIN) days.value = 180
   if (days.value > PF_UVA_DIAS_MAX) days.value = PF_UVA_DIAS_MAX
 })
+
+const maxTnaGuideNote = computed(() =>
+  maxRateNote(
+    plazosFijosUvaPagoPeriodicoItems.value.map((item) => item.tna),
+    'La TNA adicional más alta que hay hoy en la lista es',
+  ),
+)
 </script>
 
 <template>
@@ -113,6 +121,7 @@ onMounted(() => {
       :days-min="PF_UVA_DIAS_MIN"
       :days-max="PF_UVA_DIAS_MAX"
       interest-info-mode="uvaPagoPeriodico"
+      guide-target="simulator"
       days-field-description="Presets alineados a tramos habituales (90–1080 días). Ajustá el valor para que coincida con el rango de cada fila."
     />
 
@@ -145,6 +154,9 @@ onMounted(() => {
         :simulator-days="days"
         key-prop="rowKey"
         entity-section="plazos-fijos-uva-pago-periodico"
+        data-guide="uva-periodic-list"
+        :data-guide-note="maxTnaGuideNote ? 'max-tna-uva-periodic' : undefined"
+        :data-guide-value="maxTnaGuideNote"
       />
 
       <div v-if="!loadingUva && !plazosFijosUvaPagoPeriodicoItems.length" class="text-center py-8">
@@ -155,7 +167,10 @@ onMounted(() => {
         <p class="text-muted">No hay datos disponibles en este momento.</p>
       </div>
 
-      <UCard v-if="!loadingUva && plazosFijosUvaPagoPeriodicoItems.length > 0">
+      <UCard
+        v-if="!loadingUva && plazosFijosUvaPagoPeriodicoItems.length > 0"
+        data-guide="uva-periodic-chart"
+      >
         <template #header>
           <div class="flex items-center gap-2">
             <UIcon

@@ -226,6 +226,7 @@ const flowKpis = computed(() => {
     }"
   >
     <UDashboardNavbar
+      data-guide-sticky
       title="Mercado de FCI en Argentina"
       class="shrink-0"
       :ui="{
@@ -271,6 +272,7 @@ const flowKpis = computed(() => {
     </UDashboardNavbar>
 
     <div
+      data-guide-viewport
       class="flex min-h-0 flex-1 flex-col gap-4 p-3 sm:p-4 max-lg:flex-none max-lg:overflow-visible lg:overflow-y-auto"
     >
       <FundsPageBanner />
@@ -286,7 +288,7 @@ const flowKpis = computed(() => {
       />
 
       <div v-else-if="universe" class="flex flex-col gap-4">
-        <div class="grid grid-cols-2 gap-2 lg:grid-cols-3">
+        <div data-guide="market-summary" class="grid grid-cols-2 gap-2 lg:grid-cols-3">
           <div
             v-for="kpi in kpiItems"
             :key="kpi.label"
@@ -338,7 +340,7 @@ const flowKpis = computed(() => {
           <FciMarketHistoryChart :points="history.puntos" :mode="historyMode" />
         </UCard>
 
-        <UCard>
+        <UCard data-guide="market-types">
           <template #header>
             <div>
               <h2 class="text-base font-semibold">Patrimonio por tipo</h2>
@@ -514,7 +516,7 @@ const flowKpis = computed(() => {
           </UCard>
         </div>
 
-        <UCard>
+        <UCard data-guide="market-returns">
           <template #header>
             <div>
               <h2 class="text-base font-semibold">Rendimientos ponderados por AUM</h2>
@@ -546,7 +548,7 @@ const flowKpis = computed(() => {
                     >
                   </th>
                   <th class="py-2 px-1 font-medium text-right">
-                    <TableHeaderTooltip text="Retorno de los últimos 7 días">1D</TableHeaderTooltip>
+                    <TableHeaderTooltip text="Retorno diario">1D</TableHeaderTooltip>
                   </th>
                   <th class="py-2 px-1 font-medium text-right">
                     <TableHeaderTooltip text="Retorno de los últimos 30 días"
