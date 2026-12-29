@@ -42,8 +42,23 @@ export function useAnalytics() {
     })
   }
 
+  function trackGuide(params: {
+    action: 'open' | 'complete' | 'close' | 'dismiss' | 'next_link'
+    route: string
+    step?: string
+    linkUrl?: string
+  }) {
+    gtag('event', `guide_${params.action}`, {
+      event_category: 'guide',
+      guide_route: params.route,
+      ...(params.step ? { guide_step: params.step } : {}),
+      ...(params.linkUrl ? { link_url: params.linkUrl } : {}),
+    })
+  }
+
   return {
     trackProviderClick,
     trackSponsorClick,
+    trackGuide,
   }
 }

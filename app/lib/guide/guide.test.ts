@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { isGuideChunkUrl } from './chunk'
+import { clipRect, scrollTopForTarget, unionTargetRects } from './highlight'
 import plazosFijos from '../guides/plazos-fijos'
 import { createGuideRegistry, findGuide, guideRegistry } from './registry'
 import {
@@ -105,5 +107,44 @@ describe('timeline sync', () => {
     expect(timelineMismatches(guide, timeline!)).toEqual([])
     expect(audio).toBe(timeline!.audio)
     expect(audio).toMatch(/\?v=[a-f0-9]+$/)
+  })
+})
+
+describe('highlight geometry', () => {
+  const cell = (top: number, left = 100) => ({ top, left, right: left + 80, bottom: top + 40 })
+
+  it('merges stacked table cells into one column', () => {
+    expect(unionTargetRects([cell(0), cell(40), cell(80)])).toEqual({
+      top: 0,
+      left: 100,
+      right: 180,
+      bottom: 120,
+    })
+  })
+
+  it('keeps only the first of scattered targets', () => {
+    expect(unionTargetRects([cell(0), cell(200)])).toEqual(cell(0))
+    expect(unionTargetRects([])).toBeUndefined()
+  })
+
+  it('clips the ring and drops slivers', () => {
+    const bounds = { top: 0, left: 0, right: 390, bottom: 500 }
+    expect(clipRect({ top: 100, left: -20, right: 400, bottom: 900 }, bounds)).toEqual({
+      top: 100,
+      left: 0,
+      right: 390,
+      bottom: 500,
+    })
+    expect(clipRect({ top: 495, left: 0, right: 100, bottom: 600 }, bounds)).toBeUndefined()
+  })
+
+  it('scrolls targets below the fixed header', () => {
+    expect(scrollTopForTarget(500, 100, 80)).toBe(504)
+    expect(scrollTopForTarget(50, 0, 80)).toBe(0)
+  })
+
+  it('recognizes the 3D chunk', () => {
+    expect(isGuideChunkUrl('_nuxt/guide-3d-abc.js')).toBe(true)
+    expect(isGuideChunkUrl('_nuxt/abc.js')).toBe(false)
   })
 })

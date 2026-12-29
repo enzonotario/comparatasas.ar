@@ -1,0 +1,144 @@
+import { clipRect, scrollTopForTarget, unionTargetRects, type Rect } from './highlight'
+
+function toRect(rect: DOMRect): Rect {
+  return { top: rect.top, left: rect.left, right: rect.right, bottom: rect.bottom }
+}
+
+function byAttribute(name: string, value: string): HTMLElement[] {
+  return Array.from(document.querySelectorAll<HTMLElement>(`[${name}="${CSS.escape(value)}"]`))
+}
+
+/** Visible elements marked with this `data-guide`, widened to their table cell. */
+export function findGuideTargets(target: string): HTMLElement[] {
+  const found = new Set<HTMLElement>()
+  for (const element of byAttribute('data-guide', target)) {
+    const box = element.closest<HTMLElement>('th, td') ?? element
+    const rect = box.getBoundingClientRect()
+    if (rect.width > 0 && rect.height > 0) found.add(box)
+  }
+  return [...found]
+}
+
+export function readGuideNote(key: string): string | undefined {
+  return byAttribute('data-guide-note', key)
+    .map((element) => element.dataset.guideValue?.trim())
+    .find(Boolean)
+}
+
+export function getTargetRect(elements: HTMLElement[]): Rect | undefined {
+  return unionTargetRects(
+    elements.filter((el) => el.isConnected).map((el) => toRect(el.getBoundingClientRect())),
+  )
+}
+
+export function isFixed(element: HTMLElement): boolean {
+  for (let node: HTMLElement | null = element; node; node = node.parentElement) {
+    if (getComputedStyle(node).position === 'fixed') return true
+  }
+  return false
+}
+
+/** Bottom edge of the fixed header and any sticky bar right below it. */
+export function getHeaderBottom(): number {
+  const header = document.querySelector<HTMLElement>('header')
+  let bottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 64
+  const next = header?.nextElementSibling as HTMLElement | null | undefined
+  if (next && getComputedStyle(next).position === 'sticky') {
+    bottom = Math.max(bottom, bottom + next.offsetHeight)
+  }
+  return bottom
+}
+
+function horizontalScrollers(element: HTMLElement): HTMLElement[] {
+  const scrollers: HTMLElement[] = []
+  for (
+    let node = element.parentElement;
+    node && node !== document.body;
+    node = node.parentElement
+  ) {
+    const { overflowX } = getComputedStyle(node)
+    if ((overflowX === 'auto' || overflowX === 'scroll') && node.scrollWidth > node.clientWidth) {
+      scrollers.push(node)
+    }
+  }
+  return scrollers
+}
+
+/** Target rect limited horizontally by its scrolling containers. */
+export function getVisibleTargetRect(elements: HTMLElement[]): Rect | undefined {
+  const rect = getTargetRect(elements)
+  if (!rect || !elements[0]) return undefined
+  const bounds = { ...rect, left: 0, right: window.innerWidth }
+  for (const scroller of horizontalScrollers(elements[0])) {
+    const box = scroller.getBoundingClientRect()
+    bounds.left = Math.max(bounds.left, box.left)
+    bounds.right = Math.min(bounds.right, box.right)
+  }
+  return clipRect(rect, bounds)
+}
+
+export function scrollToTarget(elements: HTMLElement[], smooth: boolean) {
+  const first = elements[0]
+  const rect = getTargetRect(elements)
+  if (!first || !rect || isFixed(first)) return
+  const behavior: ScrollBehavior = smooth ? 'smooth' : 'instant'
+  window.scrollTo({
+    top: scrollTopForTarget(rect.top, window.scrollY, getHeaderBottom()),
+    behavior,
+  })
+  const scroller = horizontalScrollers(first)[0]
+  if (scroller) {
+    const box = scroller.getBoundingClientRect()
+    if (rect.left < box.left || rect.right > box.right) {
+      const offset = rect.left - box.left - (box.width - (rect.right - rect.left)) / 2
+      scroller.scrollTo({ left: scroller.scrollLeft + offset, behavior })
+    }
+  }
+}
+
+/**
+ * Height taken at the bottom of a horizontal band by fixed page elements
+ * (floating buttons, the Opina prompt), so the guide can sit above them.
+ */
+export function getBottomObstacle(left: number, right: number, ignore: HTMLElement): number {
+  const width = window.innerWidth
+  const height = window.innerHeight
+  const limit = height * 0.55
+  let top = height
+  const xs = [left + 8, (left + right) / 2, right - 8].map((x) =>
+    Math.min(width - 1, Math.max(0, x)),
+  )
+  const probe = Math.min(180, height * 0.3)
+  for (const x of xs) {
+    for (const y of [height - 8, height - 30, height - 60]) {
+      for (const element of document.elementsFromPoint(x, y)) {
+        if (ignore.contains(element)) continue
+        if (element.id === 'opina-root') {
+          // Closed shadow root: measure it by probing upwards.
+          let y2 = y
+          while (y2 > height - limit && document.elementFromPoint(x, y2 - 12) === element) y2 -= 12
+          top = Math.min(top, y2 - 12)
+          break
+        }
+        const fixed = findFixedAncestor(element as HTMLElement)
+        if (!fixed) continue
+        const box = fixed.getBoundingClientRect()
+        if (box.height < probe && box.top > height - probe) top = Math.min(top, box.top)
+        break
+      }
+    }
+  }
+  return height - top
+}
+
+function findFixedAncestor(element: HTMLElement): HTMLElement | undefined {
+  for (
+    let node: HTMLElement | null = element;
+    node && node !== document.body;
+    node = node.parentElement
+  ) {
+    if (!(node instanceof HTMLElement)) continue
+    if (getComputedStyle(node).position === 'fixed') return node
+  }
+  return undefined
+}
