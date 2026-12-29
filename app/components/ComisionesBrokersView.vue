@@ -601,7 +601,7 @@ const hasActiveFilters = computed(
           </div>
         </div>
 
-        <div class="space-y-3">
+        <div data-guide="brokers-filters" class="space-y-3">
           <div class="space-y-2">
             <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Producto</p>
             <div class="flex flex-wrap gap-2">
@@ -671,7 +671,11 @@ const hasActiveFilters = computed(
           "
         />
 
-        <div v-if="isDesktop" class="border border-default rounded-lg overflow-x-auto">
+        <div
+          v-if="isDesktop"
+          data-guide="brokers-table"
+          class="border border-default rounded-lg overflow-x-auto"
+        >
           <UTable
             v-model:sorting="sorting"
             v-model:row-selection="rowSelection"
@@ -686,7 +690,7 @@ const hasActiveFilters = computed(
           />
         </div>
 
-        <div v-else class="flex flex-col gap-3">
+        <div v-else data-guide="brokers-table" class="flex flex-col gap-3">
           <div
             v-for="row in sortedRows"
             :key="`${row.entidad}-${row.producto}-${row.operacion}-${row.plan}-${row.moneda}-${row.tasaPublicada}`"
