@@ -456,6 +456,11 @@ function getSortableHeader(
   }
 }
 
+/** Marks the 30d and TNA columns for the page guide. */
+function withReturnsGuide<T>(render: (context: T) => any) {
+  return (context: T) => h('div', { 'data-guide': 'funds-returns' }, [render(context)])
+}
+
 // A click that ends a text selection (drag or double-click) must not expand/navigate.
 function hasTextSelection() {
   return !!window.getSelection()?.toString()
@@ -702,21 +707,21 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
   {
     id: 'retorno30d',
     accessorFn: (row) => finiteOrUndefined(row.retorno30d),
-    header: getSortableHeader('30d', 'right', 'Retorno últimos 30 días', true),
-    cell: ({ row }) => {
+    header: withReturnsGuide(getSortableHeader('30d', 'right', 'Retorno últimos 30 días', true)),
+    cell: withReturnsGuide(({ row }) => {
       const value = row.original.retorno30d
       const formatted = formatPercentAuto(value)
       if (formatted === '—') return mutedDash()
       return h('div', { class: `text-right font-medium text-sm ${metricTone(value)}` }, formatted)
-    },
+    }),
     sortUndefined: 'last',
     sortingFn: 'basic',
   },
   {
     id: 'tna',
     accessorFn: (row) => finiteOrUndefined(row.tna),
-    header: getSortableHeader('TNA est.', 'right', 'TNA estimada anual', true),
-    cell: ({ row }) => {
+    header: withReturnsGuide(getSortableHeader('TNA est.', 'right', 'TNA estimada anual', true)),
+    cell: withReturnsGuide(({ row }) => {
       const formatted = formatRatePercent(row.original.tna)
       if (!formatted) return mutedDash()
       return h(
@@ -726,7 +731,7 @@ const columns: TableColumn<FundCatalogGroupRow>[] = [
         },
         formatted,
       )
-    },
+    }),
     sortUndefined: 'last',
     sortingFn: 'basic',
   },
@@ -902,6 +907,10 @@ const displayMenuItems = computed(() => {
 })
 
 const avgTnaLabel = computed(() => formatRatePercent(stats.value.avgTna) ?? '—')
+const avgTnaGuideNote = computed(() => {
+  const rate = formatRatePercent(stats.value.avgTna)
+  return rate ? `La TNA estimada promedio de lo que estás viendo es ${rate}.` : undefined
+})
 const isDesktopLayout = useClientMediaQuery('(min-width: 1024px)')
 
 const selectedCatalogRows = computed((): FundCatalogGroupRow[] => {
@@ -960,6 +969,7 @@ const selectionCompareHint = computed(() => {
   >
     <template #header>
       <div
+        data-guide-sticky
         class="max-lg:sticky max-lg:top-[var(--ui-header-height)] max-lg:z-40 max-lg:bg-default/95 max-lg:backdrop-blur-md max-lg:border-b max-lg:border-default"
       >
         <UDashboardNavbar
@@ -967,6 +977,7 @@ const selectionCompareHint = computed(() => {
           :ui="{
             root: 'bg-transparent',
             title: 'truncate max-w-[55vw] sm:max-w-none text-base sm:text-lg',
+            right: 'max-sm:min-w-0 max-sm:shrink max-sm:overflow-x-auto max-sm:*:shrink-0',
           }"
         >
           <template #trailing>
@@ -1018,6 +1029,7 @@ const selectionCompareHint = computed(() => {
         </UDashboardNavbar>
 
         <UDashboardToolbar
+          data-guide="funds-toolbar"
           :ui="{
             root: 'bg-transparent',
           }"
@@ -1315,6 +1327,10 @@ const selectionCompareHint = computed(() => {
         v-model:column-visibility="columnVisibility"
         v-model:expanded="expanded"
         v-model:row-selection="rowSelection"
+        data-guide-restore-scroll
+        :data-guide="loading ? undefined : 'funds-table'"
+        :data-guide-note="avgTnaGuideNote ? 'avg-tna-funds' : undefined"
+        :data-guide-value="avgTnaGuideNote"
         :sticky="isDesktopLayout ? 'header' : false"
         :data="activeTableData"
         :columns="withSelection(isFondosVista ? columns : entityColumns)"

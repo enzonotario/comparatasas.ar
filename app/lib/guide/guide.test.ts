@@ -30,8 +30,8 @@ describe('guide registry', () => {
   })
 
   it('returns nothing for routes without a guide', () => {
-    expect(findGuide('/')).toBeUndefined()
-    expect(findGuide('/plazos-fijos/uva-pago-periodico')).toBeUndefined()
+    expect(findGuide('/about')).toBeUndefined()
+    expect(findGuide('/fondos/mercado')).toBeUndefined()
     expect(findGuide('/toString')).toBeUndefined()
   })
 
