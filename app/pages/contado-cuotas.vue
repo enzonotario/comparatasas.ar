@@ -951,7 +951,7 @@ const carrySectionLoading = computed(() => {
     <template v-else>
       <div class="space-y-4 2xl:space-y-5">
         <div class="grid gap-4 md:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]">
-          <UCard class="overflow-visible">
+          <UCard data-guide="installments-inputs" class="overflow-visible">
             <template #header>
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
@@ -1127,7 +1127,10 @@ const carrySectionLoading = computed(() => {
           </UCard>
 
           <div ref="summarySectionRef">
-            <UCard class="overflow-hidden md:sticky md:top-24 md:self-start">
+            <UCard
+              data-guide="installments-summary"
+              class="overflow-hidden md:sticky md:top-24 md:self-start"
+            >
               <template #header>
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
@@ -1425,7 +1428,7 @@ const carrySectionLoading = computed(() => {
           </div>
         </div>
 
-        <UCard class="overflow-visible">
+        <UCard data-guide="installments-carry" class="overflow-visible">
           <template #header>
             <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div class="space-y-1">
