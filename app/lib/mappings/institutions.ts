@@ -507,6 +507,12 @@ export const institutions: Array<{
     shortName: 'Peanut',
     url: 'https://peanut.me/?ref=comparatasas',
   },
+  {
+    names: ['vitawallet', 'Vita Wallet', 'VitaWallet'],
+    logo: 'https://api.argentinadatos.com/static/logos/vitawallet.svg',
+    shortName: 'Vita Wallet',
+    url: 'https://vitawallet.io/ar?ref=comparatasas',
+  },
 
   {
     names: ['SBS', 'SBS Fondos', 'SBS Asset Management'],
