@@ -1,0 +1,550 @@
+{
+  "start_date": "20261130",
+  "end_date": "20261229",
+  "viewers": 446,
+  "openers": 24,
+  "open_rate": 0.054,
+  "opens": 53,
+  "runs": 53,
+  "completions": 30,
+  "completion_rate": 0.566,
+  "routes": [
+    {
+      "route": "/cuentas-billeteras",
+      "opens": 14,
+      "openers": 10
+    },
+    {
+      "route": "/entidades/[slug]",
+      "opens": 6,
+      "openers": 6
+    },
+    {
+      "route": "/plazos-fijos",
+      "opens": 5,
+      "openers": 4
+    },
+    {
+      "route": "/fondos/comparar",
+      "opens": 4,
+      "openers": 3
+    },
+    {
+      "route": "/cauciones",
+      "opens": 3,
+      "openers": 2
+    },
+    {
+      "route": "/fondos/[nombre]",
+      "opens": 3,
+      "openers": 3
+    },
+    {
+      "route": "/bonos-cer",
+      "opens": 2,
+      "openers": 2
+    },
+    {
+      "route": "/entidades",
+      "opens": 2,
+      "openers": 2
+    },
+    {
+      "route": "/fondos",
+      "opens": 2,
+      "openers": 2
+    },
+    {
+      "route": "/lecaps",
+      "opens": 2,
+      "openers": 1
+    },
+    {
+      "route": "/usd",
+      "opens": 2,
+      "openers": 1
+    },
+    {
+      "route": "/creditos-hipotecarios-uva/simulador",
+      "opens": 1,
+      "openers": 1
+    },
+    {
+      "route": "/criptomonedas",
+      "opens": 1,
+      "openers": 1
+    },
+    {
+      "route": "/cuentas-billeteras/graficos",
+      "opens": 1,
+      "openers": 1
+    },
+    {
+      "route": "/fal",
+      "opens": 1,
+      "openers": 1
+    },
+    {
+      "route": "/fondos/[nombre]/historico",
+      "opens": 1,
+      "openers": 1
+    },
+    {
+      "route": "/fondos/mercado",
+      "opens": 1,
+      "openers": 1
+    },
+    {
+      "route": "/remesas",
+      "opens": 1,
+      "openers": 1
+    },
+    {
+      "route": "/usd/plazos-fijos",
+      "opens": 1,
+      "openers": 1
+    }
+  ],
+  "windows": {
+    "7d": {
+      "key": "7d",
+      "label": "Últimos 7 días",
+      "start_date": "20261223",
+      "end_date": "20261229",
+      "viewers": 446,
+      "openers": 24,
+      "open_rate": 0.054,
+      "opens": 53,
+      "runs": 53,
+      "completions": 30,
+      "completion_rate": 0.566,
+      "routes": [
+        {
+          "route": "/cuentas-billeteras",
+          "opens": 14,
+          "openers": 10
+        },
+        {
+          "route": "/entidades/[slug]",
+          "opens": 6,
+          "openers": 6
+        },
+        {
+          "route": "/plazos-fijos",
+          "opens": 5,
+          "openers": 4
+        },
+        {
+          "route": "/fondos/comparar",
+          "opens": 4,
+          "openers": 3
+        },
+        {
+          "route": "/cauciones",
+          "opens": 3,
+          "openers": 2
+        },
+        {
+          "route": "/fondos/[nombre]",
+          "opens": 3,
+          "openers": 3
+        },
+        {
+          "route": "/bonos-cer",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/entidades",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/fondos",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/lecaps",
+          "opens": 2,
+          "openers": 1
+        },
+        {
+          "route": "/usd",
+          "opens": 2,
+          "openers": 1
+        },
+        {
+          "route": "/creditos-hipotecarios-uva/simulador",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/criptomonedas",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/cuentas-billeteras/graficos",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fal",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fondos/[nombre]/historico",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fondos/mercado",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/remesas",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/usd/plazos-fijos",
+          "opens": 1,
+          "openers": 1
+        }
+      ]
+    },
+    "30d": {
+      "key": "30d",
+      "label": "Últimos 30 días",
+      "start_date": "20261130",
+      "end_date": "20261229",
+      "viewers": 446,
+      "openers": 24,
+      "open_rate": 0.054,
+      "opens": 53,
+      "runs": 53,
+      "completions": 30,
+      "completion_rate": 0.566,
+      "routes": [
+        {
+          "route": "/cuentas-billeteras",
+          "opens": 14,
+          "openers": 10
+        },
+        {
+          "route": "/entidades/[slug]",
+          "opens": 6,
+          "openers": 6
+        },
+        {
+          "route": "/plazos-fijos",
+          "opens": 5,
+          "openers": 4
+        },
+        {
+          "route": "/fondos/comparar",
+          "opens": 4,
+          "openers": 3
+        },
+        {
+          "route": "/cauciones",
+          "opens": 3,
+          "openers": 2
+        },
+        {
+          "route": "/fondos/[nombre]",
+          "opens": 3,
+          "openers": 3
+        },
+        {
+          "route": "/bonos-cer",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/entidades",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/fondos",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/lecaps",
+          "opens": 2,
+          "openers": 1
+        },
+        {
+          "route": "/usd",
+          "opens": 2,
+          "openers": 1
+        },
+        {
+          "route": "/creditos-hipotecarios-uva/simulador",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/criptomonedas",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/cuentas-billeteras/graficos",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fal",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fondos/[nombre]/historico",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fondos/mercado",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/remesas",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/usd/plazos-fijos",
+          "opens": 1,
+          "openers": 1
+        }
+      ]
+    },
+    "90d": {
+      "key": "90d",
+      "label": "Últimos 90 días",
+      "start_date": "20261001",
+      "end_date": "20261229",
+      "viewers": 446,
+      "openers": 24,
+      "open_rate": 0.054,
+      "opens": 53,
+      "runs": 53,
+      "completions": 30,
+      "completion_rate": 0.566,
+      "routes": [
+        {
+          "route": "/cuentas-billeteras",
+          "opens": 14,
+          "openers": 10
+        },
+        {
+          "route": "/entidades/[slug]",
+          "opens": 6,
+          "openers": 6
+        },
+        {
+          "route": "/plazos-fijos",
+          "opens": 5,
+          "openers": 4
+        },
+        {
+          "route": "/fondos/comparar",
+          "opens": 4,
+          "openers": 3
+        },
+        {
+          "route": "/cauciones",
+          "opens": 3,
+          "openers": 2
+        },
+        {
+          "route": "/fondos/[nombre]",
+          "opens": 3,
+          "openers": 3
+        },
+        {
+          "route": "/bonos-cer",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/entidades",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/fondos",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/lecaps",
+          "opens": 2,
+          "openers": 1
+        },
+        {
+          "route": "/usd",
+          "opens": 2,
+          "openers": 1
+        },
+        {
+          "route": "/creditos-hipotecarios-uva/simulador",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/criptomonedas",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/cuentas-billeteras/graficos",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fal",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fondos/[nombre]/historico",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fondos/mercado",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/remesas",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/usd/plazos-fijos",
+          "opens": 1,
+          "openers": 1
+        }
+      ]
+    },
+    "all": {
+      "key": "all",
+      "label": "Desde el inicio",
+      "start_date": "20241212",
+      "end_date": "20261229",
+      "viewers": 446,
+      "openers": 24,
+      "open_rate": 0.054,
+      "opens": 53,
+      "runs": 53,
+      "completions": 30,
+      "completion_rate": 0.566,
+      "routes": [
+        {
+          "route": "/cuentas-billeteras",
+          "opens": 14,
+          "openers": 10
+        },
+        {
+          "route": "/entidades/[slug]",
+          "opens": 6,
+          "openers": 6
+        },
+        {
+          "route": "/plazos-fijos",
+          "opens": 5,
+          "openers": 4
+        },
+        {
+          "route": "/fondos/comparar",
+          "opens": 4,
+          "openers": 3
+        },
+        {
+          "route": "/cauciones",
+          "opens": 3,
+          "openers": 2
+        },
+        {
+          "route": "/fondos/[nombre]",
+          "opens": 3,
+          "openers": 3
+        },
+        {
+          "route": "/bonos-cer",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/entidades",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/fondos",
+          "opens": 2,
+          "openers": 2
+        },
+        {
+          "route": "/lecaps",
+          "opens": 2,
+          "openers": 1
+        },
+        {
+          "route": "/usd",
+          "opens": 2,
+          "openers": 1
+        },
+        {
+          "route": "/creditos-hipotecarios-uva/simulador",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/criptomonedas",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/cuentas-billeteras/graficos",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fal",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fondos/[nombre]/historico",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/fondos/mercado",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/remesas",
+          "opens": 1,
+          "openers": 1
+        },
+        {
+          "route": "/usd/plazos-fijos",
+          "opens": 1,
+          "openers": 1
+        }
+      ]
+    }
+  }
+}
