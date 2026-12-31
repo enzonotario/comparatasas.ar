@@ -105,30 +105,47 @@ export const ACCOUNT_HISTORY_PROVIDER_SLUGS = [
   'reba',
 ] as const
 
-export function useAccountHistory(providerSlug: MaybeRefOrGetter<string>) {
-  const slug = computed(() => toValue(providerSlug))
+export interface AccountHistories {
+  histories: Record<string, AccountHistoryItem[]>
+  /** Slugs whose request failed. The others are still usable. */
+  failed: string[]
+}
 
-  const {
-    data,
-    pending: loading,
-    error,
-    refresh: fetch,
-  } = useAsyncData(
-    () => `account-history:${slug.value}`,
-    async () => {
-      try {
-        const response = await $fetch<AccountHistoryItem[]>(
-          `https://api.argentinadatos.com/v1/finanzas/fci/otros/${slug.value}/`,
-        )
-        return response.sort((a, b) => new Date(a.fecha).getTime() - new Date(b.fecha).getTime())
-      } catch {
-        return []
-      }
-    },
-    {
-      watch: [slug],
-    },
+/** Requests every history in parallel. A failed one does not discard the rest. */
+export async function fetchAccountHistories(
+  slugs: readonly string[],
+  fetchHistory: (slug: string) => Promise<AccountHistoryItem[]>,
+): Promise<AccountHistories> {
+  const results = await Promise.allSettled(slugs.map((slug) => fetchHistory(slug)))
+  const histories: Record<string, AccountHistoryItem[]> = {}
+  const failed: string[] = []
+  results.forEach((result, index) => {
+    const slug = slugs[index]!
+    if (result.status === 'fulfilled') histories[slug] = result.value
+    else failed.push(slug)
+  })
+  return { histories, failed }
+}
+
+/**
+ * Histories of one or more accounts. Client only: just the chart uses them and
+ * they would add thousands of records to the server-rendered page.
+ */
+export function useAccountHistories(accountSlugs: MaybeRefOrGetter<readonly string[]>) {
+  const slugs = computed(() => toValue(accountSlugs))
+
+  const { data, status } = useAsyncData(
+    () => `account-histories:${slugs.value.join(',')}`,
+    () =>
+      fetchAccountHistories(slugs.value, (slug) =>
+        $fetch<AccountHistoryItem[]>(
+          `https://api.argentinadatos.com/v1/finanzas/fci/otros/${slug}/`,
+        ),
+      ),
+    { server: false, lazy: true },
   )
 
-  return { data, loading, error, fetch }
+  const loading = computed(() => status.value === 'idle' || status.value === 'pending')
+
+  return { data, loading }
 }

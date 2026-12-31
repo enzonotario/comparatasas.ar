@@ -164,5 +164,8 @@ export function useAccounts() {
     allAccounts.value.filter((a) => a.condicionesEspeciales),
   )
 
-  return { accounts, specialAccounts, allAccounts, loading, error, fetch }
+  /** Every rate of the API, including accounts that no listing shows. */
+  const latestRates = computed<ApiAccount[]>(() => data.value ?? [])
+
+  return { accounts, specialAccounts, allAccounts, latestRates, loading, error, fetch }
 }

@@ -1,12 +1,10 @@
 import type { Ref } from 'vue'
-import type { AccountHistoryItem } from '~/composables/useAccountHistory'
 
-/** Ventana semántica del eje X, compartida por los dos gráficos. */
+/** Registro con fecha: solo importa el día para definir la ventana. */
+type DatedRecord = { fecha: string }
+
+/** Ventana semántica del eje X del gráfico. */
 export type ChartDateWindow = { start: Date; end: Date }
-
-export function filterHistoryWithTope(history: readonly AccountHistoryItem[]) {
-  return history.filter((item) => item.tope != null && item.tope !== undefined)
-}
 
 /** Fecha de calendario del historial, sin corrimiento por zona horaria. */
 export function parseHistoryDate(fecha: string): Date {
@@ -15,9 +13,7 @@ export function parseHistoryDate(fecha: string): Date {
   return new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])))
 }
 
-export function historyDateExtent(
-  history: readonly AccountHistoryItem[],
-): readonly [Date, Date] | null {
+export function historyDateExtent(history: readonly DatedRecord[]): readonly [Date, Date] | null {
   let min = Number.POSITIVE_INFINITY
   let max = Number.NEGATIVE_INFINITY
 
@@ -55,12 +51,12 @@ export function clampDateWindow(
 }
 
 /**
- * Ventana que deben mostrar ambos gráficos.
- * El historial completo define las fechas disponibles. Quitar filas sin tope
- * no cambia el significado: start y end siguen siendo esas fechas.
+ * Ventana que muestra el gráfico.
+ * El historial de todos los productos define las fechas disponibles, aunque
+ * alguno esté oculto.
  */
 export function resolveSharedZoomWindow(
-  history: readonly AccountHistoryItem[],
+  history: readonly DatedRecord[],
   proposed: ChartDateWindow | null | undefined,
 ): ChartDateWindow | null {
   const extent = historyDateExtent(history)
@@ -69,9 +65,7 @@ export function resolveSharedZoomWindow(
   return clampDateWindow(proposed, extent)
 }
 
-export function useAccountHistoryChartZoomSync(
-  history: Ref<AccountHistoryItem[] | null | undefined>,
-) {
+export function useAccountHistoryChartZoomSync(history: Ref<DatedRecord[] | null | undefined>) {
   const proposedWindow = ref<ChartDateWindow | null>(null)
 
   watch(

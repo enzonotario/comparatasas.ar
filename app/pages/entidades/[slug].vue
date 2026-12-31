@@ -2,10 +2,12 @@
 import { trackedClickListeners } from '~/lib/tracked-click'
 import { ANALYTICS_CATEGORY } from '~/lib/analytics-categories'
 import { ENTITY_TYPE_LABELS, getEntityBySlug, getEntityLogo, getEntityUrl } from '~/lib/entities'
-import AccountHistoryCharts from '~/components/charts/AccountHistoryCharts.vue'
+import AccountConditionsCard from '~/components/charts/AccountConditionsCard.vue'
+import AccountHistoryPanel from '~/components/charts/AccountHistoryPanel.vue'
 import {
   buildEntityDetailSections,
   type EntitiesResponse,
+  type EntityDetailSection,
   type EntityProduct,
 } from '~/lib/entities-products'
 import {
@@ -55,14 +57,17 @@ const activeSectionKey = computed(() => {
 })
 const activeAccountSlug = computed(() => firstQueryValue(route.query[ENTITY_ACCOUNT_QUERY]))
 
-/** History panels the user opened or closed by hand; the rest follow `?seccion=`. */
-const historyToggles = ref<Record<string, boolean>>({})
+/** Details the user opened or closed by hand; the rest follow `?seccion=`. */
+const detailToggles = ref<Record<string, boolean>>({})
+/** Same, for the chart shared by the products of a section. */
+const sectionChartToggles = ref<Record<string, boolean>>({})
 
 watch(
-  // Not the whole query: changing `?comparar=` must not close open charts.
+  // Not the whole query: changing `?comparar=` must not close open details.
   () => [route.query[ENTITY_SECTION_QUERY], route.query[ENTITY_ACCOUNT_QUERY]].join('|'),
   () => {
-    historyToggles.value = {}
+    detailToggles.value = {}
+    sectionChartToggles.value = {}
   },
 )
 
@@ -73,28 +78,43 @@ onMounted(() => {
     ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 })
 
-/** Account charts open by default: the one from `?cuenta=`, else the first with history. */
-const defaultHistorySlug = computed(() => {
-  if (activeSectionKey.value !== 'cuentas') return undefined
-  const slugs = detailSections.value
-    .find((section) => section.key === 'cuentas')
-    ?.products.map((product) => product.historySlug)
-    .filter((slug): slug is string => Boolean(slug))
-  if (!slugs?.length) return undefined
+/** Accounts of a section with rate and limit history. */
+function historyAccounts(section: EntityDetailSection): { slug: string; name: string }[] {
+  return section.products.flatMap((product) =>
+    product.historySlug ? [{ slug: product.historySlug, name: product.product }] : [],
+  )
+}
+
+/** Several accounts share one chart below the rows instead of one per row. */
+function hasSharedChart(section: EntityDetailSection): boolean {
+  return historyAccounts(section).length > 1
+}
+
+/** Account detail open by default: the one from `?cuenta=`, else the first with history. */
+const defaultDetailSlug = computed(() => {
+  const section = detailSections.value.find((item) => item.key === 'cuentas')
+  if (activeSectionKey.value !== 'cuentas' || !section) return undefined
+  const slugs = historyAccounts(section).map((account) => account.slug)
   const requested = activeAccountSlug.value
   return requested && slugs.includes(requested) ? requested : slugs[0]
 })
 
-function isHistoryOpen(product: EntityProduct): boolean {
+function isDetailOpen(product: EntityProduct): boolean {
   if (!product.historySlug) return false
-  const toggled = historyToggles.value[product.historySlug]
-  if (toggled !== undefined) return toggled
-  return product.historySlug === defaultHistorySlug.value
+  return detailToggles.value[product.historySlug] ?? product.historySlug === defaultDetailSlug.value
 }
 
-function toggleHistory(product: EntityProduct) {
+function toggleDetail(product: EntityProduct) {
   if (!product.historySlug) return
-  historyToggles.value[product.historySlug] = !isHistoryOpen(product)
+  detailToggles.value[product.historySlug] = !isDetailOpen(product)
+}
+
+function isSectionChartOpen(section: EntityDetailSection): boolean {
+  return sectionChartToggles.value[section.key] ?? activeSectionKey.value === section.key
+}
+
+function toggleSectionChart(section: EntityDetailSection) {
+  sectionChartToggles.value[section.key] = !isSectionChartOpen(section)
 }
 
 function handleProviderClick() {
@@ -232,13 +252,16 @@ useHead({
                 v-else-if="product.historySlug"
                 type="button"
                 class="flex min-w-0 items-center gap-1.5 text-left text-sm hover:text-primary"
-                :aria-expanded="isHistoryOpen(product)"
-                @click="toggleHistory(product)"
+                :aria-expanded="isDetailOpen(product)"
+                @click="toggleDetail(product)"
               >
                 <span>{{ product.product }}</span>
                 <span class="flex shrink-0 items-center gap-0.5 text-xs text-muted">
-                  <UIcon name="i-lucide-line-chart" class="size-3.5" />
-                  {{ isHistoryOpen(product) ? 'Ocultar detalle' : 'Ver detalle' }}
+                  <UIcon
+                    :name="hasSharedChart(section) ? 'i-lucide-info' : 'i-lucide-line-chart'"
+                    class="size-3.5"
+                  />
+                  {{ isDetailOpen(product) ? 'Ocultar detalle' : 'Ver detalle' }}
                 </span>
               </button>
               <span v-else class="min-w-0 text-sm">{{ product.product }}</span>
@@ -247,14 +270,34 @@ useHead({
               </span>
             </div>
 
-            <AccountHistoryCharts
-              v-if="isHistoryOpen(product) && product.historySlug"
-              class="pt-3"
-              :provider-slug="product.historySlug"
-              :provider-name="product.product"
-            />
+            <div v-if="isDetailOpen(product) && product.historySlug" class="space-y-4 pt-3">
+              <AccountConditionsCard :provider-slug="product.historySlug" />
+              <AccountHistoryPanel
+                v-if="!hasSharedChart(section)"
+                :accounts="[{ slug: product.historySlug, name: product.product }]"
+              />
+            </div>
           </li>
         </ul>
+
+        <div v-if="hasSharedChart(section)" class="border-t border-default p-3">
+          <UButton
+            size="sm"
+            color="neutral"
+            variant="ghost"
+            icon="i-lucide-line-chart"
+            :label="
+              isSectionChartOpen(section) ? 'Ocultar evolución' : 'Ver evolución de tasas y límites'
+            "
+            :aria-expanded="isSectionChartOpen(section)"
+            @click="toggleSectionChart(section)"
+          />
+          <AccountHistoryPanel
+            v-if="isSectionChartOpen(section)"
+            class="pt-3"
+            :accounts="historyAccounts(section)"
+          />
+        </div>
       </UCard>
     </div>
 
