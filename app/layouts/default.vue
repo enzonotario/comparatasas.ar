@@ -98,6 +98,7 @@ const showProductScenariosRail = computed(() => {
       <UHeader
         class="fixed top-0 left-0 right-0 z-50 bg-white/70 dark:bg-neutral-900/70 backdrop-blur-md"
         :ui="{
+          container: 'gap-1.5 md:gap-3',
           center: '!flex',
           toggle: '!hidden',
         }"
@@ -107,12 +108,12 @@ const showProductScenariosRail = computed(() => {
             <img
               src="/assets/logo.png"
               alt="ComparaTasas.ar"
-              class="w-8 h-8 rounded-full object-cover"
+              class="w-8 h-8 shrink-0 rounded-full object-cover"
               loading="eager"
               fetchpriority="high"
             />
             <span
-              class="text-xs md:text-sm lg:text-xl font-bold text-zinc-900 dark:text-white"
+              class="hidden min-[430px]:inline md:hidden lg:inline text-xs lg:text-xl font-bold text-zinc-900 dark:text-white"
             >
               ComparaTasas.ar
             </span>

@@ -32,7 +32,7 @@ function close() {
     <UHeader
       class="top-0 left-0 right-0 z-[60] bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md max-lg:sticky lg:fixed"
       :ui="{
-        container: 'max-w-8xl',
+        container: 'max-w-8xl gap-1.5 md:gap-3',
         center: '!flex',
         toggle: '!hidden',
       }"
@@ -42,7 +42,7 @@ function close() {
           <img
             src="/assets/logo.png"
             alt="ComparaTasas.ar"
-            class="w-8 h-8 rounded-full object-cover"
+            class="w-8 h-8 shrink-0 rounded-full object-cover"
             loading="eager"
             fetchpriority="high"
           />

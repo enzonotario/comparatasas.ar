@@ -33,7 +33,7 @@ const getIconComponent = (icon: string) => {
       :key="category.id"
       :to="getCategoryRoute(category)"
       :aria-label="category.ariaLabel"
-      class="relative flex justify-center items-center gap-2 px-3 h-full md:w-28 text-sm"
+      class="relative flex justify-center items-center gap-2 px-2 sm:px-3 h-full md:w-28 text-sm"
       :class="
         isCategoryActive(category, route.path)
           ? 'text-primary-600 dark:text-primary-400 bg-primary-100/30 dark:bg-primary-900/20 border-t-2 border-primary-500 dark:border-primary-800'
