@@ -26,6 +26,7 @@ export const TRAFFIC_SECTIONS = {
   },
   'prestamos-personales': { label: 'Préstamos Personales', icon: 'credito-personal.png' },
   'comisiones-cobro': { label: 'Comisiones de cobro', icon: 'cobros.png' },
+  'comisiones-bancarias': { label: 'Comisiones bancarias', icon: 'costos.png' },
   'comisiones-brokers': { label: 'Comisiones de brokers', icon: 'brokers.png' },
   'contado-cuotas': { label: 'Contado vs Cuotas', icon: 'cuotas.png' },
   usd: { label: 'Inversiones en USD', icon: 'dolar.png' },

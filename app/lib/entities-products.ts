@@ -5,6 +5,13 @@ import {
 } from './comisiones-brokers-nav'
 import { shouldShowCrypto } from './crypto-utils'
 import { ENTITIES, resolveEntitySlug, type Entity } from './entities'
+import {
+  formatComisionBancaria,
+  getComisionesBancariasPath,
+  getConceptosDeProducto,
+  getProductoNombre,
+  type ComisionBancaria,
+} from './finance/comisiones-bancarias'
 import { formatProductoLabel } from './finance/comision-caucion-broker'
 import {
   getComparatasasReturnPercent,
@@ -100,6 +107,15 @@ export const ENTITY_CATEGORIES = [
     to: '/criptomonedas',
   },
   {
+    key: 'comisiones-bancarias',
+    group: 'servicios',
+    label: 'Comisiones bancarias',
+    shortLabel: 'Bancarias',
+    metricLabel: 'comisión',
+    direction: 'lower',
+    to: '/comisiones-bancarias',
+  },
+  {
     key: 'comisiones-cobro',
     group: 'servicios',
     label: 'Comisiones de cobro',
@@ -192,6 +208,7 @@ export const ENTITY_DETAIL_SECTIONS = [
   { key: 'usd-plazos-fijos', to: '/usd/plazos-fijos', label: 'Plazos fijos en USD' },
   { key: 'criptopesos', to: '/criptopesos', label: 'Criptopesos' },
   { key: 'criptomonedas', to: '/criptomonedas', label: 'Criptomonedas' },
+  { key: 'comisiones-bancarias', to: '/comisiones-bancarias', label: 'Comisiones bancarias' },
   { key: 'comisiones-cobro', to: '/comisiones-cobro', label: 'Comisiones de cobro' },
   { key: 'comisiones-brokers', to: '/comisiones-brokers', label: 'Comisiones de brokers' },
   { key: 'fal', to: '/fal', label: 'Fondo de Asistencia Laboral' },
@@ -262,6 +279,7 @@ export const ENTITY_SOURCES = {
   criptopesos: `${API_BASE}/criptopesos/`,
   criptomonedas: `${API_BASE}/rendimientos`,
   cuentasUsd: `${API_BASE}/cuentas-remuneradas-usd/`,
+  comisionesBancarias: `${API_BASE}/bancos/comisiones/`,
   comisionesCobro: `${API_BASE}/cobros/comisiones/`,
   comisionesBrokers: `${API_BASE}/brokers/comisiones/`,
   fal: `${API_BASE}/fal/`,
@@ -701,6 +719,29 @@ export function mapCuentasUsd(raw: unknown): EntityProductsResult {
   )
 }
 
+/** Bank fees are amounts in pesos, not rates, so they only carry a text metric. */
+export function mapComisionesBancarias(raw: unknown): EntityProductsResult {
+  return collect(
+    rowsOf<ComisionBancaria>(raw, 'comisiones'),
+    (row) => [row.entidad, row.nombreComercial],
+    (row) => {
+      const concepto = getConceptosDeProducto(row.producto)[0]!
+      const amount = row.conceptos?.[concepto.key]
+      const perMonth = concepto.key === 'mantenimientoMensual'
+      const label = perMonth ? 'Mantenimiento' : 'Cajero de otro banco'
+      return {
+        category: 'comisiones-bancarias',
+        product: getProductoNombre(row.producto),
+        metric:
+          amount == null
+            ? undefined
+            : `${label}: ${formatComisionBancaria(amount)}${perMonth && amount > 0 ? ' / mes' : ''}`,
+        to: getComisionesBancariasPath(row.producto),
+      }
+    },
+  )
+}
+
 interface ComisionCobroRow {
   entidad: string
   nombreComercial: string
@@ -887,6 +928,7 @@ const MAPPERS: Record<EntitySourceKey, (raw: unknown) => EntityProductsResult> =
   criptopesos: mapCriptopesos,
   criptomonedas: mapCriptomonedas,
   cuentasUsd: mapCuentasUsd,
+  comisionesBancarias: mapComisionesBancarias,
   comisionesCobro: mapComisionesCobro,
   comisionesBrokers: mapComisionesBrokers,
   fal: mapFal,

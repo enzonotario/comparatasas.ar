@@ -403,6 +403,27 @@ export const methodologySections: MethodologySection[] = [
     ],
   },
   {
+    id: 'comisiones-bancarias',
+    title: 'Comisiones bancarias',
+    category: 'otros',
+    categoryLabel: 'Otros productos',
+    source: 'BCRA (Régimen Informativo, Com. A 5993) / Argentina Datos',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Mostramos las comisiones que los bancos informan al BCRA para caja de ahorro, cuenta corriente, tarjetas de crédito y paquetes. Los valores vienen de Argentina Datos (/v1/finanzas/bancos/comisiones).',
+      },
+      {
+        type: 'p',
+        text: 'Son importes máximos, con IVA incluido. Cada banco puede cobrar menos o bonificarlos según el cliente. “Gratis” es un importe informado en cero; “N/A” indica que el concepto no aplica y va siempre al final al ordenar. Algunos bancos informan en dólares el uso de cajeros en el exterior: esos importes se muestran en dólares y se ordenan aparte.',
+      },
+      {
+        type: 'p',
+        text: 'La apertura, el mantenimiento y la tarjeta de débito inicial de la caja de ahorro son gratuitos por norma. En cuentas sueldo y previsionales no se pueden cobrar las extracciones hasta el total del haber.',
+      },
+    ],
+  },
+  {
     id: 'comisiones-cobro',
     title: 'Comisiones de cobro',
     category: 'otros',

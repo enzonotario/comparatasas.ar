@@ -4,6 +4,7 @@ import {
   buildEntityDetailSections,
   formatCategoryBest,
   getCategoryBest,
+  mapComisionesBancarias,
   mapComisionesBrokers,
   mapCuentas,
   mapFal,
@@ -78,6 +79,35 @@ describe('mapFondos', () => {
     expect(acciones?.value).toBeGreaterThan(0)
     expect(dolares).toBeDefined()
     expect(dolares?.value).toBeUndefined()
+  })
+})
+
+describe('mapComisionesBancarias', () => {
+  const comision = (producto: string, conceptos: Record<string, number | null>) => ({
+    entidad: 'BANCO BBVA ARGENTINA S.A.',
+    nombreComercial: 'BBVA',
+    producto,
+    conceptos,
+  })
+
+  it('shows amounts as text, without a numeric value', () => {
+    const { products, unmatched } = mapComisionesBancarias({
+      comisiones: [
+        comision('cuenta-corriente', { mantenimientoMensual: 35500 }),
+        comision('caja-ahorro', { cajeroOtraEntidadMismaRed: 0 }),
+        comision('tarjeta-gold', { mantenimientoMensual: null }),
+      ],
+    })
+    expect(unmatched).toEqual([])
+    expect(products.map(({ metric }) => metric?.replace(/\s/g, ' '))).toEqual([
+      'Mantenimiento: $ 35.500 / mes',
+      'Cajero de otro banco: Gratis',
+      undefined,
+    ])
+    expect(products.every((product) => product.value === undefined)).toBe(true)
+    expect(buildEntityDetailSections(products).map((section) => section.key)).toEqual([
+      'comisiones-bancarias',
+    ])
   })
 })
 

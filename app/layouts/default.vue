@@ -38,6 +38,7 @@ const isWideLayout = computed(() => {
   return [
     'criptomonedas',
     'comisiones-cobro',
+    'comisiones-bancarias',
     'fal',
     'contado-cuotas',
     'fondos',
@@ -71,6 +72,7 @@ const productScenarioRailPaths = new Set([
   '/creditos-hipotecarios-uva',
   '/prestamos-personales',
   '/comisiones-cobro',
+  '/comisiones-bancarias',
   '/fal',
   '/comisiones-brokers',
   '/lecaps',

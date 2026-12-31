@@ -35,6 +35,7 @@ const CATALOG_ROUTES = [
   '/prestamos-personales',
   '/prestamos-personales/bcra',
   '/comisiones-cobro',
+  '/comisiones-bancarias',
   '/fal',
   '/comisiones-brokers',
   ...comisionesBrokersPrerenderRoutes,

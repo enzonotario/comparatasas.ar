@@ -15,6 +15,7 @@ const routes = [
   { path: '/creditos-hipotecarios-uva', name: 'creditos-hipotecarios-uva' },
   { path: '/prestamos-personales', name: 'prestamos-personales' },
   { path: '/comisiones-cobro', name: 'comisiones-cobro' },
+  { path: '/comisiones-bancarias', name: 'comisiones-bancarias' },
   { path: '/fal', name: 'fal' },
   { path: '/comisiones-brokers', name: 'comisiones-brokers' },
   { path: '/comisiones-brokers/acciones', name: 'comisiones-brokers-acciones' },

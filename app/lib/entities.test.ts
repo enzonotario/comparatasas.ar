@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { ENTITIES, getEntityBySlug, normalizeEntityName, resolveEntitySlug } from './entities'
+import {
+  ENTITIES,
+  getEntityBySlug,
+  getEntityLogo,
+  normalizeEntityName,
+  resolveEntitySlug,
+} from './entities'
 
 describe('normalizeEntityName', () => {
   it('strips accents, case, spacing and punctuation', () => {
@@ -45,6 +51,82 @@ describe('resolveEntitySlug', () => {
     expect(resolveEntitySlug('Banco Inexistente')).toBeUndefined()
     expect(resolveEntitySlug('')).toBeUndefined()
     expect(resolveEntitySlug(null)).toBeUndefined()
+  })
+})
+
+describe('BCRA bank fees names', () => {
+  /** Legal names published in https://www.bcra.gob.ar/comisiones-cargos/ (December 2026). */
+  const BCRA_NAMES = [
+    'BANCO BBVA ARGENTINA S.A.',
+    'BANCO BICA S.A.',
+    'BANCO CMF S.A.',
+    'BANCO COINAG S.A.',
+    'BANCO COLUMBIA S.A.',
+    'BANCO COMAFI SOCIEDAD ANONIMA',
+    'BANCO CREDICOOP COOPERATIVO LIMITADO',
+    'BANCO DE COMERCIO S.A.',
+    'BANCO DE CORRIENTES S.A.',
+    'BANCO DE FORMOSA S.A.',
+    'BANCO DE GALICIA Y BUENOS AIRES S.A.',
+    'BANCO DE LA CIUDAD DE BUENOS AIRES',
+    'BANCO DE LA NACION ARGENTINA',
+    'BANCO DE LA PAMPA SA',
+    'BANCO DE LA PROVINCIA DE BUENOS AIRES',
+    'BANCO DE LA PROVINCIA DE CORDOBA S.A.',
+    'BANCO DE LA REPUBLICA ORIENTAL DEL URUGUAY',
+    'BANCO DE SAN JUAN S.A.',
+    'BANCO DE SANTA CRUZ S.A.',
+    'BANCO DE SANTIAGO DEL ESTERO S.A.',
+    'BANCO DE SERVICIOS FINANCIEROS CARREFOUR SAU',
+    'BANCO DE SERVICIOS Y TRANSACCIONES SAU',
+    'BANCO DE VALORES S.A.',
+    'BANCO DEL CHUBUT S.A.',
+    'BANCO DEL SOL S.A.',
+    'BANCO DINO S.A.',
+    'BANCO HIPOTECARIO S.A.',
+    'BANCO INDUSTRIAL S.A.',
+    'BANCO JULIO SOCIEDAD ANONIMA',
+    'BANCO MACRO S.A.',
+    'BANCO MARIVA S.A.',
+    'BANCO MASVENTAS S.A.',
+    'BANCO MERIDIAN S.A.',
+    'BANCO MUNICIPAL DE ROSARIO',
+    'BANCO PATAGONIA S.A.',
+    'BANCO PIANO S.A.',
+    'BANCO PROVINCIA DE TIERRA DEL FUEGO',
+    'BANCO PROVINCIA DEL NEUQUÉN SOCIEDAD ANÓNIMA',
+    'BANCO RIOJA SOCIEDAD ANONIMA UNIPERSONAL',
+    'BANCO ROELA S.A.',
+    'BANCO SAENZ S.A.',
+    'BANCO SANTANDER ARGENTINA S.A.',
+    'BANCO SUCREDITO REGIONAL S.A.U.',
+    'BANCO SUPERVIELLE S.A.',
+    'BANCO VOII S.A.',
+    'BIBANK S.A.',
+    'BRUBANK S.A.U.',
+    'COMPAÑIA FINANCIERA ARGENTINA S.A.',
+    'INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ARGENTINA) S.A.U.',
+    'MONTEMAR COMPAÑIA FINANCIERA S.A.',
+    'NARANJA DIGITAL COMPAÑÍA FINANCIERA S.A.U.',
+    'NUEVO BANCO DE ENTRE RÍOS S.A.',
+    'NUEVO BANCO DE SANTA FE SOCIEDAD ANONIMA',
+    'NUEVO BANCO DEL CHACO S. A.',
+    'REBA COMPAÑIA FINANCIERA S.A.',
+    'UALA BANK S.A.U.',
+  ]
+
+  it('all resolve, each legal name to its own entity', () => {
+    const slugs = BCRA_NAMES.map((name) => resolveEntitySlug(name) ?? `unresolved: ${name}`)
+    expect(slugs.filter((slug) => slug.startsWith('unresolved'))).toEqual([])
+    expect(new Set(slugs).size).toBe(BCRA_NAMES.length)
+  })
+
+  it('have a logo, except Banco Sáenz (none available)', () => {
+    const missing = BCRA_NAMES.filter((name) => {
+      const entity = getEntityBySlug(resolveEntitySlug(name)!)!
+      return !getEntityLogo(entity)
+    })
+    expect(missing).toEqual(['BANCO SAENZ S.A.'])
   })
 })
 

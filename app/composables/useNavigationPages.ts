@@ -216,6 +216,14 @@ export const useNavigationPages = () => {
           subPages: navigationSubPages('/prestamos-personales', prestamosPersonalesNavTabs),
         },
         {
+          to: '/comisiones-bancarias',
+          label: 'Comisiones bancarias',
+          icon: 'i-lucide-landmark',
+          image: categoryIcon('costos.png'),
+          group: 'Costos y herramientas',
+          badge: { label: 'Nuevo', color: 'primary' },
+        },
+        {
           to: '/comisiones-cobro',
           label: 'Comisiones de cobro',
           icon: 'i-lucide-receipt',

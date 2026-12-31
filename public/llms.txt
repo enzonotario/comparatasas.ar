@@ -34,6 +34,7 @@ Use this site when an agent or user needs **current Argentine retail rate compar
 - [Comparar FCI](https://comparatasas.ar/fondos/comparar): comparador de fondos ARS/USD (métricas + evolución)
 - [Cauciones](https://comparatasas.ar/cauciones): tasas y montos de cauciones ARS/USD
 - [Comisiones de brokers](https://comparatasas.ar/comisiones-brokers): aranceles de ALyC por producto (cauciones en index; acciones, bonos, etc. en `/comisiones-brokers/{producto}`)
+- [Comisiones bancarias](https://comparatasas.ar/comisiones-bancarias): comisiones máximas de cada banco informadas al BCRA (caja de ahorro, cuenta corriente, tarjetas y paquetes; `?producto={producto}`)
 - [Comisiones de cobro](https://comparatasas.ar/comisiones-cobro): MDR de adquirentes y billeteras
 - [Metodología](https://comparatasas.ar/metodologia): fuentes y criterios de cálculo
 - [Acerca de](https://comparatasas.ar/about): qué es el proyecto

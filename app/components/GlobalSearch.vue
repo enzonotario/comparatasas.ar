@@ -150,6 +150,14 @@ const groups = [
         to: '/prestamos-personales',
       },
       {
+        id: 'comisiones-bancarias',
+        label: 'Comisiones bancarias',
+        suffix: 'Comparador',
+        icon: 'i-lucide-landmark',
+        to: '/comisiones-bancarias',
+        keywords: ['caja de ahorro', 'cajero', 'mantenimiento', 'tarjeta de crédito', 'paquete'],
+      },
+      {
         id: 'comisiones-cobro',
         label: 'Comisiones de cobro',
         suffix: 'Comparador',
