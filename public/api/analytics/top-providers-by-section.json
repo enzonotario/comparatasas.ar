@@ -410,33 +410,33 @@
   "paginas-amigas": [
     {
       "provider": "comparadolar.ar",
-      "total_clicks": 2309,
-      "days_active": 328
+      "total_clicks": 2312,
+      "days_active": 329
     },
     {
       "provider": "dolarito.ar",
-      "total_clicks": 1344,
-      "days_active": 293
-    },
-    {
-      "provider": "enqueinvierto.ar",
-      "total_clicks": 595,
-      "days_active": 263
+      "total_clicks": 1350,
+      "days_active": 294
     },
     {
       "provider": "argentinadatos.com",
-      "total_clicks": 594,
-      "days_active": 266
+      "total_clicks": 597,
+      "days_active": 267
+    },
+    {
+      "provider": "enqueinvierto.ar",
+      "total_clicks": 597,
+      "days_active": 264
     },
     {
       "provider": "comparapix.ar",
-      "total_clicks": 419,
-      "days_active": 215
+      "total_clicks": 420,
+      "days_active": 216
     },
     {
       "provider": "dolarya.info",
-      "total_clicks": 405,
-      "days_active": 201
+      "total_clicks": 406,
+      "days_active": 202
     },
     {
       "provider": "betece.app",
@@ -445,25 +445,25 @@
     },
     {
       "provider": "impuestito.org",
-      "total_clicks": 304,
-      "days_active": 195
+      "total_clicks": 305,
+      "days_active": 196
     },
     {
       "provider": "icons.com.ar",
-      "total_clicks": 220,
-      "days_active": 143
+      "total_clicks": 221,
+      "days_active": 144
     },
     {
       "provider": "comparatiendas.com.ar",
-      "total_clicks": 121,
-      "days_active": 80
+      "total_clicks": 122,
+      "days_active": 81
     }
   ],
   "remesas": [
     {
       "provider": "ARQ",
-      "total_clicks": 3051,
-      "days_active": 341
+      "total_clicks": 3071,
+      "days_active": 342
     },
     {
       "provider": "Global66",
@@ -529,6 +529,11 @@
       "provider": "GrabrFi",
       "total_clicks": 1,
       "days_active": 1
+    },
+    {
+      "provider": "Vita Wallet",
+      "total_clicks": 1,
+      "days_active": 1
     }
   ],
   "prestamos-personales": [
@@ -591,8 +596,8 @@
     },
     {
       "provider": "GitHub",
-      "total_clicks": 363,
-      "days_active": 192
+      "total_clicks": 364,
+      "days_active": 193
     },
     {
       "provider": "Docs.google",
@@ -626,13 +631,13 @@
     },
     {
       "provider": "X (Twitter)",
-      "total_clicks": 50,
-      "days_active": 37
+      "total_clicks": 51,
+      "days_active": 38
     },
     {
       "provider": "Bcra.gob",
-      "total_clicks": 25,
-      "days_active": 21
+      "total_clicks": 26,
+      "days_active": 22
     },
     {
       "provider": "Cnv.gov",
@@ -715,16 +720,21 @@
   "comisiones-brokers": [
     {
       "provider": "Bull Market",
-      "total_clicks": 173,
-      "days_active": 76
+      "total_clicks": 177,
+      "days_active": 77
     },
     {
       "provider": "IOL",
-      "total_clicks": 111,
-      "days_active": 56
+      "total_clicks": 113,
+      "days_active": 57
     },
     {
       "provider": "Balanz",
+      "total_clicks": 89,
+      "days_active": 45
+    },
+    {
+      "provider": "Cocos",
       "total_clicks": 85,
       "days_active": 44
     },
@@ -734,14 +744,9 @@
       "days_active": 44
     },
     {
-      "provider": "Cocos",
-      "total_clicks": 83,
-      "days_active": 43
-    },
-    {
       "provider": "PPI",
-      "total_clicks": 70,
-      "days_active": 32
+      "total_clicks": 71,
+      "days_active": 33
     },
     {
       "provider": "Eco Valores",
@@ -879,8 +884,8 @@
     },
     {
       "provider": "Banco Galicia",
-      "total_clicks": 931,
-      "days_active": 128
+      "total_clicks": 932,
+      "days_active": 129
     },
     {
       "provider": "Ualá",
@@ -1033,18 +1038,23 @@
       "provider": "Fondosfima",
       "total_clicks": 1,
       "days_active": 1
+    },
+    {
+      "provider": "Wise",
+      "total_clicks": 1,
+      "days_active": 1
     }
   ],
   "entidades": [
     {
       "provider": "ARGt Prime · Arbitrum",
-      "total_clicks": 86,
-      "days_active": 18
+      "total_clicks": 89,
+      "days_active": 19
     },
     {
       "provider": "Fiwind",
-      "total_clicks": 49,
-      "days_active": 23
+      "total_clicks": 52,
+      "days_active": 24
     },
     {
       "provider": "Lune.fi",
@@ -1053,8 +1063,8 @@
     },
     {
       "provider": "Banco BICA",
-      "total_clicks": 23,
-      "days_active": 12
+      "total_clicks": 25,
+      "days_active": 13
     },
     {
       "provider": "Ualá",
@@ -1082,14 +1092,14 @@
       "days_active": 6
     },
     {
+      "provider": "Carrefour Banco",
+      "total_clicks": 11,
+      "days_active": 10
+    },
+    {
       "provider": "KPK · Ethereum",
       "total_clicks": 11,
       "days_active": 6
-    },
-    {
-      "provider": "Carrefour Banco",
-      "total_clicks": 10,
-      "days_active": 9
     },
     {
       "provider": "Cocos",
@@ -1108,13 +1118,18 @@
     },
     {
       "provider": "Banco Voii",
-      "total_clicks": 7,
-      "days_active": 5
+      "total_clicks": 8,
+      "days_active": 6
     },
     {
       "provider": "ICBC",
       "total_clicks": 7,
       "days_active": 6
+    },
+    {
+      "provider": "Banco Ciudad",
+      "total_clicks": 6,
+      "days_active": 5
     },
     {
       "provider": "Banco Galicia",
@@ -1125,11 +1140,6 @@
       "provider": "YouHodler",
       "total_clicks": 6,
       "days_active": 2
-    },
-    {
-      "provider": "Banco Ciudad",
-      "total_clicks": 4,
-      "days_active": 4
     },
     {
       "provider": "Belo",
@@ -1148,6 +1158,11 @@
     },
     {
       "provider": "Banco Credicoop",
+      "total_clicks": 3,
+      "days_active": 2
+    },
+    {
+      "provider": "Banco de Comercio",
       "total_clicks": 3,
       "days_active": 2
     },
@@ -1175,11 +1190,6 @@
       "provider": "Adcap",
       "total_clicks": 2,
       "days_active": 2
-    },
-    {
-      "provider": "Banco de Comercio",
-      "total_clicks": 2,
-      "days_active": 1
     },
     {
       "provider": "Banco Macro",
