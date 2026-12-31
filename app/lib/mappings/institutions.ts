@@ -857,7 +857,12 @@ export const institutions: Array<{
     url: 'https://www.bancosucredito.com.ar/',
   },
   {
-    names: ['Efectivo Sí', 'Compañía Financiera Argentina', 'COMPAÑIA FINANCIERA ARGENTINA S.A.'],
+    names: [
+      'Efectivo Sí',
+      'EFECTIVOSI',
+      'Compañía Financiera Argentina',
+      'COMPAÑIA FINANCIERA ARGENTINA S.A.',
+    ],
     logo: 'https://api.argentinadatos.com/static/logos/efectivo-si.png',
     shortName: 'Efectivo Sí',
     url: 'https://www.efectivosi.com.ar/',
