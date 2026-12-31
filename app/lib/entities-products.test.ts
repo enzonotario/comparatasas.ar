@@ -105,6 +105,7 @@ describe('mapComisionesBancarias', () => {
       undefined,
     ])
     expect(products.every((product) => product.value === undefined)).toBe(true)
+    expect(products.map(({ amount }) => amount)).toEqual([35500, 0, undefined])
     expect(buildEntityDetailSections(products).map((section) => section.key)).toEqual([
       'comisiones-bancarias',
     ])

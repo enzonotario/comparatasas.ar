@@ -242,6 +242,8 @@ export interface EntityProduct {
   metric?: string
   /** Numeric main metric as a decimal rate (0.325 = 32,5%), when comparable. */
   value?: number
+  /** Main metric in pesos, for fees that are amounts and not rates. */
+  amount?: number
   /** Internal page for this product (category page or a more specific one). */
   to: string
   /** Account history slug (`/fci/otros/:slug`), when the account has TNA/tope history. */
@@ -719,7 +721,7 @@ export function mapCuentasUsd(raw: unknown): EntityProductsResult {
   )
 }
 
-/** Bank fees are amounts in pesos, not rates, so they only carry a text metric. */
+/** Bank fees are amounts in pesos, not rates, so they carry `amount` instead of `value`. */
 export function mapComisionesBancarias(raw: unknown): EntityProductsResult {
   return collect(
     rowsOf<ComisionBancaria>(raw, 'comisiones'),
@@ -732,6 +734,7 @@ export function mapComisionesBancarias(raw: unknown): EntityProductsResult {
       return {
         category: 'comisiones-bancarias',
         product: getProductoNombre(row.producto),
+        ...(amount == null ? {} : { amount }),
         metric:
           amount == null
             ? undefined

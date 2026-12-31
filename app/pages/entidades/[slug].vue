@@ -33,10 +33,12 @@ const providerUrl = getEntityUrl(entity)
 const typeLabel = ENTITY_TYPE_LABELS[entity.type]
 
 // One card per comparison page/tab (e.g. PF tradicional vs UVA precancelable).
-const detailSections = computed(() => {
-  const products = data.value?.entities.find((item) => item.slug === entity.slug)?.products ?? []
-  return buildEntityDetailSections(products)
-})
+const summary = computed(() => data.value?.entities.find((item) => item.slug === entity.slug))
+const detailSections = computed(() => buildEntityDetailSections(summary.value?.products ?? []))
+
+function scrollToComparison() {
+  document.getElementById('comparar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 function firstQueryValue(value: unknown): string | undefined {
   if (typeof value === 'string') return value
@@ -57,7 +59,8 @@ const activeAccountSlug = computed(() => firstQueryValue(route.query[ENTITY_ACCO
 const historyToggles = ref<Record<string, boolean>>({})
 
 watch(
-  () => route.query,
+  // Not the whole query: changing `?comparar=` must not close open charts.
+  () => [route.query[ENTITY_SECTION_QUERY], route.query[ENTITY_ACCOUNT_QUERY]].join('|'),
   () => {
     historyToggles.value = {}
   },
@@ -132,17 +135,27 @@ useHead({
         <span>Todas las entidades</span>
       </NuxtLink>
 
-      <UButton
-        v-if="providerUrl"
-        :to="providerUrl"
-        external
-        target="_blank"
-        rel="noopener noreferrer"
-        color="primary"
-        icon="i-lucide-external-link"
-        :label="`Ir a ${entity.name}`"
-        v-on="trackedClickListeners(handleProviderClick)"
-      />
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <UButton
+          v-if="detailSections.length"
+          color="neutral"
+          variant="outline"
+          icon="i-lucide-columns-3"
+          label="Comparar"
+          @click="scrollToComparison"
+        />
+        <UButton
+          v-if="providerUrl"
+          :to="providerUrl"
+          external
+          target="_blank"
+          rel="noopener noreferrer"
+          color="primary"
+          icon="i-lucide-external-link"
+          :label="`Ir a ${entity.name}`"
+          v-on="trackedClickListeners(handleProviderClick)"
+        />
+      </div>
     </div>
 
     <div data-guide="entity-header" class="flex flex-wrap items-center gap-3 text-center">
@@ -244,5 +257,13 @@ useHead({
         </ul>
       </UCard>
     </div>
+
+    <EntityComparison
+      v-if="summary && data && detailSections.length"
+      id="comparar"
+      class="scroll-mt-16 pt-4"
+      :current="summary"
+      :entities="data.entities"
+    />
   </div>
 </template>
