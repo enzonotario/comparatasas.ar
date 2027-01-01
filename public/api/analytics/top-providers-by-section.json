@@ -372,8 +372,8 @@
       "days_active": 29
     },
     {
-      "provider": "Bancoformosa",
-      "total_clicks": 25,
+      "provider": "Banco de Formosa",
+      "total_clicks": 24,
       "days_active": 24
     },
     {
@@ -410,8 +410,8 @@
   "paginas-amigas": [
     {
       "provider": "comparadolar.ar",
-      "total_clicks": 2312,
-      "days_active": 329
+      "total_clicks": 2315,
+      "days_active": 330
     },
     {
       "provider": "dolarito.ar",
@@ -419,19 +419,19 @@
       "days_active": 294
     },
     {
+      "provider": "enqueinvierto.ar",
+      "total_clicks": 598,
+      "days_active": 264
+    },
+    {
       "provider": "argentinadatos.com",
       "total_clicks": 597,
       "days_active": 267
     },
     {
-      "provider": "enqueinvierto.ar",
-      "total_clicks": 597,
-      "days_active": 264
-    },
-    {
       "provider": "comparapix.ar",
-      "total_clicks": 420,
-      "days_active": 216
+      "total_clicks": 421,
+      "days_active": 217
     },
     {
       "provider": "dolarya.info",
@@ -462,8 +462,8 @@
   "remesas": [
     {
       "provider": "ARQ",
-      "total_clicks": 3071,
-      "days_active": 342
+      "total_clicks": 3075,
+      "days_active": 343
     },
     {
       "provider": "Global66",
@@ -549,8 +549,8 @@
     },
     {
       "provider": "Banco Macro",
-      "total_clicks": 31,
-      "days_active": 25
+      "total_clicks": 34,
+      "days_active": 26
     },
     {
       "provider": "Banco Ciudad",
@@ -586,8 +586,8 @@
   "sponsors": [
     {
       "provider": "CAFCI",
-      "total_clicks": 703,
-      "days_active": 247
+      "total_clicks": 707,
+      "days_active": 249
     },
     {
       "provider": "X Salinas",
@@ -869,8 +869,8 @@
     },
     {
       "provider": "Mercado Pago",
-      "total_clicks": 1749,
-      "days_active": 134
+      "total_clicks": 1750,
+      "days_active": 135
     },
     {
       "provider": "Cocos",
@@ -1048,12 +1048,12 @@
   "entidades": [
     {
       "provider": "ARGt Prime · Arbitrum",
-      "total_clicks": 89,
-      "days_active": 19
+      "total_clicks": 91,
+      "days_active": 20
     },
     {
       "provider": "Fiwind",
-      "total_clicks": 52,
+      "total_clicks": 53,
       "days_active": 24
     },
     {
@@ -1097,13 +1097,13 @@
       "days_active": 10
     },
     {
-      "provider": "KPK · Ethereum",
+      "provider": "Cocos",
       "total_clicks": 11,
-      "days_active": 6
+      "days_active": 7
     },
     {
-      "provider": "Cocos",
-      "total_clicks": 10,
+      "provider": "KPK · Ethereum",
+      "total_clicks": 11,
       "days_active": 6
     },
     {
@@ -1167,6 +1167,11 @@
       "days_active": 2
     },
     {
+      "provider": "Banco Macro",
+      "total_clicks": 3,
+      "days_active": 3
+    },
+    {
       "provider": "CapyFi",
       "total_clicks": 3,
       "days_active": 2
@@ -1188,11 +1193,6 @@
     },
     {
       "provider": "Adcap",
-      "total_clicks": 2,
-      "days_active": 2
-    },
-    {
-      "provider": "Banco Macro",
       "total_clicks": 2,
       "days_active": 2
     },
@@ -1242,6 +1242,11 @@
       "days_active": 1
     },
     {
+      "provider": "Banco República (BROU)",
+      "total_clicks": 1,
+      "days_active": 1
+    },
+    {
       "provider": "Banco Santander",
       "total_clicks": 1,
       "days_active": 1
@@ -1278,6 +1283,13 @@
     },
     {
       "provider": "YPF",
+      "total_clicks": 1,
+      "days_active": 1
+    }
+  ],
+  "sin-clasificar": [
+    {
+      "provider": "Banco de Formosa",
       "total_clicks": 1,
       "days_active": 1
     }

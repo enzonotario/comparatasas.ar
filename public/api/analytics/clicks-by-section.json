@@ -2,12 +2,12 @@
   {
     "section": "plazos-fijos",
     "label": "Plazos Fijos",
-    "total_clicks": 18124,
+    "total_clicks": 18123,
     "provider_count": 40,
     "categories": [
       {
         "category": "Plazo Fijo",
-        "total_clicks": 16320
+        "total_clicks": 16319
       },
       {
         "category": "PF UVA pago periódico",
@@ -86,7 +86,7 @@
   {
     "section": "fondos",
     "label": "Fondos (FCI)",
-    "total_clicks": 12753,
+    "total_clicks": 12754,
     "provider_count": 26,
     "categories": [
       {
@@ -107,7 +107,7 @@
       },
       {
         "category": "Fondos (FCI)",
-        "total_clicks": 34
+        "total_clicks": 35
       }
     ],
     "top_providers": [
@@ -117,7 +117,7 @@
       },
       {
         "provider": "Mercado Pago",
-        "clicks": 1749
+        "clicks": 1750
       },
       {
         "provider": "Cocos",
@@ -136,18 +136,18 @@
   {
     "section": "paginas-amigas",
     "label": "Páginas amigas",
-    "total_clicks": 6706,
+    "total_clicks": 6711,
     "provider_count": 10,
     "categories": [
       {
         "category": "Página Amiga",
-        "total_clicks": 6706
+        "total_clicks": 6711
       }
     ],
     "top_providers": [
       {
         "provider": "comparadolar.ar",
-        "clicks": 2312
+        "clicks": 2315
       },
       {
         "provider": "dolarito.ar",
@@ -155,7 +155,7 @@
       },
       {
         "provider": "enqueinvierto.ar",
-        "clicks": 597
+        "clicks": 598
       },
       {
         "provider": "argentinadatos.com",
@@ -163,7 +163,7 @@
       },
       {
         "provider": "comparapix.ar",
-        "clicks": 420
+        "clicks": 421
       }
     ]
   },
@@ -242,18 +242,18 @@
   {
     "section": "remesas",
     "label": "Remesas",
-    "total_clicks": 3189,
+    "total_clicks": 3193,
     "provider_count": 15,
     "categories": [
       {
         "category": "Remesas",
-        "total_clicks": 3189
+        "total_clicks": 3193
       }
     ],
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 3071
+        "clicks": 3075
       },
       {
         "provider": "Global66",
@@ -276,18 +276,18 @@
   {
     "section": "sponsors",
     "label": "Sponsors y recursos externos",
-    "total_clicks": 2556,
+    "total_clicks": 2560,
     "provider_count": 13,
     "categories": [
       {
         "category": "Sponsors y recursos externos",
-        "total_clicks": 2556
+        "total_clicks": 2560
       }
     ],
     "top_providers": [
       {
         "provider": "CAFCI",
-        "clicks": 703
+        "clicks": 707
       },
       {
         "provider": "X Salinas",
@@ -378,22 +378,22 @@
   {
     "section": "entidades",
     "label": "Entidades",
-    "total_clicks": 408,
-    "provider_count": 47,
+    "total_clicks": 414,
+    "provider_count": 48,
     "categories": [
       {
         "category": "Página de entidad",
-        "total_clicks": 408
+        "total_clicks": 414
       }
     ],
     "top_providers": [
       {
         "provider": "ARGt Prime · Arbitrum",
-        "clicks": 89
+        "clicks": 91
       },
       {
         "provider": "Fiwind",
-        "clicks": 52
+        "clicks": 53
       },
       {
         "provider": "Lune.fi",
@@ -412,12 +412,12 @@
   {
     "section": "prestamos-personales",
     "label": "Préstamos Personales",
-    "total_clicks": 269,
+    "total_clicks": 272,
     "provider_count": 9,
     "categories": [
       {
         "category": "Préstamos Personales",
-        "total_clicks": 269
+        "total_clicks": 272
       }
     ],
     "top_providers": [
@@ -431,7 +431,7 @@
       },
       {
         "provider": "Banco Macro",
-        "clicks": 31
+        "clicks": 34
       },
       {
         "provider": "Banco Ciudad",
@@ -508,6 +508,24 @@
       {
         "provider": "Adcap",
         "clicks": 2
+      }
+    ]
+  },
+  {
+    "section": "sin-clasificar",
+    "label": "Sin clasificar (histórico)",
+    "total_clicks": 1,
+    "provider_count": 1,
+    "categories": [
+      {
+        "category": "Sin clasificar (histórico)",
+        "total_clicks": 1
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "Banco de Formosa",
+        "clicks": 1
       }
     ]
   }
