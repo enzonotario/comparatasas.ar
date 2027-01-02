@@ -1,18 +1,18 @@
 {
-  "start_date": "20261202",
-  "end_date": "20261231",
-  "viewers": 2076,
-  "openers": 101,
-  "open_rate": 0.049,
-  "opens": 202,
-  "runs": 207,
-  "completions": 127,
-  "completion_rate": 0.614,
+  "start_date": "20261203",
+  "end_date": "20270101",
+  "viewers": 2430,
+  "openers": 124,
+  "open_rate": 0.051,
+  "opens": 242,
+  "runs": 248,
+  "completions": 153,
+  "completion_rate": 0.617,
   "routes": [
     {
       "route": "/cuentas-billeteras",
-      "opens": 56,
-      "openers": 47
+      "opens": 79,
+      "openers": 66
     },
     {
       "route": "/lecaps",
@@ -21,13 +21,13 @@
     },
     {
       "route": "/entidades/[slug]",
-      "opens": 15,
-      "openers": 14
+      "opens": 19,
+      "openers": 18
     },
     {
       "route": "/plazos-fijos",
-      "opens": 15,
-      "openers": 11
+      "opens": 19,
+      "openers": 15
     },
     {
       "route": "/cauciones",
@@ -36,8 +36,8 @@
     },
     {
       "route": "/bonos-cer",
-      "opens": 11,
-      "openers": 10
+      "opens": 12,
+      "openers": 11
     },
     {
       "route": "/fondos",
@@ -46,12 +46,22 @@
     },
     {
       "route": "/fondos/[nombre]",
-      "opens": 8,
-      "openers": 7
+      "opens": 10,
+      "openers": 9
     },
     {
       "route": "/fondos/comparar",
-      "opens": 6,
+      "opens": 7,
+      "openers": 6
+    },
+    {
+      "route": "/plazos-fijos/uva-pago-periodico",
+      "opens": 5,
+      "openers": 4
+    },
+    {
+      "route": "/plazos-fijos/uva-precancelable",
+      "opens": 5,
       "openers": 5
     },
     {
@@ -60,14 +70,19 @@
       "openers": 3
     },
     {
-      "route": "/plazos-fijos/uva-precancelable",
+      "route": "/usd",
       "opens": 4,
-      "openers": 4
+      "openers": 3
     },
     {
       "route": "/contado-cuotas",
       "opens": 3,
       "openers": 1
+    },
+    {
+      "route": "/criptomonedas",
+      "opens": 3,
+      "openers": 3
     },
     {
       "route": "/criptopesos",
@@ -85,17 +100,7 @@
       "openers": 3
     },
     {
-      "route": "/plazos-fijos/uva-pago-periodico",
-      "opens": 3,
-      "openers": 3
-    },
-    {
       "route": "/prestamos-personales",
-      "opens": 3,
-      "openers": 2
-    },
-    {
-      "route": "/usd",
       "opens": 3,
       "openers": 2
     },
@@ -106,11 +111,6 @@
     },
     {
       "route": "/creditos-hipotecarios-uva",
-      "opens": 2,
-      "openers": 2
-    },
-    {
-      "route": "/criptomonedas",
       "opens": 2,
       "openers": 2
     },
@@ -154,20 +154,20 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261225",
-      "end_date": "20261231",
-      "viewers": 2076,
-      "openers": 101,
-      "open_rate": 0.049,
-      "opens": 202,
-      "runs": 207,
-      "completions": 127,
-      "completion_rate": 0.614,
+      "start_date": "20261226",
+      "end_date": "20270101",
+      "viewers": 2430,
+      "openers": 124,
+      "open_rate": 0.051,
+      "opens": 242,
+      "runs": 248,
+      "completions": 153,
+      "completion_rate": 0.617,
       "routes": [
         {
           "route": "/cuentas-billeteras",
-          "opens": 56,
-          "openers": 47
+          "opens": 79,
+          "openers": 66
         },
         {
           "route": "/lecaps",
@@ -176,13 +176,13 @@
         },
         {
           "route": "/entidades/[slug]",
-          "opens": 15,
-          "openers": 14
+          "opens": 19,
+          "openers": 18
         },
         {
           "route": "/plazos-fijos",
-          "opens": 15,
-          "openers": 11
+          "opens": 19,
+          "openers": 15
         },
         {
           "route": "/cauciones",
@@ -191,8 +191,8 @@
         },
         {
           "route": "/bonos-cer",
-          "opens": 11,
-          "openers": 10
+          "opens": 12,
+          "openers": 11
         },
         {
           "route": "/fondos",
@@ -201,12 +201,22 @@
         },
         {
           "route": "/fondos/[nombre]",
-          "opens": 8,
-          "openers": 7
+          "opens": 10,
+          "openers": 9
         },
         {
           "route": "/fondos/comparar",
-          "opens": 6,
+          "opens": 7,
+          "openers": 6
+        },
+        {
+          "route": "/plazos-fijos/uva-pago-periodico",
+          "opens": 5,
+          "openers": 4
+        },
+        {
+          "route": "/plazos-fijos/uva-precancelable",
+          "opens": 5,
           "openers": 5
         },
         {
@@ -215,14 +225,19 @@
           "openers": 3
         },
         {
-          "route": "/plazos-fijos/uva-precancelable",
+          "route": "/usd",
           "opens": 4,
-          "openers": 4
+          "openers": 3
         },
         {
           "route": "/contado-cuotas",
           "opens": 3,
           "openers": 1
+        },
+        {
+          "route": "/criptomonedas",
+          "opens": 3,
+          "openers": 3
         },
         {
           "route": "/criptopesos",
@@ -240,17 +255,7 @@
           "openers": 3
         },
         {
-          "route": "/plazos-fijos/uva-pago-periodico",
-          "opens": 3,
-          "openers": 3
-        },
-        {
           "route": "/prestamos-personales",
-          "opens": 3,
-          "openers": 2
-        },
-        {
-          "route": "/usd",
           "opens": 3,
           "openers": 2
         },
@@ -261,11 +266,6 @@
         },
         {
           "route": "/creditos-hipotecarios-uva",
-          "opens": 2,
-          "openers": 2
-        },
-        {
-          "route": "/criptomonedas",
           "opens": 2,
           "openers": 2
         },
@@ -309,20 +309,20 @@
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261202",
-      "end_date": "20261231",
-      "viewers": 2076,
-      "openers": 101,
-      "open_rate": 0.049,
-      "opens": 202,
-      "runs": 207,
-      "completions": 127,
-      "completion_rate": 0.614,
+      "start_date": "20261203",
+      "end_date": "20270101",
+      "viewers": 2430,
+      "openers": 124,
+      "open_rate": 0.051,
+      "opens": 242,
+      "runs": 248,
+      "completions": 153,
+      "completion_rate": 0.617,
       "routes": [
         {
           "route": "/cuentas-billeteras",
-          "opens": 56,
-          "openers": 47
+          "opens": 79,
+          "openers": 66
         },
         {
           "route": "/lecaps",
@@ -331,13 +331,13 @@
         },
         {
           "route": "/entidades/[slug]",
-          "opens": 15,
-          "openers": 14
+          "opens": 19,
+          "openers": 18
         },
         {
           "route": "/plazos-fijos",
-          "opens": 15,
-          "openers": 11
+          "opens": 19,
+          "openers": 15
         },
         {
           "route": "/cauciones",
@@ -346,8 +346,8 @@
         },
         {
           "route": "/bonos-cer",
-          "opens": 11,
-          "openers": 10
+          "opens": 12,
+          "openers": 11
         },
         {
           "route": "/fondos",
@@ -356,12 +356,22 @@
         },
         {
           "route": "/fondos/[nombre]",
-          "opens": 8,
-          "openers": 7
+          "opens": 10,
+          "openers": 9
         },
         {
           "route": "/fondos/comparar",
-          "opens": 6,
+          "opens": 7,
+          "openers": 6
+        },
+        {
+          "route": "/plazos-fijos/uva-pago-periodico",
+          "opens": 5,
+          "openers": 4
+        },
+        {
+          "route": "/plazos-fijos/uva-precancelable",
+          "opens": 5,
           "openers": 5
         },
         {
@@ -370,14 +380,19 @@
           "openers": 3
         },
         {
-          "route": "/plazos-fijos/uva-precancelable",
+          "route": "/usd",
           "opens": 4,
-          "openers": 4
+          "openers": 3
         },
         {
           "route": "/contado-cuotas",
           "opens": 3,
           "openers": 1
+        },
+        {
+          "route": "/criptomonedas",
+          "opens": 3,
+          "openers": 3
         },
         {
           "route": "/criptopesos",
@@ -395,17 +410,7 @@
           "openers": 3
         },
         {
-          "route": "/plazos-fijos/uva-pago-periodico",
-          "opens": 3,
-          "openers": 3
-        },
-        {
           "route": "/prestamos-personales",
-          "opens": 3,
-          "openers": 2
-        },
-        {
-          "route": "/usd",
           "opens": 3,
           "openers": 2
         },
@@ -416,11 +421,6 @@
         },
         {
           "route": "/creditos-hipotecarios-uva",
-          "opens": 2,
-          "openers": 2
-        },
-        {
-          "route": "/criptomonedas",
           "opens": 2,
           "openers": 2
         },
@@ -464,20 +464,20 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20261003",
-      "end_date": "20261231",
-      "viewers": 2076,
-      "openers": 101,
-      "open_rate": 0.049,
-      "opens": 202,
-      "runs": 207,
-      "completions": 127,
-      "completion_rate": 0.614,
+      "start_date": "20261004",
+      "end_date": "20270101",
+      "viewers": 2430,
+      "openers": 124,
+      "open_rate": 0.051,
+      "opens": 242,
+      "runs": 248,
+      "completions": 153,
+      "completion_rate": 0.617,
       "routes": [
         {
           "route": "/cuentas-billeteras",
-          "opens": 56,
-          "openers": 47
+          "opens": 79,
+          "openers": 66
         },
         {
           "route": "/lecaps",
@@ -486,13 +486,13 @@
         },
         {
           "route": "/entidades/[slug]",
-          "opens": 15,
-          "openers": 14
+          "opens": 19,
+          "openers": 18
         },
         {
           "route": "/plazos-fijos",
-          "opens": 15,
-          "openers": 11
+          "opens": 19,
+          "openers": 15
         },
         {
           "route": "/cauciones",
@@ -501,8 +501,8 @@
         },
         {
           "route": "/bonos-cer",
-          "opens": 11,
-          "openers": 10
+          "opens": 12,
+          "openers": 11
         },
         {
           "route": "/fondos",
@@ -511,12 +511,22 @@
         },
         {
           "route": "/fondos/[nombre]",
-          "opens": 8,
-          "openers": 7
+          "opens": 10,
+          "openers": 9
         },
         {
           "route": "/fondos/comparar",
-          "opens": 6,
+          "opens": 7,
+          "openers": 6
+        },
+        {
+          "route": "/plazos-fijos/uva-pago-periodico",
+          "opens": 5,
+          "openers": 4
+        },
+        {
+          "route": "/plazos-fijos/uva-precancelable",
+          "opens": 5,
           "openers": 5
         },
         {
@@ -525,14 +535,19 @@
           "openers": 3
         },
         {
-          "route": "/plazos-fijos/uva-precancelable",
+          "route": "/usd",
           "opens": 4,
-          "openers": 4
+          "openers": 3
         },
         {
           "route": "/contado-cuotas",
           "opens": 3,
           "openers": 1
+        },
+        {
+          "route": "/criptomonedas",
+          "opens": 3,
+          "openers": 3
         },
         {
           "route": "/criptopesos",
@@ -550,17 +565,7 @@
           "openers": 3
         },
         {
-          "route": "/plazos-fijos/uva-pago-periodico",
-          "opens": 3,
-          "openers": 3
-        },
-        {
           "route": "/prestamos-personales",
-          "opens": 3,
-          "openers": 2
-        },
-        {
-          "route": "/usd",
           "opens": 3,
           "openers": 2
         },
@@ -571,11 +576,6 @@
         },
         {
           "route": "/creditos-hipotecarios-uva",
-          "opens": 2,
-          "openers": 2
-        },
-        {
-          "route": "/criptomonedas",
           "opens": 2,
           "openers": 2
         },
@@ -620,19 +620,19 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20241212",
-      "end_date": "20261231",
-      "viewers": 2076,
-      "openers": 101,
-      "open_rate": 0.049,
-      "opens": 202,
-      "runs": 207,
-      "completions": 127,
-      "completion_rate": 0.614,
+      "end_date": "20270101",
+      "viewers": 2430,
+      "openers": 124,
+      "open_rate": 0.051,
+      "opens": 242,
+      "runs": 248,
+      "completions": 153,
+      "completion_rate": 0.617,
       "routes": [
         {
           "route": "/cuentas-billeteras",
-          "opens": 56,
-          "openers": 47
+          "opens": 79,
+          "openers": 66
         },
         {
           "route": "/lecaps",
@@ -641,13 +641,13 @@
         },
         {
           "route": "/entidades/[slug]",
-          "opens": 15,
-          "openers": 14
+          "opens": 19,
+          "openers": 18
         },
         {
           "route": "/plazos-fijos",
-          "opens": 15,
-          "openers": 11
+          "opens": 19,
+          "openers": 15
         },
         {
           "route": "/cauciones",
@@ -656,8 +656,8 @@
         },
         {
           "route": "/bonos-cer",
-          "opens": 11,
-          "openers": 10
+          "opens": 12,
+          "openers": 11
         },
         {
           "route": "/fondos",
@@ -666,12 +666,22 @@
         },
         {
           "route": "/fondos/[nombre]",
-          "opens": 8,
-          "openers": 7
+          "opens": 10,
+          "openers": 9
         },
         {
           "route": "/fondos/comparar",
-          "opens": 6,
+          "opens": 7,
+          "openers": 6
+        },
+        {
+          "route": "/plazos-fijos/uva-pago-periodico",
+          "opens": 5,
+          "openers": 4
+        },
+        {
+          "route": "/plazos-fijos/uva-precancelable",
+          "opens": 5,
           "openers": 5
         },
         {
@@ -680,14 +690,19 @@
           "openers": 3
         },
         {
-          "route": "/plazos-fijos/uva-precancelable",
+          "route": "/usd",
           "opens": 4,
-          "openers": 4
+          "openers": 3
         },
         {
           "route": "/contado-cuotas",
           "opens": 3,
           "openers": 1
+        },
+        {
+          "route": "/criptomonedas",
+          "opens": 3,
+          "openers": 3
         },
         {
           "route": "/criptopesos",
@@ -705,17 +720,7 @@
           "openers": 3
         },
         {
-          "route": "/plazos-fijos/uva-pago-periodico",
-          "opens": 3,
-          "openers": 3
-        },
-        {
           "route": "/prestamos-personales",
-          "opens": 3,
-          "openers": 2
-        },
-        {
-          "route": "/usd",
           "opens": 3,
           "openers": 2
         },
@@ -726,11 +731,6 @@
         },
         {
           "route": "/creditos-hipotecarios-uva",
-          "opens": 2,
-          "openers": 2
-        },
-        {
-          "route": "/criptomonedas",
           "opens": 2,
           "openers": 2
         },

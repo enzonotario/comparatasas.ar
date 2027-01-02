@@ -1,15 +1,27 @@
 [
   {
+    "date": "20270101",
+    "categories": {
+      "Página Amiga": 15,
+      "Remesas": 7,
+      "Página de entidad": 4,
+      "Brokers": 3,
+      "Fondos (FCI)": 1
+    },
+    "total": 30
+  },
+  {
     "date": "20261231",
     "categories": {
       "Préstamos Personales": 3,
-      "Página Amiga": 3,
+      "Página Amiga": 4,
       "Página de entidad": 4,
       "Sponsors y recursos externos": 1,
       "Fondos (FCI)": 1,
-      "Remesas": 3
+      "Remesas": 4,
+      "Brokers": 2
     },
-    "total": 15
+    "total": 19
   },
   {
     "date": "20261230",
@@ -439,26 +451,5 @@
       "Página de entidad": 1
     },
     "total": 154
-  },
-  {
-    "date": "20261202",
-    "categories": {
-      "Billetera USD": 16,
-      "Página Amiga": 26,
-      "Plazo Fijo": 35,
-      "Billetera": 6,
-      "Frascos": 6,
-      "Criptopesos": 10,
-      "Cuenta Remunerada": 9,
-      "PF UVA pago periódico": 4,
-      "Remesas": 7,
-      "Brokers": 17,
-      "Criptomonedas": 6,
-      "Sponsors y recursos externos": 1,
-      "FAL": 1,
-      "Página de entidad": 2,
-      "Fondos (FCI)": 1
-    },
-    "total": 147
   }
 ]
